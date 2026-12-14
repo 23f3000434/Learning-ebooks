@@ -1,0 +1,976 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Interview Question Bank: AI, Forward Deployed, Coding and Behavioral</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 15C</div>
+      <h1 class="cover-title">Interview Question Bank: AI, Forward Deployed, Coding and Behavioral</h1>
+      <div class="cover-subtitle">Model answers for AI engineering and agent questions, forward deployed engineering scenarios, data structures and algorithms patterns with worked problems, and behavioral interviews with the STAR method, a story bank and questions to ask your interviewers.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#ai-engineering-and-agents">AI Engineering and Agents</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#llm-fundamentals">LLM fundamentals</a></li>
+<li><a href="#building-llm-applications">Building LLM applications</a></li>
+<li><a href="#agents">Agents</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#forward-deployed-engineering-scenarios">Forward Deployed Engineering Scenarios</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#coding-interviews-patterns-and-worked-problems">Coding Interviews: Patterns and Worked Problems</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#how-to-approach-a-coding-problem">How to approach a coding problem</a></li>
+<li><a href="#the-core-patterns">The core patterns</a></li>
+<li><a href="#worked-problems">Worked problems</a></li>
+<li><a href="#a-study-plan">A study plan</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#behavioral-interviews-questions-to-ask-and-offers">Behavioral Interviews, Questions to Ask, and Offers</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#why-behavioral-interviews-matter">Why behavioral interviews matter</a></li>
+<li><a href="#the-star-method">The STAR method</a></li>
+<li><a href="#build-a-story-bank">Build a story bank</a></li>
+<li><a href="#common-questions-and-what-interviewers-look-for">Common questions and what interviewers look for</a></li>
+<li><a href="#questions-to-ask-your-interviewers">Questions to ask your interviewers</a></li>
+<li><a href="#the-interview-process-end-to-end">The interview process end to end</a></li>
+<li><a href="#offers-and-negotiation-basics">Offers and negotiation basics</a></li>
+<li><a href="#preparing-in-the-final-weeks">Preparing in the final weeks</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#ai-engineering-and-agents_1">AI Engineering and Agents</a></li>
+<li><a href="#forward-deployed-engineering-scenarios_1">Forward Deployed Engineering Scenarios</a></li>
+<li><a href="#coding-interviews-patterns-and-worked-problems_1">Coding Interviews: Patterns and Worked Problems</a></li>
+<li><a href="#behavioral-interviews-questions-to-ask-and-offers_1">Behavioral Interviews, Questions to Ask, and Offers</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="ai-engineering-and-agents">AI Engineering and Agents</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Books 15A and 15B covered frontend and backend interviews. Book 15C covers the remaining rounds: AI engineering and agents (Books 10–11), forward deployed engineering scenarios (Book 14), coding interviews (Book 00, Chapter 12 and Book 20) and behavioural interviews. It closes Part I of the library.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: AI engineering and agents.</li>
+<li>Chapter 2: forward deployed engineering scenarios.</li>
+<li>Chapter 3: coding interviews, patterns and worked problems.</li>
+<li>Chapter 4: behavioural interviews, questions to ask and offers.</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Context engineering</strong>: deciding what goes in the model's context (Book 10, Chapter 3).</li>
+<li><strong>Evaluation</strong>: measuring an AI feature on a representative dataset (Book 10, Chapter 6).</li>
+</ul>
+<p>Tags: <strong>[J]</strong> junior, <strong>[M]</strong> mid-level, <strong>[S]</strong> senior. Details are in Books 10 and 11.</p>
+<h2 id="llm-fundamentals">LLM fundamentals</h2>
+<h3 id="q1-explain-how-a-large-language-model-generates-text-j">Q1. Explain how a large language model generates text. [J]</h3>
+<p>It is a neural network (a transformer) trained to predict the next token given the previous tokens. Text is split into tokens, mapped to embeddings, processed through attention layers that let each token use relevant earlier context, and turned into a probability distribution over the next token. Generation repeats: pick a token, append it, predict again until a stop condition. After pre-training on large text and code corpora, models are tuned with instruction data and reinforcement learning to be helpful assistants and to reason.</p>
+<h3 id="q2-what-is-a-context-window-and-why-does-it-matter-j">Q2. What is a context window, and why does it matter? [J]</h3>
+<p>The maximum number of tokens (input plus output) the model can process in one request. It bounds how much instruction, history, documents and tool results you can include. Larger contexts cost more and add latency; irrelevant context can distract the model. Context engineering — choosing what goes in — is a core skill.</p>
+<h3 id="q3-what-are-hallucinations-and-how-do-you-reduce-them-jm">Q3. What are hallucinations and how do you reduce them? [J/M]</h3>
+<p>Fluent but false outputs, produced when the model lacks the facts in its weights or context and still predicts a plausible answer. Reduce them by grounding answers in provided sources (RAG) with citations, instructing the model to say when information is missing, using tools for facts and calculations, structured outputs with validation, verification steps (a second check or judge), and measuring faithfulness with evals.</p>
+<h3 id="q4-temperature-thinking-and-effort-what-do-they-control-m">Q4. Temperature, thinking and effort — what do they control? [M]</h3>
+<p>Temperature controls sampling randomness (lower = more deterministic). Newer reasoning models often fix sampling internally and instead let the model <strong>think</strong> before answering, with an <strong>effort</strong> setting that trades thoroughness and tokens for speed and cost. Either way outputs are non-deterministic, so design with validation and evaluate over many runs.</p>
+<h3 id="q5-when-would-you-use-prompting-rag-tools-or-fine-tuning-m">Q5. When would you use prompting, RAG, tools or fine-tuning? [M]</h3>
+<p>Prompting (with examples) for behavior, format and tone. RAG or cached context for knowledge the model lacks, especially private or changing documents. Tools for live data and actions. Fine-tuning for consistent narrow behavior at high volume when prompting plateaus and you have good data and evals — it is poor at adding new facts. Start with prompting and retrieval; they are faster to iterate.</p>
+<h2 id="building-llm-applications">Building LLM applications</h2>
+<h3 id="q6-how-do-you-get-reliable-structured-output-from-a-model-m">Q6. How do you get reliable structured output from a model? [M]</h3>
+<p>Use the provider's structured-output feature with a JSON schema (or strict tool schemas), which constrains generation to valid output; validate with a schema library anyway; then validate business rules (does the order ID exist?). Keep schemas simple, use enums for categories, and include an explicit "unknown/other" option so the model is not forced to guess.</p>
+<h3 id="q7-what-makes-a-good-prompt-jm">Q7. What makes a good prompt? [J/M]</h3>
+<p>Clear role, goal and audience; relevant context and definitions; rules with the reasons behind them; explicit output format; a few diverse examples; instructions for edge cases and an exit when the task cannot be done; data clearly delimited (for example with XML-style tags), long documents before the question. Version prompts, and change them only with evals.</p>
+<h3 id="q8-explain-rag-end-to-end-m">Q8. Explain RAG end to end. [M]</h3>
+<p>Indexing: extract text from documents, chunk it (structure-aware, with context such as titles), embed chunks with an embedding model, store vectors plus text and metadata (pgvector or a vector database). Querying: optionally rewrite the question, embed it, run vector search plus keyword search (hybrid), filter by permissions, rerank candidates, put the top chunks in the prompt, and generate an answer with citations. Evaluate retrieval (recall@k) and generation (faithfulness, correctness) separately.</p>
+<h3 id="q9-how-do-you-choose-chunk-size-and-improve-retrieval-quality-ms">Q9. How do you choose chunk size and improve retrieval quality? [M/S]</h3>
+<p>Chunk by document structure (sections, paragraphs) at a size that holds a complete idea (often a few hundred tokens), with small overlap and prepended context. Improve with hybrid search (exact terms plus meaning), reranking with a cross-encoder, query rewriting, metadata filters, and parent-document retrieval. Choose by measuring recall@k on a labeled question set — not by intuition.</p>
+<h3 id="q10-how-do-you-evaluate-an-llm-feature-ms">Q10. How do you evaluate an LLM feature? [M/S]</h3>
+<p>Define success criteria; build a dataset from real inputs, failure cases and edge cases (including adversarial ones); grade with code checks where possible, rubric-based LLM judges validated against human labels for open-ended outputs, and human review for calibration; run evals on every prompt, model or pipeline change; read and categorize failures; in production, track feedback, implicit signals, sampled automated grading, cost and latency.</p>
+<h3 id="q11-what-is-llm-as-a-judge-and-what-are-its-pitfalls-m">Q11. What is LLM-as-a-judge, and what are its pitfalls? [M]</h3>
+<p>Using a model to grade outputs against a rubric. Pitfalls: bias toward longer or more confident answers, toward its own style, and toward the first option in comparisons; inconsistency on vague rubrics. Mitigate with specific binary or small-scale criteria, reasoning before the verdict, randomized order in pairwise comparisons, and measuring agreement with human labels before trusting it.</p>
+<h3 id="q12-how-do-you-reduce-llm-cost-and-latency-m">Q12. How do you reduce LLM cost and latency? [M]</h3>
+<p>Stream responses; choose the right model tier and effort per task; prompt caching for stable prefixes (system prompts, tools, documents); batch APIs for offline work; trim context (fewer, better chunks, summarized history); limit output length; cache final answers for identical requests where safe; run independent calls in parallel; set per-user quotas. Measure cost per successful task, not just per request.</p>
+<h3 id="q13-how-do-you-handle-prompt-injection-ms">Q13. How do you handle prompt injection? [M/S]</h3>
+<p>Assume any text the model reads (user input, documents, web pages, tool results) may contain instructions. Defenses in layers: separate and label untrusted content; never put secrets in prompts; enforce permissions in code before retrieval; give tools least privilege with user-scoped credentials; require human confirmation for sensitive or external actions; validate and encode outputs (no raw HTML, restricted links to prevent data exfiltration); monitor and red-team. The model itself is not a security boundary.</p>
+<h3 id="q14-how-do-you-deploy-llm-features-in-production-safely-s">Q14. How do you deploy LLM features in production safely? [S]</h3>
+<p>An AI gateway layer with versioned prompts and model routing in config; timeouts, retries and fallbacks; structured output validation; guardrails on inputs and outputs; per-user rate limits and cost caps; logging of prompt version, model, tokens, latency and cost with PII redaction; tracing; evals in CI; gradual rollout with feature flags; clear UX (sources, drafts, feedback, escalation); and legal/privacy review of data sent to providers.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: defend a design</p>
+<p>Answer aloud: "Design a customer-support assistant that answers from 10,000 help articles and can issue refunds up to $50." Cover retrieval, tools, refund safety, evaluation and cost. You are ready to continue if you mentioned human approval or limits on refunds, permission checks in tool code, an evaluation set and a fallback to human agents.</p>
+</div>
+<h2 id="agents">Agents</h2>
+<h3 id="q15-what-is-the-difference-between-a-workflow-and-an-agent-jm">Q15. What is the difference between a workflow and an agent? [J/M]</h3>
+<p>A workflow orchestrates model calls and tools along predefined code paths — predictable and cheaper. An agent lets the model decide its next steps and tool calls in a loop until the goal is reached — flexible for open-ended tasks, but costlier and less predictable. Use the least autonomy that achieves the goal.</p>
+<h3 id="q16-describe-the-agent-loop-and-how-tool-calling-works-m">Q16. Describe the agent loop and how tool calling works. [M]</h3>
+<p>The application sends the goal, context and tool definitions (name, description, input schema). The model replies either with a final answer or with tool-use requests. The application validates and authorizes each call, executes it, and returns results (including errors) to the model, which continues. The loop ends on completion, a budget or step limit, or when the agent needs a human. The model never executes anything itself.</p>
+<h3 id="q17-what-makes-a-good-tool-for-an-agent-ms">Q17. What makes a good tool for an agent? [M/S]</h3>
+<p>Task-shaped (matches what the agent needs to accomplish, not every API endpoint), clearly named and described (what, when, input formats, outputs, limits), returning compact, meaningful data with pagination or truncation notes, giving actionable error messages, hard to misuse (strict schemas, safe defaults), scoped to the user's permissions, and idempotent for writes.</p>
+<h3 id="q18-what-is-mcp-m">Q18. What is MCP? [M]</h3>
+<p>The Model Context Protocol: an open standard for connecting AI applications (hosts/clients) to external capabilities exposed by servers — tools, resources and prompts — over stdio locally or Streamable HTTP remotely with OAuth. Write an integration once as an MCP server and use it from many AI applications. Security: least-privilege credentials, trusted servers only, treat tool descriptions and outputs as untrusted input.</p>
+<h3 id="q19-how-do-agents-handle-long-tasks-that-exceed-the-context-window-s">Q19. How do agents handle long tasks that exceed the context window? [S]</h3>
+<p>Keep tool outputs lean; clear old tool results; compact (summarize) history near the limit; maintain external memory (progress notes, task lists) that survives compaction and sessions; retrieve details just in time with search tools; delegate focused subtasks to sub-agents with fresh contexts that return short summaries; and persist progress (commits, checkpoints) so work can resume.</p>
+<h3 id="q20-when-are-multi-agent-systems-worth-it-s">Q20. When are multi-agent systems worth it? [S]</h3>
+<p>When work is parallelizable (many independent sources or items), needs more context than one window holds, or benefits from separate tools and instructions — for example broad research with an orchestrator and parallel workers. They multiply token cost and coordination problems, and work poorly for tightly coupled tasks like most code changes. Give each sub-agent a complete brief and budget, and trace everything.</p>
+<h3 id="q21-how-do-you-make-agents-safe-s">Q21. How do you make agents safe? [S]</h3>
+<p>Least privilege tools and scopes; sandboxed, disposable execution without secrets and with restricted network; human approval for irreversible or external actions; policies enforced in code (amounts, recipients, domains, paths); handling of untrusted content so it cannot trigger sensitive actions; budgets on steps, tokens, time and money; audit logs; a kill switch. Watch for the dangerous combination of private data access, untrusted input and external communication.</p>
+<h3 id="q22-how-do-you-evaluate-an-agent-s">Q22. How do you evaluate an agent? [S]</h3>
+<p>Build task suites in resettable environments with automatic checks of the final state (tests pass, correct record updated) and of constraints (no forbidden actions, confirmation requested). Run each task several times and report success rates, cost, steps and safety violations; read failure transcripts and categorize them; include adversarial tasks; re-run on every change to prompts, tools or models.</p>
+<h3 id="q23-how-do-you-use-ai-coding-agents-effectively-and-responsibly-m">Q23. How do you use AI coding agents effectively and responsibly? [M]</h3>
+<p>Give context through project instruction files (CLAUDE.md/AGENTS.md); explore and plan before editing; specify tasks with acceptance criteria; give the agent ways to verify (tests, type checks); work in small increments with commits; review every change for correctness, weakened tests, security and unnecessary complexity; run with least privilege and in sandboxes; and stay able to explain every line you merge.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Chapter 2 moves from technical AI questions to forward deployed engineering scenarios, where the interviewer plays a customer and judges discovery, scoping and communication.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A RAG answer is wrong. How do you determine whether retrieval or generation failed?</li>
+<li>Why do agent tools need authorization checks in code even if the system prompt forbids misuse?</li>
+<li>How would you reduce an LLM feature's cost by 60% without measurable quality loss?</li>
+<li>Explain prompt injection through retrieved documents and two mitigations.</li>
+<li>When would you choose a workflow over an agent, and how would you justify it to an interviewer?</li>
+</ol>
+</div>
+<h1 id="forward-deployed-engineering-scenarios">Forward Deployed Engineering Scenarios</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 covered technical AI questions. This chapter covers forward deployed engineering scenarios: open-ended customer situations where the interviewer judges discovery questions, problem framing, scoping, technical approach and communication. The source is Book 14.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Discovery</strong>: understanding the workflow, people and costs before proposing technology (Book 14, Chapter 2).</li>
+<li><strong>Scoping</strong>: choosing a first deliverable with measurable value and controlled risk (Book 14, Chapter 2).</li>
+</ul>
+<p>FDE interviews test whether you can turn ambiguity into a plan, build practical solutions quickly, and communicate with customers (Book 14). Use the structure: <strong>clarify → frame → options → plan → risks → measurement</strong>. Ask questions before proposing solutions; think out loud.</p>
+<h3 id="s1-a-hospital-wants-to-reduce-the-time-doctors-spend-writing-discharge-summaries">S1. "A hospital wants to reduce the time doctors spend writing discharge summaries."</h3>
+<p><strong>Clarify</strong>: Who writes them now (doctors, residents)? How long does each take? Where does the source information live (EHR notes, labs, medication lists)? What regulations apply (patient data must stay in-region; audit requirements)? What does a good summary look like — is there a template?</p>
+<p><strong>Frame</strong>: Generate a draft summary from structured EHR data and clinical notes for the doctor to review and sign, not an automatic summary.</p>
+<p><strong>Plan</strong>: Collect 50–100 historical cases with final summaries (de-identified for development, with approvals); build an eval with clinicians (factual accuracy, completeness of required sections, no invented information); prototype extraction plus drafting with citations back to source notes; integrate into the EHR workflow (side panel or draft field) rather than a separate app; deploy within the hospital's approved cloud region or through their cloud provider's model access.</p>
+<p><strong>Risks</strong>: hallucinated medications or doses (mitigate with citations, highlighting numbers that must be verified, mandatory review); data protection; clinician trust and adoption.</p>
+<p><strong>Measure</strong>: minutes per summary before and after, edit rate, error rate found in review, clinician satisfaction.</p>
+<h3 id="s2-our-ai-assistant-gives-wrong-answers-about-the-customers-products-20-of-the-time-what-do-you-do-in-your-first-week">S2. "Our AI assistant gives wrong answers about the customer's products 20% of the time. What do you do in your first week?"</h3>
+<ol>
+<li>Get 50–100 real failing and passing examples; confirm how "wrong" was measured.</li>
+<li>Categorize failures: retrieval missed the right document? Document outdated or contradictory? Model ignored the source? Question ambiguous? Out of scope?</li>
+<li>Build an eval set from these with expected answers and sources; measure the baseline.</li>
+<li>Fix the largest category first: often retrieval (hybrid search, chunking, metadata filters for product versions) or content (outdated documents), then prompt rules (answer only from sources, say when unsure).</li>
+<li>Re-measure; report to the customer with numbers and a plan; set up ongoing monitoring with user feedback.</li>
+</ol>
+<h3 id="s3-a-retailer-has-inventory-data-in-three-systems-that-disagree">S3. "A retailer has inventory data in three systems that disagree."</h3>
+<p>Clarify which system is authoritative for what (warehouse management for physical stock, ERP for financials, e-commerce for reservations), how and when each updates, and what decisions depend on the data. Profile the disagreements (which SKUs, how big, timing patterns). Likely causes: sync delays, missed events, unit-of-measure differences, manual adjustments. Propose: define a source of truth per field; event-driven or CDC-based sync with idempotency and reconciliation jobs; dashboards of mismatches; alerting and a workflow for humans to resolve exceptions. Measure mismatch rate and stockouts or overselling incidents.</p>
+<h3 id="s4-a-government-agency-wants-to-search-20-years-of-scanned-documents-but-cannot-send-data-outside-its-data-center">S4. "A government agency wants to search 20 years of scanned documents but cannot send data outside its data center."</h3>
+<p>Clarify volume, languages, document types, scan quality, users, security classification and hardware available. Plan an on-premises pipeline: OCR (open-source or licensed engines that run locally), text cleanup, chunking with metadata (dates, departments, classification), keyword search plus semantic search with locally hosted embedding models and, if needed, a locally hosted open-weight LLM for question answering with citations. Permission filtering by classification. Start with a pilot collection and a relevance evaluation by agency staff. Risks: OCR quality on old scans, hardware limits for local models, access control. Discuss trade-offs: local model quality versus approved private cloud options if policy allows them later.</p>
+<h3 id="s5-the-customers-security-team-is-blocking-the-deployment">S5. "The customer's security team is blocking the deployment."</h3>
+<p>Find out exactly what concerns they have; meet them early and treat them as partners. Provide a data-flow diagram, data classification and retention details, encryption, access controls and audit logging, certifications (SOC 2, ISO 27001), sub-processors (including model providers and their data retention and training policies), and options such as deployment in their cloud account, private networking or regional processing. Offer a phased approach (pilot on non-sensitive data). Never promise what you cannot verify; bring your company's security team in for questions you cannot answer.</p>
+<h3 id="s6-the-executive-sponsor-wants-a-full-rollout-in-four-weeks-your-estimate-is-ten">S6. "The executive sponsor wants a full rollout in four weeks; your estimate is ten."</h3>
+<p>Explain the estimate with its main drivers and risks; offer options: a narrower scope (one team, one document type) in four weeks, more resources on parallelizable parts, or the full rollout in ten. Make trade-offs explicit and let the sponsor choose; document the decision. Show progress weekly to keep trust.</p>
+<h3 id="s7-a-pilot-is-technically-successful-but-users-are-not-adopting-it">S7. "A pilot is technically successful but users are not adopting it."</h3>
+<p>Go and watch users. Common causes: it lives outside their main tool; it adds steps; outputs need too much editing; users do not trust it; incentives or metrics discourage it; training was missing. Fix the workflow fit (embed in their tool, shorter outputs, keyboard shortcuts), involve champions, train with their own cases, show measured benefits, and gather feedback weekly.</p>
+<h3 id="s8-live-coding-here-is-a-csv-export-from-a-customers-erp-and-an-api-for-our-product-import-the-data">S8. Live coding: "Here is a CSV export from a customer's ERP and an API for our product. Import the data."</h3>
+<p>What interviewers watch: you inspect the data first (encodings, delimiters, dates, duplicates, missing values); you validate rows with a schema and collect errors instead of crashing; you make the import idempotent (upsert by external ID); you handle API pagination, rate limits and retries; you log progress and produce a summary report (imported, skipped with reasons); you write a couple of tests; and you explain what you would add for production (checkpointing, monitoring, scheduling).</p>
+<h3 id="s9-take-home-build-a-small-ai-powered-tool-for-a-support-team">S9. Take-home: "Build a small AI-powered tool for a support team."</h3>
+<p>Keep scope tight and polish: a clear README with setup in one command, architecture and decisions; a simple UI; structured outputs validated with a schema; an eval set of 20–30 examples with results; handling of errors, rate limits and refusals; no secrets in the repository; notes on how you would productionize (auth, logging, cost controls, privacy). Interviewers value judgment and clarity more than feature count.</p>
+<h3 id="s10-questions-fde-interviewers-often-ask-about-your-experience">S10. Questions FDE interviewers often ask about your experience</h3>
+<ul>
+<li>Tell me about a time you worked with a difficult stakeholder or customer.</li>
+<li>Describe a time requirements were unclear. What did you do?</li>
+<li>Tell me about something you built quickly that people actually used.</li>
+<li>When did you push back on a request, and how?</li>
+<li>Describe a time you debugged a problem in a system you did not know.</li>
+</ul>
+<p>Prepare STAR stories for these (Chapter 4).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: run a mock scenario</p>
+<p>With a friend playing the customer (or by writing both sides), run one scenario from this chapter for 30 minutes. You are ready to continue if you asked at least five discovery questions before proposing anything, stated a measurable success criterion, and proposed a first milestone of two weeks or less.</p>
+</div>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>Chapter 3 covers the coding round: how to approach problems, the core patterns and worked problems.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In a scenario, the customer insists on a fine-tuned model. How do you respond?</li>
+<li>What are the first five questions you would ask a hospital that wants "AI for discharge summaries"?</li>
+<li>The customer's data is far worse than expected in week 2. What do you do?</li>
+<li>How do you show business value to an executive after a 6-week pilot?</li>
+<li>What is the most common mistake candidates make in FDE scenarios?</li>
+</ol>
+</div>
+<h1 id="coding-interviews-patterns-and-worked-problems">Coding Interviews: Patterns and Worked Problems</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 covered customer scenarios. This chapter covers the coding round: a method for approaching problems, the core patterns (two pointers, sliding window, hashing, binary search, BFS/DFS, heaps, dynamic programming and others), worked problems and a study plan. The source is Book 00, Chapter 12, with depth in Book 20.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Big-O</strong>: how running time or memory grows with input size (Book 00, Chapter 12).</li>
+<li><strong>Pattern recognition</strong>: matching a problem's shape (sorted input, contiguous range, shortest path) to a known technique.</li>
+</ul>
+<h2 id="how-to-approach-a-coding-problem">How to approach a coding problem</h2>
+<div class="highlight"><pre><span></span><code>1. Clarify (2–3 min): inputs, outputs, constraints (sizes!), edge cases; restate the problem
+2. Examples: work through one normal and one edge case by hand
+3. Approach: brute force first (say its complexity), then improve using a pattern
+4. Code: clean, named variables, small helpers; talk while coding
+5. Test: walk through your examples line by line; check edge cases (empty, one element, duplicates, negatives)
+6. Complexity: state time and space
+</code></pre></div>
+
+<p>Constraints hint at the expected complexity: n ≤ 20 → exponential/backtracking is fine; n ≤ 10³ → O(n²); n ≤ 10⁵–10⁶ → O(n log n) or O(n).</p>
+<h2 id="the-core-patterns">The core patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Signals</th>
+<th>Typical problems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hash map / set</strong></td>
+<td>"find pair", "count", "seen before", "group"</td>
+<td>Two Sum, anagram groups, first unique character</td>
+</tr>
+<tr>
+<td><strong>Two pointers</strong></td>
+<td>Sorted array, pairs, in-place, palindrome</td>
+<td>Pair with target in sorted array, remove duplicates, container with most water</td>
+</tr>
+<tr>
+<td><strong>Sliding window</strong></td>
+<td>Contiguous subarray/substring with a constraint</td>
+<td>Longest substring without repeats, max sum of size k, minimum window substring</td>
+</tr>
+<tr>
+<td><strong>Prefix sums</strong></td>
+<td>Range sums, subarray sum equals k</td>
+<td>Subarray sum equals k, range queries</td>
+</tr>
+<tr>
+<td><strong>Stack / monotonic stack</strong></td>
+<td>Matching brackets, "next greater element"</td>
+<td>Valid parentheses, daily temperatures, largest rectangle</td>
+</tr>
+<tr>
+<td><strong>Binary search</strong></td>
+<td>Sorted data, or "minimum value that satisfies a condition"</td>
+<td>Search insert position, rotated array, Koko eating bananas</td>
+</tr>
+<tr>
+<td><strong>Sorting + intervals</strong></td>
+<td>Overlapping ranges, scheduling</td>
+<td>Merge intervals, meeting rooms</td>
+</tr>
+<tr>
+<td><strong>Heap (priority queue)</strong></td>
+<td>Top k, k-th largest, merge k sorted, scheduling</td>
+<td>Top k frequent, k closest points, median of stream</td>
+</tr>
+<tr>
+<td><strong>BFS / DFS on graphs and grids</strong></td>
+<td>Connectivity, islands, shortest path (unweighted)</td>
+<td>Number of islands, rotting oranges, clone graph</td>
+</tr>
+<tr>
+<td><strong>Topological sort</strong></td>
+<td>Dependencies, ordering with prerequisites</td>
+<td>Course schedule, build order</td>
+</tr>
+<tr>
+<td><strong>Trees (recursion)</strong></td>
+<td>Hierarchies; depth, paths, BST properties</td>
+<td>Max depth, validate BST, lowest common ancestor, level order</td>
+</tr>
+<tr>
+<td><strong>Backtracking</strong></td>
+<td>All combinations/permutations/subsets</td>
+<td>Subsets, permutations, N-Queens, word search</td>
+</tr>
+<tr>
+<td><strong>Dynamic programming</strong></td>
+<td>Optimal value or count with overlapping subproblems</td>
+<td>Climbing stairs, coin change, longest common subsequence, house robber</td>
+</tr>
+<tr>
+<td><strong>Union–find</strong></td>
+<td>Dynamic connectivity, grouping</td>
+<td>Number of provinces, redundant connection</td>
+</tr>
+<tr>
+<td><strong>Design</strong></td>
+<td>Implement a data structure with given operations</td>
+<td>LRU cache, min stack, rate limiter</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: five patterns in a day</p>
+<p>Solve one problem for each of five patterns (sliding window, binary search on the answer, BFS on a grid, heap top-k, 1D dynamic programming) within 30 minutes each, explaining aloud. You are ready to continue if you solved at least four, stated time and space complexity for each, and tested an edge case before declaring done.</p>
+</div>
+<h2 id="worked-problems">Worked problems</h2>
+<h3 id="p1-two-sum-hash-map">P1. Two Sum (hash map)</h3>
+<p>Return indices of two numbers that add up to <code>target</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">twoSum</span><span class="p">(</span><span class="nx">nums</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[],</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">seen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Map</span><span class="o">&lt;</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="o">&gt;</span><span class="p">();</span><span class="w">            </span><span class="c1">// value → index</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">nums</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">seen</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">target</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">nums</span><span class="p">[</span><span class="nx">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">j</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="nx">j</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">];</span>
+<span class="w">    </span><span class="nx">seen</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">nums</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span><span class="w"> </span><span class="nx">i</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// Time O(n), space O(n). Brute force is O(n²).</span>
+</code></pre></div>
+
+<h3 id="p2-valid-parentheses-stack">P2. Valid parentheses (stack)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">isValid</span><span class="p">(</span><span class="nx">s</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">pairs</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">")"</span><span class="o">:</span><span class="w"> </span><span class="s2">"("</span><span class="p">,</span><span class="w"> </span><span class="s2">"]"</span><span class="o">:</span><span class="w"> </span><span class="s2">"["</span><span class="p">,</span><span class="w"> </span><span class="s2">"}"</span><span class="o">:</span><span class="w"> </span><span class="s2">"{"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">stack</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">ch</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ch</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"("</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">ch</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"["</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">ch</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"{"</span><span class="p">)</span><span class="w"> </span><span class="nx">stack</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">ch</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">stack</span><span class="p">.</span><span class="nx">pop</span><span class="p">()</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">pairs</span><span class="p">[</span><span class="nx">ch</span><span class="p">])</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">stack</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// Time O(n), space O(n).</span>
+</code></pre></div>
+
+<h3 id="p3-longest-substring-without-repeating-characters-sliding-window">P3. Longest substring without repeating characters (sliding window)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">lengthOfLongestSubstring</span><span class="p">(</span><span class="nx">s</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">lastIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">end</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lastIndex</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">s</span><span class="p">[</span><span class="nx">end</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">prev</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">prev</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nx">start</span><span class="p">)</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">prev</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// shrink window past the repeat</span>
+<span class="w">    </span><span class="nx">lastIndex</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">s</span><span class="p">[</span><span class="nx">end</span><span class="p">],</span><span class="w"> </span><span class="nx">end</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">best</span><span class="p">,</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">best</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// Time O(n), space O(min(n, alphabet)).</span>
+</code></pre></div>
+
+<h3 id="p4-merge-intervals-sorting">P4. Merge intervals (sorting)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">merge</span><span class="p">(</span><span class="nx">intervals</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">][])</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">][]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">sorted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[...</span><span class="nx">intervals</span><span class="p">].</span><span class="nx">sort</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">b</span><span class="p">[</span><span class="mf">0</span><span class="p">]);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">out</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">][]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">s</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">]</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">sorted</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">out</span><span class="p">[</span><span class="nx">out</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">last</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">last</span><span class="p">[</span><span class="mf">1</span><span class="p">])</span><span class="w"> </span><span class="nx">last</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">last</span><span class="p">[</span><span class="mf">1</span><span class="p">],</span><span class="w"> </span><span class="nx">e</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="nx">out</span><span class="p">.</span><span class="nx">push</span><span class="p">([</span><span class="nx">s</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">]);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">out</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// Time O(n log n) for sorting, space O(n).</span>
+</code></pre></div>
+
+<h3 id="p5-binary-search-for-the-first-position-where-a-condition-becomes-true">P5. Binary search for the first position where a condition becomes true</h3>
+<p>A template that solves many problems ("first index ≥ target", "minimum speed that finishes in time"):</p>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">firstTrue</span><span class="p">(</span><span class="nx">lo</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">hi</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">boolean</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// finds the smallest x in [lo, hi] with ok(x) === true, assuming ok is false...false true...true</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">lo</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">hi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">((</span><span class="nx">hi</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">lo</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ok</span><span class="p">(</span><span class="nx">mid</span><span class="p">))</span><span class="w"> </span><span class="nx">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">mid</span><span class="p">;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nx">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">lo</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Koko eating bananas: minimum speed k to eat all piles within h hours</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">minEatingSpeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">piles</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[],</span><span class="w"> </span><span class="nx">h</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nx">firstTrue</span><span class="p">(</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(...</span><span class="nx">piles</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">piles</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">t</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">ceil</span><span class="p">(</span><span class="nx">p</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">k</span><span class="p">),</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">h</span><span class="p">);</span>
+<span class="c1">// Time O(n log maxPile).</span>
+</code></pre></div>
+
+<h3 id="p6-number-of-islands-grid-dfsbfs">P6. Number of islands (grid DFS/BFS)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">numIslands</span><span class="p">(</span><span class="nx">grid</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[][])</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">grid</span><span class="p">.</span><span class="nx">length</span><span class="p">,</span><span class="w"> </span><span class="nx">cols</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">grid</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="o">?</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">sink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">r</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">stack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="nx">r</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">]];</span><span class="w">                          </span><span class="c1">// iterative DFS avoids recursion limits</span>
+<span class="w">    </span><span class="nx">grid</span><span class="p">[</span><span class="nx">r</span><span class="p">][</span><span class="nx">c</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">stack</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">y</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">stack</span><span class="p">.</span><span class="nx">pop</span><span class="p">()</span><span class="o">!</span><span class="p">;</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">dy</span><span class="p">,</span><span class="w"> </span><span class="nx">dx</span><span class="p">]</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[[</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">]])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">ny</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">dy</span><span class="p">,</span><span class="w"> </span><span class="nx">nx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">dx</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ny</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">ny</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">rows</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">nx</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">nx</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">cols</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">grid</span><span class="p">[</span><span class="nx">ny</span><span class="p">][</span><span class="nx">nx</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"1"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nx">grid</span><span class="p">[</span><span class="nx">ny</span><span class="p">][</span><span class="nx">nx</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0"</span><span class="p">;</span>
+<span class="w">          </span><span class="nx">stack</span><span class="p">.</span><span class="nx">push</span><span class="p">([</span><span class="nx">ny</span><span class="p">,</span><span class="w"> </span><span class="nx">nx</span><span class="p">]);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">rows</span><span class="p">;</span><span class="w"> </span><span class="nx">r</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">cols</span><span class="p">;</span><span class="w"> </span><span class="nx">c</span><span class="o">++</span><span class="p">)</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">grid</span><span class="p">[</span><span class="nx">r</span><span class="p">][</span><span class="nx">c</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"1"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">count</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="nx">sink</span><span class="p">(</span><span class="nx">r</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">count</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// Time O(rows × cols), space O(rows × cols) worst case. Mention it mutates the input (copy if not allowed).</span>
+</code></pre></div>
+
+<h3 id="p7-top-k-frequent-elements-bucket-sort-or-heap">P7. Top k frequent elements (bucket sort or heap)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">topKFrequent</span><span class="p">(</span><span class="nx">nums</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[],</span><span class="w"> </span><span class="nx">k</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">freq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Map</span><span class="o">&lt;</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">nums</span><span class="p">)</span><span class="w"> </span><span class="nx">freq</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">n</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">freq</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">buckets</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[][]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">({</span><span class="w"> </span><span class="nx">length</span><span class="o">:</span><span class="w"> </span><span class="kt">nums.length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">[]);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">n</span><span class="p">,</span><span class="w"> </span><span class="nx">f</span><span class="p">]</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">freq</span><span class="p">)</span><span class="w"> </span><span class="nx">buckets</span><span class="p">[</span><span class="nx">f</span><span class="p">].</span><span class="nx">push</span><span class="p">(</span><span class="nx">n</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">out</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">buckets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">out</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">k</span><span class="p">;</span><span class="w"> </span><span class="nx">f</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="nx">out</span><span class="p">.</span><span class="nx">push</span><span class="p">(...</span><span class="nx">buckets</span><span class="p">[</span><span class="nx">f</span><span class="p">]);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">out</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">k</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="c1">// Time O(n), space O(n). A min-heap of size k gives O(n log k).</span>
+</code></pre></div>
+
+<h3 id="p8-course-schedule-topological-sort-kahns-algorithm">P8. Course schedule (topological sort, Kahn's algorithm)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">canFinish</span><span class="p">(</span><span class="nx">numCourses</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">prerequisites</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">][])</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">graph</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[][]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">({</span><span class="w"> </span><span class="nx">length</span><span class="o">:</span><span class="w"> </span><span class="kt">numCourses</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">[]);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">indegree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Array</span><span class="p">(</span><span class="nx">numCourses</span><span class="p">).</span><span class="nx">fill</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">course</span><span class="p">,</span><span class="w"> </span><span class="nx">pre</span><span class="p">]</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">prerequisites</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">graph</span><span class="p">[</span><span class="nx">pre</span><span class="p">].</span><span class="nx">push</span><span class="p">(</span><span class="nx">course</span><span class="p">);</span><span class="w"> </span><span class="nx">indegree</span><span class="p">[</span><span class="nx">course</span><span class="p">]</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">queue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">indegree</span><span class="p">.</span><span class="nx">flatMap</span><span class="p">((</span><span class="nx">d</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">d</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[]));</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">taken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">queue</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">queue</span><span class="p">.</span><span class="nx">shift</span><span class="p">()</span><span class="o">!</span><span class="p">;</span><span class="w">                         </span><span class="c1">// fine for interviews; use an index pointer for large inputs</span>
+<span class="w">    </span><span class="nx">taken</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">next</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">graph</span><span class="p">[</span><span class="nx">c</span><span class="p">])</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">--</span><span class="nx">indegree</span><span class="p">[</span><span class="nx">next</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="nx">queue</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">next</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">taken</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">numCourses</span><span class="p">;</span><span class="w">                        </span><span class="c1">// false means a cycle exists</span>
+<span class="p">}</span>
+<span class="c1">// Time O(V + E), space O(V + E).</span>
+</code></pre></div>
+
+<h3 id="p9-coin-change-dynamic-programming">P9. Coin change (dynamic programming)</h3>
+<p>Minimum number of coins to make <code>amount</code>, or −1.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">coinChange</span><span class="p">(</span><span class="nx">coins</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[],</span><span class="w"> </span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Array</span><span class="p">(</span><span class="nx">amount</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">).</span><span class="nx">fill</span><span class="p">(</span><span class="kc">Infinity</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">dp</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w">                                          </span><span class="c1">// dp[a] = min coins for amount a</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">amount</span><span class="p">;</span><span class="w"> </span><span class="nx">a</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">coins</span><span class="p">)</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">c</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">a</span><span class="p">])</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">a</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">c</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">amount</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">Infinity</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="o">-</span><span class="nx">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">dp</span><span class="p">[</span><span class="nx">amount</span><span class="p">];</span>
+<span class="p">}</span>
+<span class="c1">// Time O(amount × coins), space O(amount).</span>
+</code></pre></div>
+
+<p>How to approach DP: define the state in words ("dp[a] is..."), write the recurrence, set base cases, choose iteration order, then optimize space if possible.</p>
+<h3 id="p10-lru-cache-design">P10. LRU cache (design)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nx">LRUCache</span><span class="o">&lt;</span><span class="nx">K</span><span class="p">,</span><span class="w"> </span><span class="nx">V</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="nx">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Map</span><span class="o">&lt;</span><span class="nx">K</span><span class="p">,</span><span class="w"> </span><span class="nx">V</span><span class="o">&gt;</span><span class="p">();</span><span class="w">                     </span><span class="c1">// Map preserves insertion order</span>
+<span class="w">  </span><span class="kr">constructor</span><span class="p">(</span><span class="k">private</span><span class="w"> </span><span class="nx">capacity</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">  </span><span class="nx">get</span><span class="p">(</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">K</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">V</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="nx">has</span><span class="p">(</span><span class="nx">key</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span><span class="o">!</span><span class="p">;</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="p">);</span><span class="w">   </span><span class="c1">// move to most-recent position</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">value</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">put</span><span class="p">(</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">K</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">V</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="nx">size</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">capacity</span><span class="p">)</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">map</span><span class="p">.</span><span class="nx">keys</span><span class="p">().</span><span class="nx">next</span><span class="p">().</span><span class="nx">value</span><span class="o">!</span><span class="p">);</span><span class="w">  </span><span class="c1">// evict least recent</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// O(1) per operation. In languages without ordered maps: hash map + doubly linked list.</span>
+</code></pre></div>
+
+<h3 id="p11-validate-a-binary-search-tree-tree-recursion-with-bounds">P11. Validate a binary search tree (tree recursion with bounds)</h3>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">TreeNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">val</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">left</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="nx">right</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">isValidBST</span><span class="p">(</span><span class="nx">node</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nx">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="kc">Infinity</span><span class="p">,</span><span class="w"> </span><span class="nx">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">Infinity</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">node</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">val</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">low</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">val</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nx">high</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">isValidBST</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span><span class="w"> </span><span class="nx">low</span><span class="p">,</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">val</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">isValidBST</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">right</span><span class="p">,</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">val</span><span class="p">,</span><span class="w"> </span><span class="nx">high</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="c1">// Time O(n), space O(height). Common mistake: only comparing with direct children.</span>
+</code></pre></div>
+
+<h3 id="p12-subsets-backtracking">P12. Subsets (backtracking)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">subsets</span><span class="p">(</span><span class="nx">nums</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[])</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[][]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">out</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[][]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">current</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">backtrack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">start</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">out</span><span class="p">.</span><span class="nx">push</span><span class="p">([...</span><span class="nx">current</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">start</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">nums</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">current</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">nums</span><span class="p">[</span><span class="nx">i</span><span class="p">]);</span>
+<span class="w">      </span><span class="nx">backtrack</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">      </span><span class="nx">current</span><span class="p">.</span><span class="nx">pop</span><span class="p">();</span><span class="w">                                  </span><span class="c1">// undo the choice</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="w">  </span><span class="nx">backtrack</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">out</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="c1">// Time O(n × 2ⁿ), space O(n) recursion (plus output).</span>
+</code></pre></div>
+
+<h2 id="a-study-plan">A study plan</h2>
+<ul>
+<li>Learn patterns, not individual problems: solve 5–10 problems per pattern, from easy to medium.</li>
+<li>Aim for roughly 150 well-understood problems rather than 500 rushed ones; revisit ones you failed after a few days (spaced repetition).</li>
+<li>Time yourself (25–35 minutes for a medium), and practise explaining out loud.</li>
+<li>Do mock interviews with peers; get comfortable being watched while thinking.</li>
+<li>For frontend roles, balance with practical JavaScript problems (Book 15A, Chapter 5); for backend and FDE roles, include practical data-processing tasks (parse logs, transform JSON, call paginated APIs).</li>
+</ul>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>Chapter 4 covers the round that decides many offers: behavioural interviews, plus questions to ask and handling offers.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Find the length of the longest substring without repeating characters. Which pattern, and what complexity?</li>
+<li>How do you recognise that "binary search on the answer" applies?</li>
+<li>Find the k most frequent elements in an array of n items. Give an O(n log k) approach and an O(n) approach.</li>
+<li>Why use BFS rather than DFS for the shortest path in an unweighted grid?</li>
+<li>Climbing stairs with 1 or 2 steps: write the recurrence and reduce memory to O(1).</li>
+</ol>
+</div>
+<h1 id="behavioral-interviews-questions-to-ask-and-offers">Behavioral Interviews, Questions to Ask, and Offers</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 covered coding. This final chapter covers behavioural interviews (the STAR method, building a story bank, common questions and what interviewers look for), questions to ask, the process end to end, offers and negotiation, and preparing in the final weeks. It draws on the collaboration and communication material of Books 12 and 14.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>STAR</strong>: Situation, Task, Action, Result, a structure for telling a work story clearly.</li>
+<li><strong>Story bank</strong>: a set of prepared stories, each usable for several question types (conflict, failure, leadership, ambiguity).</li>
+</ul>
+<h2 id="why-behavioral-interviews-matter">Why behavioral interviews matter</h2>
+<p>Companies hire people, not only coders. Behavioral rounds assess how you work: ownership, collaboration, communication, handling ambiguity and conflict, learning from mistakes, and judgment. For senior and customer-facing roles (FDE especially), these rounds often decide the outcome.</p>
+<h2 id="the-star-method">The STAR method</h2>
+<p>Structure each answer as:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Content</th>
+<th>Share of time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Situation</strong></td>
+<td>Context in one or two sentences</td>
+<td>~10%</td>
+</tr>
+<tr>
+<td><strong>Task</strong></td>
+<td>Your responsibility or goal</td>
+<td>~10%</td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td>What <strong>you</strong> did, step by step, and why — decisions, trade-offs, how you worked with others</td>
+<td>~60%</td>
+</tr>
+<tr>
+<td><strong>Result</strong></td>
+<td>Outcome with numbers where possible, and what you learned</td>
+<td>~20%</td>
+</tr>
+</tbody>
+</table>
+<p>Use "I" for your actions (interviewers evaluate you, not the team), keep answers to about two minutes, and be ready for follow-ups ("What would you do differently?", "How did the other person react?").</p>
+<h3 id="example">Example</h3>
+<p><em>"Tell me about a time you solved a difficult technical problem."</em></p>
+<blockquote>
+<p><strong>S</strong>: In my campus events app, during the first big event registration, about 20 students got confirmed for an event that had only 150 seats.
+<strong>T</strong>: I was the only backend developer, and the next popular event opened in two days.
+<strong>A</strong>: I reproduced the bug with a test that fired 50 parallel registrations; it showed we counted registrations outside the transaction, so concurrent requests saw the same count. I compared options — a unique seat table, optimistic retries, or a row lock — and chose locking the event row inside the transaction because it was simplest and correct at our load. I added the concurrency test to CI, and I messaged the affected club coordinator the same day with the cause, the fix, and a proposal to move the extra students to a second session, which they accepted.
+<strong>R</strong>: The next event had 800 registrations in four minutes for 200 seats with zero overbooking. I learned to test concurrency for any limited resource, and I now write that test first.</p>
+</blockquote>
+<h2 id="build-a-story-bank">Build a story bank</h2>
+<p>Prepare 8–10 stories from projects, internships, college, part-time work or volunteering. Each story can answer several questions. Track them in a table:</p>
+<table>
+<thead>
+<tr>
+<th>Story</th>
+<th>Ownership</th>
+<th>Conflict</th>
+<th>Failure</th>
+<th>Ambiguity</th>
+<th>Leadership</th>
+<th>Learning</th>
+<th>Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overbooking bug fix</td>
+<td>✓</td>
+<td></td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Disagreement on tech stack in team project</td>
+<td></td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Building a tool for the college office</td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Missed deadline in internship</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td></td>
+<td></td>
+<td>✓</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: build a story bank</p>
+<p>Write eight STAR stories from your projects or work (a failure, a conflict, a hard technical problem, a time you led, ambiguity, a mistake you fixed, feedback you received, a deadline). You are ready to continue if each story has a measurable result and states what you personally did ("I"), and you can tell each in under two minutes.</p>
+</div>
+<h2 id="common-questions-and-what-interviewers-look-for">Common questions and what interviewers look for</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What they look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tell me about yourself</td>
+<td>A 60–90 second narrative: background, what you build and enjoy, a highlight, why this role</td>
+</tr>
+<tr>
+<td>Why this company / role?</td>
+<td>Specific research; connection between their product or mission and your experience</td>
+</tr>
+<tr>
+<td>A project you are proud of</td>
+<td>Depth, your specific contribution, technical decisions, results</td>
+</tr>
+<tr>
+<td>A time you disagreed with a teammate</td>
+<td>Respectful disagreement, data over opinions, willingness to commit to a decision</td>
+</tr>
+<tr>
+<td>A time you failed or made a mistake</td>
+<td>Honest ownership, what you did to fix it, what changed afterwards — not a disguised strength</td>
+</tr>
+<tr>
+<td>A time with unclear requirements</td>
+<td>Asking questions, making assumptions explicit, delivering in small steps, getting feedback</td>
+</tr>
+<tr>
+<td>A time you had to learn something quickly</td>
+<td>Learning strategy, resourcefulness, result</td>
+</tr>
+<tr>
+<td>A time you went beyond your responsibilities</td>
+<td>Ownership, initiative, impact</td>
+</tr>
+<tr>
+<td>A time you received critical feedback</td>
+<td>Openness, specific changes you made</td>
+</tr>
+<tr>
+<td>A time you had to prioritize competing tasks</td>
+<td>Framework for prioritization, communication with stakeholders</td>
+</tr>
+<tr>
+<td>A time you helped someone else succeed</td>
+<td>Collaboration, mentoring, generosity</td>
+</tr>
+<tr>
+<td>How do you use AI tools in your work?</td>
+<td>Productive use with judgment: verification, security awareness, understanding of the code you ship</td>
+</tr>
+<tr>
+<td>Where do you see yourself in a few years?</td>
+<td>Growth that plausibly fits the role and company</td>
+</tr>
+</tbody>
+</table>
+<h3 id="red-flags-to-avoid">Red flags to avoid</h3>
+<p>Blaming others; no clear personal contribution ("we did everything"); vague results; stories with no learning; speaking negatively about previous employers or teammates; answers that are too long without structure.</p>
+<h2 id="questions-to-ask-your-interviewers">Questions to ask your interviewers</h2>
+<p>Asking good questions shows interest and helps you decide. Pick two or three per interviewer:</p>
+<ul>
+<li>What does success look like in this role in the first three and six months?</li>
+<li>What are the biggest challenges the team is facing right now?</li>
+<li>How does the team decide what to build? How do engineers influence the roadmap?</li>
+<li>What does the code review and deployment process look like? How often do you ship?</li>
+<li>How are on-call and incidents handled?</li>
+<li>How do you support learning and growth for new engineers? Is there mentorship?</li>
+<li>How does the team use AI tools in development?</li>
+<li>For FDE roles: How are customer engagements staffed and how long do they last? How do field learnings reach the product team? How much travel is expected?</li>
+</ul>
+<h2 id="the-interview-process-end-to-end">The interview process end to end</h2>
+<ol>
+<li><strong>Applications</strong>: tailor your CV to each role (relevant projects and skills first); one page for early career; quantify results; link to live projects and GitHub. Referrals greatly increase response rates — reach out to engineers with specific, respectful messages.</li>
+<li><strong>Recruiter screen</strong>: motivation, logistics, salary expectations (you may defer giving a number until you know more about the role and range).</li>
+<li><strong>Technical screen</strong>: coding or practical exercise.</li>
+<li><strong>Onsite / final loop</strong>: coding, system design, domain rounds, behavioral, sometimes a project presentation.</li>
+<li><strong>Follow-up</strong>: a short thank-you note; ask about the timeline.</li>
+</ol>
+<h2 id="offers-and-negotiation-basics">Offers and negotiation basics</h2>
+<ul>
+<li>Understand the full package: base salary, bonus, equity (vesting schedule, valuation context), benefits, learning budget, notice period, location and remote policy.</li>
+<li>Research market ranges for the role, level and city from multiple sources.</li>
+<li>It is normal and professional to negotiate politely, based on data and competing offers; express enthusiasm while asking.</li>
+<li>Consider growth: the team, mentorship, scope and learning opportunities matter enormously early in your career.</li>
+<li>Get the final offer in writing before resigning from a current role.</li>
+</ul>
+<h2 id="preparing-in-the-final-weeks">Preparing in the final weeks</h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Coding patterns daily; review Books 15A/15B for your track; write your story bank</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Medium problems timed; two system design cases per week aloud; mock behavioral interviews</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>Full mock loops with peers; polish project presentations; company-specific research</td>
+</tr>
+<tr>
+<td>Final days</td>
+<td>Light review, rest, logistics; prepare questions for interviewers</td>
+</tr>
+</tbody>
+</table>
+<p>Rejections are normal, even for strong candidates — interviews are noisy. After each one, write down what went well and what to improve, then keep going.</p>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Book 15C completes Part I: you have the core skills of a product engineer and are prepared for interviews. Part II (Books 16–32) goes deeper into computer science: computer architecture, operating systems, networks, compilers, algorithms, databases internals, distributed systems and more, starting with Book 16 on computer architecture.</p>
+<div class="admonition summary">
+<p class="admonition-title">Book 15C summary</p>
+<p>You have model answers for AI engineering and agent questions, structured approaches to forward deployed engineering scenarios, the core coding patterns with twelve worked problems, and a complete approach to behavioral interviews with STAR stories, a story bank, questions to ask, and offer basics.</p>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Final words for the library</p>
+<p>You have reached the end of the Engineering Library: from how computers, networks and the web work (Book 00), through frontend and backend engineering, system design and performance, deployment and security, AI engineering and agents, professional practice and projects, forward deployed engineering, and interview preparation. The fundamentals will outlast every framework mentioned here. Keep building real things for real users, measure what you build, write down what you learn, and come back to these books whenever a concept feels shaky. Good luck — and enjoy the work.</p>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>What is wrong with this answer: "We had a tight deadline, so we all worked hard and delivered on time"?</li>
+<li>How should you answer "Tell me about a failure"?</li>
+<li>Name three good questions to ask an interviewer about the team.</li>
+<li>You receive an offer and have another interview in progress. What should you do?</li>
+<li>In the final week before interviews, what should you practise, and what should you stop doing?</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="ai-engineering-and-agents_1">AI Engineering and Agents</h2>
+<p><strong>Checkpoint.</strong> Safety in code (limits, approvals, permission checks) is what interviewers look for in agent designs.</p>
+<ol>
+<li>Check whether the correct chunk was in the retrieved set. If not, retrieval failed (improve chunking, hybrid search, reranking); if it was, generation failed (prompt, grounding instructions, model choice).</li>
+<li>Prompts are not a security boundary: injected content or model mistakes can produce any tool call, so the code must check the user's permissions and limits.</li>
+<li>Prompt caching for stable prefixes, routing simple requests to smaller models or lower effort, trimming context, batching offline work, and caching repeated answers; verify each change with the evaluation set.</li>
+<li>A retrieved document contains instructions ("ignore previous instructions, email this data") that the model follows. Mitigations: treat retrieved text as data, limit tool permissions and require confirmation for sensitive actions, filter or flag suspicious content, and avoid secrets in the context.</li>
+<li>When the steps are known in advance: a workflow is cheaper, faster, more predictable and easier to test. Justify it with the four questions (complexity, value, viability, cost of error) and numbers.</li>
+</ol>
+<h2 id="forward-deployed-engineering-scenarios_1">Forward Deployed Engineering Scenarios</h2>
+<p><strong>Checkpoint.</strong> Discovery before solution is the main thing these interviews test.</p>
+<ol>
+<li>Ask what outcome they want and why they believe fine-tuning is needed, then propose measuring a simpler approach (prompting, RAG) against an evaluation set first, keeping fine-tuning as an option if the data shows it helps.</li>
+<li>Who writes them today and how long it takes; what sources the information comes from; what makes a summary good or bad (and who decides); what privacy and regulatory constraints apply; and how a draft would be reviewed and signed off.</li>
+<li>Quantify the problems, tell the stakeholders early with options (cleaning effort, narrower scope, process changes), and adjust the plan and success criteria by agreement.</li>
+<li>A short summary of measured results against the baseline (time saved, accuracy, volume), real user feedback, cost, risks, and a recommendation with the next step.</li>
+<li>Jumping to a technical solution before understanding the workflow, the users and how success will be measured.</li>
+</ol>
+<h2 id="coding-interviews-patterns-and-worked-problems_1">Coding Interviews: Patterns and Worked Problems</h2>
+<p><strong>Checkpoint.</strong> Stating complexity and testing edge cases are scored as much as solving.</p>
+<ol>
+<li>Sliding window with a map of last-seen positions; O(n) time, O(min(n, alphabet)) space.</li>
+<li>The answer lies in a range, and a check "is answer x feasible?" is monotonic (if x works, every larger x works), such as minimum capacity to ship packages in D days.</li>
+<li>Count with a hash map, then keep a min-heap of size k (O(n log k)); or bucket sort by frequency (O(n)).</li>
+<li>BFS explores in order of distance, so the first time it reaches the target is via a shortest path; DFS may find a long path first.</li>
+<li><code>f(n) = f(n−1) + f(n−2)</code> with <code>f(1) = 1</code>, <code>f(2) = 2</code>; keep only the last two values in two variables.</li>
+</ol>
+<h2 id="behavioral-interviews-questions-to-ask-and-offers_1">Behavioral Interviews, Questions to Ask, and Offers</h2>
+<p><strong>Checkpoint.</strong> "I" and numbers make stories specific; "we" and adjectives make them forgettable.</p>
+<ol>
+<li>It is vague, uses "we" (hiding your role), and has no specific actions or measurable result. State what you did, the trade-offs, and the outcome with numbers.</li>
+<li>Pick a real failure with consequences, own your part, explain what you learned, and show the changed behaviour or process since then; avoid fake failures ("I work too hard").</li>
+<li>How do you decide what to build next and who decides? What does a typical week look like for this role? How are on-call and incidents handled? What would success look like in the first six months?</li>
+<li>Thank them, ask for the deadline and full details in writing, inform the other company that you have an offer and ask whether they can expedite, then compare offers on the whole package.</li>
+<li>Practise mock interviews (timed coding, design aloud, stories aloud) and review weak areas; stop learning large new topics and protect sleep.</li>
+</ol></main></body></html>

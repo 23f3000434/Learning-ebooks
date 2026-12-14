@@ -1,0 +1,1580 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Best Practices for Building Projects</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 12</div>
+      <h1 class="cover-title">Best Practices for Building Projects</h1>
+      <div class="cover-subtitle">How professional teams turn ideas into working, maintainable software: planning and scoping, design docs, code quality, project structure, Git and code review, testing strategy, configuration and releases, operating what you ship, documentation, and the habits that make projects succeed.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#from-idea-to-plan">From Idea to Plan</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-build-the-smallest-thing-that-solves-a-real-problem-for-a-specific-user-then-iterate">First principle: build the smallest thing that solves a real problem for a specific user, then iterate</a></li>
+<li><a href="#step-1-understand-the-problem">Step 1: Understand the problem</a></li>
+<li><a href="#step-2-write-user-stories-and-acceptance-criteria">Step 2: Write user stories and acceptance criteria</a></li>
+<li><a href="#step-3-cut-to-an-mvp">Step 3: Cut to an MVP</a></li>
+<li><a href="#step-4-write-a-short-design-document">Step 4: Write a short design document</a></li>
+<li><a href="#step-5-choose-technology-deliberately">Step 5: Choose technology deliberately</a></li>
+<li><a href="#step-6-break-work-into-tasks-and-estimate">Step 6: Break work into tasks and estimate</a></li>
+<li><a href="#common-mistakes">Common mistakes</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#code-quality-and-project-structure">Code Quality and Project Structure</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-optimize-for-the-next-person-who-has-to-change-this-code">First principle: optimize for the next person who has to change this code</a></li>
+<li><a href="#naming">Naming</a></li>
+<li><a href="#functions">Functions</a></li>
+<li><a href="#modules-and-structure">Modules and structure</a></li>
+<li><a href="#errors">Errors</a></li>
+<li><a href="#types-and-validation">Types and validation</a></li>
+<li><a href="#comments-and-documentation">Comments and documentation</a></li>
+<li><a href="#automated-consistency">Automated consistency</a></li>
+<li><a href="#dependencies">Dependencies</a></li>
+<li><a href="#refactoring">Refactoring</a></li>
+<li><a href="#code-smells-to-watch-for">Code smells to watch for</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#git-workflow-pull-requests-and-code-review">Git Workflow, Pull Requests and Code Review</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-keep-main-always-working-and-integrate-small-changes-often">First principle: keep main always working, and integrate small changes often</a></li>
+<li><a href="#branching-strategy">Branching strategy</a></li>
+<li><a href="#commits">Commits</a></li>
+<li><a href="#pull-requests">Pull requests</a></li>
+<li><a href="#code-review">Code review</a></li>
+<li><a href="#issues-and-project-tracking">Issues and project tracking</a></li>
+<li><a href="#documentation-that-lives-with-the-code">Documentation that lives with the code</a></li>
+<li><a href="#monorepos">Monorepos</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#a-practical-testing-strategy">A Practical Testing Strategy</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-tests-exist-to-let-you-change-code-with-confidence-test-behavior-that-users-and-other-code-depend-on">First principle: tests exist to let you change code with confidence — test behavior that users and other code depend on</a></li>
+<li><a href="#the-levels">The levels</a></li>
+<li><a href="#what-to-test">What to test</a></li>
+<li><a href="#writing-good-tests">Writing good tests</a></li>
+<li><a href="#tests-in-ci">Tests in CI</a></li>
+<li><a href="#coverage">Coverage</a></li>
+<li><a href="#testing-in-production">Testing in production</a></li>
+<li><a href="#testing-ai-features">Testing AI features</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#configuration-releases-and-operating-what-you-ship">Configuration, Releases and Operating What You Ship</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-make-releases-boring-small-frequent-reversible-and-observable">First principle: make releases boring — small, frequent, reversible and observable</a></li>
+<li><a href="#configuration-twelve-factor-style">Configuration (twelve-factor style)</a></li>
+<li><a href="#environments">Environments</a></li>
+<li><a href="#database-migrations">Database migrations</a></li>
+<li><a href="#releases">Releases</a></li>
+<li><a href="#observability-baseline">Observability baseline</a></li>
+<li><a href="#incidents">Incidents</a></li>
+<li><a href="#backups-and-recovery">Backups and recovery</a></li>
+<li><a href="#cost-awareness">Cost awareness</a></li>
+<li><a href="#security-baseline-for-every-project">Security baseline for every project</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#product-quality-team-habits-and-checklists">Product Quality, Team Habits and Checklists</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-quality-is-a-habit-applied-continuously-not-a-phase-at-the-end">First principle: quality is a habit applied continuously, not a phase at the end</a></li>
+<li><a href="#accessibility-from-the-start">Accessibility from the start</a></li>
+<li><a href="#performance-budgets">Performance budgets</a></li>
+<li><a href="#privacy-and-analytics">Privacy and analytics</a></li>
+<li><a href="#ux-writing-and-states">UX writing and states</a></li>
+<li><a href="#technical-debt">Technical debt</a></li>
+<li><a href="#working-in-a-team">Working in a team</a></li>
+<li><a href="#using-ai-tools-responsibly-in-projects">Using AI tools responsibly in projects</a></li>
+<li><a href="#checklists">Checklists</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#from-idea-to-plan_1">From Idea to Plan</a></li>
+<li><a href="#code-quality-and-project-structure_1">Code Quality and Project Structure</a></li>
+<li><a href="#git-workflow-pull-requests-and-code-review_1">Git Workflow, Pull Requests and Code Review</a></li>
+<li><a href="#a-practical-testing-strategy_1">A Practical Testing Strategy</a></li>
+<li><a href="#configuration-releases-and-operating-what-you-ship_1">Configuration, Releases and Operating What You Ship</a></li>
+<li><a href="#product-quality-team-habits-and-checklists_1">Product Quality, Team Habits and Checklists</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="from-idea-to-plan">From Idea to Plan</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Books 00–11 taught technologies: frontend, backend, system design, performance, DevOps, security, AI and agents. Knowing them does not guarantee that a project succeeds; most projects fail from building the wrong thing, unmaintainable code, risky releases or neglected operations. This book covers the practices that make any project succeed, from the first idea to operating it. It starts with turning an idea into a small, clear plan.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: from idea to plan (problem, user stories, MVP, design doc).</li>
+<li>Chapter 2: code quality and structure.</li>
+<li>Chapter 3: Git workflow, pull requests and code review.</li>
+<li>Chapter 4: a practical testing strategy.</li>
+<li>Chapter 5: configuration, releases and operations.</li>
+<li>Chapter 6: product quality, team habits and checklists.</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Requirements</strong>: functional (what it does) and non-functional (how well), as in system design (Book 03, Chapter 1; Book 06, Chapter 1).</li>
+<li><strong>Iteration</strong>: releasing a small version, learning from users, then improving.</li>
+<li><strong>Trade-off</strong>: choosing one benefit at the cost of another, written down so the reasoning survives.</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>Most failed projects do not fail because of bad code. They fail because the team built the wrong thing, built too much, or never finished. Students start with "I'll build an Uber clone with microservices and Kubernetes" and stop after the login page. Companies spend six months on features nobody uses. Good engineers spend a little time up front to understand the problem, cut the scope and plan the work.</p>
+<h2 id="first-principle-build-the-smallest-thing-that-solves-a-real-problem-for-a-specific-user-then-iterate">First principle: build the smallest thing that solves a real problem for a specific user, then iterate</h2>
+<h2 id="step-1-understand-the-problem">Step 1: Understand the problem</h2>
+<p>Before writing code, answer in writing:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Example (college club event app)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Who</strong> is the user?</td>
+<td>Club coordinators and students at one college</td>
+</tr>
+<tr>
+<td><strong>What problem</strong> do they have today?</td>
+<td>Events announced on 5 WhatsApp groups; registrations in Google Forms; no attendance record</td>
+</tr>
+<tr>
+<td><strong>How</strong> do they solve it now?</td>
+<td>Manual forms, spreadsheets, reminders by hand</td>
+</tr>
+<tr>
+<td><strong>What does success look like?</strong></td>
+<td>Coordinators create an event in 2 minutes; students register in 2 taps; attendance taken by QR code</td>
+</tr>
+<tr>
+<td><strong>What is out of scope?</strong></td>
+<td>Payments, multiple colleges, chat</td>
+</tr>
+</tbody>
+</table>
+<p>Talk to two or three real users if you can. Watching someone do the task today reveals requirements nobody writes down.</p>
+<h2 id="step-2-write-user-stories-and-acceptance-criteria">Step 2: Write user stories and acceptance criteria</h2>
+<div class="highlight"><pre><span></span><code>As a club coordinator, I want to create an event with title, date, venue and capacity,
+so that students can register.
+
+Acceptance criteria:
+- Required: title, start time, venue; capacity optional (unlimited if blank)
+- Start time cannot be in the past
+- Event appears on the public events page immediately
+- Only coordinators of that club can edit or delete it
+</code></pre></div>
+
+<p>Acceptance criteria become your test cases.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: user stories with acceptance criteria</p>
+<p>Write five user stories for a project you want to build, each with testable acceptance criteria ("Given ..., when ..., then ..."). You are ready to continue if another person could decide from each criterion alone whether the story is done.</p>
+</div>
+<h2 id="step-3-cut-to-an-mvp">Step 3: Cut to an MVP</h2>
+<p>List every feature, then sort with <strong>MoSCoW</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Must have</th>
+<th>Should have</th>
+<th>Could have</th>
+<th>Won't have (now)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create events, register, list events, login</td>
+<td>QR attendance, email reminders</td>
+<td>Calendar export, event images</td>
+<td>Payments, chat, mobile app</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>minimum viable product</strong> is only the "Must" column. Ship it, get feedback, then add the next most valuable thing. A project that is live with three features beats an unfinished one with twenty.</p>
+<h2 id="step-4-write-a-short-design-document">Step 4: Write a short design document</h2>
+<p>For anything taking more than a few days, write a one- to three-page design doc. Writing forces clear thinking and lets others catch problems before they are coded.</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># Design: Campus Events MVP</span>
+
+<span class="gu">## Context and goals</span>
+Problem, users, success metrics (from Step 1).
+
+<span class="gu">## Non-goals</span>
+Payments, multi-college support, native apps.
+
+<span class="gu">## Proposed solution</span>
+<span class="k">-</span><span class="w"> </span>Next.js app (App Router) + PostgreSQL (Neon) + Drizzle ORM; deployed on Vercel.
+<span class="k">-</span><span class="w"> </span>Auth: college Google accounts via OAuth; role table for coordinators.
+<span class="k">-</span><span class="w"> </span>Data model: users, clubs, club_members(role), events, registrations(unique user+event).
+<span class="k">-</span><span class="w"> </span>Pages: /events, /events/[id], /clubs/[slug]/manage.
+<span class="k">-</span><span class="w"> </span>Capacity enforced in a transaction (SELECT ... FOR UPDATE on the event row).
+
+<span class="gu">## Alternatives considered</span>
+<span class="k">-</span><span class="w"> </span>Google Forms + Sheets automation: cheap, but no attendance or access control.
+<span class="k">-</span><span class="w"> </span>Separate React SPA + Express API: more moving parts for a 2-person team.
+
+<span class="gu">## Risks and open questions</span>
+<span class="k">-</span><span class="w"> </span>Do all students have college Google accounts? (ask the admin office)
+<span class="k">-</span><span class="w"> </span>Peak load when a popular event opens: ~800 registrations in 5 minutes — fine for one Postgres.
+
+<span class="gu">## Milestones</span>
+<span class="k">1.</span> Auth + events CRUD (week 1)  2. Registration with capacity (week 2)
+<span class="k">3.</span> QR attendance (week 3)       4. Polish, accessibility, launch (week 4)
+</code></pre></div>
+
+<p>Larger decisions get recorded as <strong>Architecture Decision Records (ADRs)</strong>: a short file per decision with context, decision, and consequences, so future team members know <em>why</em> things are the way they are.</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># ADR 004: Use PostgreSQL row locks for event capacity</span>
+Status: accepted (2026-03-02)
+Context: Two students may register for the last seat at the same time.
+Decision: Lock the event row in the registration transaction and count registrations.
+Consequences: Simple and correct at our scale; revisit if registration traffic exceeds ~100/s per event.
+</code></pre></div>
+
+<h2 id="step-5-choose-technology-deliberately">Step 5: Choose technology deliberately</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Boring technology</strong></td>
+<td>Prefer proven tools you (and the team) know. Spend "innovation tokens" only where they matter</td>
+</tr>
+<tr>
+<td><strong>Fit the problem and team</strong></td>
+<td>A two-person team does not need microservices, Kubernetes or event sourcing</td>
+</tr>
+<tr>
+<td><strong>Managed services early</strong></td>
+<td>Managed database, auth and hosting let you focus on the product</td>
+</tr>
+<tr>
+<td><strong>Avoid lock-in where it is cheap to avoid</strong></td>
+<td>Standard SQL, standard protocols, your own domain</td>
+</tr>
+<tr>
+<td><strong>Consider operations</strong></td>
+<td>Who will patch, back up, monitor and pay for it?</td>
+</tr>
+</tbody>
+</table>
+<p>A sensible default stack for most web projects in 2026: TypeScript, React with Next.js (or a Vite SPA), a Node backend (Hono, Fastify or Next route handlers) or Python FastAPI, PostgreSQL, Redis only when needed, object storage for files, a managed host, GitHub Actions for CI. Change any of these for a concrete reason.</p>
+<h2 id="step-6-break-work-into-tasks-and-estimate">Step 6: Break work into tasks and estimate</h2>
+<ul>
+<li>Split milestones into tasks of <strong>half a day to two days</strong>. If you cannot estimate a task, it needs more investigation (a time-boxed "spike").</li>
+<li>Build a <strong>walking skeleton</strong> first: the thinnest end-to-end slice (a page that reads one row from the database, deployed to production with CI). Then add features to a working system.</li>
+<li>Estimate in ranges, track actuals, and learn your multiplier. Most people underestimate by 1.5–3×; integration, testing, edge cases and deployment take longer than the "happy path".</li>
+<li>Plan in short cycles (one or two weeks): pick the top items, finish them, demo, reflect, repeat.</li>
+</ul>
+<h2 id="common-mistakes">Common mistakes</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting with architecture diagrams for imaginary scale</td>
+<td>Design for 10× your realistic load, not 10,000×</td>
+</tr>
+<tr>
+<td>Building login, settings and admin before the core feature</td>
+<td>Build the core value first</td>
+</tr>
+<tr>
+<td>No written plan ("it's all in my head")</td>
+<td>One-page design doc and task list</td>
+</tr>
+<tr>
+<td>Big-bang launch after months of work</td>
+<td>Ship a walking skeleton in week one, then iterate</td>
+</tr>
+<tr>
+<td>Choosing tools to put on a CV</td>
+<td>Choose tools that fit; learn new ones in a focused side project</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next">What comes next</h2>
+<p>A good plan gets the right thing built. Chapter 2 makes sure it is built in a way that the next person (including you in six months) can understand and change: naming, functions, modules, errors, types, dependencies and refactoring.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Define user, problem, current workaround, success and non-goals before coding.</li>
+<li>Write user stories with acceptance criteria; they become tests.</li>
+<li>Cut to an MVP with MoSCoW; ship, then iterate.</li>
+<li>Write a short design doc; record big decisions as ADRs.</li>
+<li>Choose boring, well-fitting technology and managed services.</li>
+<li>Build a walking skeleton first; split work into small, estimable tasks; plan in short cycles.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Pick a real problem around you. Write the Step 1 table, five user stories with acceptance criteria, and a MoSCoW list.</li>
+<li>Write a two-page design doc for its MVP and ask a friend to find three weaknesses.</li>
+<li>Build and deploy the walking skeleton in a single day.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A founder wants "an app like Uber for laundry" with 25 features in v1. Describe how you would cut it to an MVP.</li>
+<li>What belongs in a short design document, and why write it before coding?</li>
+<li>What is a non-goal, and why is it useful to list them?</li>
+<li>Why choose "boring technology" for a new project, and when is a new technology justified?</li>
+<li>What is a "walking skeleton", and what risk does it reduce?</li>
+</ol>
+</div>
+<h1 id="code-quality-and-project-structure">Code Quality and Project Structure</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 planned the right thing to build. This chapter is about building it so it can be changed safely for years: clear names, small focused functions, modules with clear boundaries, consistent error handling, types and validation at the edges (Book 01, Chapter 9), comments that explain why, automated formatting and linting, careful dependencies, and refactoring. Book 27 goes deeper into design principles and architecture.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Coupling</strong>: how much one part of the code depends on the internals of another; low coupling makes changes local.</li>
+<li><strong>Cohesion</strong>: how closely the contents of a module belong together; high cohesion means one module, one purpose.</li>
+<li><strong>Refactoring</strong>: changing code's structure without changing its behaviour, protected by tests.</li>
+</ul>
+<h2 id="the-problem_1">The problem</h2>
+<p>Code is read many more times than it is written — by teammates, by your future self, and now by AI agents. Code that "works" but is hard to understand becomes slow and risky to change: every feature takes longer, bugs hide in tangled logic, and new team members are afraid to touch anything.</p>
+<h2 id="first-principle-optimize-for-the-next-person-who-has-to-change-this-code">First principle: optimize for the next person who has to change this code</h2>
+<p>Quality code is <strong>easy to understand, easy to change safely, and hard to misuse</strong>.</p>
+<h2 id="naming">Naming</h2>
+<p>Names are the most important documentation.</p>
+<table>
+<thead>
+<tr>
+<th>Bad</th>
+<th>Good</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d</code>, <code>tmp</code>, <code>data2</code></td>
+<td><code>deliveryDate</code>, <code>pendingOrders</code></td>
+<td>Says what it holds</td>
+</tr>
+<tr>
+<td><code>handle()</code>, <code>process()</code></td>
+<td><code>sendRegistrationEmail()</code></td>
+<td>Says what it does</td>
+</tr>
+<tr>
+<td><code>flag</code></td>
+<td><code>isCapacityFull</code></td>
+<td>Booleans read as questions</td>
+</tr>
+<tr>
+<td><code>getUser()</code> that also creates users</td>
+<td><code>getOrCreateUser()</code></td>
+<td>No hidden side effects</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td><code>amountPaise</code></td>
+<td>Units in the name prevent bugs</td>
+</tr>
+</tbody>
+</table>
+<p>Use the vocabulary of the domain (the words your users use) consistently: if the business says "registration", do not call it "signup" in one file and "booking" in another.</p>
+<h2 id="functions">Functions</h2>
+<ul>
+<li><strong>Do one thing</strong> at one level of abstraction. A function that validates input, queries the database, formats an email and logs metrics is four functions.</li>
+<li><strong>Keep them short</strong> enough to understand at a glance (often under 30–40 lines), but do not split mechanically.</li>
+<li><strong>Few parameters</strong>; use an options object when there are more than three.</li>
+<li><strong>Return early</strong> to avoid deep nesting.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">// Before: nested, mixed concerns</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">register</span><span class="p">(</span><span class="nx">userId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">eventId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">event</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span><span class="nx">eventId</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">startsAt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">registration</span><span class="p">.</span><span class="nx">count</span><span class="p">(</span><span class="nx">eventId</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">event</span><span class="p">.</span><span class="nx">capacity</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">capacity</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">registration</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span><span class="w"> </span><span class="nx">userId</span><span class="p">,</span><span class="w"> </span><span class="nx">eventId</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="k">await</span><span class="w"> </span><span class="nx">mailer</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="nx">userId</span><span class="p">,</span><span class="w"> </span><span class="sb">`You're registered for </span><span class="si">${</span><span class="nx">event</span><span class="p">.</span><span class="nx">title</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">};</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="s2">"full"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="s2">"started"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="s2">"not found"</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+
+<span class="c1">// After: guard clauses, clear steps, side effects separated</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">register</span><span class="p">(</span><span class="nx">userId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">eventId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Result</span><span class="o">&lt;</span><span class="nx">Registration</span><span class="p">,</span><span class="w"> </span><span class="nx">RegisterError</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">event</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span><span class="nx">eventId</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="p">(</span><span class="s2">"EVENT_NOT_FOUND"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="nx">startsAt</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="p">(</span><span class="s2">"EVENT_STARTED"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">registration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">createRegistrationWithinCapacity</span><span class="p">(</span><span class="nx">userId</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="p">);</span><span class="w">   </span><span class="c1">// transaction + lock</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">registration</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="p">(</span><span class="s2">"EVENT_FULL"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">jobs</span><span class="p">.</span><span class="nx">enqueue</span><span class="p">(</span><span class="s2">"send-registration-email"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">registrationId</span><span class="o">:</span><span class="w"> </span><span class="kt">registration.id</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">ok</span><span class="p">(</span><span class="nx">registration</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="modules-and-structure">Modules and structure</h2>
+<p>Organize code <strong>by feature</strong> (what it does for users) rather than only by technical type. Feature folders keep related code together and make deletion easy.</p>
+<div class="highlight"><pre><span></span><code>src/
+├── features/
+│   ├── events/
+│   │   ├── events.routes.ts       (HTTP layer: parse, validate, call service, respond)
+│   │   ├── events.service.ts      (business rules)
+│   │   ├── events.repo.ts         (database access)
+│   │   ├── events.schemas.ts      (Zod schemas, types)
+│   │   └── events.test.ts
+│   └── registrations/ ...
+├── lib/        (shared utilities: db client, logger, errors, auth helpers)
+├── jobs/       (background job handlers)
+└── config.ts   (validated environment configuration)
+</code></pre></div>
+
+<p>Principles behind it:</p>
+<ul>
+<li><strong>Separation of concerns</strong>: HTTP, business logic and data access in different layers, so business rules can be tested without HTTP or a real database.</li>
+<li><strong>Dependencies point inward</strong>: routes depend on services, services on repositories — not the other way round.</li>
+<li><strong>High cohesion, low coupling</strong>: things that change together live together; modules talk through small, explicit interfaces.</li>
+<li><strong>Avoid premature abstraction</strong>: duplicate code twice before extracting the third time ("rule of three"). The wrong abstraction is worse than duplication.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: refactor one function</p>
+<p>Find the longest function in one of your projects. Write tests for its current behaviour, then split it into smaller functions with clear names, keeping the tests green. You are ready to continue if the tests pass unchanged and each new function can be described in one sentence without "and".</p>
+</div>
+<h2 id="errors">Errors</h2>
+<ul>
+<li><strong>Fail fast and loudly</strong> on programmer errors and invalid configuration (crash at startup if <code>DATABASE_URL</code> is missing).</li>
+<li><strong>Handle expected failures explicitly</strong>: not found, validation errors, conflicts. Use typed error results or custom error classes, and map them to HTTP responses in one place.</li>
+<li><strong>Never swallow errors</strong> (<code>catch {}</code>); at minimum log with context and rethrow or return an error.</li>
+<li><strong>Add context</strong> when rethrowing: <code>throw new Error("Failed to import roster for club 42", { cause: err })</code>.</li>
+<li>User-facing messages are friendly and safe; logs contain the technical details.</li>
+</ul>
+<h2 id="types-and-validation">Types and validation</h2>
+<ul>
+<li>Use TypeScript in <code>strict</code> mode; avoid <code>any</code> (use <code>unknown</code> and narrow).</li>
+<li><strong>Parse, don't validate</strong>: validate external data at the boundary once (Zod schema → typed value) and pass typed values inward.</li>
+<li>Make illegal states unrepresentable: <code>status: "draft" | "published" | "cancelled"</code> instead of three booleans.</li>
+<li>Use branded or distinct types for IDs and units when mix-ups are costly.</li>
+</ul>
+<h2 id="comments-and-documentation">Comments and documentation</h2>
+<ul>
+<li>Code says <strong>what</strong> and <strong>how</strong>; comments explain <strong>why</strong> (business rules, workarounds, non-obvious decisions, links to tickets or ADRs).</li>
+<li>Delete commented-out code — Git remembers it.</li>
+<li>Document public functions and modules others use (TSDoc for libraries).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">// Registrations close 30 minutes before start because the venue requires a final</span>
+<span class="c1">// headcount for security clearance (agreed with the admin office, see ADR 007).</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">REGISTRATION_CUTOFF_MINUTES</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30</span><span class="p">;</span>
+</code></pre></div>
+
+<h2 id="automated-consistency">Automated consistency</h2>
+<p>Let tools enforce style so humans review substance:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Formatter</strong> (Prettier, Biome)</td>
+<td>One formatting style; no debates</td>
+</tr>
+<tr>
+<td><strong>Linter</strong> (ESLint, Biome)</td>
+<td>Catch bugs and bad patterns (unused vars, floating promises, missing awaits)</td>
+</tr>
+<tr>
+<td><strong>Type checker</strong> (<code>tsc --noEmit</code>)</td>
+<td>Type errors fail CI</td>
+</tr>
+<tr>
+<td><strong>Pre-commit hooks</strong> (lint-staged + Husky, or lefthook)</td>
+<td>Fast checks before commit</td>
+</tr>
+<tr>
+<td><strong>EditorConfig</strong></td>
+<td>Consistent whitespace across editors</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dependencies">Dependencies</h2>
+<ul>
+<li>Each dependency is code you did not review, a security risk and future upgrade work. Ask: can the standard library or platform do this? Is it maintained? How big is it?</li>
+<li>Pin versions with a lock file; update regularly in small steps (Renovate/Dependabot).</li>
+<li>Wrap important third-party services behind your own small interface (<code>sendEmail()</code>, <code>chargeCard()</code>), so switching providers touches one file.</li>
+</ul>
+<h2 id="refactoring">Refactoring</h2>
+<p>Refactoring means improving structure without changing behavior — safely, with tests.</p>
+<ul>
+<li><strong>Boy Scout rule</strong>: leave code a little better than you found it, in small steps within normal work.</li>
+<li>Refactor in separate commits or PRs from behavior changes, so reviewers can follow.</li>
+<li>Common moves: rename, extract function, inline, move to the right module, replace conditionals with lookup tables or polymorphism, introduce a parameter object.</li>
+</ul>
+<h2 id="code-smells-to-watch-for">Code smells to watch for</h2>
+<table>
+<thead>
+<tr>
+<th>Smell</th>
+<th>Typical fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very long function or file</td>
+<td>Extract functions/modules by responsibility</td>
+</tr>
+<tr>
+<td>Same change needed in many places ("shotgun surgery")</td>
+<td>Consolidate the concept in one module</td>
+</tr>
+<tr>
+<td>Many boolean flags controlling behavior</td>
+<td>Separate functions or a strategy/union type</td>
+</tr>
+<tr>
+<td>Magic numbers and strings</td>
+<td>Named constants or configuration</td>
+</tr>
+<tr>
+<td>Deep nesting</td>
+<td>Guard clauses, extraction</td>
+</tr>
+<tr>
+<td>Comments explaining confusing code</td>
+<td>Rewrite the code to be clear</td>
+</tr>
+<tr>
+<td>God objects/services that know everything</td>
+<td>Split by domain responsibility</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>Good code still has to be combined with other people's changes without breaking <code>main</code>. Chapter 3 covers branching, commits, pull requests, code review, issue tracking and documentation that lives with the code.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Optimize for the next reader: clear names with domain vocabulary and units; small, single-purpose functions; guard clauses.</li>
+<li>Organize by feature with separated layers; avoid premature abstraction.</li>
+<li>Fail fast on bugs, handle expected failures explicitly, never swallow errors.</li>
+<li>Strict TypeScript; validate at boundaries; make illegal states unrepresentable.</li>
+<li>Comments explain why; formatters, linters and type checks enforce consistency automatically.</li>
+<li>Be deliberate about dependencies; refactor continuously in small, tested steps.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Take a 200+ line file from an old project and refactor it using this chapter: names, guard clauses, extraction, feature structure. Keep tests passing.</li>
+<li>Set up Prettier/Biome, ESLint with type-aware rules, <code>tsc --noEmit</code> and a pre-commit hook on a project; fix all warnings.</li>
+<li>Find three "why" comments your code is missing and add them.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Improve these names: <code>data2</code>, <code>handle()</code>, <code>flag</code>, <code>getUserData()</code> that also updates the last login time.</li>
+<li>A function takes 9 parameters, 4 of them booleans. What problems does this cause, and how would you redesign it?</li>
+<li>Why is "throw generic <code>Error('failed')</code> everywhere" a problem for callers and for operations?</li>
+<li>When is a comment necessary, and when is it a sign of unclear code?</li>
+<li>A utility package with 3 GitHub stars would save you 20 lines of code. What do you consider before adding it?</li>
+</ol>
+</div>
+<h1 id="git-workflow-pull-requests-and-code-review">Git Workflow, Pull Requests and Code Review</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 made code readable and changeable. This chapter covers how a team combines changes safely: trunk-based branching with small pull requests, good commits, pull request descriptions, kind and rigorous code review, issue tracking, documentation that lives with the code and monorepos. It builds on Git fundamentals from Book 00, Chapter 10.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Branch and merge</strong>: parallel lines of commits joined back together (Book 00, Chapter 10).</li>
+<li><strong>CI check</strong>: an automated build and test run on every pull request (Book 08, Chapter 4).</li>
+<li><strong>Feature flag</strong>: a switch that hides unfinished work in <code>main</code> until it is ready (Book 03, Chapter 2).</li>
+</ul>
+<h2 id="the-problem_2">The problem</h2>
+<p>When several people (and agents) change the same codebase, chaos follows without shared habits: giant branches that cannot be merged, commit messages like "fix" and "final2", broken main branches, and reviews that either rubber-stamp everything or block for weeks. Good collaboration practices keep the codebase always releasable and make history useful.</p>
+<h2 id="first-principle-keep-main-always-working-and-integrate-small-changes-often">First principle: keep main always working, and integrate small changes often</h2>
+<h2 id="branching-strategy">Branching strategy</h2>
+<p><strong>Trunk-based development</strong> with short-lived branches is the default for most teams today:</p>
+<div class="highlight"><pre><span></span><code>main ─●───●───●───●───●───●──►   (always deployable; protected)
+       \     /  \   /
+        ●───●    ●─●             feature branches live hours to a few days
+</code></pre></div>
+
+<ul>
+<li>Branch from <code>main</code>, keep the branch small, open a PR early, merge within a day or two.</li>
+<li>Unfinished features hide behind <strong>feature flags</strong> rather than living on long branches (Chapter 5).</li>
+<li>Long-lived release branches are only for products that ship versioned releases (mobile apps, libraries, on-premise software).</li>
+</ul>
+<p>Protect <code>main</code>: require PRs, passing CI and at least one approval; disallow force pushes.</p>
+<h2 id="commits">Commits</h2>
+<ul>
+<li><strong>Atomic commits</strong>: each commit does one logical thing and leaves the code working.</li>
+<li><strong>Messages explain why</strong>, not only what. A common convention is <strong>Conventional Commits</strong>, which also enables automatic changelogs and version bumps:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>feat(registrations): enforce capacity with row lock
+
+Two students could register for the last seat concurrently because we counted
+registrations outside the transaction. Lock the event row (SELECT ... FOR UPDATE)
+and count inside the transaction.
+
+Closes #142
+</code></pre></div>
+
+<p>Types: <code>feat</code>, <code>fix</code>, <code>refactor</code>, <code>test</code>, <code>docs</code>, <code>chore</code>, <code>perf</code>, <code>ci</code>, <code>build</code>.</p>
+<ul>
+<li>Rebase or squash noisy local commits ("wip", "typo") before merging; keep shared history intact (never rewrite <code>main</code>).</li>
+</ul>
+<h2 id="pull-requests">Pull requests</h2>
+<p>A good PR is <strong>small, focused and well described</strong>. Studies and experience agree: review quality drops sharply beyond a few hundred changed lines.</p>
+<div class="highlight"><pre><span></span><code><span class="gu">## What</span>
+Enforce event capacity during registration using a row lock.
+
+<span class="gu">## Why</span>
+Bug <span class="ni">#142:</span> two users got the last seat. Root cause: count happened outside the transaction.
+
+<span class="gu">## How</span>
+<span class="k">-</span><span class="w"> </span>Registration now runs in a transaction that locks the event row.
+<span class="k">-</span><span class="w"> </span>Added a concurrency test that fires 20 parallel registrations for 5 seats.
+
+<span class="gu">## Testing</span>
+<span class="k">-</span><span class="w"> </span>Unit + integration tests pass; manual test on staging with 50 parallel requests.
+
+<span class="gu">## Risks / rollout</span>
+Slightly longer transaction; negligible at current load. No migration.
+
+<span class="gu">## Screenshots</span>
+(n/a — backend only)
+</code></pre></div>
+
+<p>Tips:</p>
+<ul>
+<li>Separate refactoring PRs from behavior changes.</li>
+<li>Use <strong>stacked PRs</strong> for large features (each builds on the previous, each reviewable alone).</li>
+<li>Self-review your diff before requesting review; you will catch half the issues.</li>
+<li>Draft PRs early for direction feedback on big changes.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: review a real pull request</p>
+<p>Review a pull request (yours or an open-source one) using the review checklist in this chapter. Write at least five comments, marking each as blocking or non-blocking, and phrasing each as an observation or question. You are ready to continue if each comment explains why, and at least one comment concerns behaviour or tests rather than style.</p>
+</div>
+<h2 id="code-review">Code review</h2>
+<p>Code review spreads knowledge, catches defects and keeps the codebase consistent.</p>
+<h3 id="as-a-reviewer">As a reviewer</h3>
+<table>
+<thead>
+<tr>
+<th>Focus first (high value)</th>
+<th>Then</th>
+<th>Leave to tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correctness, edge cases, error handling</td>
+<td>Readability, naming</td>
+<td>Formatting</td>
+</tr>
+<tr>
+<td>Security (authz, validation, secrets)</td>
+<td>Tests: do they test behavior?</td>
+<td>Lint rules</td>
+</tr>
+<tr>
+<td>Design: right place, right abstraction, simpler option?</td>
+<td>Consistency with patterns</td>
+<td>Import order</td>
+</tr>
+<tr>
+<td>Data migrations, performance hot paths, API compatibility</td>
+<td>Documentation</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Review within a working day; slow reviews kill flow.</li>
+<li>Be specific and kind; explain the reason; suggest alternatives. Label comment severity:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>blocking: This endpoint doesn't check that the event belongs to the coordinator's club,
+so any coordinator can edit any event. Can we use requireClubRole(event.clubId)?
+
+suggestion: Could we name this `registrationsRemaining` instead of `rem`?
+
+nit: extra blank line.
+
+question: Why a 30-minute cutoff? (If it's a business rule, a comment would help.)
+</code></pre></div>
+
+<ul>
+<li>Approve when the change makes the codebase better overall, even if it is not how you would have written it.</li>
+</ul>
+<h3 id="as-an-author">As an author</h3>
+<ul>
+<li>Do not take comments personally; the code is being reviewed, not you.</li>
+<li>Respond to every comment (fixed, or explain why not); resolve disagreements by talking, not long threads.</li>
+<li>Thank reviewers; learn the patterns behind repeated comments.</li>
+</ul>
+<h3 id="reviewing-ai-generated-code">Reviewing AI-generated code</h3>
+<p>Hold it to the same standard, with extra attention to: weakened or missing tests, invented APIs, missing authorization checks, unnecessary dependencies, inconsistent patterns, and large diffs the author cannot explain. The PR author is accountable for every line (Book 11, Chapter 5).</p>
+<h2 id="issues-and-project-tracking">Issues and project tracking</h2>
+<ul>
+<li>Every non-trivial change starts from an issue with context and acceptance criteria.</li>
+<li>Use labels (bug, feature, tech-debt, priority) and a simple board (To do → In progress → In review → Done).</li>
+<li>Bug reports include: steps to reproduce, expected vs actual, environment, logs/screenshots.</li>
+</ul>
+<h2 id="documentation-that-lives-with-the-code">Documentation that lives with the code</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>README.md</strong></td>
+<td>What it is, screenshots, quick start (one command if possible), configuration, how to test and deploy, links</td>
+</tr>
+<tr>
+<td><strong>CONTRIBUTING.md</strong></td>
+<td>Branching, commit conventions, how to run checks, review process</td>
+</tr>
+<tr>
+<td><strong>docs/adr/</strong></td>
+<td>Architecture decision records</td>
+</tr>
+<tr>
+<td><strong>docs/runbooks/</strong></td>
+<td>How to handle operational tasks and incidents</td>
+</tr>
+<tr>
+<td><strong>CLAUDE.md / AGENTS.md</strong></td>
+<td>Instructions for AI coding agents (also useful to humans)</td>
+</tr>
+<tr>
+<td><strong>CHANGELOG.md</strong></td>
+<td>User-visible changes per release (can be generated from commits)</td>
+</tr>
+<tr>
+<td><strong>API docs</strong></td>
+<td>Generated from OpenAPI schemas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="monorepos">Monorepos</h2>
+<p>Many teams keep frontend, backend and shared packages in one repository (pnpm workspaces, Turborepo, Nx). Benefits: atomic changes across packages, shared tooling and types. Costs: build tooling and CI must be smart (only test what changed). For student and small-team projects, a simple monorepo with <code>apps/web</code>, <code>apps/api</code> and <code>packages/shared</code> works well.</p>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>Code review catches many problems, but people miss things. Automated tests catch regressions on every change. Chapter 4 gives a practical testing strategy: what to test at which level, how to write good tests and how to run them in CI.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Trunk-based development: small, short-lived branches; protected, always-deployable main; flags for unfinished work.</li>
+<li>Atomic commits with messages explaining why (Conventional Commits).</li>
+<li>Small, well-described PRs; self-review; separate refactors from behavior changes.</li>
+<li>Review for correctness, security and design first; be fast, specific and kind; label severity.</li>
+<li>Track work in issues with acceptance criteria; keep README, ADRs, runbooks and agent instructions in the repo.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Set up branch protection, a PR template and a CONTRIBUTING.md on one of your repositories.</li>
+<li>Rewrite your last ten commit messages (on a practice branch) in Conventional Commits style with "why" explanations.</li>
+<li>Review a classmate's PR (or an open-source PR) using severity labels; then ask for feedback on your review.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why do small pull requests (under about 400 lines) get better reviews than large ones?</li>
+<li>A feature takes three weeks. How do you merge it to <code>main</code> daily without exposing it to users?</li>
+<li>Rewrite this review comment to be useful: "This is wrong."</li>
+<li>What should a pull request description contain?</li>
+<li>When does a monorepo help a team, and what tooling does it need?</li>
+</ol>
+</div>
+<h1 id="a-practical-testing-strategy">A Practical Testing Strategy</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 made collaboration safe through review. This chapter makes it safe through automation: what to test at the unit, integration and end-to-end levels, how to write tests that are fast, deterministic and readable, how to run them in CI, what coverage does and does not tell you, testing in production, and testing AI features (Book 10, Chapter 6). It brings together the testing chapters of Books 02 and 05.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Test levels</strong>: unit (one function), integration (several parts together, such as an API with a real database), end-to-end (the whole app through the UI).</li>
+<li><strong>Deterministic test</strong>: a test that gives the same result every run, independent of time, order and network.</li>
+<li><strong>Regression test</strong>: a test added when a bug is fixed so it cannot return.</li>
+</ul>
+<h2 id="the-problem_3">The problem</h2>
+<p>Without tests, every change is a gamble, and refactoring becomes too scary to do. With the wrong tests — brittle, slow, testing implementation details — the suite becomes a burden that breaks on every change without catching real bugs. You need a strategy: what to test, at which level, and how much.</p>
+<h2 id="first-principle-tests-exist-to-let-you-change-code-with-confidence-test-behavior-that-users-and-other-code-depend-on">First principle: tests exist to let you change code with confidence — test behavior that users and other code depend on</h2>
+<h2 id="the-levels">The levels</h2>
+<div class="highlight"><pre><span></span><code>            ▲  few, slow, high confidence
+   E2E      │  browser drives the real app: critical user journeys
+ Integration│  API + real database; components with real children; service + queue
+   Unit     │  pure functions, business rules, edge cases
+ Static     │  types, linters (cheapest "tests" of all)
+            ▼  many, fast, narrow
+</code></pre></div>
+
+<p>Many web teams favour a <strong>"testing trophy"</strong>: strong static checks, many <strong>integration</strong> tests (best confidence per effort), unit tests for complex logic, and a small number of end-to-end tests for critical flows.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Tools (JS/TS)</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static</td>
+<td>TypeScript, ESLint</td>
+<td>Passing a string where an ID type is expected fails the build</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>Vitest, Jest</td>
+<td><code>calculateRefund(order, items)</code> with 12 edge cases</td>
+</tr>
+<tr>
+<td>Integration (backend)</td>
+<td>Vitest + Supertest/Hono <code>app.request</code> + real Postgres (Testcontainers or Docker Compose)</td>
+<td><code>POST /registrations</code> enforces capacity and authorization</td>
+</tr>
+<tr>
+<td>Integration (frontend)</td>
+<td>Testing Library + MSW for network</td>
+<td>Registration form shows validation errors and success state</td>
+</tr>
+<tr>
+<td>End-to-end</td>
+<td>Playwright</td>
+<td>Student logs in, registers for an event, sees it in "My events"</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Pact, OpenAPI schema validation</td>
+<td>Frontend and backend agree on the API shape</td>
+</tr>
+<tr>
+<td>Non-functional</td>
+<td>k6 (load), axe (accessibility), Lighthouse CI (performance)</td>
+<td>p95 under 300 ms at 200 req/s</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-to-test">What to test</h2>
+<p><strong>Test more:</strong></p>
+<ul>
+<li>Business rules and calculations (money, dates, permissions, capacity, state transitions).</li>
+<li>Authorization: every role × resource ownership (Book 05, Book 09).</li>
+<li>Edge cases: empty, one, many, boundaries (capacity = 0, last seat), invalid input, time zones, Unicode.</li>
+<li>Bugs you fixed: every bug gets a regression test that failed before the fix.</li>
+<li>Critical user journeys end to end: sign up, log in, the core action, payment.</li>
+</ul>
+<p><strong>Test less (or not directly):</strong></p>
+<ul>
+<li>Framework and library internals.</li>
+<li>Trivial getters, simple wiring, configuration constants.</li>
+<li>Implementation details: private functions, internal state, CSS class names, exact call sequences of mocks.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: fix a flaky test</p>
+<p>Find (or write) a test that depends on the current time, random values or test order. Make it deterministic with a fake clock, a seeded random generator or isolated data. You are ready to continue if the test passes 100 times in a row (run it in a loop) and still fails when the behaviour is broken.</p>
+</div>
+<h2 id="writing-good-tests">Writing good tests</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// registrations.test.ts — integration test with a real database</span>
+<span class="nx">describe</span><span class="p">(</span><span class="s2">"POST /api/events/:id/registrations"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">"rejects registration when the event is full"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">factory</span><span class="p">.</span><span class="nx">event</span><span class="p">({</span><span class="w"> </span><span class="nx">capacity</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">factory</span><span class="p">.</span><span class="nx">registration</span><span class="p">({</span><span class="w"> </span><span class="nx">eventId</span><span class="o">:</span><span class="w"> </span><span class="kt">event.id</span><span class="w"> </span><span class="p">});</span><span class="w">            </span><span class="c1">// seat taken</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">student</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">factory</span><span class="p">.</span><span class="nx">user</span><span class="p">();</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="kr">as</span><span class="p">(</span><span class="nx">student</span><span class="p">).</span><span class="nx">post</span><span class="p">(</span><span class="sb">`/api/events/</span><span class="si">${</span><span class="nx">event</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">/registrations`</span><span class="p">);</span>
+
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">409</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">()).</span><span class="nx">toMatchObject</span><span class="p">({</span><span class="w"> </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">code</span><span class="o">:</span><span class="w"> </span><span class="s2">"EVENT_FULL"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">registration</span><span class="p">.</span><span class="nx">count</span><span class="p">({</span><span class="w"> </span><span class="nx">eventId</span><span class="o">:</span><span class="w"> </span><span class="kt">event.id</span><span class="w"> </span><span class="p">})).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">"allows exactly `capacity` registrations under concurrency"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">factory</span><span class="p">.</span><span class="nx">event</span><span class="p">({</span><span class="w"> </span><span class="nx">capacity</span><span class="o">:</span><span class="w"> </span><span class="kt">5</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">students</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">({</span><span class="w"> </span><span class="nx">length</span><span class="o">:</span><span class="w"> </span><span class="kt">20</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">factory</span><span class="p">.</span><span class="nx">user</span><span class="p">()));</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span>
+<span class="w">      </span><span class="nx">students</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="kr">as</span><span class="p">(</span><span class="nx">s</span><span class="p">).</span><span class="nx">post</span><span class="p">(</span><span class="sb">`/api/events/</span><span class="si">${</span><span class="nx">event</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">/registrations`</span><span class="p">)),</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">results</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">201</span><span class="p">)).</span><span class="nx">toHaveLength</span><span class="p">(</span><span class="mf">5</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">registration</span><span class="p">.</span><span class="nx">count</span><span class="p">({</span><span class="w"> </span><span class="nx">eventId</span><span class="o">:</span><span class="w"> </span><span class="kt">event.id</span><span class="w"> </span><span class="p">})).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">5</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>Qualities:</p>
+<ul>
+<li><strong>Arrange–Act–Assert</strong> structure; one behavior per test; descriptive names that read as specifications.</li>
+<li><strong>Independent</strong>: each test sets up its own data (factories), runs in any order, cleans up (transactions rolled back or fresh schema per worker).</li>
+<li><strong>Deterministic</strong>: control time (fake clocks), randomness (seeds) and network (MSW, test doubles for third parties).</li>
+<li><strong>Fast</strong>: seconds for unit/integration suites; parallelize.</li>
+<li><strong>Assert outcomes</strong>, not internal calls.</li>
+</ul>
+<h3 id="mocks-use-sparingly">Mocks: use sparingly</h3>
+<p>Mock what you do not own and cannot run reliably (payment providers, email, external APIs, the clock). Prefer real implementations for things you own (your database, your modules). Over-mocking produces tests that pass while the real system is broken.</p>
+<h2 id="tests-in-ci">Tests in CI</h2>
+<div class="highlight"><pre><span></span><code>on every PR:  format check → lint → type check → unit + integration tests (with Postgres service)
+              → build → E2E smoke tests against a preview deployment
+on main:      all of the above → deploy to staging → E2E suite → deploy to production
+nightly:      full E2E, load test, dependency audit
+</code></pre></div>
+
+<ul>
+<li>Keep the PR pipeline under ~10 minutes; cache dependencies; run tests in parallel; run only affected packages in monorepos.</li>
+<li><strong>Flaky tests</strong> destroy trust: quarantine them immediately, fix the cause (usually timing, shared state or network), and track flakiness.</li>
+</ul>
+<h2 id="coverage">Coverage</h2>
+<p>Coverage tells you what code was <em>executed</em>, not what was <em>verified</em>. Use it to find untested areas (an untested permissions module is a red flag), not as a target to game. A reasonable guide: high coverage on business logic and security-sensitive code; do not chase 100% overall.</p>
+<h2 id="testing-in-production">Testing in production</h2>
+<p>Pre-production tests cannot catch everything. Complement them with:</p>
+<ul>
+<li><strong>Feature flags</strong> and gradual rollouts (1% → 10% → 100%) with automatic rollback on error-rate increases.</li>
+<li><strong>Synthetic monitoring</strong>: scripted checks of critical journeys every few minutes in production.</li>
+<li><strong>Error tracking</strong> (Sentry or similar) and alerting on new error types after a deploy.</li>
+<li><strong>Canary deployments</strong> (Book 08).</li>
+</ul>
+<h2 id="testing-ai-features">Testing AI features</h2>
+<p>Use evals (Book 10, Chapter 6) in addition to normal tests: deterministic tests for the code around the model (prompt building, parsing, tool authorization), and eval suites with thresholds for model behavior.</p>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Tested code still has to reach users safely and keep working there. Chapter 5 covers configuration, environments, database migrations, releases, observability, incidents, backups, cost and a security baseline for every project.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Tests exist to enable confident change; test behavior, not implementation.</li>
+<li>Use static checks, many integration tests, unit tests for complex logic, and a few E2E tests for critical journeys.</li>
+<li>Prioritize business rules, authorization, edge cases, regressions and critical flows.</li>
+<li>Good tests are independent, deterministic, fast and assert outcomes; mock only what you do not own.</li>
+<li>Run checks in CI on every PR; fix or quarantine flaky tests; use coverage as a guide.</li>
+<li>Add feature flags, gradual rollouts, synthetic monitoring and error tracking in production; evals for AI.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write an authorization test matrix (roles × endpoints × ownership) for one of your APIs and implement it.</li>
+<li>Add a concurrency test like the capacity example to a feature with a uniqueness or limit rule. Did it find a bug?</li>
+<li>Write three Playwright tests for the critical journeys of a project and run them in CI against a preview deployment.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A project has 900 unit tests and none at other levels, yet integration bugs reach production every week. What would you change?</li>
+<li>Why should tests assert behaviour through public interfaces instead of private functions?</li>
+<li>A CI test suite takes 40 minutes. Name three ways to speed it up without losing confidence.</li>
+<li>What does 85% line coverage tell you, and what does it not?</li>
+<li>How do you test an AI feature whose output varies between runs?</li>
+</ol>
+</div>
+<h1 id="configuration-releases-and-operating-what-you-ship">Configuration, Releases and Operating What You Ship</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapter 4 made changes safe before merging. This chapter makes them safe after: configuration kept outside the code, environments, zero-downtime database migrations (Book 05, Chapter 5), small reversible releases with feature flags, an observability baseline, incident response, backups that are tested, cost awareness and a security baseline. It condenses Books 07–09 into the minimum every project needs.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Twelve-factor configuration</strong>: configuration in environment variables, separate from code (Book 05, Chapter 1).</li>
+<li><strong>Expand–contract migration</strong>: changing a schema in backward-compatible steps so old and new code both work during deploys (Book 05, Chapter 5).</li>
+<li><strong>RPO and RTO</strong>: maximum acceptable data loss and downtime (Book 08, Chapter 7).</li>
+</ul>
+<h2 id="the-problem_4">The problem</h2>
+<p>Code on your laptop has no users. Shipping means configuring environments, migrating databases without downtime, releasing safely, and then keeping the system healthy: noticing problems before users complain, recovering from failures, and controlling cost. Projects that skip this become fragile: "it works on my machine", 2 a.m. outages nobody can diagnose, and lost data with no backup.</p>
+<h2 id="first-principle-make-releases-boring-small-frequent-reversible-and-observable">First principle: make releases boring — small, frequent, reversible and observable</h2>
+<h2 id="configuration-twelve-factor-style">Configuration (twelve-factor style)</h2>
+<ul>
+<li><strong>Configuration lives in the environment</strong>, not in code: database URLs, API keys, feature settings, per-environment values.</li>
+<li><strong>Validate configuration at startup</strong> and fail fast:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">// src/config.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"zod"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">Env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">z</span><span class="p">.</span><span class="nx">object</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">NODE_ENV</span><span class="o">:</span><span class="w"> </span><span class="kt">z.enum</span><span class="p">([</span><span class="s2">"development"</span><span class="p">,</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span><span class="w"> </span><span class="s2">"production"</span><span class="p">]),</span>
+<span class="w">  </span><span class="nx">DATABASE_URL</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">url</span><span class="p">(),</span>
+<span class="w">  </span><span class="nx">SESSION_SECRET</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">min</span><span class="p">(</span><span class="mf">32</span><span class="p">),</span>
+<span class="w">  </span><span class="nx">EMAIL_FROM</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">email</span><span class="p">(),</span>
+<span class="w">  </span><span class="nx">LOG_LEVEL</span><span class="o">:</span><span class="w"> </span><span class="kt">z.enum</span><span class="p">([</span><span class="s2">"debug"</span><span class="p">,</span><span class="w"> </span><span class="s2">"info"</span><span class="p">,</span><span class="w"> </span><span class="s2">"warn"</span><span class="p">,</span><span class="w"> </span><span class="s2">"error"</span><span class="p">]).</span><span class="k">default</span><span class="p">(</span><span class="s2">"info"</span><span class="p">),</span>
+<span class="p">});</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Env</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">);</span><span class="w">    </span><span class="c1">// throws with a clear message if anything is missing</span>
+</code></pre></div>
+
+<ul>
+<li>Commit a <code>.env.example</code> with every variable (no real values); keep real secrets in a secret manager (Book 09).</li>
+<li>Use the same build artifact in every environment; only configuration differs.</li>
+</ul>
+<h2 id="environments">Environments</h2>
+<table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local</strong></td>
+<td>Development; Docker Compose for databases and services; seed data</td>
+</tr>
+<tr>
+<td><strong>Preview</strong></td>
+<td>One per pull request (Vercel, Netlify, Render and others do this automatically); for review and E2E tests</td>
+</tr>
+<tr>
+<td><strong>Staging</strong></td>
+<td>Production-like; final checks; realistic (anonymized) data</td>
+</tr>
+<tr>
+<td><strong>Production</strong></td>
+<td>Real users; locked-down access; monitored</td>
+</tr>
+</tbody>
+</table>
+<p>Keep environments as similar as practical ("dev/prod parity"): same database engine and major version, same container image.</p>
+<h2 id="database-migrations">Database migrations</h2>
+<ul>
+<li>All schema changes go through versioned migration files in the repository (Drizzle, Prisma, Knex, Flyway, Alembic). Never change production schemas by hand.</li>
+<li>Migrations run automatically in the deploy pipeline, before the new code starts.</li>
+<li><strong>Zero-downtime changes use expand → migrate → contract</strong>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>Rename column full_name → display_name without downtime:
+1. Expand:   add display_name (nullable); code writes BOTH columns, reads old
+2. Migrate:  backfill display_name in batches
+3. Switch:   code reads display_name (still writes both)
+4. Contract: stop writing full_name; later, drop the column
+Each step is a separate deploy; each is backward compatible with the previous code.
+</code></pre></div>
+
+<ul>
+<li>Beware locking operations on large tables (adding a column with a volatile default on older engines, building indexes without <code>CONCURRENTLY</code> in PostgreSQL, changing column types).</li>
+<li>Test migrations against a copy of production-sized data before running them.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a rollback drill</p>
+<p>Deploy a small change to staging, then roll it back using your normal process, and time it. You are ready to continue if the rollback takes under 10 minutes, needs no manual file editing, and you verified the old version is running (for example by a version endpoint).</p>
+</div>
+<h2 id="releases">Releases</h2>
+<ul>
+<li><strong>Continuous delivery</strong>: every merge to <code>main</code> produces a deployable artifact; deploy automatically or with one click.</li>
+<li><strong>Small releases</strong> are easier to verify and roll back.</li>
+<li><strong>Feature flags</strong> separate deployment (code is in production) from release (users see it). Use them for gradual rollouts, beta users, kill switches and A/B tests. Remove flags once a feature is fully launched — stale flags are technical debt.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">flags</span><span class="p">.</span><span class="nx">isEnabled</span><span class="p">(</span><span class="s2">"qr-attendance"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">userId</span><span class="o">:</span><span class="w"> </span><span class="kt">user.id</span><span class="p">,</span><span class="w"> </span><span class="nx">clubId</span><span class="w"> </span><span class="p">}))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">renderQrAttendance</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li><strong>Rollback plan</strong> for every release: previous image ready to redeploy, migrations backward compatible, flags to turn features off.</li>
+<li><strong>Versioning</strong>: semantic versioning (MAJOR.MINOR.PATCH) for libraries and public APIs; changelogs for users.</li>
+</ul>
+<h2 id="observability-baseline">Observability baseline</h2>
+<p>Every project you deploy should have at least:</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structured logs</strong></td>
+<td>JSON logs with request ID, user ID, route, status, duration; no secrets or personal data</td>
+</tr>
+<tr>
+<td><strong>Error tracking</strong></td>
+<td>Sentry or similar for frontend and backend, with release tags and source maps</td>
+</tr>
+<tr>
+<td><strong>Metrics</strong></td>
+<td>Request rate, error rate, latency percentiles (RED); CPU, memory, DB connections; queue depth</td>
+</tr>
+<tr>
+<td><strong>Uptime checks</strong></td>
+<td>External check of the health endpoint and the main page every minute</td>
+</tr>
+<tr>
+<td><strong>Alerts</strong></td>
+<td>Site down, error rate spike, latency spike, disk or database almost full, failed backups — routed to someone who will act</td>
+</tr>
+<tr>
+<td><strong>Dashboards</strong></td>
+<td>One overview dashboard per service</td>
+</tr>
+</tbody>
+</table>
+<p>Add tracing (OpenTelemetry) when you have multiple services or complex request paths (Book 07).</p>
+<h2 id="incidents">Incidents</h2>
+<p>When something breaks in production:</p>
+<ol>
+<li><strong>Detect</strong>: alert or user report.</li>
+<li><strong>Triage</strong>: how many users, how bad? Declare an incident if serious; one person coordinates.</li>
+<li><strong>Mitigate first</strong>: roll back, turn off the flag, scale up, block the abusive traffic. Restore service before finding the root cause.</li>
+<li><strong>Communicate</strong>: status page or message to affected users; regular updates.</li>
+<li><strong>Resolve and verify</strong>.</li>
+<li><strong>Blameless postmortem</strong>: timeline, impact, root causes (usually several), what went well, action items with owners. Focus on improving systems, not blaming people.</li>
+</ol>
+<p>Write <strong>runbooks</strong> for predictable operations: "database disk almost full", "rotate API key", "restore from backup", "payment webhook failures".</p>
+<h2 id="backups-and-recovery">Backups and recovery</h2>
+<ul>
+<li>Automated backups with point-in-time recovery for databases; copies in another region or account.</li>
+<li><strong>Test restores regularly</strong> — an untested backup is not a backup.</li>
+<li>Know your <strong>RPO</strong> (how much data you can lose) and <strong>RTO</strong> (how long recovery can take) and design to meet them.</li>
+<li>Back up object storage (versioning, replication) and configuration (infrastructure as code).</li>
+</ul>
+<h2 id="cost-awareness">Cost awareness</h2>
+<ul>
+<li>Set <strong>billing alerts and budgets</strong> on every cloud account from day one.</li>
+<li>Tag resources by project and environment; review the bill monthly.</li>
+<li>Turn off or scale down idle environments; right-size instances; use managed free tiers wisely.</li>
+<li>Watch per-request costs for expensive operations (AI calls, SMS, video processing) and cap them per user.</li>
+</ul>
+<h2 id="security-baseline-for-every-project">Security baseline for every project</h2>
+<ul>
+<li>HTTPS everywhere; security headers; secure cookies.</li>
+<li>Authentication via a proven library or provider; authorization checks on every endpoint and object.</li>
+<li>Input validation with schemas; parameterized queries; output encoding.</li>
+<li>Secrets in a manager; secret scanning in CI; dependency updates and audits.</li>
+<li>Rate limiting on login, signup, password reset and costly endpoints.</li>
+<li>Least-privilege cloud and database credentials; backups; audit logs for admin actions.</li>
+</ul>
+<p>(Book 09 covers each in depth.)</p>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>Releases and operations keep the product running. The final chapter covers the qualities users notice and the habits teams need to keep everything good: accessibility, performance budgets, privacy, UX writing, technical debt, teamwork, responsible AI use and checklists.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Configuration in the environment, validated at startup; same artifact everywhere; preview, staging and production environments.</li>
+<li>Versioned migrations; expand–migrate–contract for zero-downtime changes; test on realistic data.</li>
+<li>Small, frequent releases with feature flags and a rollback plan.</li>
+<li>Observability baseline: structured logs, error tracking, RED metrics, uptime checks, actionable alerts, dashboards.</li>
+<li>Incidents: mitigate first, communicate, then run blameless postmortems; write runbooks.</li>
+<li>Tested backups with known RPO/RTO; billing alerts; a security baseline on every project.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Add validated configuration, <code>.env.example</code>, structured logging, Sentry and an uptime check to a deployed project.</li>
+<li>Perform a zero-downtime column rename with expand–migrate–contract across four deploys.</li>
+<li>Restore your production database backup into a new instance and verify the data. Time it — that is your real RTO.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A secret is in a <code>.env</code> file committed to the repository "only for development". What are the risks and the correct setup?</li>
+<li>A release adds a NOT NULL column without a default to a 50-million-row table. What can go wrong, and how do you do it safely?</li>
+<li>Why are small, frequent releases less risky than large, rare ones?</li>
+<li>What is the minimum observability every project should have before launch?</li>
+<li>Your cloud bill doubled this month with no traffic change. List three places to look.</li>
+</ol>
+</div>
+<h1 id="product-quality-team-habits-and-checklists">Product Quality, Team Habits and Checklists</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapters 1–5 covered the lifecycle of a project. This chapter covers the qualities that cut across it and the habits that keep them good over time: accessibility from the start (Book 02, Chapter 8), performance budgets (Book 04), privacy and analytics, UX writing and states, technical debt, working in a team, responsible use of AI tools, and checklists for each stage.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Performance budget</strong>: a limit on size or speed checked automatically (Book 04, Chapter 2).</li>
+<li><strong>Technical debt</strong>: shortcuts that make future changes slower, which must be tracked and paid down deliberately.</li>
+<li><strong>Checklist</strong>: a short list of checks run at a specific moment (before merge, before release) to prevent known mistakes.</li>
+</ul>
+<h2 id="the-problem_5">The problem</h2>
+<p>Technical correctness is not enough. Users judge your project by whether it is fast, accessible, understandable and trustworthy. Teams succeed or fail on communication, focus and how they handle technical debt. This chapter collects the habits and checklists that experienced engineers apply on every project.</p>
+<h2 id="first-principle-quality-is-a-habit-applied-continuously-not-a-phase-at-the-end">First principle: quality is a habit applied continuously, not a phase at the end</h2>
+<h2 id="accessibility-from-the-start">Accessibility from the start</h2>
+<p>Accessibility is a legal requirement in many places and makes products better for everyone.</p>
+<ul>
+<li>Semantic HTML first (buttons are <code>&lt;button&gt;</code>, links are <code>&lt;a&gt;</code>, forms have labels).</li>
+<li>Full keyboard support with visible focus; logical focus order; no keyboard traps.</li>
+<li>Sufficient color contrast (WCAG AA: 4.5:1 for normal text); do not rely on color alone.</li>
+<li>Alt text for meaningful images; captions for video.</li>
+<li>Announce dynamic changes (ARIA live regions) and manage focus in dialogs.</li>
+<li>Test with axe (automated, in CI), keyboard only, and a screen reader (VoiceOver, NVDA) for key flows.</li>
+</ul>
+<h2 id="performance-budgets">Performance budgets</h2>
+<p>Set budgets and check them in CI (Book 04):</p>
+<div class="highlight"><pre><span></span><code>LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 at the 75th percentile on mobile
+JS shipped on landing page ≤ 170 KB compressed
+API p95 ≤ 300 ms for core endpoints
+</code></pre></div>
+
+<p>Measure real-user metrics in production, not only lab scores on your fast laptop.</p>
+<h2 id="privacy-and-analytics">Privacy and analytics</h2>
+<ul>
+<li>Collect only the data you need; state why in a privacy notice; get consent where the law requires it (GDPR, India's DPDP Act).</li>
+<li>Prefer privacy-friendly analytics; avoid sending personal data to third parties without need.</li>
+<li>Let users export and delete their data; define retention periods.</li>
+<li>Track product metrics that matter (activation, retention, task success), not vanity numbers.</li>
+</ul>
+<h2 id="ux-writing-and-states">UX writing and states</h2>
+<p>Every screen has more states than the happy path. For each feature, design:</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty</td>
+<td>"No events yet. Create your first event" with a button</td>
+</tr>
+<tr>
+<td>Loading</td>
+<td>Skeletons rather than spinners for content areas</td>
+</tr>
+<tr>
+<td>Partial / error</td>
+<td>Clear message, what the user can do, retry button; never a raw stack trace</td>
+</tr>
+<tr>
+<td>Success</td>
+<td>Confirmation with next step</td>
+</tr>
+<tr>
+<td>Permission denied</td>
+<td>Explain why and how to get access</td>
+</tr>
+<tr>
+<td>Offline / slow network</td>
+<td>Graceful degradation, queued actions where it matters</td>
+</tr>
+</tbody>
+</table>
+<p>Write clear, specific, human messages: "This event is full. Join the waitlist?" beats "Error 409".</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a team checklist</p>
+<p>Write a pre-release checklist of at most 12 items for one of your projects, covering tests, migrations, accessibility, performance, security, observability and rollback. Use it on your next release. You are ready to continue if every item is a yes/no check and at least one item caught something real.</p>
+</div>
+<h2 id="technical-debt">Technical debt</h2>
+<p>Debt is not always bad — taking a shortcut to learn quickly can be the right call — but it must be <strong>visible and managed</strong>.</p>
+<ul>
+<li>Record debt as issues with the cost of leaving it ("adds ~1 day to every payments change").</li>
+<li>Reserve regular capacity (for example 10–20% of each cycle) for paying it down.</li>
+<li>Pay debt where you are working (Boy Scout rule) and where it hurts most (frequently changed code).</li>
+<li>Avoid "big rewrite" fantasies; refactor incrementally (strangler pattern for large replacements).</li>
+</ul>
+<h2 id="working-in-a-team">Working in a team</h2>
+<ul>
+<li><strong>Write things down</strong>: decisions, plans, meeting outcomes. Async writing scales better than meetings.</li>
+<li><strong>Communicate early</strong>: say when you are blocked or a task is bigger than expected — the day you know, not at the deadline.</li>
+<li><strong>Make work visible</strong>: updated issues, draft PRs, short daily updates.</li>
+<li><strong>Ask good questions</strong>: what you are trying to do, what you tried, what happened, what you expected (with logs). Time-box being stuck (for example 30–60 minutes) before asking.</li>
+<li><strong>Estimate honestly</strong> with ranges and assumptions; update estimates when you learn more.</li>
+<li><strong>Own outcomes</strong>: follow your feature into production; check the metrics and errors after release.</li>
+<li><strong>Share knowledge</strong>: pair, write docs, present what you learned, review generously.</li>
+</ul>
+<h2 id="using-ai-tools-responsibly-in-projects">Using AI tools responsibly in projects</h2>
+<ul>
+<li>Use AI agents for scaffolding, tests, refactors, documentation and exploration; review everything (Book 11).</li>
+<li>Keep project instructions files current so agents follow your conventions.</li>
+<li>Never paste secrets, customer data or confidential code into tools your organization has not approved.</li>
+<li>Respect licenses: check that generated or copied code does not violate them.</li>
+</ul>
+<h2 id="checklists">Checklists</h2>
+<h3 id="before-starting-a-project">Before starting a project</h3>
+<ul>
+<li>[ ] Problem, users, success metrics and non-goals written down</li>
+<li>[ ] MVP scope (MoSCoW) agreed</li>
+<li>[ ] Design doc for anything over a few days; ADRs for big decisions</li>
+<li>[ ] Repository with README, license, <code>.gitignore</code>, <code>.editorconfig</code>, formatter, linter, type checking</li>
+<li>[ ] CI running checks on every PR; branch protection on main</li>
+<li>[ ] Walking skeleton deployed</li>
+</ul>
+<h3 id="before-merging-a-pr">Before merging a PR</h3>
+<ul>
+<li>[ ] Small and focused; description explains what, why, how tested</li>
+<li>[ ] Tests for new behavior and for the bug being fixed</li>
+<li>[ ] Authorization and validation for every new endpoint</li>
+<li>[ ] No secrets, debug code or commented-out code</li>
+<li>[ ] Migrations backward compatible; feature flag if risky</li>
+<li>[ ] Docs, <code>.env.example</code> and changelog updated if needed</li>
+</ul>
+<h3 id="before-launching">Before launching</h3>
+<ul>
+<li>[ ] Critical journeys covered by E2E tests; load test for expected peak</li>
+<li>[ ] Accessibility checks (axe, keyboard, screen reader on key flows)</li>
+<li>[ ] Performance budgets met on a mid-range phone</li>
+<li>[ ] Security baseline (HTTPS, headers, rate limits, secrets, dependency audit)</li>
+<li>[ ] Error tracking, logs, metrics, uptime checks, alerts to a real person</li>
+<li>[ ] Backups enabled and a restore tested</li>
+<li>[ ] Privacy notice, terms, cookie consent where needed</li>
+<li>[ ] Billing alerts; cost per user estimated</li>
+<li>[ ] Rollback plan; runbooks for likely issues</li>
+<li>[ ] Support channel and feedback mechanism for users</li>
+</ul>
+<h3 id="after-launching">After launching</h3>
+<ul>
+<li>[ ] Watch errors and metrics closely for the first days</li>
+<li>[ ] Talk to users; collect feedback</li>
+<li>[ ] Write down what you learned; prioritize the next iteration</li>
+<li>[ ] Remove launched feature flags; pay down launch shortcuts</li>
+</ul>
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>Book 12 is complete. You know how to take a project from idea to production and keep it healthy. Book 13 puts this into practice with twelve guided projects, from a portfolio site to a production platform and AI agents.</p>
+<div class="admonition summary">
+<p class="admonition-title">Book 12 summary</p>
+<p>You can take a project from idea to production like a professional: define the problem and an MVP, write design docs and ADRs, choose boring technology, and build a walking skeleton; write readable, well-structured code with strict types, automated formatting and linting; collaborate through trunk-based development, small PRs and kind, rigorous code review; test behavior at the right levels with fast, deterministic suites; manage configuration, migrations, flags and releases; operate with observability, incident response and tested backups; and keep accessibility, performance, privacy, technical debt and team communication healthy, using checklists at each stage. Next: <strong>Book 13 — Projects: Beginner to Production</strong>, where you apply everything.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Run the "before launching" checklist on your best project and fix every unchecked item you can.</li>
+<li>Write a one-page postmortem for a bug or outage you experienced (real or in a project), in blameless format.</li>
+<li>Create a project template repository with your preferred setup (formatter, linter, CI, PR template, README skeleton, CLAUDE.md) to start future projects in minutes.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why is adding accessibility at the end of a project more expensive than building it in from the start?</li>
+<li>Which UI states must every data-driven screen handle?</li>
+<li>How do you decide whether to pay down a piece of technical debt now?</li>
+<li>An analytics script sends users' email addresses in event properties. What privacy principles does this break, and what should be sent?</li>
+<li>Give two rules for using AI coding tools responsibly in a team project.</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="from-idea-to-plan_1">From Idea to Plan</h2>
+<p><strong>Checkpoint.</strong> Vague criteria ("works well") cannot be tested; concrete ones ("given an expired link, when the user opens it, then they see 'link expired' and a resend button") can.</p>
+<ol>
+<li>Identify the one core job (request a pickup, get clean clothes back) and the target user; keep only features needed for that loop (booking, pricing, status, payment), and handle the rest manually or later; measure whether people use it.</li>
+<li>Context and goals, non-goals, the proposed design, alternatives considered with trade-offs, risks and open questions. It catches design mistakes cheaply and aligns the team before code is written.</li>
+<li>Something explicitly out of scope. It prevents scope creep and misunderstandings about what the project will not do.</li>
+<li>Well-known tools have known failure modes, documentation and hiring pools, so the team spends effort on the product. New technology is justified when it solves a real problem the boring option cannot, and the team accepts the learning cost.</li>
+<li>A minimal end-to-end version (frontend → API → database → deployed) with almost no features. It reduces integration and deployment risk early.</li>
+</ol>
+<h2 id="code-quality-and-project-structure_1">Code Quality and Project Structure</h2>
+<p><strong>Checkpoint.</strong> Tests first, then structure: refactoring without tests is just changing code and hoping.</p>
+<ol>
+<li>Use names that state content and purpose, for example <code>invoiceRows</code>, <code>handlePaymentWebhook()</code>, <code>isEmailVerified</code>, and split or rename to <code>getUserAndRecordLogin()</code> (better: separate the read from the update).</li>
+<li>Calls are unreadable (<code>f(true, false, true, ...)</code>), easy to get wrong, and the function probably does too many things. Use an options object with named fields, or split into separate functions for each behaviour.</li>
+<li>Callers cannot distinguish error types to handle them (retry, show a message, return 404), and logs lack context. Use typed errors with codes and context.</li>
+<li>Necessary for "why": business rules, non-obvious constraints, workarounds with links. A comment that explains "what" usually means names or structure should be improved.</li>
+<li>Maintenance and security risk (abandoned, possible supply-chain attack), licence, size, and whether 20 lines of your own tested code is simpler. Usually write it yourself.</li>
+</ol>
+<h2 id="git-workflow-pull-requests-and-code-review_1">Git Workflow, Pull Requests and Code Review</h2>
+<p><strong>Checkpoint.</strong> Style comments should come from linters; reviewers' time is best spent on behaviour, design and risk.</p>
+<ol>
+<li>Reviewers can understand the whole change, so they find real problems; large PRs get skimmed and approved. Small PRs also merge faster with fewer conflicts.</li>
+<li>Merge small steps behind a feature flag (off for users), with tests, so <code>main</code> stays releasable; turn the flag on when ready.</li>
+<li>For example: "This query runs inside the loop, so for 100 items we make 100 database calls. Could we load them with one <code>WHERE id IN (...)</code> query? (blocking)"</li>
+<li>What changed and why, how it was tested, risks and rollout or rollback plan, screenshots for UI changes, and links to the issue or design document.</li>
+<li>When several projects share code and change together (atomic changes across packages). It needs workspace tooling with affected-only builds and tests and caching (pnpm workspaces, Turborepo, Nx).</li>
+</ol>
+<h2 id="a-practical-testing-strategy_1">A Practical Testing Strategy</h2>
+<p><strong>Checkpoint.</strong> A test that sometimes fails trains people to ignore failures, which defeats the purpose of testing.</p>
+<ol>
+<li>Add integration tests for API endpoints with a real database and contract tests between services, plus a few end-to-end tests of critical journeys; unit tests alone do not exercise how parts fit.</li>
+<li>Tests through public behaviour survive refactoring and check what callers depend on; tests of internals break on harmless changes and can pass while behaviour is wrong.</li>
+<li>Run tests in parallel (sharding), run only affected tests on pull requests (with full runs on main), replace slow sleeps with event-based waits, and use faster test databases or containers reused between tests.</li>
+<li>That 85% of lines ran during tests. It does not say whether results were checked, whether edge cases and error paths were covered, or whether the important code was tested.</li>
+<li>Evaluate over a dataset with graders (code checks and rubric-based judges), track pass rates over runs, and test deterministic parts (parsing, tools, guardrails) with normal unit tests.</li>
+</ol>
+<h2 id="configuration-releases-and-operating-what-you-ship_1">Configuration, Releases and Operating What You Ship</h2>
+<p><strong>Checkpoint.</strong> A rollback you have never practised is a hope, not a plan.</p>
+<ol>
+<li>Anyone with repository access (and history) gets the secret, and development secrets often work in other environments. Store secrets in a secret manager or the platform's environment settings; commit only an example file without values.</li>
+<li>Old code inserting rows without the column fails, and the migration may lock or rewrite the table for a long time. Add the column as nullable (or with a constant default), backfill in batches, update code, then add the constraint (validated separately).</li>
+<li>Each release changes less, so problems are easier to find and roll back, and the team stays practised at releasing.</li>
+<li>Structured logs with request IDs, error tracking, basic metrics (rate, errors, latency) with an alert on errors, uptime checks, and a deploy marker.</li>
+<li>Resources left running (old environments, unattached volumes, snapshots), data transfer (NAT, cross-region, egress), and scaled-up or misconfigured services (autoscaling minimums, log volume).</li>
+</ol>
+<h2 id="product-quality-team-habits-and-checklists_1">Product Quality, Team Habits and Checklists</h2>
+<p><strong>Checkpoint.</strong> Checklists stay useful only when they are short and contain items that actually catch problems.</p>
+<ol>
+<li>Inaccessible patterns (div buttons, missing labels, broken focus) spread through every component; fixing them later means rewriting many screens, while correct primitives from the start make every screen accessible.</li>
+<li>Loading, empty, error (with retry) and success, plus partial data and offline where relevant.</li>
+<li>Compare the cost it adds to current and planned work (how often you touch that code, how many bugs it causes) with the cost of fixing it; pay it when it blocks work you are about to do, or schedule it with a clear benefit.</li>
+<li>Data minimisation and purpose limitation (personal data sent to a third party without need or consent). Send a pseudonymous ID and only the needed event properties.</li>
+<li>You must understand and review every line you merge; never paste secrets or confidential data into tools not approved for it; and keep tests and review standards the same for AI-written code.</li>
+</ol></main></body></html>

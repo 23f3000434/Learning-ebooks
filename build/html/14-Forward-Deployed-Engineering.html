@@ -1,0 +1,1621 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Forward Deployed Engineering</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 14</div>
+      <h1 class="cover-title">Forward Deployed Engineering</h1>
+      <div class="cover-subtitle">Engineering at the customer's side: what forward deployed engineers do, discovery and scoping, enterprise integrations and data, security reviews and deployment environments, delivering AI systems for real organizations, communication and stakeholder management, and the toolkit and interview preparation for the role.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#what-a-forward-deployed-engineer-does">What a Forward Deployed Engineer Does</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-an-fde-is-an-engineer-whose-product-is-the-customers-outcome">First principle: an FDE is an engineer whose product is the customer's outcome</a></li>
+<li><a href="#origins-and-today">Origins and today</a></li>
+<li><a href="#how-the-role-compares">How the role compares</a></li>
+<li><a href="#a-typical-engagement">A typical engagement</a></li>
+<li><a href="#a-day-in-the-life">A day in the life</a></li>
+<li><a href="#the-skill-profile">The skill profile</a></li>
+<li><a href="#what-makes-the-role-attractive-and-hard">What makes the role attractive — and hard</a></li>
+<li><a href="#career-paths">Career paths</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#discovery-problem-framing-and-scoping">Discovery, Problem Framing and Scoping</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-understand-the-workflow-and-the-money-before-you-touch-the-technology">First principle: understand the workflow and the money before you touch the technology</a></li>
+<li><a href="#discovery-who-to-talk-to">Discovery: who to talk to</a></li>
+<li><a href="#discovery-questions">Discovery questions</a></li>
+<li><a href="#from-discovery-to-a-problem-statement">From discovery to a problem statement</a></li>
+<li><a href="#choosing-what-to-build-first">Choosing what to build first</a></li>
+<li><a href="#validate-feasibility-early">Validate feasibility early</a></li>
+<li><a href="#scoping-a-pilot">Scoping a pilot</a></li>
+<li><a href="#managing-expectations">Managing expectations</a></li>
+<li><a href="#common-mistakes">Common mistakes</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#enterprise-integrations-data-and-deployment-environments">Enterprise Integrations, Data and Deployment Environments</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-assume-nothing-about-the-customers-systems-verify-with-real-calls-and-real-data-and-design-for-failure">First principle: assume nothing about the customer's systems — verify with real calls and real data, and design for failure</a></li>
+<li><a href="#identity-and-access">Identity and access</a></li>
+<li><a href="#integration-patterns">Integration patterns</a></li>
+<li><a href="#messy-data">Messy data</a></li>
+<li><a href="#deployment-environments">Deployment environments</a></li>
+<li><a href="#security-reviews">Security reviews</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#delivering-ai-systems-for-customers">Delivering AI Systems for Customers</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-the-deliverable-is-a-changed-workflow-with-measured-results-not-a-model-call">First principle: the deliverable is a changed workflow with measured results, not a model call</a></li>
+<li><a href="#choosing-ai-use-cases-with-customers">Choosing AI use cases with customers</a></li>
+<li><a href="#the-delivery-method">The delivery method</a></li>
+<li><a href="#human-in-the-loop-design">Human-in-the-loop design</a></li>
+<li><a href="#choosing-models-and-platforms-for-customers">Choosing models and platforms for customers</a></li>
+<li><a href="#measuring-value">Measuring value</a></li>
+<li><a href="#change-management">Change management</a></li>
+<li><a href="#typical-pitfalls">Typical pitfalls</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#communication-stakeholders-and-delivery">Communication, Stakeholders and Delivery</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-reduce-surprises-make-progress-risks-and-decisions-visible-to-the-right-people-at-the-right-level-of-detail">First principle: reduce surprises — make progress, risks and decisions visible to the right people at the right level of detail</a></li>
+<li><a href="#know-your-audience">Know your audience</a></li>
+<li><a href="#writing">Writing</a></li>
+<li><a href="#demos">Demos</a></li>
+<li><a href="#meetings-and-workshops">Meetings and workshops</a></li>
+<li><a href="#managing-scope-and-saying-no">Managing scope and saying no</a></li>
+<li><a href="#handling-escalations-and-bad-news">Handling escalations and bad news</a></li>
+<li><a href="#building-trust">Building trust</a></li>
+<li><a href="#being-the-voice-of-the-customer-inside-your-company">Being the voice of the customer inside your company</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#the-fde-toolkit-case-studies-and-interview-preparation">The FDE Toolkit, Case Studies and Interview Preparation</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-be-fast-in-unfamiliar-territory-by-mastering-a-portable-core">First principle: be fast in unfamiliar territory by mastering a portable core</a></li>
+<li><a href="#the-portable-technical-core">The portable technical core</a></li>
+<li><a href="#reusable-assets">Reusable assets</a></li>
+<li><a href="#debugging-in-customer-environments">Debugging in customer environments</a></li>
+<li><a href="#case-studies">Case studies</a></li>
+<li><a href="#case-study-1-the-knowledge-assistant-nobody-used">Case study 1: The knowledge assistant nobody used</a></li>
+<li><a href="#case-study-2-the-integration-that-kept-breaking">Case study 2: The integration that kept breaking</a></li>
+<li><a href="#case-study-3-scoping-an-agent">Case study 3: Scoping an agent</a></li>
+<li><a href="#interviewing-for-fde-roles">Interviewing for FDE roles</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#what-a-forward-deployed-engineer-does_1">What a Forward Deployed Engineer Does</a></li>
+<li><a href="#discovery-problem-framing-and-scoping_1">Discovery, Problem Framing and Scoping</a></li>
+<li><a href="#enterprise-integrations-data-and-deployment-environments_1">Enterprise Integrations, Data and Deployment Environments</a></li>
+<li><a href="#delivering-ai-systems-for-customers_1">Delivering AI Systems for Customers</a></li>
+<li><a href="#communication-stakeholders-and-delivery_1">Communication, Stakeholders and Delivery</a></li>
+<li><a href="#the-fde-toolkit-case-studies-and-interview-preparation_1">The FDE Toolkit, Case Studies and Interview Preparation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="what-a-forward-deployed-engineer-does">What a Forward Deployed Engineer Does</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Books 00–13 taught you to build software and products end to end. A forward deployed engineer (FDE) applies all of it directly with customers: inside their organisations, on their data and systems, to deliver a measured business outcome, often with AI (Books 10–11). This book covers the role, discovery, enterprise integrations, delivering AI systems, communication and interview preparation.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: what an FDE does and how the role differs from others.</li>
+<li>Chapter 2: discovery, problem framing and scoping.</li>
+<li>Chapter 3: enterprise integrations, data and deployment environments.</li>
+<li>Chapter 4: delivering AI systems for customers.</li>
+<li>Chapter 5: communication, stakeholders and delivery.</li>
+<li>Chapter 6: the toolkit, case studies and interviews.</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Stakeholder</strong>: anyone affected by or able to block a project: users, managers, IT, security, legal, budget owners.</li>
+<li><strong>Business outcome</strong>: a measurable result such as hours saved, error rate reduced or revenue gained, rather than features shipped.</li>
+<li><strong>Full-stack breadth</strong>: the frontend, backend, cloud and AI skills from Books 01–11.</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>Powerful software — data platforms, AI models, developer tools — often fails to deliver value inside real organizations. Not because the product is weak, but because every customer has messy data, legacy systems, security rules, unclear requirements and busy people. Someone has to bridge the gap between what the product can do and what the customer actually needs, by writing real code in the customer's real environment. That person is the <strong>forward deployed engineer (FDE)</strong>.</p>
+<h2 id="first-principle-an-fde-is-an-engineer-whose-product-is-the-customers-outcome">First principle: an FDE is an engineer whose product is the customer's outcome</h2>
+<p>A product engineer ships features for thousands of customers. An FDE ships <strong>outcomes for specific customers</strong>: a working integration, a deployed AI workflow, a migrated dataset, a measurable business improvement — and brings what they learn back to the product team.</p>
+<h2 id="origins-and-today">Origins and today</h2>
+<p>The title was popularized by Palantir, which embedded engineers with government and enterprise customers to configure and extend its platforms on site. Since then, and especially with the rise of AI, many companies hire for the role — AI model providers, AI application startups, data and infrastructure companies, and enterprise software vendors. Titles vary: forward deployed engineer, deployment engineer, solutions engineer or architect, customer engineer, applied AI engineer, field engineer. Responsibilities differ between companies, so always read the job description closely.</p>
+<h2 id="how-the-role-compares">How the role compares</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Main focus</th>
+<th>Writes production code?</th>
+<th>Customer-facing?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Software engineer (product)</strong></td>
+<td>Features for all customers</td>
+<td>Yes, a lot</td>
+<td>Rarely</td>
+</tr>
+<tr>
+<td><strong>Forward deployed engineer</strong></td>
+<td>Outcomes for specific customers, using and extending the product</td>
+<td>Yes — integrations, pipelines, apps, agents, prototypes</td>
+<td>Constantly</td>
+</tr>
+<tr>
+<td><strong>Solutions engineer / sales engineer</strong></td>
+<td>Technical side of the sales process: demos, proofs of concept, answering technical questions</td>
+<td>Some (demos, POCs)</td>
+<td>Constantly, pre-sale</td>
+</tr>
+<tr>
+<td><strong>Solutions architect</strong></td>
+<td>Designing how a customer should adopt the platform</td>
+<td>Some</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Technical consultant</strong></td>
+<td>Delivering projects for clients, often billed by time</td>
+<td>Varies</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Support engineer</strong></td>
+<td>Resolving issues after deployment</td>
+<td>Some (scripts, fixes)</td>
+<td>Yes, reactive</td>
+</tr>
+</tbody>
+</table>
+<p>FDEs typically work across the lifecycle: helping in late-stage sales with technical proofs, leading deployment and integration, and staying engaged until the customer gets value — then expanding usage.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: map an engagement</p>
+<p>Pick a realistic customer problem (for example, a logistics company where staff copy data from emailed PDFs into an ERP). Write the stakeholders, the current workflow with time per step, the target outcome with a number, and the first two-week milestone. You are ready to continue if the outcome is measurable and the milestone ends with something real users can try.</p>
+</div>
+<h2 id="a-typical-engagement">A typical engagement</h2>
+<div class="highlight"><pre><span></span><code>Week 0   Discovery: meet stakeholders, understand workflows, data and constraints; define success
+Week 1   Access: accounts, VPN/SSO, data samples, security review started
+Week 2–3 Prototype on real data; demo to users; adjust
+Week 4–8 Build for production: integrations, pipelines, evals, permissions, monitoring
+Week 8+  Rollout to users, training, measure outcomes, hand over, feed learnings to product
+</code></pre></div>
+
+<h2 id="a-day-in-the-life">A day in the life</h2>
+<ul>
+<li>09:00 Stand-up with the customer's operations team; review yesterday's pilot metrics.</li>
+<li>10:00 Debug a failing data sync: the customer's ERP export changed a column format.</li>
+<li>11:30 Workshop with claims analysts to map how they handle exceptions.</li>
+<li>13:00 Write a pipeline that turns their PDF claim forms into structured data with an LLM and validation rules.</li>
+<li>15:00 Security review call: explain data flows, encryption, retention and access controls.</li>
+<li>16:00 Call with your company's product team: three customers need the same connector; propose building it into the product.</li>
+<li>17:00 Write the weekly status update for the customer's executive sponsor.</li>
+</ul>
+<h2 id="the-skill-profile">The skill profile</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it means for an FDE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Engineering breadth</strong></td>
+<td>Backend APIs, data pipelines, SQL, scripting, frontend enough to build internal tools, cloud and networking basics, debugging unfamiliar systems</td>
+</tr>
+<tr>
+<td><strong>Data skills</strong></td>
+<td>Cleaning, transforming and validating messy data; understanding schemas you did not design</td>
+</tr>
+<tr>
+<td><strong>AI engineering</strong></td>
+<td>Prompting, RAG, evals, tool use, agents (Books 10–11) — central for AI companies</td>
+</tr>
+<tr>
+<td><strong>Enterprise awareness</strong></td>
+<td>SSO, security reviews, compliance, change management, procurement realities</td>
+</tr>
+<tr>
+<td><strong>Communication</strong></td>
+<td>Explaining technical ideas to non-technical people; writing clearly; running meetings and demos</td>
+</tr>
+<tr>
+<td><strong>Problem framing</strong></td>
+<td>Turning vague asks ("we want AI") into concrete, valuable, feasible projects</td>
+</tr>
+<tr>
+<td><strong>Ownership and judgment</strong></td>
+<td>Acting without detailed instructions; deciding what matters; knowing when to escalate</td>
+</tr>
+<tr>
+<td><strong>Speed with quality</strong></td>
+<td>Shipping useful prototypes in days without creating unmaintainable messes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-makes-the-role-attractive-and-hard">What makes the role attractive — and hard</h2>
+<table>
+<thead>
+<tr>
+<th>Attractive</th>
+<th>Hard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct impact you can see</td>
+<td>Context switching across customers and problems</td>
+</tr>
+<tr>
+<td>Fast learning across industries and systems</td>
+<td>Ambiguity; no clear spec</td>
+</tr>
+<tr>
+<td>Mix of coding and people work</td>
+<td>Travel or on-site time (varies by company)</td>
+</tr>
+<tr>
+<td>Visibility to leadership and customers</td>
+<td>Pressure from customer deadlines and expectations</td>
+</tr>
+<tr>
+<td>Strong path to product, engineering leadership, or founding a company</td>
+<td>Less deep ownership of one codebase over years</td>
+</tr>
+</tbody>
+</table>
+<h2 id="career-paths">Career paths</h2>
+<p>FDE experience leads naturally to: senior/staff FDE or deployment lead; product management (you know what customers need); solutions architecture; engineering management; or founding a startup (you have seen real problems at many companies).</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Every engagement starts by understanding the customer's real problem, which is rarely the one first described. Chapter 2 covers discovery, problem framing and scoping.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>FDEs are engineers who deliver specific customer outcomes by building in the customer's real environment and feeding learnings back to the product.</li>
+<li>The role overlaps with solutions engineering and consulting but involves much more production engineering.</li>
+<li>Engagements go from discovery to prototype to production to measured outcome.</li>
+<li>The skill profile combines engineering breadth, data and AI skills, enterprise awareness and strong communication and judgment.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Read five FDE or deployment-engineer job descriptions from different companies. Make a table of the skills they ask for and rate yourself on each.</li>
+<li>Interview someone in a customer-facing technical role about their week. What surprised you?</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>How does an FDE differ from a solutions engineer and from a product engineer?</li>
+<li>A customer asks for "a chatbot". What is the FDE's first job?</li>
+<li>Why is a measured business outcome a better success criterion than "delivered features"?</li>
+<li>Name three skills the role needs that typical product engineering roles exercise less.</li>
+<li>What can make the role hard to sustain, and how do strong FDEs manage it?</li>
+</ol>
+</div>
+<h1 id="discovery-problem-framing-and-scoping">Discovery, Problem Framing and Scoping</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 described the role. This chapter covers its first and most important step: discovering the real problem. It covers who to talk to, the questions that reveal workflow and cost, writing a problem statement, choosing what to build first, validating feasibility early with real data, and scoping a statement of work. It applies the planning ideas from Book 12, Chapter 1 to customer environments.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Workflow</strong>: the sequence of steps people follow to do a task, with the time, tools and handoffs involved.</li>
+<li><strong>Feasibility spike</strong>: a short experiment on real data to test whether an approach can work before committing.</li>
+<li><strong>Statement of work</strong>: a written agreement of scope, deliverables, timeline and acceptance criteria.</li>
+</ul>
+<h2 id="the-problem_1">The problem</h2>
+<p>Customers rarely arrive with a clear specification. They say "we want to use AI for customer service" or "our data is a mess, can your platform help?". If you start building immediately, you will build the wrong thing. If you spend months on requirements, momentum dies. The FDE's first job is to find a problem that is <strong>valuable, feasible and measurable</strong>, and scope a first project that proves value quickly.</p>
+<h2 id="first-principle-understand-the-workflow-and-the-money-before-you-touch-the-technology">First principle: understand the workflow and the money before you touch the technology</h2>
+<p>Ask: what do people do today, step by step, what does it cost, and what would change if it were better?</p>
+<h2 id="discovery-who-to-talk-to">Discovery: who to talk to</h2>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>What they care about</th>
+<th>What you learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Executive sponsor</strong></td>
+<td>Business outcome, cost, risk, timeline</td>
+<td>Why this project matters; how success will be judged</td>
+</tr>
+<tr>
+<td><strong>End users</strong> (analysts, agents, operators)</td>
+<td>Their daily work being easier</td>
+<td>The real workflow, edge cases, workarounds</td>
+</tr>
+<tr>
+<td><strong>IT / platform team</strong></td>
+<td>Security, integration effort, maintenance</td>
+<td>Systems, access, constraints, approval processes</td>
+</tr>
+<tr>
+<td><strong>Security and compliance</strong></td>
+<td>Data protection, regulation, risk</td>
+<td>Requirements for data flows, hosting, retention</td>
+</tr>
+<tr>
+<td><strong>Data owners</strong></td>
+<td>Data quality and access</td>
+<td>Where data lives, how good it is, who can approve access</td>
+</tr>
+</tbody>
+</table>
+<p>Map them: who decides, who influences, who will use it, who can block it.</p>
+<h2 id="discovery-questions">Discovery questions</h2>
+<p><strong>Workflow</strong></p>
+<ul>
+<li>Walk me through the last time you did this task. What did you open first? What did you do next?</li>
+<li>Where do you get stuck or wait? Which cases are hardest? What happens when something is wrong?</li>
+<li>What tools, spreadsheets and systems are involved? What do you copy between them?</li>
+</ul>
+<p><strong>Value</strong></p>
+<ul>
+<li>How many times a day/week does this happen? How long does each take? How many people do it?</li>
+<li>What does an error cost (money, customer churn, compliance risk)?</li>
+<li>If this were solved, what would you do with the time?</li>
+</ul>
+<p><strong>Constraints</strong></p>
+<ul>
+<li>What data can and cannot leave your environment? Which regulations apply?</li>
+<li>Which systems would we need to connect to? Who owns them?</li>
+<li>What has been tried before, and why did it fail?</li>
+</ul>
+<p><strong>Success</strong></p>
+<ul>
+<li>How will you know in three months that this worked? Which number moves?</li>
+</ul>
+<p>Listen more than you talk. <strong>Watch users do the work</strong> whenever possible ("shadowing") — what people say they do and what they actually do often differ.</p>
+<h2 id="from-discovery-to-a-problem-statement">From discovery to a problem statement</h2>
+<p>Turn notes into a crisp statement:</p>
+<div class="highlight"><pre><span></span><code>Today, 40 claims analysts manually read ~1,200 incoming insurance claim documents per day,
+re-typing 25 fields into the claims system (avg 9 minutes per claim) and routing each to one
+of 6 queues. Errors in routing (~7%) cause average delays of 3 days.
+
+Goal: extract fields and propose routing automatically, with analysts reviewing instead of
+typing, to cut handling time by 50% and routing errors below 2%, without sending data outside
+the company's cloud region.
+</code></pre></div>
+
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a problem statement</p>
+<p>Write a one-paragraph problem statement for the example from Chapter 1's checkpoint: who, what task, current cost in time or money, the root cause, and how success will be measured. You are ready to continue if the statement does not mention any technology.</p>
+</div>
+<h2 id="choosing-what-to-build-first">Choosing what to build first</h2>
+<p>Score candidate use cases:</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Value</strong></td>
+<td>How much time, money or risk? How many users?</td>
+</tr>
+<tr>
+<td><strong>Feasibility</strong></td>
+<td>Is the data accessible and good enough? Can current technology do it (try it on real examples)?</td>
+</tr>
+<tr>
+<td><strong>Measurability</strong></td>
+<td>Is there a clear baseline and metric?</td>
+</tr>
+<tr>
+<td><strong>Time to value</strong></td>
+<td>Can a first version be live in weeks, not quarters?</td>
+</tr>
+<tr>
+<td><strong>Risk</strong></td>
+<td>What happens when it is wrong? Can humans review?</td>
+</tr>
+<tr>
+<td><strong>Sponsorship</strong></td>
+<td>Is there an executive who wants it and users willing to try it?</td>
+</tr>
+</tbody>
+</table>
+<p>Prefer a use case with <strong>high value, high feasibility and a human-review safety net</strong> as the first project. Success builds trust for more ambitious work.</p>
+<h2 id="validate-feasibility-early">Validate feasibility early</h2>
+<p>Before committing, spend one to three days on a <strong>spike with real data</strong>: take 30–50 real examples, try the approach (for AI: a prompt with a few examples; for integrations: actually call the API), and measure. This prevents promising something the data cannot support.</p>
+<div class="highlight"><pre><span></span><code>Spike result (claims extraction):
+- 50 real claim PDFs, 25 fields each
+- 21 fields extracted correctly in ≥ 95% of cases
+- 4 fields (handwritten notes, policy sub-codes) below 70% → keep manual in phase 1
+- Routing suggestion correct in 88% vs analysts' historical 93% → needs more context (policy data)
+Recommendation: phase 1 = 21 fields + routing suggestion shown to analyst; phase 2 = connect policy DB
+</code></pre></div>
+
+<h2 id="scoping-a-pilot">Scoping a pilot</h2>
+<p>Write a one- or two-page <strong>project brief</strong> (sometimes formalized into a statement of work):</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># Pilot: Claims intake assistant</span>
+
+<span class="gu">## Objective</span>
+Reduce manual claim intake time by 50% for the motor claims team.
+
+<span class="gu">## Scope (in)</span>
+<span class="k">-</span><span class="w"> </span>Extract 21 fields from PDF/scanned motor claims; suggest routing queue
+<span class="k">-</span><span class="w"> </span>Analyst review UI; corrections saved for evaluation
+<span class="k">-</span><span class="w"> </span>Integration: read from the intake mailbox; write approved fields to the claims API
+
+<span class="gu">## Scope (out)</span>
+<span class="k">-</span><span class="w"> </span>Handwritten notes, health claims, automatic approval without review
+
+<span class="gu">## Success criteria</span>
+<span class="k">-</span><span class="w"> </span>Median handling time ≤ 4.5 min (baseline 9 min) over 2 weeks with 10 analysts
+<span class="k">-</span><span class="w"> </span>Field accuracy ≥ 97% after review; routing suggestion accepted ≥ 90%
+
+<span class="gu">## Timeline</span>
+Week 1 access &amp; security review · Weeks 2–4 build · Weeks 5–6 pilot · Week 7 results review
+
+<span class="gu">## Responsibilities</span>
+Customer: data access, 10 pilot users, claims API credentials, security reviewer
+Us: build, deploy in customer's cloud account, training, weekly status
+
+<span class="gu">## Risks</span>
+Security approval delays; scan quality; claims API rate limits
+</code></pre></div>
+
+<p>Agree on it in writing with the sponsor. It is your defense against scope creep and your yardstick at the end.</p>
+<h2 id="managing-expectations">Managing expectations</h2>
+<ul>
+<li><strong>Under-promise, over-deliver</strong>: commit to what the spike proved; present the rest as possibilities.</li>
+<li><strong>Make trade-offs explicit</strong>: "We can include health claims, but that adds three weeks and needs a medical coding expert."</li>
+<li><strong>Show progress weekly</strong> with working software on real data, not slides.</li>
+<li><strong>Bad news early</strong>: if data access is blocked or accuracy is lower than expected, say so immediately with options.</li>
+</ul>
+<h2 id="common-mistakes">Common mistakes</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Building what the loudest person asked for</td>
+<td>Understand the workflow and the value; align with the sponsor</td>
+</tr>
+<tr>
+<td>Trusting a demo on clean sample data</td>
+<td>Spike on real, messy data</td>
+</tr>
+<tr>
+<td>Vague success ("make claims faster")</td>
+<td>Baseline and target numbers</td>
+</tr>
+<tr>
+<td>Boiling the ocean in phase 1</td>
+<td>Narrow, high-value, reviewable scope</td>
+</tr>
+<tr>
+<td>Agreeing to every new request</td>
+<td>Log it, estimate it, trade it against the plan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>With the problem framed and scoped, the build begins inside the customer's environment, which brings identity systems, legacy integrations, messy data and security reviews. Chapter 3 covers enterprise integrations and deployment environments.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Understand workflows, value and constraints before technology; talk to sponsors, users, IT, security and data owners.</li>
+<li>Ask concrete questions about the last time the task was done; shadow users.</li>
+<li>Write a crisp problem statement with numbers; choose first use cases by value, feasibility, measurability, time to value, risk and sponsorship.</li>
+<li>Validate feasibility with a spike on real data; scope a pilot with explicit in/out scope, success criteria, timeline and responsibilities.</li>
+<li>Manage expectations with honest promises, explicit trade-offs, weekly demos and early bad news.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Choose an office in your college or a small business. Interview someone about a repetitive task using the discovery questions and write a problem statement with numbers.</li>
+<li>Run a one-day feasibility spike on 30 real examples (with permission) and write a spike result like the one above.</li>
+<li>Write a pilot brief for it with success criteria.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why should you interview the people who do the work, not only the managers who requested the project?</li>
+<li>Turn this into a measurable success criterion: "Make invoice processing faster."</li>
+<li>Two candidate first projects: one saves 200 hours a month with moderate risk; one saves 30 hours with very low risk and builds trust. When would you pick the second?</li>
+<li>What should a feasibility spike on customer data check before you commit to an AI extraction approach?</li>
+<li>Give three items a statement of work must include to avoid scope disputes.</li>
+</ol>
+</div>
+<h1 id="enterprise-integrations-data-and-deployment-environments">Enterprise Integrations, Data and Deployment Environments</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 scoped the work. Building inside a customer's environment is different from building your own product: their identity provider, their legacy systems, their data quality and their security reviews. This chapter covers identity (SSO, SCIM), integration patterns, cleaning messy data, deployment environments (cloud, private networks, on-premises) and passing security reviews, applying Books 05, 08 and 09.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>SSO with SAML or OIDC</strong>: users log in once through the company's identity provider (Book 05, Chapter 6).</li>
+<li><strong>Integration pattern</strong>: a standard way to connect systems, such as API calls, webhooks, file drops or database replication.</li>
+<li><strong>Data quality</strong>: completeness, consistency and correctness of data; real customer data is usually poor.</li>
+</ul>
+<h2 id="the-problem_2">The problem</h2>
+<p>In a startup project you control everything. At a customer, nothing is yours: data lives in a 15-year-old ERP, a data warehouse, SharePoint folders and spreadsheets; access requires tickets and approvals; the network blocks outbound traffic; security requires a review before any data moves; and the API documentation is a PDF from 2019. FDEs spend much of their time making systems they did not design work together reliably.</p>
+<h2 id="first-principle-assume-nothing-about-the-customers-systems-verify-with-real-calls-and-real-data-and-design-for-failure">First principle: assume nothing about the customer's systems — verify with real calls and real data, and design for failure</h2>
+<h2 id="identity-and-access">Identity and access</h2>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Where you meet it</th>
+<th>What to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SSO with SAML 2.0 or OIDC</strong></td>
+<td>Users logging into your app with their company identity (Okta, Microsoft Entra ID, Google Workspace)</td>
+<td>Configure metadata/issuer, map groups to roles, test with a non-admin account</td>
+</tr>
+<tr>
+<td><strong>SCIM</strong></td>
+<td>Automatic user provisioning and deprovisioning</td>
+<td>Users removed in the identity provider must lose access in your app</td>
+</tr>
+<tr>
+<td><strong>OAuth 2.0</strong></td>
+<td>Accessing SaaS APIs on behalf of users or the organization (Microsoft Graph, Salesforce, Google)</td>
+<td>Scopes, admin consent, refresh tokens, token storage</td>
+</tr>
+<tr>
+<td><strong>Service accounts / API keys</strong></td>
+<td>System-to-system integration</td>
+<td>Least privilege, rotation, storage in a secret manager</td>
+</tr>
+<tr>
+<td><strong>Cloud IAM roles</strong></td>
+<td>Deploying into the customer's AWS/Azure/GCP account</td>
+<td>Cross-account roles, workload identity, no long-lived keys</td>
+</tr>
+</tbody>
+</table>
+<p>Request access early — it is often the longest step.</p>
+<h2 id="integration-patterns">Integration patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Use when</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>REST/GraphQL APIs</strong></td>
+<td>Modern systems with APIs</td>
+<td>Rate limits, pagination, inconsistent error formats, version changes</td>
+</tr>
+<tr>
+<td><strong>Webhooks / events</strong></td>
+<td>You need near-real-time changes</td>
+<td>Signature verification, retries, duplicates, ordering</td>
+</tr>
+<tr>
+<td><strong>Database access (read replica, views)</strong></td>
+<td>Legacy systems without APIs</td>
+<td>Get a read-only user and approved views; never write to their database directly</td>
+</tr>
+<tr>
+<td><strong>Change data capture (CDC)</strong></td>
+<td>Streaming changes from databases (Debezium, cloud DMS)</td>
+<td>Schema changes, operational load</td>
+</tr>
+<tr>
+<td><strong>Files: CSV/Excel/XML over SFTP or object storage</strong></td>
+<td>Batch exports from ERPs and older systems</td>
+<td>Encodings, delimiters, date formats, partial files, late files</td>
+</tr>
+<tr>
+<td><strong>Data warehouse</strong> (Snowflake, BigQuery, Databricks, Redshift)</td>
+<td>Analytics data is already centralized</td>
+<td>Freshness, cost of queries, governance rules</td>
+</tr>
+<tr>
+<td><strong>iPaaS / connectors</strong> (MuleSoft, Workato, Zapier, Fivetran)</td>
+<td>The customer standardizes on one</td>
+<td>Fit within their tooling rather than adding another</td>
+</tr>
+<tr>
+<td><strong>RPA / UI automation</strong></td>
+<td>Truly no other option</td>
+<td>Fragile; last resort</td>
+</tr>
+</tbody>
+</table>
+<h3 id="build-integrations-defensively">Build integrations defensively</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// a resilient client for a customer API</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">fetchClaims</span><span class="p">(</span><span class="nx">since</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Claim</span><span class="p">[]</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="o">:</span><span class="w"> </span><span class="kt">Claim</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">cursor</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">  </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">withRetry</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">customerApi</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"/claims"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">params</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">since</span><span class="p">,</span><span class="w"> </span><span class="nx">cursor</span><span class="p">,</span><span class="w"> </span><span class="nx">limit</span><span class="o">:</span><span class="w"> </span><span class="kt">200</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">retries</span><span class="o">:</span><span class="w"> </span><span class="kt">5</span><span class="p">,</span><span class="w"> </span><span class="nx">retryOn</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">429</span><span class="p">,</span><span class="w"> </span><span class="mf">500</span><span class="p">,</span><span class="w"> </span><span class="mf">502</span><span class="p">,</span><span class="w"> </span><span class="mf">503</span><span class="p">,</span><span class="w"> </span><span class="mf">504</span><span class="p">],</span><span class="w"> </span><span class="nx">backoffMs</span><span class="o">:</span><span class="w"> </span><span class="kt">1000</span><span class="p">,</span><span class="w">      </span><span class="c1">// respect Retry-After when present</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">raw</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">parsed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ClaimSchema</span><span class="p">.</span><span class="nx">safeParse</span><span class="p">(</span><span class="nx">raw</span><span class="p">);</span><span class="w">                              </span><span class="c1">// validate everything you receive</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">parsed</span><span class="p">.</span><span class="nx">success</span><span class="p">)</span><span class="w"> </span><span class="nx">results</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">parsed</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
+<span class="w">      </span><span class="k">else</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">quarantine</span><span class="p">(</span><span class="s2">"claims"</span><span class="p">,</span><span class="w"> </span><span class="nx">raw</span><span class="p">,</span><span class="w"> </span><span class="nx">parsed</span><span class="p">.</span><span class="nx">error</span><span class="p">);</span><span class="w">                     </span><span class="c1">// don't drop silently, don't crash</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nx">cursor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">data</span><span class="p">.</span><span class="nx">next_cursor</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">cursor</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">results</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li><strong>Idempotent writes</strong> with external IDs so retries do not create duplicates.</li>
+<li><strong>Checkpointing</strong>: remember the last successful sync point; resume after failures.</li>
+<li><strong>Quarantine</strong> bad records with the reason, and report them to data owners.</li>
+<li><strong>Reconciliation</strong>: daily counts and checksums between source and destination.</li>
+<li><strong>Observability</strong>: per-integration dashboards (records synced, failures, lag) and alerts.</li>
+</ul>
+<h2 id="messy-data">Messy data</h2>
+<p>Real enterprise data is always messier than the sample you were shown.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Example</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inconsistent formats</td>
+<td>Dates as <code>03/04/2025</code>, <code>2025-04-03</code>, <code>3-Apr-25</code></td>
+<td>Explicit parsing rules per source; reject ambiguous values</td>
+</tr>
+<tr>
+<td>Duplicates</td>
+<td>Same customer in CRM 3 times with different spellings</td>
+<td>Matching rules (normalized email/phone), human review for uncertain matches</td>
+</tr>
+<tr>
+<td>Missing values</td>
+<td>30% of records lack a policy number</td>
+<td>Understand why; decide default, lookup or manual handling</td>
+</tr>
+<tr>
+<td>Encodings</td>
+<td>Mojibake (<code>Ã©</code>) in names</td>
+<td>Detect and convert encodings at ingestion</td>
+</tr>
+<tr>
+<td>Free text with structure inside</td>
+<td>Notes containing amounts and codes</td>
+<td>Rules or LLM extraction with validation</td>
+</tr>
+<tr>
+<td>Silent schema changes</td>
+<td>Column renamed in a monthly export</td>
+<td>Schema validation that alerts instead of corrupting data</td>
+</tr>
+</tbody>
+</table>
+<p>Profile the data first (counts, null rates, distinct values, ranges, examples of outliers) and share findings with data owners — they often do not know.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">rows</span><span class="p">,</span>
+<span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="n">FILTER</span><span class="w"> </span><span class="p">(</span><span class="k">WHERE</span><span class="w"> </span><span class="n">policy_no</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">missing_policy</span><span class="p">,</span>
+<span class="w">       </span><span class="k">count</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">customers</span><span class="p">,</span>
+<span class="w">       </span><span class="k">min</span><span class="p">(</span><span class="n">claim_date</span><span class="p">),</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">claim_date</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">staging</span><span class="p">.</span><span class="n">claims_import</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: profile messy data</p>
+<p>Take a realistic messy CSV (or generate one with missing values, duplicate customers with different spellings, mixed date formats and currency symbols). Write a profiling script that reports nulls, duplicates and format variations per column, then a cleaning step. You are ready to continue if your report quantifies each problem and your cleaning is reproducible from raw input.</p>
+</div>
+<h2 id="deployment-environments">Deployment environments</h2>
+<p>Where your software runs is often dictated by the customer's security posture:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Description</th>
+<th>Implications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Multi-tenant SaaS</strong></td>
+<td>Customer uses your hosted product</td>
+<td>Fastest; requires security review and data processing agreement</td>
+</tr>
+<tr>
+<td><strong>Single-tenant / dedicated</strong></td>
+<td>Isolated instance per customer in your cloud</td>
+<td>More isolation; more operations work</td>
+</tr>
+<tr>
+<td><strong>Customer cloud (BYOC / VPC deployment)</strong></td>
+<td>Your software runs in the customer's AWS/Azure/GCP account</td>
+<td>Infrastructure as code they can review; limited access for you; their network rules</td>
+</tr>
+<tr>
+<td><strong>On-premises / air-gapped</strong></td>
+<td>Customer data centers, sometimes no internet</td>
+<td>Offline installers, local models or approved endpoints, long update cycles</td>
+</tr>
+</tbody>
+</table>
+<p>Skills that matter: Terraform or Bicep modules the customer can review; containers and Kubernetes (or their preferred platform); private networking (VPC peering, PrivateLink/Private Endpoints, VPNs); proxies and egress allow-lists; and clear documentation of every network flow.</p>
+<h2 id="security-reviews">Security reviews</h2>
+<p>Enterprise customers will ask you to complete security questionnaires and attend review meetings. Prepare a reusable package:</p>
+<ul>
+<li><strong>Architecture and data-flow diagram</strong>: what data goes where, encrypted how, stored how long.</li>
+<li><strong>Certifications and reports</strong>: SOC 2 Type II, ISO 27001, penetration test summaries (your company provides these).</li>
+<li><strong>Data handling</strong>: classification, retention and deletion, sub-processors (including AI model providers), data residency, whether data is used for training.</li>
+<li><strong>Access controls</strong>: SSO, RBAC, audit logs, least privilege for your own staff.</li>
+<li><strong>AI-specific</strong>: model providers used, data retention by providers, prompt-injection mitigations, human oversight, evaluation results.</li>
+</ul>
+<p>Answer precisely and honestly; never guess on security questions — "I will confirm with our security team" is the right answer when unsure.</p>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>With access, integrations and data in place, the most common FDE deliverable today is an AI system that changes a workflow. Chapter 4 covers delivering AI systems for customers.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Request access early; understand SSO (SAML/OIDC), SCIM, OAuth, service accounts and cloud IAM.</li>
+<li>Choose integration patterns that fit the customer's systems; build defensively with retries, validation, quarantine, idempotency, checkpoints and reconciliation.</li>
+<li>Profile messy data early and share findings; validate schemas to catch silent changes.</li>
+<li>Know the deployment models from SaaS to air-gapped and the networking they require.</li>
+<li>Prepare a reusable, honest security-review package, including AI-specific answers.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Build a sync job that pulls paginated records from a public API, validates them with a schema, quarantines bad records, checkpoints progress, and survives being killed mid-run.</li>
+<li>Take a messy public dataset (government open data is ideal), profile it with SQL, and write a one-page data-quality report.</li>
+<li>Draw a data-flow diagram for one of your projects suitable for a customer security review.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A customer's ERP has no API, only nightly CSV exports. Design a reliable integration.</li>
+<li>Why do enterprise customers require SCIM in addition to SSO?</li>
+<li>Customer data has the same supplier under 14 different spellings. How do you handle it and keep it maintained?</li>
+<li>The customer requires everything to run inside their VPC with no internet egress. What changes for an LLM-based solution?</li>
+<li>What do security reviewers typically ask about, and how do you prepare?</li>
+</ol>
+</div>
+<h1 id="delivering-ai-systems-for-customers">Delivering AI Systems for Customers</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 connected to the customer's systems and data. This chapter delivers AI systems on top of them, applying Books 10–11 in a customer setting: choosing use cases with measurable value, a delivery method from prototype to production, human-in-the-loop design, choosing models and platforms under customer constraints, and measuring value after launch.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Evaluation set built with the customer</strong>: real examples labelled by the customer's experts (Book 10, Chapter 6).</li>
+<li><strong>Human-in-the-loop</strong>: routing uncertain or risky outputs to a person for review (Book 11, Chapter 2).</li>
+<li><strong>Baseline</strong>: the measured performance of the current process, needed to prove improvement.</li>
+</ul>
+<h2 id="the-problem_3">The problem</h2>
+<p>Many organizations want AI and are disappointed by their first attempts: a chatbot that hallucinates policy, a pilot that impressed in a demo but was never used, a proof of concept that security never approved. Today a large share of FDE work — especially at AI companies — is turning foundation models into <strong>reliable systems that people inside real organizations actually use</strong>. Books 10 and 11 taught the techniques; this chapter covers applying them in a customer's world.</p>
+<h2 id="first-principle-the-deliverable-is-a-changed-workflow-with-measured-results-not-a-model-call">First principle: the deliverable is a changed workflow with measured results, not a model call</h2>
+<h2 id="choosing-ai-use-cases-with-customers">Choosing AI use cases with customers</h2>
+<p>Good first AI use cases share traits:</p>
+<table>
+<thead>
+<tr>
+<th>Trait</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High volume of language-heavy work</td>
+<td>Reading documents, emails, tickets, contracts, reports</td>
+</tr>
+<tr>
+<td>Clear quality criteria</td>
+<td>Fields extracted correctly; ticket routed to the right team</td>
+</tr>
+<tr>
+<td>Human review is natural</td>
+<td>Analyst approves a draft; agent edits a reply</td>
+</tr>
+<tr>
+<td>Data is accessible</td>
+<td>Documents and systems can be connected within weeks</td>
+</tr>
+<tr>
+<td>Errors are recoverable</td>
+<td>Wrong suggestion is caught before it causes harm</td>
+</tr>
+</tbody>
+</table>
+<p>Common patterns: document processing and extraction; support assistance (drafts, summaries, routing); internal knowledge assistants over policies and documentation; report and analysis generation; code assistance for internal teams; agents automating multi-step back-office processes with approvals.</p>
+<h2 id="the-delivery-method">The delivery method</h2>
+<div class="highlight"><pre><span></span><code>1. Collect real examples (with permission) and define success with users
+2. Build an eval set before building the system (Book 10, Ch. 6)
+3. Prototype the simplest approach (single prompt or workflow) on real data; measure
+4. Iterate on context, prompts, retrieval, tools — measured against the eval set
+5. Design the human workflow: where people review, approve, correct
+6. Productionize: integrations, permissions, logging, monitoring, cost controls, security review
+7. Pilot with real users; measure business metrics against the baseline
+8. Roll out, train, hand over; keep monitoring and improving
+</code></pre></div>
+
+<h3 id="build-the-eval-set-with-the-customer">Build the eval set with the customer</h3>
+<p>Domain experts know what "correct" means. Ask them to provide or label 50–200 examples, including hard and edge cases. This also builds trust: when the system reaches agreed accuracy on <em>their</em> examples, stakeholders believe the results.</p>
+<div class="highlight"><pre><span></span><code>Eval set: 150 historical claims, labeled by 3 senior analysts
+Metrics: field-level accuracy (per field), routing accuracy, "needs human" detection recall
+Baseline: analysts' historical routing accuracy 93%
+Target for pilot: fields ≥ 97% after review, routing suggestions ≥ 90% accepted
+</code></pre></div>
+
+<h3 id="put-the-customers-knowledge-into-context">Put the customer's knowledge into context</h3>
+<p>Models know the world, not the customer. Most quality gains come from context engineering:</p>
+<ul>
+<li>Glossaries of internal terms, product codes and abbreviations.</li>
+<li>Policies and procedures (retrieved per question or included with caching).</li>
+<li>Worked examples from their experts (few-shot).</li>
+<li>Structured data via tools (customer records, inventory, policy details).</li>
+<li>Explicit rules for edge cases experts handle intuitively — discover them by reviewing failures with experts.</li>
+</ul>
+<h3 id="connect-to-their-systems-safely">Connect to their systems safely</h3>
+<ul>
+<li>Use MCP servers or tools that wrap their APIs with <strong>the user's permissions</strong> — an assistant must never reveal documents the user could not open.</li>
+<li>Start read-only; add write actions with approval steps once trust is established.</li>
+<li>Log every tool call for audit.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: an eval with customer labels</p>
+<p>For an extraction or classification use case, create 50 labelled examples (realistic ones if you have no customer), measure a baseline (manual time or a simple rule), and run an LLM approach. You are ready to continue if you can report accuracy per field and the share of cases routed to human review at a chosen confidence threshold.</p>
+</div>
+<h2 id="human-in-the-loop-design">Human-in-the-loop design</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Example</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Assist</strong></td>
+<td>AI drafts; human writes the final version</td>
+<td>Early stages, high-stakes content</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td>AI produces the result; human approves or edits each one</td>
+<td>Most production deployments</td>
+</tr>
+<tr>
+<td><strong>Exception handling</strong></td>
+<td>AI handles confident cases automatically; uncertain cases go to humans</td>
+<td>After strong eval and pilot results, for low-risk actions</td>
+</tr>
+<tr>
+<td><strong>Autonomous with audit</strong></td>
+<td>AI acts; humans sample and audit</td>
+<td>Only for low-risk, reversible actions with monitoring</td>
+</tr>
+</tbody>
+</table>
+<p>Design the review UI carefully: show sources and reasons, highlight uncertain fields, make corrections fast (keyboard shortcuts), and capture corrections as new eval data.</p>
+<h2 id="choosing-models-and-platforms-for-customers">Choosing models and platforms for customers</h2>
+<table>
+<thead>
+<tr>
+<th>Consideration</th>
+<th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data residency and compliance</strong></td>
+<td>Must data stay in a region or cloud? Use the provider's regional options or the customer's cloud platform (for example Claude via Amazon Bedrock, Google Cloud Vertex AI or Microsoft Foundry)</td>
+</tr>
+<tr>
+<td><strong>Data retention and training</strong></td>
+<td>What do providers retain, for how long; is customer data used for training (enterprise terms typically exclude this — verify)</td>
+</tr>
+<tr>
+<td><strong>Quality vs cost vs latency</strong></td>
+<td>Measure candidate models on the customer's eval set; choose tiers per task</td>
+</tr>
+<tr>
+<td><strong>Existing agreements</strong></td>
+<td>Customers often prefer models available through their existing cloud contracts</td>
+</tr>
+<tr>
+<td><strong>Operational fit</strong></td>
+<td>Rate limits, quotas, regional availability, support</td>
+</tr>
+</tbody>
+</table>
+<h2 id="measuring-value">Measuring value</h2>
+<p>Report outcomes in business terms, compared with the baseline:</p>
+<div class="highlight"><pre><span></span><code>Pilot results (motor claims, 10 analysts, 2 weeks, 2,840 claims)
+- Median handling time: 9.0 → 3.8 min (−58%)
+- Routing errors: 7.1% → 1.6%
+- Field accuracy after review: 98.4%; analysts edited 11% of AI-filled fields
+- Analyst satisfaction: 8.1/10 ("I review instead of typing")
+- Cost: ₹2.10 per claim in model usage
+Projected annual impact at full rollout (40 analysts): ~19,000 analyst-hours saved
+</code></pre></div>
+
+<h2 id="change-management">Change management</h2>
+<p>Technology is the easy part; adoption is hard.</p>
+<ul>
+<li>Involve end users from discovery; let them shape the review UI.</li>
+<li>Find champions on the customer team who demonstrate it to peers.</li>
+<li>Train users with real examples; explain what the system is good and bad at.</li>
+<li>Make feedback easy and visible ("you reported X; we fixed it this week").</li>
+<li>Address fears directly: what changes in people's jobs, and what does not.</li>
+<li>Plan ownership after you leave: who monitors quality, updates prompts and knowledge, and handles incidents.</li>
+</ul>
+<h2 id="typical-pitfalls">Typical pitfalls</h2>
+<table>
+<thead>
+<tr>
+<th>Pitfall</th>
+<th>Prevention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demo on curated examples, failure on real data</td>
+<td>Eval on real, messy data from day one</td>
+</tr>
+<tr>
+<td>"Chatbot for everything" with vague scope</td>
+<td>Specific workflow with measurable outcome</td>
+</tr>
+<tr>
+<td>Security review starts after the build</td>
+<td>Start it in week one, with a data-flow diagram</td>
+</tr>
+<tr>
+<td>Accuracy debated by anecdotes</td>
+<td>Agreed eval set and metrics</td>
+</tr>
+<tr>
+<td>Pilot without baseline</td>
+<td>Measure the current process before launch</td>
+</tr>
+<tr>
+<td>No owner after handover</td>
+<td>Train the customer team; runbooks; monitoring dashboards</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Technical delivery is only half the job. The customer must understand progress, trust the results and make decisions. Chapter 5 covers communication, stakeholders, demos, scope management and escalations.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>The deliverable is a changed workflow with measured results.</li>
+<li>Choose high-volume, language-heavy, reviewable use cases with accessible data.</li>
+<li>Build eval sets with the customer's experts before building; iterate on context, prompts, retrieval and tools against them.</li>
+<li>Design human-in-the-loop levels deliberately; capture corrections as data.</li>
+<li>Choose models and platforms for compliance, quality, cost and fit; report value against a baseline.</li>
+<li>Invest in change management and ownership after handover.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Pick a document-heavy process (admissions forms, invoices, research papers). Build an eval set of 50 labeled examples and a first extraction prototype; report per-field accuracy.</li>
+<li>Design the review UI for that process on paper: what does the reviewer see, and how do they correct quickly?</li>
+<li>Write a pilot results summary in the format above, using your prototype's numbers and estimated time savings.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why does an AI pilot that impresses in a demo often fail to be adopted? Name two causes and fixes.</li>
+<li>Model accuracy is 92% per document. Should every output be reviewed by a human? Describe a better design.</li>
+<li>How do you prove the value of the system three months after launch?</li>
+<li>The customer's security team forbids sending data to external APIs. What options remain?</li>
+<li>What should happen when the model's output is wrong in production?</li>
+</ol>
+</div>
+<h1 id="communication-stakeholders-and-delivery">Communication, Stakeholders and Delivery</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapters 2–4 covered discovery, integration and delivery. This chapter covers the part that decides whether customers trust and adopt the work: knowing your audience, clear writing, demos, workshops, managing scope and saying no, and handling escalations. It extends the team practices of Book 12, Chapter 6 to customer relationships.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Bottom line up front (BLUF)</strong>: stating the conclusion or request first, then details.</li>
+<li><strong>Decision log</strong>: a written record of decisions, who made them and why.</li>
+<li><strong>Escalation</strong>: raising an issue to more senior people when it cannot be resolved at the current level.</li>
+</ul>
+<h2 id="the-problem_4">The problem</h2>
+<p>An FDE's technical work only creates value if people understand it, trust it and use it. Projects fail when executives hear only about problems at the end, when users feel the system is forced on them, when scope grows silently, or when the product team never learns what customers needed. Communication is not a soft extra for FDEs; it is half the job.</p>
+<h2 id="first-principle-reduce-surprises-make-progress-risks-and-decisions-visible-to-the-right-people-at-the-right-level-of-detail">First principle: reduce surprises — make progress, risks and decisions visible to the right people at the right level of detail</h2>
+<h2 id="know-your-audience">Know your audience</h2>
+<table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>Wants</th>
+<th>Give them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Executive sponsor</strong></td>
+<td>Outcome, risk, timeline, decisions needed</td>
+<td>One-page updates, numbers, clear asks</td>
+</tr>
+<tr>
+<td><strong>End users</strong></td>
+<td>Will this make my work easier?</td>
+<td>Demos on their own cases, training, a way to give feedback</td>
+</tr>
+<tr>
+<td><strong>Customer IT / security</strong></td>
+<td>Is it safe, supportable, compliant?</td>
+<td>Architecture, data flows, runbooks, precise answers</td>
+</tr>
+<tr>
+<td><strong>Your product team</strong></td>
+<td>What should we build?</td>
+<td>Patterns across customers, evidence, prioritized requests</td>
+</tr>
+<tr>
+<td><strong>Your sales / account team</strong></td>
+<td>Is the customer happy? Expansion?</td>
+<td>Health status, risks, opportunities</td>
+</tr>
+</tbody>
+</table>
+<p>Translate between them: "Retrieval recall improved from 78% to 92%" for engineers becomes "the assistant now finds the right policy section for 9 out of 10 questions, up from 8" for executives.</p>
+<h2 id="writing">Writing</h2>
+<p>Most FDE communication is written. Good writing scales across time zones and people.</p>
+<h3 id="the-weekly-status-update">The weekly status update</h3>
+<div class="highlight"><pre><span></span><code><span class="gs">**Claims Intake Pilot — Week 4 status**</span> (Green 🟢)
+
+<span class="gs">**Summary:**</span> Pilot started Monday with 10 analysts. Median handling time 4.1 min (target ≤ 4.5, baseline 9.0).
+
+<span class="gs">**Progress**</span>
+<span class="k">-</span><span class="w"> </span>Live for motor claims; 1,240 claims processed
+<span class="k">-</span><span class="w"> </span>Routing suggestions accepted 91% (target 90%)
+
+<span class="gs">**Risks / issues**</span>
+<span class="k">-</span><span class="w"> </span>Scanned claims from 2 branches are low resolution → 3 fields under 90% accuracy.
+  Mitigation: asked branch ops to raise scanner DPI (owner: R. Iyer, due Fri)
+
+<span class="gs">**Decisions needed**</span>
+<span class="k">-</span><span class="w"> </span>Approve extending the pilot to health claims in phase 2 (adds 3 weeks) — by next Wednesday
+
+<span class="gs">**Next week**</span>
+<span class="k">-</span><span class="w"> </span>Fix low-resolution handling; analyst feedback session; draft rollout plan
+</code></pre></div>
+
+<p>Principles: lead with the conclusion (status and key number); be specific; name owners and dates; separate facts from proposals; keep it short.</p>
+<h3 id="other-documents">Other documents</h3>
+<ul>
+<li><strong>Design docs</strong> for significant technical decisions (Book 12, Chapter 1), written for the customer's architects.</li>
+<li><strong>Runbooks and handover docs</strong> so the customer can operate without you.</li>
+<li><strong>Field reports</strong> to your product team: problem, how many customers, workaround used, proposed product change, evidence.</li>
+</ul>
+<h2 id="demos">Demos</h2>
+<p>Demos build belief and get feedback. Make them count:</p>
+<ol>
+<li><strong>Start with the user's problem</strong> in their words and numbers.</li>
+<li><strong>Use their real data</strong> (with permission), not generic samples.</li>
+<li><strong>Show the workflow end to end</strong>, including how a human reviews and corrects.</li>
+<li><strong>Show a failure case and how it is handled</strong> — this builds more trust than a perfect run.</li>
+<li><strong>Rehearse; have a backup</strong> (recorded video, screenshots) for when the network fails.</li>
+<li><strong>End with a clear next step</strong> and ask for feedback.</li>
+</ol>
+<h2 id="meetings-and-workshops">Meetings and workshops</h2>
+<ul>
+<li>Always have an agenda and desired outcome; send notes with decisions and action items within 24 hours.</li>
+<li>Run discovery workshops with exercises: map the current workflow on a whiteboard, mark pain points, vote on priorities.</li>
+<li>Make decisions explicit: "So we agree: phase 1 excludes handwritten notes. I'll note that in the brief."</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a weekly status update</p>
+<p>Write a weekly status update for an executive (at most 150 words) for a project that is behind schedule because of delayed data access: status, impact on the date, what you need from them, and next steps. You are ready to continue if the first two sentences contain the status and the specific request.</p>
+</div>
+<h2 id="managing-scope-and-saying-no">Managing scope and saying no</h2>
+<p>New requests arrive constantly. Handle them without damaging the relationship:</p>
+<div class="highlight"><pre><span></span><code>"That's a great idea, and I can see why the team wants it. Adding PDF exports would take
+about a week, which would push the pilot start from the 10th to the 17th. Would you like
+to swap it for the batch upload feature, or add it to phase 2?"
+</code></pre></div>
+
+<ul>
+<li>Acknowledge the request and the reason.</li>
+<li>Give the cost (time, risk) honestly.</li>
+<li>Offer options (swap, defer, reduce scope); let the sponsor decide.</li>
+<li>Record the decision.</li>
+</ul>
+<h2 id="handling-escalations-and-bad-news">Handling escalations and bad news</h2>
+<p>When something goes wrong — an outage, a data error, a missed deadline:</p>
+<ol>
+<li><strong>Tell the right people quickly</strong>, before they find out themselves.</li>
+<li><strong>State facts</strong>: what happened, impact, what you are doing now.</li>
+<li><strong>Take ownership</strong> without blaming the customer's team or your colleagues.</li>
+<li><strong>Give a plan and the next update time</strong> — and keep it.</li>
+<li><strong>Follow up</strong> with a written summary and prevention steps.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>"This morning's sync wrote 312 claims to the wrong queue between 9:10 and 9:55 because the
+ERP export changed a date format. We paused the sync at 10:02, moved the claims to the
+correct queues by 10:40, and verified with your team lead. We've added a schema check that
+stops the sync on unexpected formats. I'll send a full write-up by 5 pm."
+</code></pre></div>
+
+<h2 id="building-trust">Building trust</h2>
+<ul>
+<li>Do what you say you will do, when you said you would.</li>
+<li>Be honest about limitations of your product and of AI; customers remember who told them the truth.</li>
+<li>Respect their constraints and colleagues; their IT team is your ally, not an obstacle.</li>
+<li>Learn their business; use their vocabulary.</li>
+<li>Protect their data like your own; follow every security rule even when inconvenient.</li>
+</ul>
+<h2 id="being-the-voice-of-the-customer-inside-your-company">Being the voice of the customer inside your company</h2>
+<p>FDEs see patterns no one else sees. Turn them into product improvements:</p>
+<ul>
+<li>Track recurring needs across customers (connectors, permissions models, missing features).</li>
+<li>Write field reports with evidence and impact; propose solutions, not just complaints.</li>
+<li>Build reusable assets: templates, connectors, eval sets, deployment modules — and push generally useful ones into the product.</li>
+</ul>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>The final chapter brings everything together: the portable technical core, reusable assets, debugging in customer environments, case studies, and preparing for FDE interviews.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Communication is half the FDE job: reduce surprises; tailor detail to the audience; translate technical results into outcomes.</li>
+<li>Write concise weekly status updates with status, numbers, risks with owners, decisions needed and next steps.</li>
+<li>Demo real workflows on real data, including failure handling; end with next steps.</li>
+<li>Manage scope by giving honest costs and options; let sponsors decide; record decisions.</li>
+<li>Escalate bad news fast with facts, ownership, a plan and follow-up.</li>
+<li>Build trust through reliability and honesty; carry customer learnings back into the product.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write a weekly status update for one of your projects as if a non-technical sponsor funded it.</li>
+<li>Record a 5-minute demo of a project for a non-technical audience, including one failure case. Watch it and improve.</li>
+<li>Role-play a scope-creep conversation with a friend playing a demanding customer.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Rewrite for an executive: "We had some issues with the API and the data pipeline is still being worked on but we think it will be fine."</li>
+<li>A customer requests a new feature in week 5 of a 6-week project. Describe how you respond.</li>
+<li>What makes a demo convincing to business stakeholders?</li>
+<li>A customer's manager complains to your VP about slow progress. What do you do first?</li>
+<li>Why keep a decision log in customer projects?</li>
+</ol>
+</div>
+<h1 id="the-fde-toolkit-case-studies-and-interview-preparation">The FDE Toolkit, Case Studies and Interview Preparation</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapters 1–5 covered the whole FDE engagement. This final chapter collects what makes an FDE fast in unfamiliar environments (a portable technical core and reusable assets), debugging inside customer systems, case studies of real engagement patterns, and how FDE interviews are run and how to prepare.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Portable core</strong>: tools and skills you can use anywhere quickly: SQL, Python or TypeScript scripting, HTTP debugging, Docker, cloud consoles and LLM APIs.</li>
+<li><strong>Reusable asset</strong>: templates and code from past engagements (evaluation harnesses, connectors, deployment templates).</li>
+<li><strong>Case interview</strong>: an interview where you work through a customer scenario aloud.</li>
+</ul>
+<h2 id="the-problem_5">The problem</h2>
+<p>FDEs must be productive in unfamiliar environments within days, often with limited access and time. Having a personal toolkit, reusable assets and practised problem-solving patterns makes the difference. Getting the job also requires a different interview preparation than standard software roles.</p>
+<h2 id="first-principle-be-fast-in-unfamiliar-territory-by-mastering-a-portable-core">First principle: be fast in unfamiliar territory by mastering a portable core</h2>
+<h2 id="the-portable-technical-core">The portable technical core</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Why it matters</th>
+<th>Practise with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Python and TypeScript scripting</strong></td>
+<td>Quick data transforms, API clients, prototypes, glue code</td>
+<td>Write small tools weekly</td>
+</tr>
+<tr>
+<td><strong>SQL</strong> (window functions, CTEs, joins, profiling)</td>
+<td>Every customer has data in databases and warehouses</td>
+<td>Analyze public datasets</td>
+</tr>
+<tr>
+<td><strong>HTTP and APIs</strong> (curl, auth flows, pagination, webhooks)</td>
+<td>Integrations are constant</td>
+<td>Integrate three public APIs</td>
+</tr>
+<tr>
+<td><strong>Linux, shell, networking basics</strong> (DNS, TLS, proxies, firewalls)</td>
+<td>Debugging deployments in locked-down networks</td>
+<td>Book 00 and 08 exercises</td>
+</tr>
+<tr>
+<td><strong>Docker, Terraform, one cloud deeply</strong></td>
+<td>Deploying into customer environments</td>
+<td>Project 10</td>
+</tr>
+<tr>
+<td><strong>AI engineering</strong> (prompting, RAG, evals, tools, agents)</td>
+<td>Central in AI companies' deployments</td>
+<td>Projects 11 and 12</td>
+</tr>
+<tr>
+<td><strong>Quick internal UIs</strong> (React/Next.js, Streamlit, Retool-style tools)</td>
+<td>Review interfaces and dashboards for users</td>
+<td>Build one in a day</td>
+</tr>
+<tr>
+<td><strong>Debugging unknown systems</strong></td>
+<td>Read logs, trace requests, form and test hypotheses</td>
+<td>Fix bugs in open-source projects</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reusable-assets">Reusable assets</h2>
+<p>Experienced FDEs carry templates so each engagement starts ahead:</p>
+<ul>
+<li>Discovery question list and workshop agenda.</li>
+<li>Project brief / pilot template with success criteria.</li>
+<li>Security-review package: architecture diagram templates, data-flow descriptions, standard answers.</li>
+<li>Integration starter: resilient API client, schema validation, quarantine and checkpoint utilities.</li>
+<li>Eval harness for AI use cases (dataset format, graders, report generation).</li>
+<li>Deployment modules (Terraform, Helm) for common customer environments.</li>
+<li>Status update and pilot-results templates.</li>
+</ul>
+<h2 id="debugging-in-customer-environments">Debugging in customer environments</h2>
+<div class="highlight"><pre><span></span><code>1. Reproduce: exact inputs, user, time, environment
+2. Observe: logs, metrics, traces, network captures (with permission); compare with a working case
+3. Hypothesize: list likely causes (data change? permissions? network? version? rate limit?)
+4. Test the cheapest hypothesis first; change one thing at a time
+5. Fix, verify with the customer, add monitoring or a test so it cannot silently recur
+6. Write it down (runbook / knowledge base)
+</code></pre></div>
+
+<p>Common culprits in enterprise environments: TLS interception by corporate proxies (certificate errors), firewalls blocking egress, expired credentials, time-zone and locale differences, changed export formats, rate limits, and permissions that differ between test and production accounts.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: debug without your usual tools</p>
+<p>Debug an API integration using only <code>curl</code>, <code>jq</code>, logs and a browser's DevTools: find why a sample request fails (for example a wrong content type, an expired token or a schema mismatch). You are ready to continue if you can state the cause with evidence (the exact request and response) in under 15 minutes.</p>
+</div>
+<h2 id="case-studies">Case studies</h2>
+<p>The three case studies below are illustrative composites of common FDE situations, not accounts of specific companies; the numbers show the kind of results to measure and report.</p>
+<h2 id="case-study-1-the-knowledge-assistant-nobody-used">Case study 1: The knowledge assistant nobody used</h2>
+<p><em>Situation</em>: A bank deployed an internal policy assistant. Accuracy in testing was good, but usage dropped to near zero within a month.</p>
+<p><em>Discovery</em>: Shadowing showed employees needed answers <strong>inside</strong> their case-management tool while on calls, not in a separate chat app. Answers were also too long to read during a call.</p>
+<p><em>Actions</em>: Embedded the assistant as a side panel in the case tool; changed the prompt to give a two-line answer first with a citation, details on expand; added "suggested questions" based on the open case type.</p>
+<p><em>Result</em>: Weekly active users rose from 40 to 1,100; average handling time for policy questions fell by 35%.</p>
+<p><em>Lesson</em>: Accuracy is necessary but not sufficient — fit the workflow.</p>
+<h2 id="case-study-2-the-integration-that-kept-breaking">Case study 2: The integration that kept breaking</h2>
+<p><em>Situation</em>: A nightly sync from a manufacturer's ERP failed every few weeks, causing wrong inventory figures.</p>
+<p><em>Discovery</em>: The ERP's CSV export changed with regional settings (decimal commas), occasional partial files arrived when the export job overran, and a column was renamed after an ERP upgrade.</p>
+<p><em>Actions</em>: Schema and locale validation with clear errors; a "complete" marker file before processing; reconciliation of row counts and totals; alerts to both the customer's IT and the FDE team; a runbook for the IT team.</p>
+<p><em>Result</em>: Zero silent data errors in the following six months; the IT team handled two format changes themselves using the runbook.</p>
+<p><em>Lesson</em>: Design for change and make failures loud and actionable.</p>
+<h2 id="case-study-3-scoping-an-agent">Case study 3: Scoping an agent</h2>
+<p><em>Situation</em>: A logistics company asked for "an AI agent that handles all customer emails".</p>
+<p><em>Discovery</em>: 60% of emails were shipment-status questions; 15% were address changes; the rest varied widely. Address changes had compliance requirements.</p>
+<p><em>Actions</em>: Phase 1: a workflow (not a free agent) that classified emails, looked up shipment status via an API tool, and drafted replies for agent approval. Phase 2: address changes with mandatory human approval and audit. The rest stayed with humans, with AI summaries.</p>
+<p><em>Result</em>: 52% of emails resolved with one-click approval; response time from 6 hours to 40 minutes.</p>
+<p><em>Lesson</em>: Use the least autonomy that achieves the outcome; expand with evidence.</p>
+<h2 id="interviewing-for-fde-roles">Interviewing for FDE roles</h2>
+<p>FDE interview loops usually combine:</p>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>What it tests</th>
+<th>How to prepare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coding</strong></td>
+<td>Practical programming: data manipulation, APIs, parsing, sometimes algorithms</td>
+<td>Practise realistic tasks (parse logs, transform JSON, call an API with pagination) as well as standard problems</td>
+</tr>
+<tr>
+<td><strong>Decomposition / case interview</strong></td>
+<td>Turning a vague customer problem into a plan</td>
+<td>Practise with prompts like the ones below; think aloud; structure your answer</td>
+</tr>
+<tr>
+<td><strong>System design</strong></td>
+<td>Architecture for integrations, data pipelines, AI systems</td>
+<td>Books 03, 06, 10, 11; focus on data flows, security, failure handling</td>
+</tr>
+<tr>
+<td><strong>Customer scenario / role-play</strong></td>
+<td>Communication, discovery, handling pushback</td>
+<td>Practise with a friend playing a customer</td>
+</tr>
+<tr>
+<td><strong>Behavioral</strong></td>
+<td>Ownership, ambiguity, conflict, learning</td>
+<td>STAR stories (Book 15C)</td>
+</tr>
+<tr>
+<td><strong>Take-home or practical</strong></td>
+<td>Build something useful quickly (often with an AI API)</td>
+<td>Projects 11–12; keep a polished template</td>
+</tr>
+</tbody>
+</table>
+<h3 id="practice-decomposition-prompts">Practice decomposition prompts</h3>
+<ol>
+<li>"A hospital wants to reduce the time doctors spend on discharge summaries. How would you approach it?"</li>
+<li>"A retailer has inventory data in three systems that disagree. Design a solution."</li>
+<li>"A government agency wants to search 20 years of scanned documents. They cannot send data outside their data center."</li>
+<li>"A customer says our AI assistant gives wrong answers about their products 20% of the time. What do you do in your first week?"</li>
+</ol>
+<p>A strong answer structure:</p>
+<div class="highlight"><pre><span></span><code>1. Clarify: users, current process, volume, constraints, success metric (ask questions!)
+2. Frame: the core problem and what would be valuable first
+3. Options: 2–3 approaches with trade-offs (simple → ambitious)
+4. Plan: pilot scope, data needed, evaluation, human-in-the-loop, security
+5. Risks: what could go wrong and mitigations
+6. Measurement: how you prove value; next phases
+</code></pre></div>
+
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>Book 14 is complete. The final books of Part I are interview question banks: Book 15A for frontend, 15B for backend and system design, and 15C for AI, FDE, coding and behavioural interviews.</p>
+<div class="admonition summary">
+<p class="admonition-title">Book 14 summary</p>
+<p>You understand the forward deployed engineer's role: delivering specific customer outcomes by building in their real environment. You can run discovery with the right stakeholders and questions, frame problems with numbers, validate feasibility on real data and scope pilots; integrate with enterprise identity, APIs, files, databases and warehouses defensively; handle messy data, deployment models and security reviews; deliver AI systems with customer-built eval sets, context engineering, human-in-the-loop design and measured value; communicate through status updates, demos, scope conversations and escalations; and prepare a toolkit and interview approach for the role. Next: <strong>Books 15A–C — Interview Question Banks</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Answer the four decomposition prompts out loud in 15 minutes each, recording yourself; review against the answer structure.</li>
+<li>Build your FDE starter kit repository: resilient API client, data profiling queries, eval harness and status-update template.</li>
+<li>Write a case study (in the format above) for a problem you solved for someone else.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In case study 1, the knowledge assistant was accurate but unused. What was the root cause and what fixed it?</li>
+<li>List the five tools or skills you would want to use within your first hour in any customer environment.</li>
+<li>In an FDE case interview, the customer "wants AI to reduce support costs". Outline your first 10 minutes.</li>
+<li>How do you turn one customer's custom work into something reusable for the product?</li>
+<li>Why do FDE interviews test communication as heavily as coding?</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="what-a-forward-deployed-engineer-does_1">What a Forward Deployed Engineer Does</h2>
+<p><strong>Checkpoint.</strong> If the milestone is a document rather than something users try, the plan is too slow.</p>
+<ol>
+<li>Solutions engineers mostly support sales (demos, technical questions) and hand off; product engineers build the general product for many customers; FDEs build and deploy working solutions inside specific customers and feed learnings back to the product.</li>
+<li>Understand the workflow and the problem behind the request (who, what task, what it costs today), then decide whether a chatbot is the right solution.</li>
+<li>Features can ship without changing anything; outcomes (hours saved, errors reduced) show the customer value, justify renewal and guide priorities.</li>
+<li>Discovery and problem framing with non-technical people, working in unfamiliar and restricted environments, and clear communication with executives; also fast prototyping.</li>
+<li>Travel, context switching and pressure from many stakeholders. Strong FDEs build reusable assets, set clear scope and expectations, and document decisions to avoid rework.</li>
+</ol>
+<h2 id="discovery-problem-framing-and-scoping_1">Discovery, Problem Framing and Scoping</h2>
+<p><strong>Checkpoint.</strong> Technology in a problem statement means you have jumped to a solution.</p>
+<ol>
+<li>Managers describe the process as designed; the workers know the real steps, exceptions, workarounds and where the time actually goes.</li>
+<li>For example: "Reduce median time from invoice receipt to ERP entry from 2 days to 4 hours, with field-level accuracy at or above 98%, measured over 4 weeks."</li>
+<li>When trust, access or data quality are not yet established: a quick, visible win earns access and credibility for the larger project.</li>
+<li>Accuracy on a representative sample (including bad scans and unusual formats), the share of documents needing human review, latency and cost per document, and whether required data access is possible.</li>
+<li>Deliverables with acceptance criteria, explicit out-of-scope items, responsibilities of each side (data access, environments, reviewers), timeline and a change-request process.</li>
+</ol>
+<h2 id="enterprise-integrations-data-and-deployment-environments_1">Enterprise Integrations, Data and Deployment Environments</h2>
+<p><strong>Checkpoint.</strong> Quantified data problems help set realistic expectations with the customer early.</p>
+<ol>
+<li>Pick up files from an agreed location on a schedule, validate schema and row counts, load idempotently (by file ID and row keys), keep raw files, alert on missing or malformed files, and reconcile totals.</li>
+<li>SSO handles login; SCIM provisions and deprovisions users and groups automatically, so leavers lose access immediately and roles stay in sync.</li>
+<li>Build a normalisation and matching step (rules plus fuzzy matching), create a master mapping reviewed by the customer, and route new unmatched names to a review queue.</li>
+<li>Use a model available inside their cloud (for example through their cloud provider's managed model service in the same region) or self-hosted open-weight models, plus private endpoints; check that model quality is sufficient for the task.</li>
+<li>Data flows and storage, encryption, access controls and SSO, logging, sub-processors, incident response and compliance certifications. Prepare an architecture diagram, data-flow description and a completed questionnaire before the review.</li>
+</ol>
+<h2 id="delivering-ai-systems-for-customers_1">Delivering AI Systems for Customers</h2>
+<p><strong>Checkpoint.</strong> Per-field accuracy and review rate are what operations teams actually plan around.</p>
+<ol>
+<li>It does not fit the real workflow (extra steps, separate tool) and users do not trust it. Integrate into the tools people already use and show sources, confidence and an easy correction path.</li>
+<li>No. Route by confidence and risk: auto-accept high-confidence, low-risk outputs, review low-confidence or high-value ones, and sample-check accepted ones to monitor accuracy.</li>
+<li>Compare measured outcomes against the baseline: time per task, throughput, error rates, review rates and cost, with logs as evidence; report in business terms.</li>
+<li>Models hosted in the customer's own cloud account or region, self-hosted open-weight models inside their network, or data anonymisation before external calls if policy permits.</li>
+<li>Users can correct it easily; corrections are logged and added to the evaluation set; the error is analysed by type, and prompts, retrieval or routing are improved and re-evaluated.</li>
+</ol>
+<h2 id="communication-stakeholders-and-delivery_1">Communication, Stakeholders and Delivery</h2>
+<p><strong>Checkpoint.</strong> Executives read the first lines; put status and the request there.</p>
+<ol>
+<li>For example: "Status: amber. Launch moves from 12 to 19 March because the customer's ERP API rejects 8% of records. We need your API team for a 30-minute call this week to fix the schema mismatch."</li>
+<li>Acknowledge the value, explain the impact on scope and date, and offer options (swap with a lower-priority item, schedule after launch as a change request); record the decision.</li>
+<li>Their own data and workflow, a real user doing a real task, measured results compared with today, and honest limitations.</li>
+<li>Understand the facts and their concern directly, acknowledge it, share a clear plan with dates and owners, and agree on a check-in cadence; inform your VP of the plan.</li>
+<li>Teams change and memories differ; the log shows why choices were made and who agreed, preventing repeated debates and disputes.</li>
+</ol>
+<h2 id="the-fde-toolkit-case-studies-and-interview-preparation_1">The FDE Toolkit, Case Studies and Interview Preparation</h2>
+<p><strong>Checkpoint.</strong> Evidence (exact request and response) is what makes a diagnosis convincing to a customer's team.</p>
+<ol>
+<li>It did not fit the workflow or was not trusted (users had to leave their tools, and answers lacked sources). Integrating into existing tools with citations and involving users in design drove adoption.</li>
+<li>For example: terminal with <code>curl</code> and <code>jq</code>, SQL access to sample data, a scripting language, browser DevTools, and access to logs; plus an LLM API key for quick prototypes.</li>
+<li>Ask about support volumes, ticket types, current costs and resolution times, tools in use, success metrics and constraints (data, security), then propose a first narrow use case with a measurable goal.</li>
+<li>Find the general pattern, separate customer-specific configuration from shared logic, document it, and propose it to the product team with evidence of demand from several customers.</li>
+<li>The job depends on understanding non-technical stakeholders, explaining trade-offs and gaining trust; technical skill alone does not deliver outcomes in customer settings.</li>
+</ol></main></body></html>

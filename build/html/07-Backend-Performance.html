@@ -1,0 +1,1839 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Backend Performance and Optimization</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 07</div>
+      <h1 class="cover-title">Backend Performance and Optimization</h1>
+      <div class="cover-subtitle">Latency, throughput and queueing from first principles; profiling Node.js (event loop, CPU flame graphs, memory leaks); database and query optimization; caching, concurrency and I/O efficiency; observability with logs, metrics and traces; load testing and capacity planning.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#performance-fundamentals-latency-throughput-and-queues">Performance Fundamentals: Latency, Throughput and Queues</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-work-waiting-and-capacity">First principle: work, waiting and capacity</a></li>
+<li><a href="#key-metrics">Key metrics</a></li>
+<li><a href="#littles-law">Little's Law</a></li>
+<li><a href="#queueing-why-latency-explodes-near-capacity">Queueing: why latency explodes near capacity</a></li>
+<li><a href="#amdahls-law-and-the-bottleneck">Amdahl's Law and the bottleneck</a></li>
+<li><a href="#two-methods-to-analyze-any-system">Two methods to analyze any system</a></li>
+<li><a href="#where-backend-time-typically-goes">Where backend time typically goes</a></li>
+<li><a href="#the-optimization-process">The optimization process</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#profiling-nodejs-cpu-event-loop-and-memory">Profiling Node.js: CPU, Event Loop and Memory</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-in-node-the-event-loop-is-the-critical-resource">First principle: in Node, the event loop is the critical resource</a></li>
+<li><a href="#cpu-profiling">CPU profiling</a></li>
+<li><a href="#async-and-io-analysis">Async and I/O analysis</a></li>
+<li><a href="#worker-threads-for-cpu-bound-work">Worker threads for CPU-bound work</a></li>
+<li><a href="#memory-leaks-and-pressure">Memory: leaks and pressure</a></li>
+<li><a href="#micro-optimizations-last-and-only-with-evidence">Micro-optimizations (last, and only with evidence)</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#database-performance-and-query-optimization">Database Performance and Query Optimization</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-do-less-work-touch-fewer-rows-make-fewer-round-trips">First principle: do less work, touch fewer rows, make fewer round trips</a></li>
+<li><a href="#step-1-find-the-slow-queries">Step 1: Find the slow queries</a></li>
+<li><a href="#step-2-read-the-plan">Step 2: Read the plan</a></li>
+<li><a href="#step-3-fix-access-patterns">Step 3: Fix access patterns</a></li>
+<li><a href="#step-4-connections-and-pooling">Step 4: Connections and pooling</a></li>
+<li><a href="#step-5-locks-and-contention">Step 5: Locks and contention</a></li>
+<li><a href="#step-6-maintenance-and-configuration">Step 6: Maintenance and configuration</a></li>
+<li><a href="#a-worked-example">A worked example</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#io-network-caching-and-concurrency-optimizations">I/O, Network, Caching and Concurrency Optimizations</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#part-1-network-and-io-efficiency">Part 1: Network and I/O efficiency</a></li>
+<li><a href="#part-2-caching-strategies-for-performance">Part 2: Caching strategies for performance</a></li>
+<li><a href="#part-3-concurrency-and-parallelism">Part 3: Concurrency and parallelism</a></li>
+<li><a href="#part-4-serverless-and-cold-starts">Part 4: Serverless and cold starts</a></li>
+<li><a href="#part-5-language-agnostic-checklist-for-a-slow-endpoint">Part 5: Language-agnostic checklist for a slow endpoint</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#observability-logs-metrics-and-traces">Observability: Logs, Metrics and Traces</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-emit-enough-signals-to-ask-new-questions">First principle: emit enough signals to ask new questions</a></li>
+<li><a href="#logs">Logs</a></li>
+<li><a href="#metrics">Metrics</a></li>
+<li><a href="#traces">Traces</a></li>
+<li><a href="#correlating-everything">Correlating everything</a></li>
+<li><a href="#alerting-that-works">Alerting that works</a></li>
+<li><a href="#dashboards">Dashboards</a></li>
+<li><a href="#profiling-as-the-fourth-signal">Profiling as the fourth signal</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#load-testing-and-capacity-planning">Load Testing and Capacity Planning</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-find-the-limits-in-a-safe-place-then-plan-with-headroom">First principle: find the limits in a safe place, then plan with headroom</a></li>
+<li><a href="#types-of-load-tests">Types of load tests</a></li>
+<li><a href="#tools">Tools</a></li>
+<li><a href="#making-load-tests-realistic">Making load tests realistic</a></li>
+<li><a href="#running-and-reading-a-test">Running and reading a test</a></li>
+<li><a href="#capacity-planning">Capacity planning</a></li>
+<li><a href="#performance-testing-in-ci">Performance testing in CI</a></li>
+<li><a href="#case-study-preparing-for-a-sale-event">Case study: preparing for a sale event</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#tail-latency-overload-and-garbage-collection-measured">Tail Latency, Overload and Garbage Collection: Measured</a><ul>
+<li><a href="#where-we-are_6">Where we are</a></li>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-tail-latency-comes-from-waiting-not-from-working-a-request-is-slow-because-it-queued-behind-something-other-requests-a-blocked-event-loop-a-gc-pause-a-lock-a-retry-so-find-the-queue-and-bound-it">First principle: tail latency comes from waiting, not from working — a request is slow because it queued behind something (other requests, a blocked event loop, a GC pause, a lock, a retry), so find the queue and bound it</a></li>
+<li><a href="#measurement-1-what-a-connection-costs">Measurement 1: what a connection costs</a></li>
+<li><a href="#measurement-2-one-slow-route-slows-every-route">Measurement 2: one slow route slows every route</a></li>
+<li><a href="#measurement-3-the-load-generator-can-lie-coordinated-omission">Measurement 3: the load generator can lie (coordinated omission)</a></li>
+<li><a href="#measurement-4-overload-without-a-limit-is-a-cliff">Measurement 4: overload without a limit is a cliff</a></li>
+<li><a href="#measurement-5-garbage-collection-pauses-grow-with-the-live-heap">Measurement 5: garbage collection pauses grow with the live heap</a></li>
+<li><a href="#measurement-6-by-arithmetic-retries-multiply-load">Measurement 6 (by arithmetic): retries multiply load</a></li>
+<li><a href="#measurement-7-by-arithmetic-hedged-requests-cut-the-tail">Measurement 7 (by arithmetic): hedged requests cut the tail</a></li>
+<li><a href="#putting-it-together-a-tail-latency-checklist">Putting it together: a tail-latency checklist</a></li>
+<li><a href="#what-comes-next_6">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#performance-fundamentals-latency-throughput-and-queues_1">Performance Fundamentals: Latency, Throughput and Queues</a></li>
+<li><a href="#profiling-nodejs-cpu-event-loop-and-memory_1">Profiling Node.js: CPU, Event Loop and Memory</a></li>
+<li><a href="#database-performance-and-query-optimization_1">Database Performance and Query Optimization</a></li>
+<li><a href="#io-network-caching-and-concurrency-optimizations_1">I/O, Network, Caching and Concurrency Optimizations</a></li>
+<li><a href="#observability-logs-metrics-and-traces_1">Observability: Logs, Metrics and Traces</a></li>
+<li><a href="#load-testing-and-capacity-planning_1">Load Testing and Capacity Planning</a></li>
+<li><a href="#tail-latency-overload-and-garbage-collection-measured_1">Tail Latency, Overload and Garbage Collection: Measured</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="performance-fundamentals-latency-throughput-and-queues">Performance Fundamentals: Latency, Throughput and Queues</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Book 06 designed systems that scale out across many machines. Scaling out multiplies cost, so before adding machines you should make each one efficient and know exactly where time goes. This book is about backend performance: the laws that relate latency, throughput and load, how to profile, how to fix databases, I/O and caching, how to observe production, how to load test, and why the slowest requests behave the way they do.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: the theory every later chapter uses (percentiles, Little's Law, queueing, Amdahl's Law).</li>
+<li>Chapters 2–4: finding and fixing costs in code, databases and I/O.</li>
+<li>Chapter 5: observability in production.</li>
+<li>Chapter 6: load testing and capacity planning.</li>
+<li>Chapter 7: tail latency, overload and GC, measured.</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Throughput and latency</strong>: requests completed per second, and time taken by one request.</li>
+<li><strong>Utilisation</strong>: the fraction of time a resource (CPU, disk, a connection) is busy; 100% means no spare capacity.</li>
+<li><strong>Percentiles</strong>: p50, p95, p99 describe the distribution of latencies; averages hide slow requests (Book 04, Chapter 2).</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>"The API is slow" can mean many things: every request is slow, some requests are very slow, it is fast at night but slow at noon, or it falls over during a sale. Each has a different cause and fix. To optimize backends you need precise vocabulary and a few laws that explain how systems behave under load.</p>
+<h2 id="first-principle-work-waiting-and-capacity">First principle: work, waiting and capacity</h2>
+<p>Every request's time is <strong>work</strong> (CPU, disk, network actually being used) plus <strong>waiting</strong> (in queues: for a CPU, a database connection, a lock, a slow dependency). Under light load, latency is mostly work. As load approaches capacity, <strong>waiting explodes</strong>. Most real performance problems are waiting problems.</p>
+<h2 id="key-metrics">Key metrics</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Latency</strong> (response time)</td>
+<td>Time for one request, from the client's view (includes waiting)</td>
+</tr>
+<tr>
+<td><strong>Throughput</strong></td>
+<td>Requests (or jobs, bytes) completed per second</td>
+</tr>
+<tr>
+<td><strong>Concurrency</strong></td>
+<td>Requests in progress at the same time</td>
+</tr>
+<tr>
+<td><strong>Utilization</strong></td>
+<td>Fraction of time a resource is busy (CPU 70%)</td>
+</tr>
+<tr>
+<td><strong>Saturation</strong></td>
+<td>Work waiting because the resource is full (run queue length, pool wait queue)</td>
+</tr>
+<tr>
+<td><strong>Error rate</strong></td>
+<td>Fraction of failed requests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="percentiles-not-averages">Percentiles, not averages</h3>
+<p>Latencies are not normally distributed; they have long tails. An average of 80 ms can hide that 1% of users wait 3 seconds.</p>
+<ul>
+<li><strong>p50</strong> (median): typical experience.</li>
+<li><strong>p95 / p99</strong>: the slow tail — often your most valuable users (big carts, many items, power users).</li>
+<li><strong>p99.9 / max</strong>: outliers; important at scale.</li>
+</ul>
+<p><strong>Tail amplification</strong>: if a page calls 20 backend services in parallel and each has a 1% chance of being slow, the page is slow ~18% of the time (1 − 0.99²⁰). Fan-out makes tails matter enormously.</p>
+<div class="admonition warning">
+<p class="admonition-title">Never average percentiles</p>
+<p>The average of p99s from 10 servers is not the p99 of the whole system. Aggregate raw data or histograms (Prometheus histograms, HDR histograms), then compute percentiles.</p>
+</div>
+<h2 id="littles-law">Little's Law</h2>
+<p>For any stable system:</p>
+<div class="highlight"><pre><span></span><code>L = λ × W
+concurrency (requests in system) = throughput (requests/second) × latency (seconds)
+</code></pre></div>
+
+<p>Uses:</p>
+<ul>
+<li>An API at 2,000 req/s with 50 ms latency has 2,000 × 0.05 = <strong>100 requests in flight</strong> on average. If each holds a DB connection the whole time, you need ~100 connections (plus headroom) — or connections must be held for less time.</li>
+<li>If latency jumps to 500 ms because the DB slowed, concurrency jumps to 1,000 — exhausting pools, memory and sockets. Slowness causes overload.</li>
+<li>Worker sizing: a queue receiving 300 jobs/s, each taking 200 ms → 60 concurrent workers needed (at 100% utilization; plan more).</li>
+</ul>
+<h2 id="queueing-why-latency-explodes-near-capacity">Queueing: why latency explodes near capacity</h2>
+<p>For a simple queue, waiting time grows roughly like <code>utilization / (1 − utilization)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Utilization</th>
+<th>Relative waiting time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50%</td>
+<td>1×</td>
+</tr>
+<tr>
+<td>70%</td>
+<td>2.3×</td>
+</tr>
+<tr>
+<td>80%</td>
+<td>4×</td>
+</tr>
+<tr>
+<td>90%</td>
+<td>9×</td>
+</tr>
+<tr>
+<td>95%</td>
+<td>19×</td>
+</tr>
+<tr>
+<td>99%</td>
+<td>99×</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lesson:</strong> do not plan to run resources near 100%. Keep CPU-bound services around 50–70% at peak for headroom; latency-sensitive systems lower. Variability (bursty arrivals, uneven request sizes) makes queues worse — reducing variability (smoothing bursts, separating big and small requests) helps as much as adding capacity.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: apply the queueing curve</p>
+<p>A server handles one request in 10 ms of service time. Using the simple single-server queue formula (response time = service time ÷ (1 − utilisation)), compute response times at 50%, 80%, 90% and 95% utilisation. You are ready to continue if you can explain why capacity planning targets 60–70% utilisation rather than 95%.</p>
+</div>
+<h2 id="amdahls-law-and-the-bottleneck">Amdahl's Law and the bottleneck</h2>
+<p>Speeding up one part only helps as much as that part's share of the total. If the database takes 80% of request time, making your JSON serialization twice as fast gains almost nothing. <strong>Find the bottleneck first.</strong> A system's throughput is limited by its <strong>most constrained resource</strong> — improving anything else does not increase throughput.</p>
+<h2 id="two-methods-to-analyze-any-system">Two methods to analyze any system</h2>
+<h3 id="use-method-for-resources">USE method (for resources)</h3>
+<p>For every resource (CPU, memory, disk, network, connection pools, thread pools, locks), check:</p>
+<ul>
+<li><strong>U</strong>tilization — how busy?</li>
+<li><strong>S</strong>aturation — how much queued work?</li>
+<li><strong>E</strong>rrors — any failures?</li>
+</ul>
+<h3 id="red-method-for-services">RED method (for services)</h3>
+<p>For every service/endpoint:</p>
+<ul>
+<li><strong>R</strong>ate — requests per second</li>
+<li><strong>E</strong>rrors — failed requests per second</li>
+<li><strong>D</strong>uration — latency distribution (percentiles)</li>
+</ul>
+<p>RED tells you <strong>that</strong> users are suffering; USE tells you <strong>which resource</strong> is responsible.</p>
+<h2 id="where-backend-time-typically-goes">Where backend time typically goes</h2>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Typical symptom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow database queries (missing index, bad plan, too much data)</td>
+<td>p99 latency high on specific endpoints; DB CPU/IO high</td>
+</tr>
+<tr>
+<td>Too many queries (N+1)</td>
+<td>Latency grows with result size; many small DB queries per request</td>
+</tr>
+<tr>
+<td>Waiting for connections (pool exhausted)</td>
+<td>Latency spikes under load while DB itself is fine</td>
+</tr>
+<tr>
+<td>Slow external APIs</td>
+<td>Latency follows third-party performance; threads/sockets pile up</td>
+</tr>
+<tr>
+<td>CPU-heavy work on the request path (JSON of huge payloads, crypto, templating, regex)</td>
+<td>High CPU; event loop lag in Node</td>
+</tr>
+<tr>
+<td>Lock contention (DB row locks, mutexes)</td>
+<td>Throughput plateaus; latency rises with concurrency</td>
+</tr>
+<tr>
+<td>Garbage collection pauses / memory pressure</td>
+<td>Periodic latency spikes; growing memory</td>
+</tr>
+<tr>
+<td>Network: chatty calls, big payloads, cross-region hops</td>
+<td>High latency even with low CPU</td>
+</tr>
+<tr>
+<td>Cold starts (serverless, JIT warm-up, empty caches)</td>
+<td>Slow first requests after deploy/scale-up</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-optimization-process">The optimization process</h2>
+<ol>
+<li><strong>Define the goal</strong> in user terms: "p99 of <code>GET /feed</code> &lt; 300 ms at 5,000 req/s."</li>
+<li><strong>Measure</strong> the current state in production (metrics, traces) and reproduce under load.</li>
+<li><strong>Find the bottleneck</strong> with data (traces show where time goes; profilers show what CPU does).</li>
+<li><strong>Form a hypothesis</strong> and change <strong>one thing</strong>.</li>
+<li><strong>Measure again</strong> under the same conditions.</li>
+<li><strong>Keep or revert</strong>; add a regression check (benchmark, load test, alert).</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">The cheapest optimizations come first</p>
+<p>In order of typical payoff per effort: add/fix an index → remove N+1 queries → cache a hot read → do work in parallel instead of sequentially → move work off the request path (queue) → reduce payload size → tune pools and timeouts → then micro-optimize code → then rewrite in another language (rarely needed).</p>
+</div>
+<h2 id="what-comes-next">What comes next</h2>
+<p>The fundamentals tell you that time is spent working or waiting, but not where in your code. Chapter 2 covers profiling Node.js: CPU profiles and flame graphs, event-loop delay, asynchronous waits and memory.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Latency = work + waiting; waiting dominates near capacity.</li>
+<li>Use percentiles (p50/p95/p99), aggregated correctly; fan-out amplifies tails.</li>
+<li>Little's Law: concurrency = throughput × latency — slowdowns cause overload.</li>
+<li>Queueing delay explodes as utilization approaches 100%; keep headroom; reduce variability.</li>
+<li>Find the bottleneck (Amdahl). Use USE for resources and RED for services.</li>
+<li>Optimize with a measured, one-change-at-a-time loop.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>A service handles 800 req/s at p50 40 ms and p99 400 ms. Using Little's Law, estimate average concurrency. How many DB connections if each request holds one for its whole duration?</li>
+<li>Compute the probability that a page making 50 parallel calls hits at least one call above that service's p99.</li>
+<li>Build RED dashboards (even in a spreadsheet from logs) for your Book 05 API.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>An API serves 2,000 requests per second with an average latency of 150 ms. How many requests are in progress on average? If each one holds a database connection for 40 ms, how many connections are busy on average?</li>
+<li>90% of a batch job can run in parallel. What is the maximum speedup with 8 cores, and with unlimited cores?</li>
+<li>Average latency is 80 ms, but p99 is 2.4 s. Give two reasons the average misleads.</li>
+<li>Apply the USE method to a database server: list one utilisation, saturation and error metric each.</li>
+<li>Why can doubling the CPU speed of a service that is 90% I/O wait reduce its latency by only about 5%?</li>
+</ol>
+</div>
+<h1 id="profiling-nodejs-cpu-event-loop-and-memory">Profiling Node.js: CPU, Event Loop and Memory</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 split latency into working and waiting. This chapter finds both in a Node.js service: CPU profiles and flame graphs for work, event-loop delay and async analysis for waiting, worker threads for CPU-heavy tasks, and heap snapshots for memory. It builds on the event loop (Book 01, Chapter 6) and on the single-thread risk shown in Book 05, Chapter 1.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Sampling profiler</strong>: records the call stack many times per second; functions that appear in many samples are where CPU time goes.</li>
+<li><strong>Flame graph</strong>: a picture of profiler samples where width is the share of time spent in a function and its callees.</li>
+<li><strong>Heap snapshot</strong>: a dump of all objects in memory and the references between them, used to find what keeps memory alive.</li>
+</ul>
+<h2 id="the-problem_1">The problem</h2>
+<p>Metrics tell you an endpoint is slow or a process uses too much CPU or memory. They do not tell you <strong>which line of code</strong> is responsible. Profilers do.</p>
+<h2 id="first-principle-in-node-the-event-loop-is-the-critical-resource">First principle: in Node, the event loop is the critical resource</h2>
+<p>Node runs your JavaScript on one thread. Every millisecond spent in synchronous code is a millisecond no other request can run. The single most important Node health signal is <strong>event loop delay</strong> (also called lag): how late scheduled callbacks run.</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">monitorEventLoopDelay</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:perf_hooks"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">monitorEventLoopDelay</span><span class="p">({</span><span class="w"> </span><span class="nx">resolution</span><span class="o">:</span><span class="w"> </span><span class="kt">20</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">h</span><span class="p">.</span><span class="nx">enable</span><span class="p">();</span>
+<span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">p50ms</span><span class="o">:</span><span class="w"> </span><span class="kt">h.percentile</span><span class="p">(</span><span class="mf">50</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">p99ms</span><span class="o">:</span><span class="w"> </span><span class="kt">h.percentile</span><span class="p">(</span><span class="mf">99</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">maxms</span><span class="o">:</span><span class="w"> </span><span class="kt">h.max</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="nx">h</span><span class="p">.</span><span class="nx">reset</span><span class="p">();</span>
+<span class="p">},</span><span class="w"> </span><span class="mf">10</span><span class="nx">_000</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Healthy services show event loop delay p99 of a few milliseconds. Tens or hundreds of milliseconds mean <strong>blocking work</strong> — every request waits behind it. Export this as a metric and alert on it.</p>
+<h3 id="common-event-loop-blockers">Common event-loop blockers</h3>
+<table>
+<thead>
+<tr>
+<th>Blocker</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JSON.parse</code>/<code>JSON.stringify</code> of multi-MB payloads</td>
+<td>Paginate; stream; smaller responses; streaming JSON parsers</td>
+</tr>
+<tr>
+<td>Synchronous APIs: <code>fs.readFileSync</code>, <code>crypto.pbkdf2Sync</code>, <code>zlib.gzipSync</code> in handlers</td>
+<td>Async versions (use the libuv thread pool)</td>
+</tr>
+<tr>
+<td>Password hashing with pure-JS libraries</td>
+<td>Native/async implementations (<code>@node-rs/argon2</code>, <code>bcrypt</code> native)</td>
+</tr>
+<tr>
+<td>Big loops over large arrays (sorting/filtering 1M items)</td>
+<td>Push to the database; paginate; worker threads</td>
+</tr>
+<tr>
+<td>Catastrophic regex backtracking (ReDoS)</td>
+<td>Safer regex (avoid nested quantifiers), input length limits, <code>re2</code></td>
+</tr>
+<tr>
+<td>Heavy template rendering / large SSR pages</td>
+<td>Caching, streaming, fewer components</td>
+</tr>
+<tr>
+<td>Logging with synchronous transports or giant objects</td>
+<td>Async logger (Pino), log less</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cpu-profiling">CPU profiling</h2>
+<h3 id="quick-start-built-in-profiler">Quick start: built-in profiler</h3>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>--cpu-prof<span class="w"> </span>dist/index.js<span class="w">        </span><span class="c1"># writes a .cpuprofile file on exit</span>
+<span class="c1"># load it in Chrome DevTools → Performance (or https://www.speedscope.app)</span>
+</code></pre></div>
+
+<p>Or attach DevTools to a running process:</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>--inspect<span class="w"> </span>dist/index.js<span class="w">         </span><span class="c1"># then open chrome://inspect → Profiler → Start</span>
+</code></pre></div>
+
+<h3 id="flame-graphs">Flame graphs</h3>
+<p>A <strong>flame graph</strong> shows sampled call stacks: the x-axis is the proportion of samples (time), the y-axis is stack depth. <strong>Wide boxes at the top</strong> are functions where CPU time is actually spent ("self time").</p>
+<div class="highlight"><pre><span></span><code>|──────────────────────────────── handleRequest ─────────────────────────────────|
+|───────── loadProducts ─────────|──────────────── renderResponse ───────────────|
+|── pg query parse ──|           |────────── JSON.stringify (wide!) ──────────|  |
+</code></pre></div>
+
+<p>Reading: find the widest plateaus; trace down to see who called them; ask "is this work necessary? can it be done less often, later, or elsewhere?"</p>
+<p>Tools: <strong>0x</strong> (<code>npx 0x dist/index.js</code> → interactive flame graph), <strong>Clinic.js</strong> (<code>clinic doctor</code>, <code>clinic flame</code>, <code>clinic bubbleprof</code> — diagnoses event loop, I/O and CPU issues), Linux <code>perf</code> with <code>--perf-basic-prof</code> for system-level profiles, and continuous profilers in production (Pyroscope/Grafana, Datadog, Parca).</p>
+<h3 id="profile-under-realistic-load">Profile under realistic load</h3>
+<p>Profiles of idle services are useless. Run a load generator while profiling:</p>
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>autocannon<span class="w"> </span>-c<span class="w"> </span><span class="m">50</span><span class="w"> </span>-d<span class="w"> </span><span class="m">30</span><span class="w"> </span>http://localhost:3000/api/products
+</code></pre></div>
+
+<h2 id="async-and-io-analysis">Async and I/O analysis</h2>
+<p>Much backend slowness is <strong>waiting</strong>, which CPU profilers do not show. Use:</p>
+<ul>
+<li><strong>Distributed tracing</strong> (next chapters) to see time per DB call and external call within a request.</li>
+<li><strong><code>clinic bubbleprof</code></strong> to visualize async operations.</li>
+<li>Timing wrappers around suspicious calls (log durations &gt; threshold).</li>
+</ul>
+<h3 id="sequential-awaits-the-most-common-async-performance-bug">Sequential awaits — the most common async performance bug</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// 3 independent calls run one after another: 120 + 80 + 150 = 350 ms</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">getUser</span><span class="p">(</span><span class="nx">id</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">getOrders</span><span class="p">(</span><span class="nx">id</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">recs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">getRecommendations</span><span class="p">(</span><span class="nx">id</span><span class="p">);</span>
+
+<span class="c1">// Parallel: ~150 ms</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">user2</span><span class="p">,</span><span class="w"> </span><span class="nx">orders2</span><span class="p">,</span><span class="w"> </span><span class="nx">recs2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span><span class="nx">getUser</span><span class="p">(</span><span class="nx">id</span><span class="p">),</span><span class="w"> </span><span class="nx">getOrders</span><span class="p">(</span><span class="nx">id</span><span class="p">),</span><span class="w"> </span><span class="nx">getRecommendations</span><span class="p">(</span><span class="nx">id</span><span class="p">)]);</span>
+</code></pre></div>
+
+<p>Also watch for awaits inside loops:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">ids</span><span class="p">)</span><span class="w"> </span><span class="nx">results</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">fetchItem</span><span class="p">(</span><span class="nx">id</span><span class="p">));</span><span class="w">          </span><span class="c1">// N sequential round trips</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">results2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nx">ids</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">fetchItem</span><span class="p">));</span><span class="w">            </span><span class="c1">// parallel (but unbounded!)</span>
+<span class="c1">// Bound concurrency to protect dependencies:</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">pLimit</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"p-limit"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pLimit</span><span class="p">(</span><span class="mf">10</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">results3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nx">ids</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">id</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">limit</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">fetchItem</span><span class="p">(</span><span class="nx">id</span><span class="p">))));</span>
+<span class="c1">// Best of all: one batched call — fetchItems(ids)</span>
+</code></pre></div>
+
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: profile a slow endpoint</p>
+<p>Create an endpoint that does something CPU-heavy (for example sorting 1 million objects or JSON-stringifying a large object), run <code>node --cpu-prof</code>, load it, and open the profile in Chrome DevTools. You are ready to continue if you can point to the widest function in the flame graph and show a measurable improvement after changing it.</p>
+</div>
+<h2 id="worker-threads-for-cpu-bound-work">Worker threads for CPU-bound work</h2>
+<p>When CPU work must happen in the service, move it off the main thread with a worker pool (<strong>Piscina</strong>):</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">Piscina</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"piscina"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">pool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Piscina</span><span class="p">({</span><span class="w"> </span><span class="nx">filename</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="s2">"./resize.worker.js"</span><span class="p">,</span><span class="w"> </span><span class="k">import</span><span class="p">.</span><span class="nx">meta</span><span class="p">.</span><span class="nx">url</span><span class="p">).</span><span class="nx">href</span><span class="w"> </span><span class="p">});</span>
+
+<span class="nx">app</span><span class="p">.</span><span class="nx">post</span><span class="p">(</span><span class="s2">"/thumbnail"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Buffer</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">req</span><span class="p">.</span><span class="nx">arrayBuffer</span><span class="p">());</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">pool</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="nx">buf</span><span class="p">);</span><span class="w">           </span><span class="c1">// runs in another thread; event loop stays free</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">body</span><span class="p">(</span><span class="nx">out</span><span class="p">,</span><span class="w"> </span><span class="mf">200</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"image/webp"</span><span class="w"> </span><span class="p">});</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>Better still for heavy, non-interactive work: a background job queue (Book 05).</p>
+<h2 id="memory-leaks-and-pressure">Memory: leaks and pressure</h2>
+<h3 id="how-node-memory-works">How Node memory works</h3>
+<p>V8 manages a <strong>heap</strong> with garbage collection. Young objects are collected quickly (scavenges); long-lived objects move to the old generation (collected by slower mark-sweep-compact cycles). Symptoms of trouble: steadily growing heap ("sawtooth" pattern whose minimum keeps rising), long GC pauses, and eventually <code>JavaScript heap out of memory</code> crashes or container OOM kills.</p>
+<h3 id="common-leak-sources">Common leak sources</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unbounded caches</td>
+<td><code>const cache = new Map()</code> that only grows</td>
+</tr>
+<tr>
+<td>Event listeners never removed</td>
+<td>Adding a listener per request to a long-lived emitter</td>
+</tr>
+<tr>
+<td>Closures holding big objects</td>
+<td>Timers or callbacks referencing request data</td>
+</tr>
+<tr>
+<td>Global arrays for "debugging" or metrics</td>
+<td>Pushing every request into an array</td>
+</tr>
+<tr>
+<td>Per-key metric labels with unbounded cardinality</td>
+<td>User IDs as metric labels</td>
+</tr>
+<tr>
+<td>Unclosed resources</td>
+<td>Streams, sockets, DB clients not released</td>
+</tr>
+</tbody>
+</table>
+<h3 id="finding-leaks">Finding leaks</h3>
+<ol>
+<li>Watch <code>process.memoryUsage()</code> (heapUsed, rss) as a metric over time.</li>
+<li>Take <strong>heap snapshots</strong>: <code>node --inspect</code> → DevTools Memory → snapshot; or <code>v8.writeHeapSnapshot()</code>; or <code>node --heapsnapshot-signal=SIGUSR2</code>.</li>
+<li>Take one snapshot, run load for a while, take another; use the <strong>comparison</strong> view to see which object types grew and the <strong>retainers</strong> path showing what keeps them alive.</li>
+</ol>
+<h3 id="fixes-and-limits">Fixes and limits</h3>
+<ul>
+<li>Bound every cache (LRU with max size and TTL: <code>lru-cache</code>).</li>
+<li>Use <code>WeakMap</code>/<code>WeakRef</code> for metadata attached to objects you do not own.</li>
+<li>Set the heap limit to fit the container: <code>--max-old-space-size</code> (in MB) around 75% of the container memory limit.</li>
+<li>Stream large data instead of buffering it (<code>pipeline(readable, transform, writable)</code>).</li>
+</ul>
+<h2 id="micro-optimizations-last-and-only-with-evidence">Micro-optimizations (last, and only with evidence)</h2>
+<ul>
+<li>Prefer fast libraries for hot paths (Fastify's schema-based serialization <code>fast-json-stringify</code>, Pino logging, <code>undici</code> for HTTP clients with keep-alive).</li>
+<li>Avoid creating huge numbers of short-lived objects in hot loops.</li>
+<li>Cache compiled regexes and templates; precompute constants.</li>
+<li>Keep functions monomorphic in very hot paths (consistent object shapes) — V8 optimizes them better.</li>
+<li>Benchmark with tools like <code>mitata</code> or <code>tinybench</code>, on realistic data, and verify gains under load.</li>
+</ul>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>In most backends the biggest costs are not in application code but in the database. Chapter 3 covers database performance: finding slow queries, reading plans, fixing access patterns, pooling and locks.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>In Node, event loop delay is the key health metric; synchronous work blocks every request.</li>
+<li>CPU profile under load; read flame graphs by the widest top frames.</li>
+<li>Most slowness is waiting: trace it; parallelize independent awaits; batch; bound concurrency.</li>
+<li>Move CPU-heavy work to worker threads or job queues.</li>
+<li>Find leaks with heap snapshot comparisons; bound caches; set heap limits for containers; stream large data.</li>
+<li>Micro-optimize only hot paths with benchmarks.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Add an endpoint that sorts 1M numbers synchronously; measure event loop delay and other endpoints' latency under load; move it to a Piscina worker and compare.</li>
+<li>Generate a flame graph of your API under autocannon load with 0x; identify the top three self-time functions.</li>
+<li>Create a leak (a Map storing every request), find it with two heap snapshots, and fix it with an LRU.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Event-loop delay p99 is 180 ms while CPU usage is 35%. What does that suggest, and how do you find the cause?</li>
+<li>A flame graph shows 40% of samples in <code>JSON.parse</code>. Give two ways to reduce that cost.</li>
+<li>Heap usage grows by 50 MB per hour and never drops after GC. What do you compare in heap snapshots to find the leak?</li>
+<li>Why does moving a 500 ms computation to a worker thread improve other requests' latency even though the computation still takes 500 ms?</li>
+<li>When is a micro-optimisation (for example replacing <code>map().filter()</code> with a single loop) justified?</li>
+</ol>
+</div>
+<h1 id="database-performance-and-query-optimization">Database Performance and Query Optimization</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 profiled application code. This chapter covers the database, which is usually where backend time goes. It builds on SQL, indexes and transactions from Book 05, Chapters 4–5: finding slow queries with <code>pg_stat_statements</code>, reading <code>EXPLAIN ANALYZE</code> plans, fixing access patterns (N+1, pagination, over-fetching), sizing pools and avoiding lock contention. Book 21 explains the engine internals.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Query plan</strong>: the steps the database chooses to execute a query (scans, joins, sorts), shown with <code>EXPLAIN</code>.</li>
+<li><strong>Sequential scan vs index scan</strong>: reading every row versus using an index to read only matching rows (Book 05, Chapter 5).</li>
+<li><strong>Row lock</strong>: a lock that makes other transactions wait before changing the same row (Book 05, Chapter 5).</li>
+</ul>
+<h2 id="the-problem_2">The problem</h2>
+<p>In most web backends, the database is where time goes and where scaling limits appear first. A single missing index can make a 2 ms query take 2 seconds; a single N+1 loop can turn one query into five hundred. The good news: database problems are usually <strong>findable and fixable</strong> with a systematic approach.</p>
+<h2 id="first-principle-do-less-work-touch-fewer-rows-make-fewer-round-trips">First principle: do less work, touch fewer rows, make fewer round trips</h2>
+<p>Every query optimization reduces one of:</p>
+<ol>
+<li><strong>Rows examined</strong> (indexes, better filters, partition pruning).</li>
+<li><strong>Data transferred</strong> (select only needed columns, paginate).</li>
+<li><strong>Round trips</strong> (batch queries, joins, avoid N+1).</li>
+<li><strong>Contention</strong> (shorter transactions, fewer locks).</li>
+</ol>
+<h2 id="step-1-find-the-slow-queries">Step 1: Find the slow queries</h2>
+<h3 id="pg_stat_statements">pg_stat_statements</h3>
+<p>Enable the extension; it aggregates statistics for every normalized query:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">pg_stat_statements</span><span class="p">;</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="n">calls</span><span class="p">,</span><span class="w"> </span><span class="n">round</span><span class="p">(</span><span class="n">total_exec_time</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_ms</span><span class="p">,</span>
+<span class="w">       </span><span class="n">round</span><span class="p">(</span><span class="n">mean_exec_time</span><span class="p">::</span><span class="nb">numeric</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">mean_ms</span><span class="p">,</span><span class="w"> </span><span class="k">rows</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_statements</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total_exec_time</span><span class="w"> </span><span class="k">DESC</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Sort by <strong>total time</strong> (frequency × duration) — a 3 ms query called 2 million times matters more than a 2-second query called twice.</p>
+<p>Also useful: <code>log_min_duration_statement = 500</code> (log queries slower than 500 ms), <code>auto_explain</code> (log plans of slow queries), and APM/tracing tools that attribute queries to endpoints.</p>
+<h2 id="step-2-read-the-plan">Step 2: Read the plan</h2>
+<div class="highlight"><pre><span></span><code><span class="k">EXPLAIN</span><span class="w"> </span><span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span><span class="w"> </span><span class="n">BUFFERS</span><span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">total_paise</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">created_at</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="n">o</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'5b0e...'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'paid'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</code></pre></div>
+
+<p>What to look for:</p>
+<table>
+<thead>
+<tr>
+<th>Plan node / sign</th>
+<th>Meaning</th>
+<th>Typical fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Seq Scan</code> on a large table with a selective filter</td>
+<td>No usable index</td>
+<td>Add an index matching the filter (and sort)</td>
+</tr>
+<tr>
+<td><code>Rows Removed by Filter: 980000</code></td>
+<td>Read many rows to keep few</td>
+<td>Better index / composite index</td>
+</tr>
+<tr>
+<td><code>Sort</code> with <code>external merge Disk</code></td>
+<td>Sort spilled to disk</td>
+<td>Index that provides order; increase <code>work_mem</code> for that query</td>
+</tr>
+<tr>
+<td>Estimated rows ≪ or ≫ actual rows</td>
+<td>Bad statistics → bad plan</td>
+<td><code>ANALYZE</code>; extended statistics for correlated columns</td>
+</tr>
+<tr>
+<td><code>Nested Loop</code> with huge outer row counts</td>
+<td>Plan chosen with wrong estimates</td>
+<td>Fix statistics; rewrite; ensure join columns are indexed</td>
+</tr>
+<tr>
+<td><code>Buffers: shared read=...</code> high</td>
+<td>Reading from disk, not cache</td>
+<td>More memory, smaller working set, better indexes</td>
+</tr>
+<tr>
+<td><code>Bitmap Heap Scan</code> with many <code>Heap Blocks</code></td>
+<td>Many scattered row fetches</td>
+<td>Covering index (INCLUDE) or clustering</td>
+</tr>
+</tbody>
+</table>
+<h3 id="index-recipes">Index recipes</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Equality columns first, then range/sort column</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_orders_user_status_created</span>
+<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
+
+<span class="c1">-- Covering index: answer the query from the index alone (Index Only Scan)</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_orders_user_created_cover</span>
+<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="n">INCLUDE</span><span class="w"> </span><span class="p">(</span><span class="n">total_paise</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">);</span>
+
+<span class="c1">-- Partial index for a hot subset</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_orders_pending</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pending'</span><span class="p">;</span>
+
+<span class="c1">-- Case-insensitive lookups</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_users_email_lower</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span><span class="k">lower</span><span class="p">(</span><span class="n">email</span><span class="p">));</span>
+
+<span class="c1">-- Substring search</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">pg_trgm</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">CONCURRENTLY</span><span class="w"> </span><span class="n">idx_products_name_trgm</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="n">gin_trgm_ops</span><span class="p">);</span>
+</code></pre></div>
+
+<h3 id="queries-that-cannot-use-indexes-well">Queries that cannot use indexes well</h3>
+<div class="highlight"><pre><span></span><code><span class="k">WHERE</span><span class="w"> </span><span class="k">lower</span><span class="p">(</span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="w">          </span><span class="c1">-- needs an expression index on lower(email)</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">created_at</span><span class="p">::</span><span class="nb">date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="w">      </span><span class="c1">-- rewrite as a range: created_at &gt;= $1 AND created_at &lt; $1 + 1 day</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'%shoe%'</span><span class="w">         </span><span class="c1">-- B-tree cannot help; use trigram GIN or full-text search</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s1">'cancelled'</span><span class="w">      </span><span class="c1">-- negative conditions are rarely selective</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">1</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="mi">2</span><span class="w">           </span><span class="c1">-- may need two indexes (bitmap OR) or UNION</span>
+</code></pre></div>
+
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: read a real plan</p>
+<p>Take a slow query (or create one on a 1-million-row table with a filter and <code>ORDER BY ... LIMIT 20</code>), run <code>EXPLAIN (ANALYZE, BUFFERS)</code>, and identify the most expensive node and the estimated versus actual rows. You are ready to continue if you can add an index (or rewrite the query) that removes the sort or the full scan and show the new plan.</p>
+</div>
+<h2 id="step-3-fix-access-patterns">Step 3: Fix access patterns</h2>
+<h3 id="n1-queries">N+1 queries</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// N+1: 1 query for orders + 1 query per order for items</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="s2">"SELECT * FROM orders WHERE user_id = $1 LIMIT 50"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">userId</span><span class="p">]);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">o</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">orders</span><span class="p">.</span><span class="nx">rows</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">o</span><span class="p">.</span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="s2">"SELECT * FROM order_items WHERE order_id = $1"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">o</span><span class="p">.</span><span class="nx">id</span><span class="p">])).</span><span class="nx">rows</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Fix A: one batched query for all children</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">ids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">orders</span><span class="p">.</span><span class="nx">rows</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">o</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="s2">"SELECT * FROM order_items WHERE order_id = ANY($1)"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">ids</span><span class="p">]);</span>
+<span class="c1">// group items by order_id in memory</span>
+
+<span class="c1">// Fix B: join or aggregate in SQL</span>
+<span class="nx">SELECT</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="nx">json_agg</span><span class="p">(</span><span class="nx">oi</span><span class="p">.</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="nx">AS</span><span class="w"> </span><span class="nx">items</span>
+<span class="nx">FROM</span><span class="w"> </span><span class="nx">orders</span><span class="w"> </span><span class="nx">o</span><span class="w"> </span><span class="nx">LEFT</span><span class="w"> </span><span class="nx">JOIN</span><span class="w"> </span><span class="nx">order_items</span><span class="w"> </span><span class="nx">oi</span><span class="w"> </span><span class="nx">ON</span><span class="w"> </span><span class="nx">oi</span><span class="p">.</span><span class="nx">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">id</span>
+<span class="nx">WHERE</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$1</span>
+<span class="nx">GROUP</span><span class="w"> </span><span class="nx">BY</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">id</span>
+<span class="nx">ORDER</span><span class="w"> </span><span class="nx">BY</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">created_at</span><span class="w"> </span><span class="nx">DESC</span><span class="w"> </span><span class="nx">LIMIT</span><span class="w"> </span><span class="mf">50</span><span class="p">;</span>
+</code></pre></div>
+
+<p>In ORMs, use eager loading (<code>include</code>, <code>with</code>), and in GraphQL, <strong>DataLoader</strong> to batch per request. Detect N+1 by logging query counts per request in development and alerting when a request exceeds a threshold.</p>
+<h3 id="pagination-at-depth">Pagination at depth</h3>
+<p><code>OFFSET 100000 LIMIT 20</code> makes the database read and discard 100,000 rows. Use <strong>keyset pagination</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- first page</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">posts</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="c1">-- next page: continue after the last row seen</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">posts</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="p">(</span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="err">$</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="err">$</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</code></pre></div>
+
+<p>With an index on <code>(created_at DESC, id DESC)</code>, every page costs the same.</p>
+<h3 id="select-only-what-you-need">Select only what you need</h3>
+<p><code>SELECT *</code> transfers unneeded columns (including large text/JSON), prevents index-only scans, and breaks when columns change. Select explicit columns.</p>
+<h3 id="counting-is-expensive">Counting is expensive</h3>
+<p><code>SELECT COUNT(*) FROM orders WHERE ...</code> on huge tables scans many rows. Options: approximate counts (<code>pg_class.reltuples</code>, <code>EXPLAIN</code> estimates), cached counters maintained on write, "has more pages" instead of total counts in UIs.</p>
+<h3 id="batch-writes">Batch writes</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">-- One statement for many rows instead of 1,000 round trips</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="k">at</span><span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="k">unnest</span><span class="p">(</span><span class="err">$</span><span class="mi">1</span><span class="p">::</span><span class="n">uuid</span><span class="p">[],</span><span class="w"> </span><span class="err">$</span><span class="mi">2</span><span class="p">::</span><span class="nb">text</span><span class="p">[],</span><span class="w"> </span><span class="err">$</span><span class="mi">3</span><span class="p">::</span><span class="n">timestamptz</span><span class="p">[]);</span>
+<span class="c1">-- or COPY for bulk loads</span>
+</code></pre></div>
+
+<h2 id="step-4-connections-and-pooling">Step 4: Connections and pooling</h2>
+<p>PostgreSQL uses one OS process per connection (~5–10 MB each); hundreds of active connections cause context switching and memory pressure. Rules:</p>
+<ul>
+<li>Use a pool in each app instance; size it small (often 10–20). More connections ≠ more throughput — a database with 8 cores does useful work on roughly 2–4× that many active queries at a time.</li>
+<li>Total connections = instances × pool size; keep it well under <code>max_connections</code>.</li>
+<li>Use <strong>PgBouncer</strong> (transaction pooling) or managed proxies (RDS Proxy, Supabase Supavisor, Neon pooler) when many instances or serverless functions connect.</li>
+<li>Monitor pool wait time — if requests wait for connections, queries are too slow or held too long (transactions open during external calls!).</li>
+</ul>
+<h2 id="step-5-locks-and-contention">Step 5: Locks and contention</h2>
+<ul>
+<li>Keep transactions <strong>short</strong>; never hold one open across network calls to other services.</li>
+<li>Find blocking: <code>SELECT * FROM pg_stat_activity WHERE wait_event_type = 'Lock';</code> and <code>pg_blocking_pids(pid)</code>.</li>
+<li>Avoid hot rows: a single counter row updated by every request serializes them all → shard the counter (N rows, sum on read) or aggregate asynchronously.</li>
+<li>Use <code>SELECT ... FOR UPDATE SKIP LOCKED</code> for worker queues in Postgres.</li>
+<li>Set <code>lock_timeout</code> and <code>statement_timeout</code> so stuck queries fail fast instead of piling up.</li>
+</ul>
+<h2 id="step-6-maintenance-and-configuration">Step 6: Maintenance and configuration</h2>
+<ul>
+<li><strong>VACUUM and autovacuum</strong>: PostgreSQL's MVCC leaves dead row versions after updates/deletes; autovacuum reclaims them and updates statistics. Tables with heavy updates may need more aggressive autovacuum settings; watch <strong>table bloat</strong> and <code>n_dead_tup</code>.</li>
+<li><strong>Memory settings</strong>: <code>shared_buffers</code> (~25% of RAM), <code>effective_cache_size</code> (~50–75%), <code>work_mem</code> (per sort/hash operation — careful, multiplied by concurrency). Managed services pick sensible defaults.</li>
+<li><strong>Partitioning</strong> big time-series tables (<code>PARTITION BY RANGE (created_at)</code>) for fast deletion of old data (drop a partition) and partition pruning.</li>
+<li><strong>Read replicas</strong> for read-heavy endpoints, reports and analytics (aware of replication lag).</li>
+<li><strong>Materialized views</strong> for expensive aggregations refreshed periodically (<code>REFRESH MATERIALIZED VIEW CONCURRENTLY</code>).</li>
+<li>Move analytics to an <strong>OLAP</strong> store (ClickHouse, BigQuery, DuckDB on Parquet) when reporting queries compete with transactional traffic.</li>
+</ul>
+<h2 id="a-worked-example">A worked example</h2>
+<p><strong>Symptom:</strong> <code>GET /api/orders</code> p99 = 2.4 s at peak; DB CPU 85%.</p>
+<ol>
+<li><code>pg_stat_statements</code> top query: <code>SELECT * FROM orders WHERE user_id = $1 ORDER BY created_at DESC LIMIT 20 OFFSET $2</code> — 1.2M calls/day, mean 180 ms.</li>
+<li><code>EXPLAIN ANALYZE</code>: index on <code>user_id</code> only → fetches all of the user's orders, sorts them; heavy users have 50,000 orders; deep offsets.</li>
+<li>Also found: 20 extra queries per request loading items (N+1).</li>
+<li>Fixes: composite index <code>(user_id, created_at DESC) INCLUDE (status, total_paise)</code>; keyset pagination; batched items query with <code>ANY($1)</code>; explicit columns.</li>
+<li>Result: mean query 0.4 ms; endpoint p99 120 ms; DB CPU 30%. Added a CI check counting queries per request in integration tests.</li>
+</ol>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>With queries fixed, the remaining costs are in how the service talks to everything else: connections, round trips, payload sizes, caches and concurrency. Chapter 4 covers I/O, network, caching and concurrency optimisations.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Find expensive queries by total time (pg_stat_statements); read plans with EXPLAIN (ANALYZE, BUFFERS).</li>
+<li>Index for the access pattern: composite (equality then range/sort), covering, partial, expression, trigram.</li>
+<li>Eliminate N+1 with batching or joins; use keyset pagination; select needed columns; batch writes.</li>
+<li>Small pools, poolers for many clients, short transactions, timeouts.</li>
+<li>Maintain: autovacuum, statistics, partitioning, replicas, materialized views; move analytics to OLAP.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Load 5M orders with <code>generate_series</code>, run the worked example's query, and reproduce the improvement step by step with EXPLAIN ANALYZE.</li>
+<li>Write a middleware that counts DB queries per request and logs a warning above 10. Find an N+1 in your code.</li>
+<li>Compare OFFSET pagination at page 10,000 with keyset pagination.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li><code>WHERE lower(email) = $1</code> does not use the index on <code>email</code>. Why, and what are two fixes?</li>
+<li><code>OFFSET 100000 LIMIT 20</code> takes 900 ms. Why, and what replaces it?</li>
+<li>A plan estimates 10 rows but 2 million are returned, and it chose a nested loop. What is the likely cause, and what command helps?</li>
+<li>A report query runs <code>SELECT *</code> on a table with a 2 MB JSON column. Give two costs of selecting columns you do not need.</li>
+<li>An <code>UPDATE accounts SET balance = ... WHERE id = 1</code> is slow at peak but fast alone. What is the likely cause and how do you confirm it?</li>
+</ol>
+</div>
+<h1 id="io-network-caching-and-concurrency-optimizations">I/O, Network, Caching and Concurrency Optimizations</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 fixed database queries. This chapter covers the rest of a request's waiting time: network round trips and connection reuse, payload sizes and compression, caching strategies for performance (building on Book 05, Chapter 7), concurrency and parallelism in a single process, and serverless cold starts. It ends with a checklist for any slow endpoint.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Keep-alive</strong>: reusing a TCP/TLS connection for many requests instead of opening a new one each time (Book 00, Chapter 4).</li>
+<li><strong>Concurrency limit</strong>: the maximum number of operations allowed in flight at once, to avoid overloading a dependency.</li>
+<li><strong>Cold start</strong>: the extra delay when a serverless platform must start a new instance (load code, initialise) before handling a request.</li>
+</ul>
+<h2 id="part-1-network-and-io-efficiency">Part 1: Network and I/O efficiency</h2>
+<h3 id="reuse-connections">Reuse connections</h3>
+<p>Opening a new TCP + TLS connection for every outbound HTTP call adds 1–3 round trips. Use <strong>keep-alive</strong> connection pools:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Agent</span><span class="p">,</span><span class="w"> </span><span class="nx">setGlobalDispatcher</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"undici"</span><span class="p">;</span>
+<span class="nx">setGlobalDispatcher</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">Agent</span><span class="p">({</span><span class="w"> </span><span class="nx">keepAliveTimeout</span><span class="o">:</span><span class="w"> </span><span class="kt">30_000</span><span class="p">,</span><span class="w"> </span><span class="nx">connections</span><span class="o">:</span><span class="w"> </span><span class="kt">100</span><span class="w"> </span><span class="p">}));</span>
+<span class="c1">// Node's global fetch uses undici; this tunes its pool</span>
+</code></pre></div>
+
+<p>Same for databases (pools), Redis (persistent clients), and gRPC (long-lived channels).</p>
+<h3 id="reduce-round-trips">Reduce round trips</h3>
+<ul>
+<li><strong>Batch</strong>: one call for 100 items instead of 100 calls (<code>GET /users?ids=1,2,3</code>, <code>MGET</code> in Redis, <code>ANY($1)</code> in SQL).</li>
+<li><strong>Pipeline</strong> Redis commands (send many without waiting for each reply).</li>
+<li><strong>Co-locate</strong>: put services and their databases in the same region and availability zone where latency matters; cross-region calls cost 50–150+ ms each.</li>
+<li><strong>Avoid chatty service graphs</strong>: a request that hops through 6 services pays 6× network latency and 6× failure chances.</li>
+</ul>
+<h3 id="payload-size-and-serialization">Payload size and serialization</h3>
+<ul>
+<li>Return only needed fields; paginate lists; avoid deeply nested duplicated objects.</li>
+<li>Compress responses (Brotli/gzip) — usually at the reverse proxy/CDN.</li>
+<li>For internal high-volume traffic, binary formats (<strong>Protocol Buffers</strong>, MessagePack) are smaller and faster to parse than JSON.</li>
+<li><strong>Stream</strong> large responses (exports, files, AI tokens) instead of building them in memory.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">// Streaming a large CSV export from Postgres without loading it all into memory</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">pipeline</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:stream/promises"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">QueryStream</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"pg-query-stream"</span><span class="p">;</span>
+
+<span class="nx">app</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"/exports/orders.csv"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">pool</span><span class="p">.</span><span class="nx">connect</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">QueryStream</span><span class="p">(</span><span class="s2">"SELECT id, total_paise, created_at FROM orders WHERE user_id = $1"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">userId</span><span class="p">]));</span>
+<span class="w">  </span><span class="c1">// transform rows → CSV lines → response body (framework-specific)</span>
+<span class="w">  </span><span class="c1">// ensure client.release() when the stream ends or errors</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<h3 id="timeouts-and-hedging">Timeouts and hedging</h3>
+<ul>
+<li>Timeouts on all I/O (Book 06).</li>
+<li><strong>Hedged requests</strong> for tail latency: if a read has not returned by the p95 time, send a duplicate to another replica and use the first answer (only for idempotent reads; costs extra load — limit it).</li>
+</ul>
+<h2 id="part-2-caching-strategies-for-performance">Part 2: Caching strategies for performance</h2>
+<p>Caching basics were covered in Books 04–06. Performance-focused patterns:</p>
+<h3 id="multi-level-caching">Multi-level caching</h3>
+<div class="highlight"><pre><span></span><code>request ─► L1: in-process LRU (microseconds, per instance, small, short TTL)
+        ─► L2: Redis (sub-millisecond, shared)
+        ─► source: database / service
+</code></pre></div>
+
+<p>L1 removes network hops for the hottest keys (configuration, feature flags, hot products). Keep L1 TTLs short to bound staleness across instances, or invalidate via pub/sub.</p>
+<h3 id="request-coalescing-single-flight">Request coalescing (single-flight)</h3>
+<p>When many concurrent requests miss the same key, only one should fetch it:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">inFlight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">unknown</span><span class="o">&gt;&gt;</span><span class="p">();</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">singleFlight</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">existing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">inFlight</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">key</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">existing</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">existing</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fn</span><span class="p">().</span><span class="k">finally</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">inFlight</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">key</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">inFlight</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">key</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">p</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// usage inside cache-aside on miss:</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">product</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">singleFlight</span><span class="p">(</span><span class="sb">`product:</span><span class="si">${</span><span class="nx">id</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">repo</span><span class="p">.</span><span class="nx">findById</span><span class="p">(</span><span class="nx">id</span><span class="p">));</span>
+</code></pre></div>
+
+<p>Across instances, use a short Redis lock or stale-while-revalidate so only one instance recomputes.</p>
+<h3 id="stale-while-revalidate-on-the-server">Stale-while-revalidate on the server</h3>
+<p>Store values with a soft TTL (serve normally) and a hard TTL (must refresh). After the soft TTL, serve the stale value immediately and refresh in the background. Users never wait for recomputation of popular keys.</p>
+<h3 id="precomputation">Precomputation</h3>
+<p>Move expensive work from read time to write time or to background jobs: precomputed feeds, aggregated dashboards, search indexes, rendered HTML fragments, materialized views. The read path becomes a lookup.</p>
+<h3 id="what-not-to-cache">What not to cache</h3>
+<p>Data needing strong consistency at the moment of decision (available balance, inventory when placing an order, permissions after revocation — or cache with very short TTL and explicit invalidation), highly personalized data with low reuse, and anything whose cache key would explode in cardinality.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: remove sequential waits</p>
+<p>Write an endpoint that calls three independent mock services (100, 150 and 200 ms) sequentially. Measure it, then run the calls concurrently with a concurrency limit, then add a 60-second cache for one of them. You are ready to continue if your measurements show about 450 ms, then about 200 ms, then lower on cache hits.</p>
+</div>
+<h2 id="part-3-concurrency-and-parallelism">Part 3: Concurrency and parallelism</h2>
+<h3 id="concurrency-limits-protect-everyone">Concurrency limits protect everyone</h3>
+<p>Unbounded parallelism overloads dependencies (DB, third-party APIs with rate limits). Bound it:</p>
+<ul>
+<li><code>p-limit</code> / semaphores for fan-out within a request.</li>
+<li>Worker concurrency settings for queues.</li>
+<li>Server-level concurrency limits / load shedding to stay in the healthy zone (Book 06).</li>
+</ul>
+<h3 id="use-all-cpu-cores">Use all CPU cores</h3>
+<p>One Node process uses one core for JavaScript. On a 4-core machine/container, run 4 processes (Kubernetes replicas, PM2 cluster, or Node's <code>cluster</code> module), or size containers at 1 vCPU each and scale horizontally. Set container CPU limits consistently with this.</p>
+<h3 id="choose-the-right-tool-for-cpu-heavy-services">Choose the right tool for CPU-heavy services</h3>
+<p>If a service is fundamentally CPU-bound (image/video processing, heavy computation, high-throughput parsing), consider Go, Rust, Java, or native modules/WASM for that component, with Node as the orchestrator. Do this only after profiling proves the CPU work dominates.</p>
+<h2 id="part-4-serverless-and-cold-starts">Part 4: Serverless and cold starts</h2>
+<p>Serverless functions (AWS Lambda, Cloud Run, Vercel/Netlify functions) start new instances on demand. A <strong>cold start</strong> (loading runtime and code, initializing clients) adds latency — from ~100 ms to several seconds.</p>
+<p>Mitigations: small bundles (tree-shake, avoid huge SDKs), lazy-initialize rarely used clients, initialize shared clients outside the handler (reused across invocations), use provisioned concurrency / minimum instances for latency-critical endpoints, prefer lighter runtimes (Node, Go) over heavy ones, and use connection poolers/HTTP-based database drivers (serverless functions can create connection storms).</p>
+<h2 id="part-5-language-agnostic-checklist-for-a-slow-endpoint">Part 5: Language-agnostic checklist for a slow endpoint</h2>
+<ol>
+<li>Trace one slow request: which span takes the time — DB, external call, CPU?</li>
+<li>DB: query count (N+1?), slowest query plan, pool wait time.</li>
+<li>External calls: sequential when they could be parallel? Missing timeouts? Could be cached or moved async?</li>
+<li>CPU: profile — serialization, templating, crypto, regex, logging?</li>
+<li>Payload: size of response and of data fetched from the DB.</li>
+<li>Contention: locks, hot rows, pool saturation, event loop delay.</li>
+<li>Infrastructure: CPU throttling in containers, noisy neighbors, cross-region hops, GC pauses.</li>
+</ol>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>You can now find and fix performance problems in development. In production you need to see them as they happen, across many services. Chapter 5 covers observability: structured logs, metrics, traces and alerts that work.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Reuse connections; batch and pipeline; co-locate; avoid chatty hops.</li>
+<li>Shrink payloads; compress; consider binary formats internally; stream large data.</li>
+<li>Multi-level caches, single-flight coalescing, stale-while-revalidate, precomputation.</li>
+<li>Bound concurrency; use all cores via multiple processes; choose other languages for proven CPU hotspots.</li>
+<li>Manage serverless cold starts and connection storms.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Measure latency of 100 sequential outbound HTTP calls with and without keep-alive.</li>
+<li>Implement L1 (lru-cache) + L2 (Redis) caching with single-flight, and load-test cache-miss storms.</li>
+<li>Convert an in-memory CSV export of 1M rows into a streamed one and compare peak memory.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A service calls an external API over HTTPS with a new connection each time. The round trip is 40 ms. How much latency does connection setup add per request, and what is the fix?</li>
+<li>An endpoint returns 5 MB of JSON for a list view that shows 20 items. Name three fixes.</li>
+<li><code>Promise.all</code> is used to fetch 5,000 items from an API in parallel. What goes wrong, and what should you do?</li>
+<li>A Lambda function has 1.2 s cold starts because it loads a large SDK and connects to the database. Name three mitigations.</li>
+<li>Using the checklist, what is the first thing to check for an endpoint that became slow yesterday?</li>
+</ol>
+</div>
+<h1 id="observability-logs-metrics-and-traces">Observability: Logs, Metrics and Traces</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapters 1–4 found and fixed performance problems in development. Production adds problems you cannot reproduce: one slow tenant, a dependency that is slow only at peak, a memory leak that takes a day. This chapter covers observability: structured logs, metrics with labels, distributed traces, correlating all three with request IDs, alerting on symptoms, dashboards and continuous profiling. Book 32 builds SLO-based alerting on top of it.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Structured log</strong>: a log entry with named fields, such as JSON (Book 05, Chapter 2).</li>
+<li><strong>Histogram metric</strong>: counts of observations in buckets (for example latency under 50 ms, 100 ms, ...), from which percentiles can be estimated.</li>
+<li><strong>Cardinality</strong>: the number of distinct label combinations a metric has; each one is a separate time series that costs storage.</li>
+</ul>
+<h2 id="the-problem_3">The problem</h2>
+<p>In production you cannot attach a debugger or add <code>console.log</code> and restart. When users report "checkout is slow since this morning", you need to answer <strong>what</strong> is wrong, <strong>where</strong>, <strong>since when</strong>, and <strong>for whom</strong> — from data you already collect.</p>
+<h2 id="first-principle-emit-enough-signals-to-ask-new-questions">First principle: emit enough signals to ask new questions</h2>
+<p><strong>Monitoring</strong> answers questions you predicted ("is CPU high?"). <strong>Observability</strong> lets you answer questions you did not predict ("why are checkouts from Android users in Mumbai slow only for carts with more than 20 items?"). It comes from rich, correlated telemetry: <strong>logs</strong>, <strong>metrics</strong> and <strong>traces</strong> — the three pillars — joined by shared identifiers (trace IDs, request IDs, release versions).</p>
+<h2 id="logs">Logs</h2>
+<p>Logs are timestamped records of discrete events.</p>
+<h3 id="structured-logging">Structured logging</h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"level"</span><span class="p">:</span><span class="s2">"info"</span><span class="p">,</span><span class="nt">"time"</span><span class="p">:</span><span class="s2">"2026-12-11T10:15:02.120Z"</span><span class="p">,</span><span class="nt">"service"</span><span class="p">:</span><span class="s2">"orders"</span><span class="p">,</span><span class="nt">"version"</span><span class="p">:</span><span class="s2">"1.42.0"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"traceId"</span><span class="p">:</span><span class="s2">"4bf92f3577b34da6a3ce929d0e0e4736"</span><span class="p">,</span><span class="nt">"reqId"</span><span class="p">:</span><span class="s2">"r-81f2"</span><span class="p">,</span><span class="nt">"route"</span><span class="p">:</span><span class="s2">"POST /api/orders"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="mi">201</span><span class="p">,</span><span class="nt">"durationMs"</span><span class="p">:</span><span class="mi">184</span><span class="p">,</span><span class="nt">"userId"</span><span class="p">:</span><span class="s2">"u_93a"</span><span class="p">,</span><span class="nt">"itemCount"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="nt">"msg"</span><span class="p">:</span><span class="s2">"order created"</span><span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li>JSON lines, one event per line, written to stdout; the platform ships them (Fluent Bit, Vector, OpenTelemetry Collector) to a store (Loki, Elasticsearch/OpenSearch, CloudWatch, Datadog).</li>
+<li>Consistent field names across services.</li>
+<li>Include <strong>trace ID</strong> so you can jump from a log line to the full trace.</li>
+<li>Levels: <code>error</code> (needs attention), <code>warn</code> (unexpected but handled), <code>info</code> (important business events), <code>debug</code> (off in production unless sampled).</li>
+</ul>
+<h3 id="logging-hygiene">Logging hygiene</h3>
+<ul>
+<li>No secrets or sensitive personal data (redact automatically).</li>
+<li>Do not log in hot loops; avoid logging huge objects.</li>
+<li>Log <strong>events with context</strong>, not "here 1", "here 2".</li>
+<li>Control volume and cost: sampling for high-volume success logs, retention policies.</li>
+</ul>
+<h2 id="metrics">Metrics</h2>
+<p>Metrics are numeric measurements aggregated over time — cheap to store and fast to query, ideal for dashboards and alerts.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Counter</strong></td>
+<td>Only goes up</td>
+<td><code>http_requests_total{route,status}</code></td>
+</tr>
+<tr>
+<td><strong>Gauge</strong></td>
+<td>Goes up and down</td>
+<td><code>db_pool_in_use</code>, <code>queue_depth</code>, <code>memory_bytes</code></td>
+</tr>
+<tr>
+<td><strong>Histogram</strong></td>
+<td>Distribution in buckets → percentiles</td>
+<td><code>http_request_duration_seconds{route}</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">client</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"prom-client"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">httpDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">Histogram</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"http_request_duration_seconds"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">help</span><span class="o">:</span><span class="w"> </span><span class="s2">"HTTP request latency"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">labelNames</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"method"</span><span class="p">,</span><span class="w"> </span><span class="s2">"route"</span><span class="p">,</span><span class="w"> </span><span class="s2">"status"</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">buckets</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.005</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span><span class="w"> </span><span class="mf">0.025</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">],</span>
+<span class="p">});</span>
+
+<span class="nx">app</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="s2">"*"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">,</span><span class="w"> </span><span class="nx">next</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">httpDuration</span><span class="p">.</span><span class="nx">startTimer</span><span class="p">();</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">next</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">end</span><span class="p">({</span><span class="w"> </span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="kt">c.req.method</span><span class="p">,</span><span class="w"> </span><span class="nx">route</span><span class="o">:</span><span class="w"> </span><span class="kt">c.req.routePath</span><span class="p">,</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">c</span><span class="p">.</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
+<span class="p">});</span>
+
+<span class="nx">app</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"/metrics"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">text</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">register</span><span class="p">.</span><span class="nx">metrics</span><span class="p">()));</span>
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Cardinality kills metrics systems</p>
+<p>Each unique combination of label values creates a separate time series. Never use unbounded values (user IDs, order IDs, full URLs with IDs, raw error messages) as labels. Use the <strong>route template</strong> (<code>/api/orders/:id</code>), not the actual path. Put high-cardinality details in logs and traces instead.</p>
+</div>
+<h3 id="what-to-measure">What to measure</h3>
+<ul>
+<li><strong>RED</strong> per service/route: rate, errors, duration histograms.</li>
+<li><strong>USE</strong> per resource: CPU, memory, event loop delay, GC, DB pool usage and wait time, queue depth and consumer lag, cache hit ratio.</li>
+<li><strong>Business metrics</strong>: orders/minute, payment success rate, sign-ups — often the first signal that something is wrong.</li>
+</ul>
+<p>Tools: <strong>Prometheus</strong> + <strong>Grafana</strong> (open source standard), managed versions (Grafana Cloud, Amazon Managed Prometheus), or commercial platforms (Datadog, New Relic, Dynatrace, Honeycomb, Chronosphere).</p>
+<h2 id="traces">Traces</h2>
+<p>A <strong>trace</strong> follows one request through every service and dependency it touches. It is made of <strong>spans</strong> (timed operations) with parent-child relationships:</p>
+<div class="highlight"><pre><span></span><code>Trace 4bf92f... POST /api/checkout                                     [0 ─────────────── 920 ms]
+ ├─ span: auth.verifySession (Redis GET)                               [2 ─ 4 ms]
+ ├─ span: cart.load (SQL SELECT ...)                                   [5 ── 18 ms]
+ ├─ span: pricing.calculate                                            [18 ─ 25 ms]
+ ├─ span: inventory.reserve (HTTP → inventory-svc)                     [25 ──── 140 ms]
+ │    └─ span: SQL UPDATE products ... (in inventory-svc)              [40 ─── 130 ms]  ← slow
+ ├─ span: payments.createIntent (HTTP → provider)                      [141 ─────────── 890 ms] ← slowest
+ └─ span: outbox.insert (SQL INSERT)                                   [891 ─ 905 ms]
+</code></pre></div>
+
+<p>Instantly you see where time goes — something logs and metrics cannot show for a single request.</p>
+<h3 id="opentelemetry">OpenTelemetry</h3>
+<p><strong>OpenTelemetry (OTel)</strong> is the vendor-neutral standard for traces, metrics and logs: SDKs for every language, automatic instrumentation of popular libraries (HTTP, Express/Fastify, pg, Redis, Kafka), and the <strong>W3C Trace Context</strong> header (<code>traceparent</code>) to propagate trace IDs between services.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// instrumentation.ts — load before the app (node --import ./instrumentation.js dist/index.js)</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">NodeSDK</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@opentelemetry/sdk-node"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">getNodeAutoInstrumentations</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@opentelemetry/auto-instrumentations-node"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">OTLPTraceExporter</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@opentelemetry/exporter-trace-otlp-http"</span><span class="p">;</span>
+
+<span class="ow">new</span><span class="w"> </span><span class="nx">NodeSDK</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">serviceName</span><span class="o">:</span><span class="w"> </span><span class="s2">"orders"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">traceExporter</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nx">OTLPTraceExporter</span><span class="p">({</span><span class="w"> </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">process.env.OTEL_EXPORTER_OTLP_ENDPOINT</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">  </span><span class="nx">instrumentations</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">getNodeAutoInstrumentations</span><span class="p">()],</span>
+<span class="p">}).</span><span class="nx">start</span><span class="p">();</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1">// custom span around business logic</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">trace</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@opentelemetry/api"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">tracer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">trace</span><span class="p">.</span><span class="nx">getTracer</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">);</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">tracer</span><span class="p">.</span><span class="nx">startActiveSpan</span><span class="p">(</span><span class="s2">"pricing.calculate"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">span</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">span</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s2">"cart.items"</span><span class="p">,</span><span class="w"> </span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">calculate</span><span class="p">(</span><span class="nx">items</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">span</span><span class="p">.</span><span class="nx">end</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>Send telemetry to an <strong>OpenTelemetry Collector</strong>, which batches, samples and exports to backends (Jaeger, Grafana Tempo, Honeycomb, Datadog, etc.).</p>
+<h3 id="sampling">Sampling</h3>
+<p>Tracing every request at high volume is expensive. <strong>Head sampling</strong> keeps e.g. 5% of traces chosen at the start. <strong>Tail sampling</strong> (in the collector) decides after the trace completes — keep all errors and slow traces, sample the rest. Tail sampling gives the most useful data per dollar.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: trace one request</p>
+<p>Instrument a small service with OpenTelemetry (auto-instrumentation for HTTP and the database), send traces to a local Jaeger or Grafana Tempo, and make a request that calls the database twice. You are ready to continue if the trace shows the HTTP span with two database child spans and the same trace ID appears in your logs.</p>
+</div>
+<h2 id="correlating-everything">Correlating everything</h2>
+<p>The power comes from connections:</p>
+<ul>
+<li>Logs include <code>traceId</code> → from an error log, open the trace.</li>
+<li>Metrics with <strong>exemplars</strong> link a latency spike to example trace IDs.</li>
+<li>Everything is tagged with <code>service</code>, <code>version</code>, <code>environment</code>, <code>region</code> → compare releases, spot regional issues.</li>
+<li>Frontend RUM traces can connect to backend traces (propagate <code>traceparent</code> from the browser) for end-to-end views.</li>
+</ul>
+<h2 id="alerting-that-works">Alerting that works</h2>
+<ul>
+<li><strong>Alert on symptoms</strong> users feel (error rate, latency SLO burn rate, failed checkouts), not on causes (CPU 80%) — causes go on dashboards for diagnosis.</li>
+<li><strong>SLO burn-rate alerts</strong>: page when the error budget is being consumed fast (e.g., 2% of the monthly budget in 1 hour), ticket when slowly.</li>
+<li>Every alert must be <strong>actionable</strong>, with a runbook link. Noisy alerts train people to ignore pages.</li>
+<li>Route by severity: page (wake someone up) only for user-impacting urgent issues.</li>
+</ul>
+<h2 id="dashboards">Dashboards</h2>
+<p>A good service dashboard, top to bottom:</p>
+<ol>
+<li>SLO status and error budget remaining.</li>
+<li>RED: request rate, error rate, latency p50/p95/p99 by route.</li>
+<li>Dependencies: DB query latency and pool usage, cache hit ratio, external API latency/errors, queue lag.</li>
+<li>Resources: CPU, memory, event loop delay, GC, instance count.</li>
+<li>Deploy markers on every graph.</li>
+</ol>
+<h2 id="profiling-as-the-fourth-signal">Profiling as the fourth signal</h2>
+<p><strong>Continuous profiling</strong> (Pyroscope, Parca, Datadog, Google Cloud Profiler) samples CPU and memory in production at low overhead, so you can see which functions consume CPU across the fleet and compare versions. Increasingly treated as a fourth pillar alongside logs, metrics and traces.</p>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>Observability shows how the system behaves under today's traffic. To know how it behaves under tomorrow's traffic, or a sale-day spike, you must test it under load. Chapter 6 covers load testing and capacity planning.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Observability = asking new questions of production through correlated logs, metrics and traces.</li>
+<li>Structured JSON logs with trace IDs and redaction.</li>
+<li>Metrics: counters, gauges, histograms; RED and USE; avoid high-cardinality labels.</li>
+<li>Traces show where time goes per request; use OpenTelemetry with context propagation and tail sampling.</li>
+<li>Alert on user-facing symptoms and SLO burn rates; dashboards for diagnosis; continuous profiling for CPU.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Add Prometheus metrics (RED histograms, DB pool gauge, event loop delay) to your API and build a Grafana dashboard (Docker Compose with Prometheus + Grafana).</li>
+<li>Add OpenTelemetry auto-instrumentation and send traces to Jaeger; find the slowest span in a checkout request.</li>
+<li>Write two SLOs for your API and burn-rate alert rules for them.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A metric <code>http_requests_total{user_id="..."}</code> is added for 2 million users. What problem does this cause, and where should user IDs go instead?</li>
+<li>Why should latency be recorded as a histogram rather than as an average gauge?</li>
+<li>Alert A fires when CPU &gt; 80%; alert B fires when the error rate exceeds 2% for 5 minutes. Which is better to page on, and why?</li>
+<li>Logs show an error for request ID <code>r-81f2</code>. How do you find what happened in other services for the same request?</li>
+<li>What does continuous profiling show that metrics and traces cannot?</li>
+</ol>
+</div>
+<h1 id="load-testing-and-capacity-planning">Load Testing and Capacity Planning</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapter 5 showed how to observe production. This chapter tests the system before production finds its limits: load, stress, spike and soak tests, realistic scenarios, reading results, capacity planning with headroom, and performance tests in CI. The theory from Chapter 1 (queues and utilisation) explains every curve you will see.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Open vs closed workload model</strong>: an open model sends requests at a fixed arrival rate regardless of responses; a closed model waits for each response before sending the next (Chapter 7 shows why this matters).</li>
+<li><strong>Headroom</strong>: spare capacity kept for spikes and failures; for example running at most 60–70% of measured capacity.</li>
+<li><strong>Soak test</strong>: a long test at moderate load, to find leaks and slow degradation.</li>
+</ul>
+<h2 id="the-problem_4">The problem</h2>
+<p>Your service works with ten testers. Will it work with 10,000 users on sale day? The only reliable way to know <strong>before</strong> customers find out is to simulate load and observe. And to plan infrastructure (and costs), you need to know how much load one instance can handle.</p>
+<h2 id="first-principle-find-the-limits-in-a-safe-place-then-plan-with-headroom">First principle: find the limits in a safe place, then plan with headroom</h2>
+<p>Load testing answers: at what load does latency exceed the SLO? What breaks first? Does the system recover after the spike? Capacity planning turns those answers into "how many instances/what database size for expected peak plus margin".</p>
+<h2 id="types-of-load-tests">Types of load tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Shape</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Smoke</strong></td>
+<td>Tiny load, short</td>
+<td>Does the test script work?</td>
+</tr>
+<tr>
+<td><strong>Load</strong></td>
+<td>Expected peak traffic for 15–60 min</td>
+<td>Do we meet SLOs at normal peak?</td>
+</tr>
+<tr>
+<td><strong>Stress</strong></td>
+<td>Increase until failure</td>
+<td>Where is the breaking point, and what breaks first?</td>
+</tr>
+<tr>
+<td><strong>Spike</strong></td>
+<td>Sudden jump (e.g., 10× in 1 minute)</td>
+<td>Do we survive flash crowds; does autoscaling react in time?</td>
+</tr>
+<tr>
+<td><strong>Soak (endurance)</strong></td>
+<td>Normal load for hours</td>
+<td>Memory leaks, connection leaks, slow degradation, log/disk growth</td>
+</tr>
+<tr>
+<td><strong>Breakpoint</strong></td>
+<td>Slowly ramp up forever</td>
+<td>Maximum sustainable throughput</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tools">Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>k6</strong> (Grafana)</td>
+<td>Scripts in JavaScript, great CLI, thresholds, cloud/distributed options</td>
+</tr>
+<tr>
+<td><strong>Artillery</strong></td>
+<td>YAML/JS scenarios, good for HTTP, WebSocket, Socket.IO</td>
+</tr>
+<tr>
+<td><strong>Gatling</strong></td>
+<td>Scala/Java/Kotlin DSL, detailed reports</td>
+</tr>
+<tr>
+<td><strong>Locust</strong></td>
+<td>Python scenarios</td>
+</tr>
+<tr>
+<td><strong>autocannon / wrk / oha</strong></td>
+<td>Quick single-endpoint HTTP benchmarks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-k6-scenario">A k6 scenario</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// checkout-load.js — run: k6 run checkout-load.js</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">http</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"k6/http"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">check</span><span class="p">,</span><span class="w"> </span><span class="nx">sleep</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"k6"</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">scenarios</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">browse_and_buy</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">executor</span><span class="o">:</span><span class="w"> </span><span class="s2">"ramping-arrival-rate"</span><span class="p">,</span><span class="w">           </span><span class="c1">// open model: fixed arrival rate (realistic)</span>
+<span class="w">      </span><span class="nx">startRate</span><span class="o">:</span><span class="w"> </span><span class="mf">50</span><span class="p">,</span><span class="w"> </span><span class="nx">timeUnit</span><span class="o">:</span><span class="w"> </span><span class="s2">"1s"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">preAllocatedVUs</span><span class="o">:</span><span class="w"> </span><span class="mf">200</span><span class="p">,</span><span class="w"> </span><span class="nx">maxVUs</span><span class="o">:</span><span class="w"> </span><span class="mf">2000</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">stages</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="mf">200</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="o">:</span><span class="w"> </span><span class="s2">"5m"</span><span class="w"> </span><span class="p">},</span><span class="w">          </span><span class="c1">// ramp to 200 iterations/s</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="mf">200</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="o">:</span><span class="w"> </span><span class="s2">"20m"</span><span class="w"> </span><span class="p">},</span><span class="w">         </span><span class="c1">// hold at expected peak</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="mf">600</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="o">:</span><span class="w"> </span><span class="s2">"2m"</span><span class="w"> </span><span class="p">},</span><span class="w">          </span><span class="c1">// spike</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="o">:</span><span class="w"> </span><span class="s2">"3m"</span><span class="w"> </span><span class="p">},</span><span class="w">            </span><span class="c1">// recovery</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">thresholds</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"http_req_failed"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"rate&lt;0.01"</span><span class="p">],</span>
+<span class="w">    </span><span class="s2">"http_req_duration{name:product}"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"p(95)&lt;250"</span><span class="p">,</span><span class="w"> </span><span class="s2">"p(99)&lt;500"</span><span class="p">],</span>
+<span class="w">    </span><span class="s2">"http_req_duration{name:checkout}"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"p(99)&lt;1500"</span><span class="p">],</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">BASE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">__ENV</span><span class="p">.</span><span class="nx">BASE_URL</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">BASE</span><span class="si">}</span><span class="sb">/api/products?limit=20`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"list"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="nx">check</span><span class="p">(</span><span class="nx">list</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"list 200"</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">200</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">products</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">list</span><span class="p">.</span><span class="nx">json</span><span class="p">(</span><span class="s2">"items"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">products</span><span class="p">[</span><span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">random</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">products</span><span class="p">.</span><span class="nx">length</span><span class="p">)];</span>
+
+<span class="w">  </span><span class="nx">http</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">BASE</span><span class="si">}</span><span class="sb">/api/products/</span><span class="si">${</span><span class="nx">p</span><span class="p">.</span><span class="nx">id</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"product"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="nx">sleep</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">random</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3</span><span class="p">);</span><span class="w">                       </span><span class="c1">// think time</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">random</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.05</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                     </span><span class="c1">// 5% of visitors buy</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">post</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">BASE</span><span class="si">}</span><span class="sb">/api/checkout`</span><span class="p">,</span>
+<span class="w">      </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">productId</span><span class="o">:</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">qty</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"Content-Type"</span><span class="o">:</span><span class="w"> </span><span class="s2">"application/json"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Idempotency-Key"</span><span class="o">:</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomUUID</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="nx">tags</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"checkout"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">check</span><span class="p">(</span><span class="nx">res</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"checkout ok"</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">201</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">409</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: find a knee</p>
+<p>Run a k6 test with the <code>ramping-arrival-rate</code> executor against a local service, increasing requests per second in steps. Plot throughput and p95 latency against offered load. You are ready to continue if you can point to the "knee" where latency rises sharply and state the maximum sustainable rate with your SLO.</p>
+</div>
+<h2 id="making-load-tests-realistic">Making load tests realistic</h2>
+<ul>
+<li><strong>Traffic mix</strong>: model real proportions of endpoints from production analytics (e.g., 70% browse, 20% search, 5% cart, 5% checkout).</li>
+<li><strong>Open vs closed models</strong>: real users arrive regardless of how slow you are (open model, <code>arrival-rate</code> executors). Closed models (fixed number of virtual users waiting for responses) hide overload because slower responses automatically reduce load — the "coordinated omission" problem.</li>
+<li><strong>Realistic data</strong>: production-like data volumes (a table with 1,000 rows behaves nothing like one with 50M), realistic distributions (hot products, power users), unique users/sessions so caches are not unrealistically warm.</li>
+<li><strong>Environment</strong>: a production-like environment (same instance types, DB size, configs), or carefully controlled tests in production with synthetic accounts and feature flags.</li>
+<li><strong>Dependencies</strong>: third-party APIs (payments, SMS) must be stubbed or use sandbox modes — never load-test someone else's production without permission.</li>
+<li><strong>Load generator capacity</strong>: make sure the generator itself is not the bottleneck (CPU, network); distribute it if needed.</li>
+</ul>
+<h2 id="running-and-reading-a-test">Running and reading a test</h2>
+<p>During the test, watch your dashboards, not just the tool's summary:</p>
+<ul>
+<li><strong>Latency percentiles vs throughput</strong>: the curve stays flat, then bends upward sharply — the knee is your practical capacity.</li>
+<li><strong>Errors</strong>: what kind? Timeouts, 503s from load shedding, DB connection errors, 429s?</li>
+<li><strong>Saturation signals</strong>: CPU, event loop delay, DB pool wait, DB CPU/IO, locks, queue lag, GC.</li>
+<li><strong>First bottleneck</strong>: the resource that saturates first. Fix or scale it, then repeat — the next bottleneck appears.</li>
+<li><strong>Recovery</strong>: after the spike, does latency return to normal, or does the system stay degraded (metastable failure)?</li>
+<li><strong>Autoscaling behavior</strong>: how long until new instances serve traffic? Do they overwhelm the DB with connections?</li>
+</ul>
+<h2 id="capacity-planning">Capacity planning</h2>
+<ol>
+<li><strong>Forecast demand</strong>: peak requests/second (from historical growth, marketing plans, seasonal events) × a safety factor.</li>
+<li><strong>Measure per-unit capacity</strong>: from load tests, the maximum throughput per instance at which SLOs still hold (e.g., 600 req/s per 1-vCPU pod at p99 &lt; 300 ms).</li>
+<li><strong>Compute</strong>: required instances = peak RPS / (capacity per instance × target utilization). Example: 12,000 req/s / (600 × 0.6) ≈ 34 pods. Plus <strong>N+1/N+2 redundancy</strong> for zone failures (if one of three zones fails, the remaining two must carry the load → plan for 1.5×).</li>
+<li><strong>Check shared dependencies</strong>: the database, caches, queues and third-party limits scale differently from stateless pods — they are usually the real ceiling.</li>
+<li><strong>Plan lead times</strong>: database upgrades, quota increases, reserved capacity purchases take time.</li>
+<li><strong>Revisit</strong> regularly and after major features.</li>
+</ol>
+<h3 id="cost-as-a-performance-metric">Cost as a performance metric</h3>
+<p>Performance work reduces cost: fewer instances, smaller databases, less egress. Track <strong>cost per request</strong> or <strong>cost per active user</strong>. Right-size instances (do not run at 10% CPU), use autoscaling with sensible minimums, use spot/preemptible instances for fault-tolerant workers, and cache to reduce expensive calls (including AI model calls, Book 10).</p>
+<h2 id="performance-testing-in-ci">Performance testing in CI</h2>
+<ul>
+<li><strong>Microbenchmarks</strong> for hot functions with regression thresholds.</li>
+<li><strong>Smoke load tests</strong> on every merge to staging (small, fast) with thresholds.</li>
+<li><strong>Scheduled full load tests</strong> (nightly/weekly) and before big events.</li>
+<li>Store results to compare trends over releases.</li>
+</ul>
+<h2 id="case-study-preparing-for-a-sale-event">Case study: preparing for a sale event</h2>
+<p><strong>Goal:</strong> survive 8× normal traffic for a 2-hour flash sale with checkout p99 &lt; 1.5 s.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Finding</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline load test at 1×</td>
+<td>All SLOs met; DB CPU 35%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Stress to 8×</td>
+<td>At 4×: product API p99 jumps; DB CPU 95%; pool waits</td>
+<td>Cache product details in Redis with SWR; add read replica for listing queries</td>
+</tr>
+<tr>
+<td>Retest to 8×</td>
+<td>At 6×: checkout errors from row lock contention on the hot product's stock row</td>
+<td>Reserve stock in Redis with atomic Lua decrement as a gate, confirm in DB asynchronously with idempotent order processing; queue checkout bursts</td>
+</tr>
+<tr>
+<td>Spike test</td>
+<td>Autoscaling took 4 minutes; new pods opened 400 DB connections</td>
+<td>Pre-scale before the sale; PgBouncer; minimum replica count raised</td>
+</tr>
+<tr>
+<td>Soak at 3× for 6 hours</td>
+<td>Memory growth in worker (unbounded cache)</td>
+<td>LRU with max size</td>
+</tr>
+<tr>
+<td>Final rehearsal</td>
+<td>8× sustained, checkout p99 1.1 s</td>
+<td>Added a load-shedding rule for recommendations and a virtual waiting room as last resort</td>
+</tr>
+</tbody>
+</table>
+<p>The next chapter measures the failure modes this case study ran into (blocking work, queueing under overload, retries, GC) one at a time, with reproducible experiments.</p>
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>Load tests reveal limits; the last chapter measures what happens at and beyond them. Chapter 7 shows, with reproducible experiments, how blocking work, the load generator itself, overload, garbage collection and retries create tail latency, and how to control each.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A load test reaches 1,200 requests per second at p95 = 180 ms, but at 1,400 the p95 is 2 s and errors appear. With a 70% headroom rule, what capacity do you plan per instance?</li>
+<li>Why must load tests use realistic data (for example many distinct users and products) rather than the same request repeated?</li>
+<li>A spike test shows errors for 3 minutes while autoscaling adds instances. Name two fixes.</li>
+<li>What kind of bug does a 6-hour soak test find that a 10-minute test misses?</li>
+<li>Why is a performance test in CI usually a comparison against a baseline rather than an absolute threshold?</li>
+</ol>
+</div>
+<h1 id="tail-latency-overload-and-garbage-collection-measured">Tail Latency, Overload and Garbage Collection: Measured</h1>
+<h2 id="where-we-are_6">Where we are</h2>
+<p>Chapters 1–6 gave the theory, tools and tests. This chapter measures, on a real machine, the specific mechanisms behind slow requests and overload: connection setup (Chapter 4), blocking work on the event loop (Chapter 2), a misleading load generator (Chapter 6), overload without admission control (Chapter 1's queueing curve), garbage collection pauses and retry storms (Book 06, Chapter 5).</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Coordinated omission</strong>: a measurement error where the load generator slows down with the system and stops recording the requests users would have sent.</li>
+<li><strong>Admission control / load shedding</strong>: rejecting excess requests quickly (for example <code>503</code>) instead of queueing them until they time out.</li>
+<li><strong>Garbage collection pause</strong>: time when the runtime stops (or slows) your code to reclaim unused memory (Book 00, Chapter 2).</li>
+</ul>
+<h2 id="the-problem_5">The problem</h2>
+<p>Average latency is fine, but 1% of requests take 40× longer, and users who load a page that fans out to 20 backend calls hit that 1% most of the time (Book 30, Chapter 3). During a traffic spike, the service does not just slow down a little. Latency jumps from milliseconds to seconds, and the service keeps failing for a while even after the spike ends. These are <strong>tail latency</strong> and <strong>overload</strong> problems. They have specific, measurable causes. This chapter measures them on a real machine with Node.js 25 so that every claim comes with a number you can reproduce.</p>
+<p>All measurements below were taken on an Apple-silicon laptop with the client and server as separate Node processes on localhost. Absolute numbers will differ on your hardware. The <strong>ratios and shapes</strong> are what matter.</p>
+<h2 id="first-principle-tail-latency-comes-from-waiting-not-from-working-a-request-is-slow-because-it-queued-behind-something-other-requests-a-blocked-event-loop-a-gc-pause-a-lock-a-retry-so-find-the-queue-and-bound-it">First principle: tail latency comes from waiting, not from working — a request is slow because it queued behind something (other requests, a blocked event loop, a GC pause, a lock, a retry), so find the queue and bound it</h2>
+<h2 id="measurement-1-what-a-connection-costs">Measurement 1: what a connection costs</h2>
+<p>Every new TCP connection costs a handshake, and every new TLS connection costs one or two more round trips plus cryptography (Book 19). Even on localhost, with no network latency at all, the difference is large:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// ka.mjs — 3,000 sequential GET requests to a local Node server</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">noKa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Agent</span><span class="p">({</span><span class="w"> </span><span class="nx">keepAlive</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="mf">3000</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">ka</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">Agent</span><span class="p">({</span><span class="w"> </span><span class="nx">keepAlive</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">maxSockets</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="mf">3000</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>per request, sequential, localhost: new connection 246 µs, keep-alive 46 µs
+</code></pre></div>
+
+<p>A new connection per request is <strong>5.3× slower</strong> here, before any network distance. Across a data centre (0.5 ms RTT), TCP adds one round trip and TLS 1.3 adds another, so a new connection costs at least 1 ms more. Across regions (100 ms RTT), it costs at least 200 ms more. So:</p>
+<ul>
+<li>reuse connections (HTTP keep-alive agents, database pools, gRPC channels);</li>
+<li>size pools for your concurrency (Little's Law: Chapter 1);</li>
+<li>watch for clients that silently create a new agent or client object per request, which is a common bug in code that constructs an SDK client inside the request handler.</li>
+</ul>
+<h2 id="measurement-2-one-slow-route-slows-every-route">Measurement 2: one slow route slows every route</h2>
+<p>Node runs JavaScript on one thread (Chapter 2). This experiment has a server with two routes:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// server.mjs</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">busy</span><span class="p">(</span><span class="nx">ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">ms</span><span class="p">;</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">end</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
+<span class="nx">http</span><span class="p">.</span><span class="nx">createServer</span><span class="p">((</span><span class="nx">req</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">url</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"/slow"</span><span class="p">)</span><span class="w"> </span><span class="nx">busy</span><span class="p">(</span><span class="mf">50</span><span class="p">);</span><span class="w">    </span><span class="c1">// 50 ms of synchronous CPU work, e.g. a big JSON.parse or a sync crypto call</span>
+<span class="w">  </span><span class="nx">res</span><span class="p">.</span><span class="nx">end</span><span class="p">(</span><span class="s2">"ok"</span><span class="p">);</span>
+<span class="p">}).</span><span class="nx">listen</span><span class="p">(</span><span class="mf">18081</span><span class="p">);</span>
+</code></pre></div>
+
+<p>A separate load-generator process sends <code>/fast</code> at a <strong>fixed rate</strong> of 200 requests per second for 5 seconds. Each latency is measured from the moment the request was <strong>scheduled</strong>, which matters (see Measurement 3). It also sends <code>/slow</code> at 0, 2 or 10 requests per second.</p>
+<div class="highlight"><pre><span></span><code>/slow rate   /fast p50   /fast p90   /fast p99   /fast max   server event-loop delay max
+0/s          0.18 ms     0.35 ms     0.64 ms     1.2 ms      12 ms*
+2/s          0.18 ms     0.70 ms     45.06 ms    46.3 ms     60 ms
+10/s         0.24 ms     38.78 ms    46.29 ms    61.4 ms     60 ms
+                                         * floor set by the 10 ms sampling resolution of the histogram
+</code></pre></div>
+
+<p>Two <code>/slow</code> requests per second, which is <strong>1% of traffic</strong>, raised the p99 of the <strong>other</strong> route by <strong>70×</strong>, from 0.64 ms to 45 ms. At 10 per second, the p90 is 39 ms. The median barely moved. A dashboard showing average or median latency would show nothing wrong.</p>
+<p>The arithmetic explains it. Ten 50 ms blocks per second keep the event loop blocked 500 ms out of every 1,000 ms. Any <code>/fast</code> request arriving during a block waits for the rest of it, between 0 and 50 ms, 25 ms on average. Since half the time is blocked, about half the requests wait, and that matches p90 ≈ 39 ms.</p>
+<p>Fixes, in order of preference:</p>
+<ol>
+<li><strong>Remove the synchronous work.</strong> Use streaming JSON parsing, async crypto, or paginate instead of processing everything at once.</li>
+<li><strong>Move it to a worker thread</strong> or to a separate service, so that the event loop only waits for a message (Chapter 2).</li>
+<li><strong>Isolate it</strong>: give expensive routes their own process pool, so they cannot delay cheap ones. This is the bulkhead pattern (Book 06).</li>
+<li><strong>Alert on event-loop delay</strong>, which showed the problem directly: a 60 ms max against a healthy floor.</li>
+</ol>
+<p>The same pattern appears in every runtime with shared resources: a full GC in the JVM (Book 26), a long transaction holding a lock in PostgreSQL (Book 21), a slow query occupying every connection in a pool. One slow class of work inflates the tail of everything that shares its queue.</p>
+<h2 id="measurement-3-the-load-generator-can-lie-coordinated-omission">Measurement 3: the load generator can lie (coordinated omission)</h2>
+<p>Now repeat the 10-per-second <code>/slow</code> experiment with a <strong>closed-loop</strong> client: one client that sends a <code>/fast</code> request, waits for the response, then immediately sends the next. Many simple benchmark scripts work exactly this way.</p>
+<div class="highlight"><pre><span></span><code>closed loop, /slow 10/s:  /fast n=71,029  p50 0.04 ms  p90 0.05 ms  p99 0.08 ms  max 50.7 ms
+open loop,   /slow 10/s:  /fast n=1,000   p50 0.24 ms  p90 38.78 ms p99 46.29 ms max 61.4 ms
+</code></pre></div>
+
+<p>The closed-loop run reports a p99 of <strong>0.08 ms</strong>, which suggests a perfectly healthy service. It is the same server under the same <code>/slow</code> load. The closed-loop client was <strong>stalled along with the server</strong>. During each 50 ms block it had one request outstanding and sent nothing else, so it recorded <strong>one</strong> slow sample per block instead of the roughly 10 requests that real users, arriving independently every 5 ms, would have experienced. The 33 slow samples are lost among 71,000 fast ones. This is <strong>coordinated omission</strong>, a term coined by Gil Tene: the measuring system coordinates with the system under test and omits exactly the samples that matter.</p>
+<p>Rules for load testing (Chapter 6):</p>
+<ul>
+<li>Use <strong>open-loop, constant-arrival-rate</strong> generators. Examples are k6's <code>constant-arrival-rate</code> executor, wrk2, Vegeta and Gatling's open injection profiles.</li>
+<li>Measure latency from the <strong>intended</strong> send time, not from when the client got around to sending.</li>
+<li>Distrust any result where requests per second rose during a stall, or where the maximum is huge but p99 is tiny.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: reproduce coordinated omission</p>
+<p>Run the server from Measurement 2 and measure <code>/fast</code> with both an open-loop and a closed-loop client while <code>/slow</code> runs 10 times per second. You are ready to continue if your closed-loop p99 is far lower than your open-loop p99 and you can explain which one users would experience.</p>
+</div>
+<h2 id="measurement-4-overload-without-a-limit-is-a-cliff">Measurement 4: overload without a limit is a cliff</h2>
+<p>The next server does 2 ms of CPU work and 3 ms of asynchronous waiting per request. One Node process can therefore serve at most about 500 requests per second, the CPU-bound limit (1 / 2 ms). An open-loop client offers 300 per second, then 600 per second, for 6 seconds each.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// shed-server.mjs</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">LIMIT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Number</span><span class="p">(</span><span class="nx">process</span><span class="p">.</span><span class="nx">argv</span><span class="p">[</span><span class="mf">2</span><span class="p">])</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">Infinity</span><span class="p">;</span><span class="w">   </span><span class="c1">// max requests admitted at once</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">inflight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="nx">http</span><span class="p">.</span><span class="nx">createServer</span><span class="p">((</span><span class="nx">req</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">inflight</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nx">LIMIT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                </span><span class="c1">// admission control: fail fast instead of queueing</span>
+<span class="w">    </span><span class="nx">res</span><span class="p">.</span><span class="nx">statusCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">503</span><span class="p">;</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">setHeader</span><span class="p">(</span><span class="s2">"retry-after"</span><span class="p">,</span><span class="w"> </span><span class="s2">"1"</span><span class="p">);</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">end</span><span class="p">(</span><span class="s2">"busy"</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">inflight</span><span class="o">++</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">busy</span><span class="p">(</span><span class="mf">2</span><span class="p">);</span><span class="w">                                 </span><span class="c1">// 2 ms CPU</span>
+<span class="w">  </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">inflight</span><span class="o">--</span><span class="p">;</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">end</span><span class="p">(</span><span class="s2">"ok"</span><span class="p">);</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="mf">3</span><span class="p">);</span><span class="w">   </span><span class="c1">// 3 ms async I/O</span>
+<span class="p">}).</span><span class="nx">listen</span><span class="p">(</span><span class="mf">18082</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>                     offered   succeeded      goodput   success p50   success p99   rejected (503)
+no limit             300/s     1800/1800      300/s     6 ms          14 ms         0
+no limit             600/s     3600/3600      434/s     136 ms        5,283 ms      0     (took 8.3 s to finish 6 s of load)
+in-flight limit 20   300/s     1800/1800      300/s     5 ms          7 ms          0
+in-flight limit 20   600/s     2977/3600      493/s     59 ms         84 ms         623   (503 p50 40 ms)
+</code></pre></div>
+
+<p>Without a limit, at 600 per second (120% of capacity):</p>
+<ul>
+<li>every request was eventually served, but the p99 was <strong>5.3 seconds</strong>;</li>
+<li>the queue kept growing for the whole test and took 2.3 seconds to drain after the load stopped;</li>
+<li>goodput fell to <strong>434 per second</strong>, below capacity, because the server also spent CPU accepting and holding thousands of waiting connections.</li>
+</ul>
+<p>In production, clients time out long before 5 seconds, typically at 1–3 s. So most of those "successful" responses arrive after the client has given up. The server does all the work and the user gets an error anyway. Worse, the clients retry (Measurement 6).</p>
+<p>With a limit of 20 requests in flight:</p>
+<ul>
+<li>the server served <strong>493 per second</strong> (near capacity) with a p99 of <strong>84 ms</strong>;</li>
+<li>it rejected the excess 17% quickly with <code>503 Retry-After: 1</code>, which the client or load balancer can retry elsewhere or later.</li>
+</ul>
+<p>Even the rejections took 40 ms at the median. That is because the server had to read each request from a busy event loop before rejecting it. In production, shed load <strong>as early as possible</strong>, at the load balancer, the API gateway or the accept queue, before parsing and authentication.</p>
+<p>How to choose the limit: by Little's Law, concurrency = throughput × latency. 500 per second × 5 ms = 2.5 requests in flight on average at full utilisation. A limit of 20 allows bursts while keeping the worst-case queueing delay near 20 × 2 ms = 40 ms of CPU. Libraries such as Netflix's <code>concurrency-limits</code> and Envoy's adaptive concurrency filter <strong>adjust the limit automatically</strong> by watching latency, in the style of TCP congestion control (Book 19, Chapter 4). This works better than a hand-picked constant.</p>
+<h2 id="measurement-5-garbage-collection-pauses-grow-with-the-live-heap">Measurement 5: garbage collection pauses grow with the live heap</h2>
+<p>V8 (Book 25, Chapter 7) has two main collections:</p>
+<ul>
+<li><strong>Minor GC (scavenge)</strong> copies live objects out of the small young generation.</li>
+<li><strong>Major GC (mark-compact)</strong> traces the whole heap. Much of the marking happens incrementally and concurrently, but it ends with a stop-the-world phase.</li>
+</ul>
+<p>This program retains a cache of long-lived objects, either about 20 MB or about 400 MB. It then runs 300,000 iterations of request-like work: it allocates short-lived arrays and replaces a cache entry every 10 iterations. GC events are recorded with <code>PerformanceObserver({ entryTypes: ["gc"] })</code> during the work phase only.</p>
+<div class="highlight"><pre><span></span><code>retained heap ~20 MB (67,552 objects), work 357 ms
+  minor (scavenge)       count 36  total   9.9 ms  median 0.19 ms  max   0.86 ms
+  major (mark-compact)   count  1  total   2.4 ms  median 2.38 ms  max   2.38 ms
+
+retained heap ~400 MB (2,097,153 objects), work 590 ms
+  minor (scavenge)       count 17  total  68.5 ms  median 2.11 ms  max  11.89 ms
+  major (mark-compact)   count  3  total 157.9 ms  median 27.29 ms max 125.00 ms
+</code></pre></div>
+
+<p>The work was identical. With a 400 MB live heap:</p>
+<ul>
+<li>minor GC pauses were about <strong>11× longer</strong> at the median. Cache writes create pointers from old objects to young ones, and the scavenger must scan those old-to-new references (the remembered set) on every collection;</li>
+<li>major GC pauses reached <strong>125 ms</strong>, and the run took 65% longer in total.</li>
+</ul>
+<p>A 125 ms pause stops every request in the process, as the blocked event loop did in Measurement 2.</p>
+<p>Practical consequences:</p>
+<ul>
+<li><strong>Large in-process caches have a GC cost.</strong> Above a few hundred megabytes, move the cache out of the heap: to Redis, to <code>Buffer</code>/<code>ArrayBuffer</code>-based storage that V8 does not trace object by object, or to a separate process.</li>
+<li><strong>Measure GC in production.</strong> Export GC pause durations (<code>PerformanceObserver</code> gc entries, or <code>--trace-gc</code> while debugging) and correlate them with latency spikes.</li>
+<li><strong>Set <code>--max-old-space-size</code></strong> to match the container's memory limit, leaving headroom for off-heap memory, at roughly 75% of the limit. Otherwise V8 may grow past the cgroup limit and be OOM-killed (exit code 137, Book 08).</li>
+<li><strong>Reduce allocation in hot paths</strong>: reuse buffers, avoid building intermediate arrays, stream instead of materialising large results. Less allocation means fewer scavenges.</li>
+<li>The same principles apply to the JVM, whose collectors (G1, ZGC, Shenandoah) trade throughput for pause time (Book 26, Chapter 4), and to Go and .NET.</li>
+</ul>
+<h2 id="measurement-6-by-arithmetic-retries-multiply-load">Measurement 6 (by arithmetic): retries multiply load</h2>
+<p>Suppose a three-tier call chain, where every tier retries failed calls up to 3 times (4 attempts in total). If the bottom service is overloaded and fails every call:</p>
+<div class="highlight"><pre><span></span><code>attempts at the bottom tier per user request = 4 × 4 × 4 = 64
+</code></pre></div>
+
+<p>A service that was failing because of too much load now receives <strong>64 times</strong> the load. This is a <strong>retry storm</strong>, and it is the reason outages often get worse after the original trigger is gone. Defences:</p>
+<table>
+<thead>
+<tr>
+<th>Defence</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retry at one layer only</td>
+<td>Usually the outermost client or the edge; inner layers fail fast</td>
+</tr>
+<tr>
+<td>Retry budgets</td>
+<td>Allow retries only while retries are &lt; 10% of requests (gRPC retry throttling, Envoy retry budgets, Finagle)</td>
+</tr>
+<tr>
+<td>Exponential backoff with jitter</td>
+<td><code>sleep = random(0, min(cap, base × 2^attempt))</code> spreads retries in time (AWS "full jitter")</td>
+</tr>
+<tr>
+<td>Circuit breakers</td>
+<td>After a failure threshold, stop calling for a cool-down period and fail immediately (Book 06)</td>
+</tr>
+<tr>
+<td>Retry only retryable errors</td>
+<td>Timeouts, 503, 429 with <code>Retry-After</code>; never 400/401/404; only idempotent operations or with idempotency keys</td>
+</tr>
+<tr>
+<td>Deadlines, not per-hop timeouts</td>
+<td>Propagate the remaining time budget (gRPC deadlines, a <code>x-request-deadline</code> header); a tier with 50 ms left should not start a 200 ms call</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Timeout budgeting.</strong> Take a user-facing endpoint with a 1,000 ms target that calls service B, which calls service C:</p>
+<div class="highlight"><pre><span></span><code>edge timeout 1000 ms
+  └─ A: own work ~50 ms, calls B with timeout 800 ms (retries only if enough of the 1000 ms budget remains)
+       └─ B: own work ~50 ms, calls C with timeout min(600 ms, remaining deadline − 50 ms)
+            └─ C: must answer or give up within its deadline; checks remaining time before expensive work
+</code></pre></div>
+
+<p>Inner timeouts must be <strong>shorter</strong> than outer ones. If C's timeout is longer than B's, B gives up while C keeps working on a request nobody is waiting for. Set each timeout from the dependency's measured latency, a little above its p99.9, and not from round numbers.</p>
+<h2 id="measurement-7-by-arithmetic-hedged-requests-cut-the-tail">Measurement 7 (by arithmetic): hedged requests cut the tail</h2>
+<p>When a request is idempotent and the latency tail comes from random stalls such as GC, noisy neighbours or a slow disk, send a <strong>second copy</strong> to another replica if the first has not answered by the p95 latency, and use whichever answers first. This is the <strong>hedged request</strong> from Dean and Barroso's <em>The Tail at Scale</em>:</p>
+<ul>
+<li>Suppose each replica independently exceeds 100 ms with probability 5%. Then both copies exceed it with probability 0.05 × 0.05 = 0.25%. The tail beyond p95 shrinks by about 20×.</li>
+<li>The extra load is only about 5%, because the hedge is sent only for the slowest 5% of requests.</li>
+</ul>
+<p>Use hedging for reads against replicated stores and caches. Cancel the losing request. Do not hedge non-idempotent writes, and do not hedge when the slowness is caused by overload, because hedging adds load.</p>
+<h2 id="putting-it-together-a-tail-latency-checklist">Putting it together: a tail-latency checklist</h2>
+<ol>
+<li>Measure correctly: open-loop load, intended-start timing, histograms (p50/p99/p999/max), not averages (Measurement 3).</li>
+<li>Find what requests wait behind:
+   - event-loop delay and GC pauses (Node, Measurements 2 and 5);
+   - connection-pool wait time and lock waits (database, Chapter 3);
+   - CPU throttling (container limits, Book 32, Chapter 1).</li>
+<li>Reuse connections and size pools with Little's Law (Measurement 1).</li>
+<li>Isolate expensive work: workers, separate pools, bulkheads.</li>
+<li>Bound every queue. Admission control and load shedding return 503 early, and adaptive concurrency limits keep goodput near capacity (Measurement 4).</li>
+<li>Keep live heaps small, or off-heap. Monitor GC.</li>
+<li>Use one retry layer with budgets, jittered backoff and circuit breakers. Propagate deadlines, with inner timeouts shorter than outer ones (Measurement 6).</li>
+<li>Hedge idempotent reads when the tail comes from random stalls (Measurement 7).</li>
+</ol>
+<h2 id="what-comes-next_6">What comes next</h2>
+<p>Book 07 is complete: you can measure and improve backend performance, from code to queues to overload. The next step is running these systems in production: servers, containers, CI/CD, cloud infrastructure and Kubernetes. Book 08 covers deployment and DevOps.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Tail latency comes from waiting in queues; bound the queues and you bound the tail.</li>
+<li>Connection reuse made requests 5.3× cheaper even on localhost; across networks the saving is one or more round trips per request.</li>
+<li>One synchronous 50 ms route at 1% of traffic raised another route's p99 70× (0.64 → 45 ms) while the median did not move; isolate or offload blocking work and alert on event-loop delay.</li>
+<li>Closed-loop load generators hide stalls (p99 0.08 ms vs 46 ms for the same server): use open-loop, constant-arrival-rate tools and intended-start timing.</li>
+<li>Without admission control, 120% load produced 5.3 s p99 and lower goodput; an in-flight limit of 20 kept p99 at 84 ms and goodput at 493/s by rejecting 17% quickly — shed early and prefer adaptive limits.</li>
+<li>GC pauses scale with the live heap (major pause max 2.4 ms at 20 MB vs 125 ms at 400 MB); keep large caches off-heap, size the heap to the container, reduce allocation, and monitor GC.</li>
+<li>Retries multiply load (4 × 4 × 4 = 64×); retry at one layer with budgets, jittered backoff, circuit breakers and deadline propagation; hedge idempotent reads to cut random-stall tails.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 07 summary</p>
+<p>You understand latency, throughput, percentiles, Little's Law and queueing; you can profile Node.js CPU, event loop and memory; optimize database queries, indexes, access patterns, pools and locks; improve I/O with connection reuse, batching, streaming and multi-level caching; build observability with logs, metrics, traces and SLO alerts; run realistic open-loop load tests to plan capacity and cost; and control tail latency and overload with isolation, admission control, GC awareness, disciplined retries, deadlines and hedging — each backed by measurements you can reproduce. Next: <strong>Book 08 — Deployment and DevOps.</strong></p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Reproduce Measurement 2 with your own service: add a route that blocks for 50 ms, drive the rest of the service with k6's <code>constant-arrival-rate</code>, and compare p50, p99 and event-loop delay.</li>
+<li>Run the same test with a closed-loop tool (e.g. a simple <code>for</code> loop or default <code>autocannon</code>) and with an open-loop one; explain the difference in reported p99.</li>
+<li>Add an adaptive concurrency limit (or a fixed in-flight limit computed with Little's Law) to a service and load-test it at 80%, 100% and 150% of capacity; plot goodput and p99.</li>
+<li>Record GC pauses in a Node service with <code>PerformanceObserver</code> and export them as a histogram metric; find the heap size at which major pauses exceed your latency SLO.</li>
+<li>Draw your production call graph, write down each hop's timeout and retry policy, and compute the worst-case retry amplification; then fix the policy so inner timeouts are shorter than outer ones and only one layer retries.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A service runs at 600 requests per second with p99 = 40 ms. A 50 ms synchronous task now runs 5 times per second. Estimate the fraction of requests that wait behind it and the new worst-case wait.</li>
+<li>In Measurement 4, why did goodput drop to 434 per second without a limit, below the server's capacity of about 500?</li>
+<li>A service has a 1 s client timeout, and at 120% load its queueing delay reaches 5 s. What fraction of the work it does is wasted?</li>
+<li>Using Little's Law, choose an in-flight limit for a service with capacity 2,000 requests per second and a 10 ms service time, allowing up to 50 ms of queueing.</li>
+<li>A replica occasionally pauses for 120 ms in GC. Explain how hedged requests at the p95 latency reduce the impact, and when you must not hedge.</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="performance-fundamentals-latency-throughput-and-queues_1">Performance Fundamentals: Latency, Throughput and Queues</h2>
+<p><strong>Checkpoint.</strong> 20 ms, 50 ms, 100 ms, 200 ms. Near full utilisation, small load increases cause large latency jumps, and bursts have no room.</p>
+<ol>
+<li>Little's Law: L = λ × W = 2,000 × 0.15 = 300 in progress. Connections: 2,000 × 0.04 = 80 busy on average (so a pool much smaller than 80 would queue).</li>
+<li>Amdahl: speedup = 1 / (0.1 + 0.9/8) = 1 / 0.2125 ≈ 4.7. With unlimited cores: 1 / 0.1 = 10.</li>
+<li>The average mixes many fast requests with a few very slow ones; users who hit the slow 1% (or pages making many calls) suffer, and the average barely moves when the tail gets worse.</li>
+<li>Utilisation: CPU busy % or disk busy %. Saturation: run-queue length, connection waits or I/O queue depth. Errors: failed queries, deadlocks, connection errors.</li>
+<li>Only the 10% CPU part gets faster: 0.9 + 0.1/2 = 0.95 of the original time, a 5% saving.</li>
+</ol>
+<h2 id="profiling-nodejs-cpu-event-loop-and-memory_1">Profiling Node.js: CPU, Event Loop and Memory</h2>
+<p><strong>Checkpoint.</strong> Improvement should be measured with the same load before and after, not guessed from the code.</p>
+<ol>
+<li>Occasional long synchronous tasks block the loop (CPU is low on average but the blocks are long). Use a CPU profile during the spikes, or <code>--trace-event</code>/diagnostics to find long tasks and GC pauses.</li>
+<li>Parse less (request only needed fields, paginate), use streaming parsers for large payloads, cache parsed results, or move parsing to a worker for huge documents.</li>
+<li>Take snapshots at two times and compare objects allocated between them: which constructor counts keep growing, and the retainer path that keeps them alive (often a cache, listener array or closure).</li>
+<li>The main thread no longer runs it, so the event loop keeps serving other requests; only the request that needs the result waits.</li>
+<li>Only when profiling shows that code is a significant share of time on a hot path, and the change is measured to help.</li>
+</ol>
+<h2 id="database-performance-and-query-optimization_1">Database Performance and Query Optimization</h2>
+<p><strong>Checkpoint.</strong> Big differences between estimated and actual rows usually mean stale statistics or correlated columns.</p>
+<ol>
+<li>The index is on <code>email</code>, not on <code>lower(email)</code>, so it cannot match the expression. Create an expression index on <code>lower(email)</code>, or store emails normalised (and use <code>citext</code>).</li>
+<li>The database still reads and discards 100,000 rows to find the offset. Use keyset pagination: <code>WHERE (created_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20</code>.</li>
+<li>Statistics are stale or misleading, so the planner chose a plan for small inputs. Run <code>ANALYZE</code> on the table (and consider extended statistics for correlated columns).</li>
+<li>More disk and memory reads (and TOAST decompression), more network transfer and more parsing in the application; it can also prevent index-only scans.</li>
+<li>Lock contention: many transactions update the same row and wait for each other. Confirm with <code>pg_stat_activity</code> wait events (<code>Lock</code>) and <code>pg_locks</code>; fix by shortening transactions or spreading the hot row (for example sharded counters).</li>
+</ol>
+<h2 id="io-network-caching-and-concurrency-optimizations_1">I/O, Network, Caching and Concurrency Optimizations</h2>
+<p><strong>Checkpoint.</strong> Concurrency turns the sum of waits into the maximum; caching removes the wait entirely for repeated data.</p>
+<ol>
+<li>TCP handshake (1 RTT) plus TLS 1.3 (1 RTT) ≈ 80 ms extra per request. Reuse connections with a keep-alive agent (pooled connections).</li>
+<li>Paginate (return 20 items), select only needed fields, and compress responses (gzip/Brotli).</li>
+<li>5,000 simultaneous requests overwhelm the API (rate limits, errors) and the local process (sockets, memory). Use a concurrency limit (for example 10–20 at a time) or a batch endpoint.</li>
+<li>Load only the SDK modules needed (smaller bundle), initialise outside the handler so warm invocations reuse it, use provisioned concurrency or keep-warm, and use a connection proxy (RDS Proxy) or HTTP-based database driver.</li>
+<li>What changed: deploys, configuration, data volume, dependency latency; compare traces and metrics from before and after the change.</li>
+</ol>
+<h2 id="observability-logs-metrics-and-traces_1">Observability: Logs, Metrics and Traces</h2>
+<p><strong>Checkpoint.</strong> Correlation is the point: a trace ID in every log line lets you move from a slow trace to its logs.</p>
+<ol>
+<li>Cardinality explosion: 2 million time series, overwhelming the metrics backend's memory and cost. Put user IDs in logs and trace attributes, not metric labels.</li>
+<li>Averages cannot be combined into percentiles and hide the tail; histograms allow p50/p95/p99 to be computed and aggregated across instances.</li>
+<li>B: it measures user-visible symptoms and is actionable. High CPU may be harmless (efficient batch work) and produces noisy pages.</li>
+<li>Search traces (or logs) by the trace ID associated with that request ID; with propagation (W3C trace context), every service's spans and logs share the trace ID.</li>
+<li>Which functions use CPU or memory in production over time, down to the line, so you can find code-level causes and regressions without reproducing the load.</li>
+</ol>
+<h2 id="load-testing-and-capacity-planning_1">Load Testing and Capacity Planning</h2>
+<p><strong>Checkpoint.</strong> The knee is where utilisation of the bottleneck resource approaches 100% and queueing begins.</p>
+<ol>
+<li>About 70% of 1,200 ≈ 840 requests per second per instance (use the last good point, not the failing one).</li>
+<li>Repeated requests hit caches and the same database rows, giving unrealistically good results and hiding lock contention and cache misses.</li>
+<li>Pre-scale before known events (or keep a higher minimum), and use faster scaling signals (requests in flight or queue depth) and faster-starting instances; shed load gracefully during the gap.</li>
+<li>Memory leaks, connection or file-descriptor leaks, growing caches and queues, and performance degradation from data growth or fragmentation.</li>
+<li>CI machines vary in speed; comparing to a baseline measured in the same environment detects regressions (for example +15%) without flaky absolute failures.</li>
+</ol>
+<h2 id="tail-latency-overload-and-garbage-collection-measured_1">Tail Latency, Overload and Garbage Collection: Measured</h2>
+<p><strong>Checkpoint.</strong> Users arrive independently, so the open-loop number is what they experience.</p>
+<ol>
+<li>The loop is blocked 5 × 50 ms = 250 ms per second, so about 25% of requests arrive during a block and wait up to 50 ms (about 25 ms on average); p99 rises to about 50 ms or more.</li>
+<li>CPU was also spent accepting and holding thousands of queued connections and requests that were already too late, leaving less for useful work.</li>
+<li>Almost all of it: requests answered after 1 s are discarded by clients, so with 5 s of queueing nearly every response is wasted, while clients retry and add more load.</li>
+<li>At capacity, concurrency = 2,000 × 0.010 = 20 in service. Allowing 50 ms more of queueing at 2,000/s adds about 100 waiting, so a limit around 100–120 in flight; adaptive limits tune this automatically.</li>
+<li>If the first replica has not answered by p95, a second copy goes to another replica; the chance both pause is small, so the tail shrinks at about 5% extra load. Do not hedge non-idempotent writes, or when slowness is caused by overload (hedging adds load).</li>
+</ol></main></body></html>

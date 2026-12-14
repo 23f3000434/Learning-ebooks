@@ -1,0 +1,2335 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Distributed Systems in Depth</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 22</div>
+      <h1 class="cover-title">Distributed Systems in Depth</h1>
+      <div class="cover-subtitle">Failure models, time and clocks, replication and consistency models, CAP and PACELC, consensus with Raft and Paxos, leases and fencing, distributed transactions and sagas, partitioning, membership and failure detection, Kafka and stream semantics, CRDTs and geo-distribution, and how distributed systems are tested and verified.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#failure-models-networks-and-time">Failure Models, Networks and Time</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-a-remote-node-that-does-not-reply-may-be-slow-dead-or-unreachable-you-cannot-distinguish-these-so-designs-must-be-correct-under-all-three">First principle: a remote node that does not reply may be slow, dead, or unreachable — you cannot distinguish these, so designs must be correct under all three</a></li>
+<li><a href="#the-fallacies-of-distributed-computing">The fallacies of distributed computing</a></li>
+<li><a href="#what-can-fail">What can fail</a></li>
+<li><a href="#network-partitions-are-real">Network partitions are real</a></li>
+<li><a href="#timeouts-and-the-two-generals">Timeouts and the two generals</a></li>
+<li><a href="#latency-numbers-that-shape-distributed-designs">Latency numbers that shape distributed designs</a></li>
+<li><a href="#time-why-clocks-cannot-order-events">Time: why clocks cannot order events</a></li>
+<li><a href="#logical-clocks">Logical clocks</a></li>
+<li><a href="#process-pauses-and-leases">Process pauses and leases</a></li>
+<li><a href="#system-models-and-impossibility-results">System models and impossibility results</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#replication-models-and-consistency-models">Replication Models and Consistency Models</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-replication-copies-data-to-tolerate-failures-and-scale-reads-the-consistency-model-is-the-contract-that-says-which-of-the-copies-values-a-read-may-return">First principle: replication copies data to tolerate failures and scale reads; the consistency model is the contract that says which of the copies' values a read may return</a></li>
+<li><a href="#three-replication-architectures">Three replication architectures</a></li>
+<li><a href="#quorums-in-leaderless-systems">Quorums in leaderless systems</a></li>
+<li><a href="#consistency-models-from-strongest-to-weakest">Consistency models, from strongest to weakest</a></li>
+<li><a href="#cap-and-pacelc">CAP and PACELC</a></li>
+<li><a href="#conflict-resolution-in-multi-leader-and-leaderless-systems">Conflict resolution in multi-leader and leaderless systems</a></li>
+<li><a href="#designing-with-consistency-in-mind-a-checklist">Designing with consistency in mind: a checklist</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#consensus-raft-paxos-leader-election-leases-and-fencing">Consensus: Raft, Paxos, Leader Election, Leases and Fencing</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-a-value-is-decided-once-a-majority-of-nodes-has-durably-accepted-it-any-two-majorities-overlap-so-no-two-different-values-can-both-be-decided">First principle: a value is decided once a majority of nodes has durably accepted it; any two majorities overlap, so no two different values can both be decided</a></li>
+<li><a href="#replicated-state-machines">Replicated state machines</a></li>
+<li><a href="#raft-in-depth">Raft in depth</a></li>
+<li><a href="#paxos">Paxos</a></li>
+<li><a href="#using-coordination-services-correctly">Using coordination services correctly</a></li>
+<li><a href="#how-long-does-failover-take">How long does failover take?</a></li>
+<li><a href="#what-consensus-costs">What consensus costs</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#distributed-transactions-sagas-and-workflow-engines">Distributed Transactions, Sagas and Workflow Engines</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-atomic-commitment-across-independent-participants-requires-them-to-promise-before-deciding-if-you-cannot-afford-blocking-promises-replace-atomicity-with-compensation">First principle: atomic commitment across independent participants requires them to promise before deciding; if you cannot afford blocking promises, replace atomicity with compensation</a></li>
+<li><a href="#two-phase-commit-2pc">Two-phase commit (2PC)</a></li>
+<li><a href="#why-microservices-avoid-distributed-transactions">Why microservices avoid distributed transactions</a></li>
+<li><a href="#the-transactional-outbox">The transactional outbox</a></li>
+<li><a href="#sagas">Sagas</a></li>
+<li><a href="#durable-workflow-engines">Durable workflow engines</a></li>
+<li><a href="#exactly-once-precisely">Exactly-once, precisely</a></li>
+<li><a href="#reconciliation">Reconciliation</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#partitioning-rebalancing-membership-and-failure-detection">Partitioning, Rebalancing, Membership and Failure Detection</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-split-data-by-key-so-each-node-owns-a-subset-keep-a-shared-consistent-map-from-keys-to-nodes-and-move-as-little-data-as-possible-when-the-map-changes">First principle: split data by key so each node owns a subset, keep a shared, consistent map from keys to nodes, and move as little data as possible when the map changes</a></li>
+<li><a href="#partitioning-strategies">Partitioning strategies</a></li>
+<li><a href="#rebalancing">Rebalancing</a></li>
+<li><a href="#request-routing">Request routing</a></li>
+<li><a href="#membership-and-failure-detection">Membership and failure detection</a></li>
+<li><a href="#load-balancing-between-partitions-and-replicas">Load balancing between partitions and replicas</a></li>
+<li><a href="#scaling-stateful-services-in-practice">Scaling stateful services in practice</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#the-log-kafka-internals-delivery-semantics-and-stream-processing">The Log: Kafka Internals, Delivery Semantics and Stream Processing</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-an-append-only-log-with-offsets-lets-many-consumers-read-the-same-ordered-events-independently-and-at-their-own-pace-and-replication-of-that-log-makes-it-durable">First principle: an append-only log with offsets lets many consumers read the same ordered events independently and at their own pace, and replication of that log makes it durable</a></li>
+<li><a href="#the-log-abstraction">The log abstraction</a></li>
+<li><a href="#kafka-architecture">Kafka architecture</a></li>
+<li><a href="#ordering">Ordering</a></li>
+<li><a href="#consumer-groups-and-rebalancing">Consumer groups and rebalancing</a></li>
+<li><a href="#delivery-semantics">Delivery semantics</a></li>
+<li><a href="#compacted-topics-and-event-carried-state">Compacted topics and event-carried state</a></li>
+<li><a href="#schemas-and-evolution">Schemas and evolution</a></li>
+<li><a href="#stream-processing">Stream processing</a></li>
+<li><a href="#kafka-versus-queues">Kafka versus queues</a></li>
+<li><a href="#operating-kafka-what-to-watch">Operating Kafka: what to watch</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#crdts-local-first-software-and-geo-distributed-architecture">CRDTs, Local-First Software and Geo-Distributed Architecture</a><ul>
+<li><a href="#where-we-are_6">Where we are</a></li>
+<li><a href="#the-problem_6">The problem</a></li>
+<li><a href="#first-principle-if-every-update-commutes-or-merging-states-is-associative-commutative-and-idempotent-replicas-that-have-seen-the-same-updates-reach-the-same-state-regardless-of-order">First principle: if every update commutes — or merging states is associative, commutative and idempotent — replicas that have seen the same updates reach the same state regardless of order</a></li>
+<li><a href="#strong-eventual-consistency">Strong eventual consistency</a></li>
+<li><a href="#basic-crdts">Basic CRDTs</a></li>
+<li><a href="#sequence-crdts-and-collaborative-editing">Sequence CRDTs and collaborative editing</a></li>
+<li><a href="#costs-and-limits-of-crdts">Costs and limits of CRDTs</a></li>
+<li><a href="#local-first-software">Local-first software</a></li>
+<li><a href="#geo-distributed-architectures">Geo-distributed architectures</a></li>
+<li><a href="#what-comes-next_6">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#testing-and-verifying-distributed-systems-and-learning-from-outages">Testing and Verifying Distributed Systems, and Learning from Outages</a><ul>
+<li><a href="#where-we-are_7">Where we are</a></li>
+<li><a href="#the-problem_7">The problem</a></li>
+<li><a href="#first-principle-the-bugs-live-in-rare-combinations-of-concurrency-and-failure-so-you-must-generate-those-combinations-deliberately-and-check-results-against-a-precise-specification">First principle: the bugs live in rare combinations of concurrency and failure, so you must generate those combinations deliberately and check results against a precise specification</a></li>
+<li><a href="#property-based-and-model-based-testing">Property-based and model-based testing</a></li>
+<li><a href="#fault-injection-and-jepsen">Fault injection and Jepsen</a></li>
+<li><a href="#deterministic-simulation-testing">Deterministic simulation testing</a></li>
+<li><a href="#formal-methods">Formal methods</a></li>
+<li><a href="#chaos-engineering">Chaos engineering</a></li>
+<li><a href="#patterns-behind-real-outages">Patterns behind real outages</a></li>
+<li><a href="#a-practical-testing-strategy-for-a-team">A practical testing strategy for a team</a></li>
+<li><a href="#what-comes-next_7">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#failure-models-networks-and-time_1">Failure Models, Networks and Time</a></li>
+<li><a href="#replication-models-and-consistency-models_1">Replication Models and Consistency Models</a></li>
+<li><a href="#consensus-raft-paxos-leader-election-leases-and-fencing_1">Consensus: Raft, Paxos, Leader Election, Leases and Fencing</a></li>
+<li><a href="#distributed-transactions-sagas-and-workflow-engines_1">Distributed Transactions, Sagas and Workflow Engines</a></li>
+<li><a href="#partitioning-rebalancing-membership-and-failure-detection_1">Partitioning, Rebalancing, Membership and Failure Detection</a></li>
+<li><a href="#the-log-kafka-internals-delivery-semantics-and-stream-processing_1">The Log: Kafka Internals, Delivery Semantics and Stream Processing</a></li>
+<li><a href="#crdts-local-first-software-and-geo-distributed-architecture_1">CRDTs, Local-First Software and Geo-Distributed Architecture</a></li>
+<li><a href="#testing-and-verifying-distributed-systems-and-learning-from-outages_1">Testing and Verifying Distributed Systems, and Learning from Outages</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="failure-models-networks-and-time">Failure Models, Networks and Time</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Book 21 ended with replication and distributed SQL: one database spread over several machines. This book covers the general theory and practice behind that: systems whose parts run on different machines connected by an unreliable network. Book 06 introduced the practical patterns (replication, partitioning, sagas, resilience). This book explains why they are needed and where they break, starting with the basic facts: machines fail, networks lose and delay messages, and clocks disagree.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: failure models, networks and time.</li>
+<li>Chapter 2: replication and consistency models.</li>
+<li>Chapter 3: consensus (Raft, Paxos, leader election, leases, fencing).</li>
+<li>Chapter 4: distributed transactions, sagas and workflow engines.</li>
+<li>Chapter 5: partitioning, rebalancing, membership and failure detection.</li>
+<li>Chapter 6: the log (Kafka internals, delivery semantics, stream processing).</li>
+<li>Chapter 7: CRDTs, local-first software and geo-distribution.</li>
+<li>Chapter 8: testing and verifying distributed systems.</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Network partition</strong>: some nodes cannot reach others while all keep running (Book 06, Chapter 3).</li>
+<li><strong>Timeout</strong>: giving up on a reply after a set time (Book 06, Chapter 5).</li>
+<li><strong>Clock skew</strong>: the difference between two machines' clocks (Book 18, Chapter 4).</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>A payment service calls a bank API; the request times out. Was the payment made? A leader node pauses for 40 seconds during garbage collection; the cluster elects a new leader; the old one wakes up and keeps writing. Two servers' clocks differ by 300 ms, and "last write wins" silently discards the newer value. None of these happen on one machine. Distributed systems are defined by <strong>partial failure</strong>: some parts work while others fail, and you often cannot tell which.</p>
+<h2 id="first-principle-a-remote-node-that-does-not-reply-may-be-slow-dead-or-unreachable-you-cannot-distinguish-these-so-designs-must-be-correct-under-all-three">First principle: a remote node that does not reply may be slow, dead, or unreachable — you cannot distinguish these, so designs must be correct under all three</h2>
+<h2 id="the-fallacies-of-distributed-computing">The fallacies of distributed computing</h2>
+<p>Peter Deutsch and colleagues at Sun listed assumptions that programmers new to distributed systems make — all false:</p>
+<ol>
+<li>The network is reliable.</li>
+<li>Latency is zero.</li>
+<li>Bandwidth is infinite.</li>
+<li>The network is secure.</li>
+<li>Topology does not change.</li>
+<li>There is one administrator.</li>
+<li>Transport cost is zero.</li>
+<li>The network is homogeneous.</li>
+</ol>
+<p>Each has produced real outages: packet loss and partitions between data centers (1), N+1 call chains that are fine locally and take seconds cross-region (2), replication saturating links (3), unencrypted internal traffic (4), DNS and IP changes during failovers (5), cloud provider changes outside your control (6), egress bills (7), and mixed MTUs or middleboxes (8).</p>
+<h2 id="what-can-fail">What can fail</h2>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Example</th>
+<th>Detectable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Crash-stop</strong></td>
+<td>Process killed, machine powered off</td>
+<td>Eventually, by silence</td>
+</tr>
+<tr>
+<td><strong>Crash-recovery</strong></td>
+<td>Process restarts, possibly having lost in-memory state</td>
+<td>Must persist critical state durably (Book 21, Chapter 4)</td>
+</tr>
+<tr>
+<td><strong>Omission</strong></td>
+<td>Messages lost (dropped packets, full queues)</td>
+<td>Only via timeouts and retries</td>
+</tr>
+<tr>
+<td><strong>Timing / performance</strong></td>
+<td>GC pause, swapping, CPU throttling, noisy neighbour, slow disk</td>
+<td>Looks like a crash from outside ("gray failure")</td>
+</tr>
+<tr>
+<td><strong>Network partition</strong></td>
+<td>Some nodes cannot reach others; each side is alive</td>
+<td>Each side thinks the other failed</td>
+</tr>
+<tr>
+<td><strong>Byzantine</strong></td>
+<td>Nodes send wrong or malicious data (bugs, corruption, attackers)</td>
+<td>Requires cryptographic or voting protocols</td>
+</tr>
+</tbody>
+</table>
+<p>Most data-center systems assume <strong>crash-recovery with omission and timing failures, no Byzantine behaviour</strong> (except via checksums against corruption). Blockchains and some aerospace systems tolerate Byzantine faults, at significant cost (BFT protocols need 3f + 1 nodes to tolerate f faulty ones).</p>
+<p><strong>Gray failures</strong> — partially working components — cause the hardest incidents: a node that passes health checks but serves 30% errors, a disk that is slow but not failed, a NIC dropping 2% of packets, a switch that drops only large packets. Microsoft's research on Azure found gray failures behind many major incidents. Defences: health checks that exercise real work, outlier detection based on actual request success and latency (Book 19, Chapter 6), and comparing a node's metrics with its peers.</p>
+<h2 id="network-partitions-are-real">Network partitions are real</h2>
+<p>Partitions are not theoretical. Published studies (Bailis and Kingsbury's "The Network is Reliable", 2014) collected many cases: switch failures and misconfigurations, NIC driver bugs, cloud provider network events isolating availability zones, and GC pauses that look identical to partitions. In 2012, a GitHub network partition caused MySQL failover tooling to promote replicas while the old primary was still accepting writes, leading to data inconsistency.</p>
+<p>A design must say what happens during a partition: which side keeps accepting writes (if any), and how state is reconciled afterwards.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: timeouts from data</p>
+<p>Measure the latency distribution of calls to one of your dependencies (or a local service with injected delays) and choose a timeout from the data (for example just above p99.9). You are ready to continue if you can explain what a too-short timeout causes (false failures and retry storms) and what a too-long one causes (stuck threads and slow failover).</p>
+</div>
+<h2 id="timeouts-and-the-two-generals">Timeouts and the two generals</h2>
+<p>When a request times out, possible states:</p>
+<div class="highlight"><pre><span></span><code>client ──request──► server        (request lost: nothing happened)
+client ──request──► server ✓       (processed, response lost: it DID happen)
+client ──request──► server …       (still processing: it may happen later)
+</code></pre></div>
+
+<p>You cannot know which without asking again. The <strong>two generals problem</strong> proves that no protocol over an unreliable channel can guarantee that both sides agree on an outcome with certainty. Practical consequences:</p>
+<ul>
+<li><strong>Retries are necessary and dangerous</strong>: retrying a non-idempotent operation (charge a card) can do it twice. Make operations <strong>idempotent</strong> with idempotency keys (Book 06, Chapter 5) and deduplication at the receiver.</li>
+<li><strong>Timeouts are a trade-off</strong>: too short causes false failure detection and retry storms; too long makes users wait. Base them on measured latency distributions (e.g., p99.9 plus margin), and propagate <strong>deadlines</strong> across calls.</li>
+<li>"Exactly once" delivery over a network is impossible; <strong>exactly-once effect</strong> = at-least-once delivery + idempotent processing (Chapter 6).</li>
+</ul>
+<h2 id="latency-numbers-that-shape-distributed-designs">Latency numbers that shape distributed designs</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Typical time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same-rack round trip</td>
+<td>0.05–0.1 ms</td>
+</tr>
+<tr>
+<td>Same availability zone</td>
+<td>0.1–0.3 ms</td>
+</tr>
+<tr>
+<td>Cross-AZ (same region)</td>
+<td>0.5–2 ms</td>
+</tr>
+<tr>
+<td>Mumbai ↔ Singapore</td>
+<td>~35–60 ms</td>
+</tr>
+<tr>
+<td>US East ↔ US West</td>
+<td>~60–70 ms</td>
+</tr>
+<tr>
+<td>US East ↔ Europe (London/Frankfurt)</td>
+<td>~75–90 ms</td>
+</tr>
+<tr>
+<td>India ↔ US East</td>
+<td>~180–250 ms</td>
+</tr>
+<tr>
+<td>Speed of light in fibre</td>
+<td>~200 km/ms (~5 µs per km); New York–London (5,570 km) minimum ~56 ms RTT</td>
+</tr>
+</tbody>
+</table>
+<p>A consensus write across three continents needs at least one cross-continent round trip: 100–250 ms. Physics, not engineering, sets this floor. Geo-distributed designs therefore keep most writes local (Chapter 7).</p>
+<h2 id="time-why-clocks-cannot-order-events">Time: why clocks cannot order events</h2>
+<p>Each machine has a quartz clock that <strong>drifts</strong> (typically 10–100 parts per million: up to ~8.6 seconds per day at 100 ppm without correction). <strong>NTP</strong> synchronizes clocks over the network, typically to within a few milliseconds over the internet and well under a millisecond within good data-center networks; <strong>PTP</strong> (IEEE 1588) with hardware timestamping reaches microseconds. Cloud providers offer precise time services (Amazon Time Sync with microsecond-level accuracy on supported instances, Google's internal leap-smeared NTP).</p>
+<p>Problems with wall-clock time:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clock skew between nodes</td>
+<td>Timestamps from different machines are not comparable to better than the skew</td>
+</tr>
+<tr>
+<td>Clock jumps (NTP step corrections, VM migration, manual changes)</td>
+<td>Time goes <strong>backwards</strong>; durations computed from wall time become negative</td>
+</tr>
+<tr>
+<td>Leap seconds</td>
+<td>Some systems crashed or spun at 100% CPU on the 2012 leap second (Linux kernel bug affecting Java, MySQL, Reddit, Mozilla); providers now "smear" leap seconds over hours; leap seconds are to be abolished by 2035</td>
+</tr>
+<tr>
+<td>Pauses</td>
+<td>A process can pause (GC, VM suspend, <code>SIGSTOP</code>) between reading the clock and using the value</td>
+</tr>
+</tbody>
+</table>
+<p>Rules:</p>
+<ul>
+<li>Use the <strong>monotonic clock</strong> for measuring durations and timeouts (<code>clock_gettime(CLOCK_MONOTONIC)</code>, <code>System.nanoTime()</code>, <code>time.monotonic()</code>, <code>performance.now()</code>); it never goes backwards. Use wall-clock time only for displaying and recording when something happened.</li>
+<li>Do not use wall-clock timestamps from different nodes to order events or resolve conflicts unless the skew bound is known and acceptable. <strong>Last-write-wins</strong> with skewed clocks silently drops writes: a node whose clock is 500 ms fast "wins" over a later write from an accurate node.</li>
+</ul>
+<h2 id="logical-clocks">Logical clocks</h2>
+<p><strong>Lamport clocks</strong> order events consistently with causality without physical time:</p>
+<div class="highlight"><pre><span></span><code>each node keeps a counter C
+local event or send:     C = C + 1; attach C to the message
+receive message with t:  C = max(C, t) + 1
+</code></pre></div>
+
+<p>If event a happened before b (causally), then C(a) &lt; C(b). The converse does not hold: C(a) &lt; C(b) does not prove a caused b. Ties are broken by node ID to obtain a total order consistent with causality — enough for, e.g., a consistent ordering of operations in replicated state.</p>
+<p><strong>Vector clocks</strong> track one counter per node, so they can determine whether two events are causally ordered or <strong>concurrent</strong>:</p>
+<div class="highlight"><pre><span></span><code>A: [A:1, B:0]  write x=1
+B: [A:0, B:1]  write x=2            neither vector ≤ the other → concurrent → conflict to resolve
+C reads both, merges: [A:1, B:1], resolves (e.g., keeps both as siblings, or applies an app-specific merge)
+</code></pre></div>
+
+<p>Used by Amazon's original Dynamo, Riak (dotted version vectors), and in CRDT implementations (Chapter 7). Their size grows with the number of writers.</p>
+<p><strong>Hybrid logical clocks (HLC)</strong> combine physical time with a logical counter: timestamps stay close to wall-clock time (useful for humans and for time-based queries) while preserving causality even with skew. Used by CockroachDB, YugabyteDB and MongoDB's cluster time.</p>
+<p><strong>TrueTime</strong> (Google Spanner) exposes time as an interval <code>[earliest, latest]</code> with a guaranteed bound on uncertainty (typically a few milliseconds, using GPS and atomic clocks in every data center). Spanner assigns a commit timestamp and then <strong>waits out the uncertainty</strong> before making the commit visible, so timestamps order transactions consistently with real time globally (<strong>external consistency</strong>). AWS's Aurora DSQL and others use precise clock services for similar purposes.</p>
+<h2 id="process-pauses-and-leases">Process pauses and leases</h2>
+<p>A node holding a lease ("I am the leader until 10:00:10") can be paused right after checking the lease and resume after it expired, then act as if it were still leader:</p>
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lease</span><span class="p">.</span><span class="na">isValid</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// checks at 10:00:09.9</span>
+<span class="w">        </span><span class="c1">// ← 15-second GC pause here</span>
+<span class="w">        </span><span class="n">process</span><span class="p">(</span><span class="n">request</span><span class="p">);</span><span class="w">             </span><span class="c1">// runs at 10:00:24.9 — another node is now leader</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Martin Kleppmann's analysis of Redis-based distributed locks (Redlock) used exactly this scenario. The fix is not better timing but <strong>fencing tokens</strong>: every lease grant comes with a monotonically increasing number, and the storage system rejects writes carrying an older token than one it has already seen (Chapter 3).</p>
+<h2 id="system-models-and-impossibility-results">System models and impossibility results</h2>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Statement</th>
+<th>Practical meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FLP</strong> (Fischer, Lynch, Paterson, 1985)</td>
+<td>In a fully asynchronous system, no deterministic consensus protocol can guarantee termination if even one process may crash</td>
+<td>Real protocols (Raft, Paxos) are always safe but rely on timeouts (partial synchrony) to make progress</td>
+</tr>
+<tr>
+<td><strong>CAP</strong> (Brewer; Gilbert and Lynch)</td>
+<td>During a network partition, a system cannot be both linearizable and available to all requests</td>
+<td>Choose per operation what happens during partitions (Chapter 2)</td>
+</tr>
+<tr>
+<td>Two generals</td>
+<td>No agreement with certainty over lossy channels</td>
+<td>Idempotency, retries, reconciliation</td>
+</tr>
+</tbody>
+</table>
+<p>Practical systems assume <strong>partial synchrony</strong>: the network and processes usually behave within bounds, occasionally do not; protocols stay correct always and make progress when the system behaves.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Because machines fail, data is copied to several of them. Chapter 2 covers replication architectures and the consistency models that state what a read may return when copies differ.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Partial failure defines distributed systems: a silent node may be slow, dead or partitioned away; gray failures are common and hard.</li>
+<li>The eight fallacies, real partitions and the two generals problem mean retries, idempotency and explicit timeout/deadline design are mandatory.</li>
+<li>Latency is bounded by physics: cross-continent round trips cost 70–250 ms.</li>
+<li>Wall clocks drift, jump and leap; use monotonic clocks for durations; do not order cross-node events by wall time; last-write-wins with skew loses data.</li>
+<li>Lamport clocks give causally consistent order, vector clocks detect concurrency, HLCs combine both with physical time, TrueTime bounds uncertainty.</li>
+<li>Pauses invalidate leases; fencing tokens make leases safe. FLP and CAP define what is possible; real systems assume partial synchrony.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write a client that calls a test server which randomly delays, drops requests or drops responses; implement idempotency keys so retried "charges" never apply twice.</li>
+<li>Measure clock offset between two cloud VMs with <code>chronyc tracking</code> and <code>chronyc sources -v</code>; record offset and jitter over an hour.</li>
+<li>Implement Lamport clocks for three simulated nodes exchanging messages, and show an example where Lamport order differs from wall-clock order with skewed clocks.</li>
+<li>Implement vector clocks for a replicated key-value store simulation and detect concurrent writes.</li>
+<li>Simulate a lease holder pausing for 15 seconds and show a corrupted write; then add fencing tokens to the storage layer and show it rejected.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A request to a remote service times out. List the three possible states of the remote operation and what that means for retries.</li>
+<li>Why can you not use wall-clock timestamps from different servers to order events reliably?</li>
+<li>What do Lamport clocks guarantee, and what do they not tell you?</li>
+<li>Why do cloud providers' clock services (such as AWS Time Sync or Google TrueTime) report an uncertainty interval?</li>
+<li>What is a gray failure, and why is it harder to handle than a crash?</li>
+</ol>
+</div>
+<h1 id="replication-models-and-consistency-models">Replication Models and Consistency Models</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 showed that nodes and networks fail. This chapter covers keeping copies of data on several nodes: single-leader, multi-leader and leaderless replication, quorums, the range of consistency models from linearizable to eventual, CAP and PACELC, and conflict resolution. It extends Book 06, Chapter 3 and Book 21, Chapter 6.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Replica</strong>: a copy of data on another node (Book 06, Chapter 3).</li>
+<li><strong>Replication lag</strong>: how far a replica is behind the leader (Book 21, Chapter 6).</li>
+<li><strong>Quorum</strong>: a minimum number of nodes that must respond for an operation to succeed.</li>
+</ul>
+<h2 id="the-problem_1">The problem</h2>
+<p>A user changes their display name, refreshes, and sees the old name. A shopping cart loses an item added on a phone while a laptop was offline. An inventory count differs between two regions. A distributed lock is granted to two clients at once. Each is a consistency question: what guarantees does a replicated system provide about which values reads can return? Engineers need precise names for these guarantees, because "eventually consistent" and "strongly consistent" hide very different behaviours.</p>
+<h2 id="first-principle-replication-copies-data-to-tolerate-failures-and-scale-reads-the-consistency-model-is-the-contract-that-says-which-of-the-copies-values-a-read-may-return">First principle: replication copies data to tolerate failures and scale reads; the consistency model is the contract that says which of the copies' values a read may return</h2>
+<h2 id="three-replication-architectures">Three replication architectures</h2>
+<table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>How writes flow</th>
+<th>Examples</th>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single-leader</strong></td>
+<td>All writes go to one leader, which streams a log to followers</td>
+<td>PostgreSQL, MySQL, MongoDB replica sets, Kafka partitions, Redis</td>
+<td>Simple, no write conflicts, strong consistency on the leader</td>
+<td>Leader is a bottleneck and a failover point; cross-region writes pay latency</td>
+</tr>
+<tr>
+<td><strong>Multi-leader</strong></td>
+<td>Several leaders accept writes and replicate to each other asynchronously</td>
+<td>Multi-region MySQL/PostgreSQL setups (BDR/pgEdge), CouchDB, offline-first apps, collaborative editors</td>
+<td>Local writes in every region; works offline</td>
+<td><strong>Write conflicts</strong> must be resolved</td>
+</tr>
+<tr>
+<td><strong>Leaderless</strong></td>
+<td>Clients write to and read from several replicas; quorums decide</td>
+<td>Amazon Dynamo (paper), Cassandra, ScyllaDB, Riak</td>
+<td>No failover, high availability</td>
+<td>Weaker guarantees; conflict handling; repair processes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="replication-lag-and-its-anomalies">Replication lag and its anomalies</h3>
+<p>Asynchronous followers lag the leader by milliseconds normally and by seconds or minutes under load or failure. Users observe:</p>
+<table>
+<thead>
+<tr>
+<th>Anomaly</th>
+<th>Example</th>
+<th>Guarantee that prevents it</th>
+<th>Technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not reading your own write</td>
+<td>Profile update not visible after refresh</td>
+<td><strong>Read-your-writes</strong></td>
+<td>Route the user's reads to the leader for a while after writes, or wait until the replica's position ≥ the write's LSN/timestamp</td>
+</tr>
+<tr>
+<td>Time going backwards</td>
+<td>Comment visible, then gone on the next refresh (different replica, further behind)</td>
+<td><strong>Monotonic reads</strong></td>
+<td>Pin each user to one replica (hash user ID), or track the last seen position</td>
+</tr>
+<tr>
+<td>Answer before question</td>
+<td>Reply visible before the message it replies to (different partitions)</td>
+<td><strong>Consistent prefix</strong> / causal</td>
+<td>Write causally related data to the same partition, or track causal dependencies</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quorums-in-leaderless-systems">Quorums in leaderless systems</h2>
+<p>With <strong>N</strong> replicas, writes wait for <strong>W</strong> acknowledgements and reads query <strong>R</strong> replicas. If <strong>W + R &gt; N</strong>, every read quorum overlaps every write quorum, so at least one replica in the read set has the latest acknowledged write (reads pick the newest version by timestamp/version).</p>
+<table>
+<thead>
+<tr>
+<th>N</th>
+<th>W</th>
+<th>R</th>
+<th>Tolerates</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>1 node down for reads and writes</td>
+<td>Common default (<code>QUORUM</code> in Cassandra)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>Writes fail if any node down; fast reads</td>
+<td>Read-heavy</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td>Fast writes; reads fail if any node down</td>
+<td>Write-heavy (rare)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>Max availability</td>
+<td>No overlap: stale reads possible</td>
+</tr>
+</tbody>
+</table>
+<p>Quorums are <strong>not</strong> linearizability by themselves. Edge cases: concurrent writes with clock-based last-write-wins drop data; a write that succeeded on fewer than W replicas (reported as failed) may still be read later; sloppy quorums and hinted handoff (writing to substitute nodes during failures, Dynamo-style) break the overlap guarantee; replicas restored from backup may lose data. Cassandra's <code>QUORUM</code> reads with <strong>read repair</strong> (fixing stale replicas observed during reads) and Riak's vector clocks address some of these.</p>
+<p><strong>Anti-entropy</strong>: background processes compare replicas and repair differences. Comparing terabytes efficiently uses <strong>Merkle trees</strong> — replicas exchange hashes top-down and only descend into differing ranges (Cassandra <code>nodetool repair</code>, DynamoDB internally). Regular repair is mandatory in Cassandra; otherwise deleted data can reappear when tombstones expire before reaching all replicas ("zombie" data).</p>
+<h2 id="consistency-models-from-strongest-to-weakest">Consistency models, from strongest to weakest</h2>
+<h3 id="linearizability-atomic-consistency">Linearizability (atomic consistency)</h3>
+<p>The system behaves as if there were <strong>one copy</strong> of the data and every operation took effect <strong>atomically at some instant between its start and its completion</strong>. Once any client has seen a value, all later reads (in real time) see it or a newer value.</p>
+<p>What requires linearizability:</p>
+<ul>
+<li><strong>Locks and leader election</strong>: exactly one holder.</li>
+<li><strong>Uniqueness constraints</strong>: two users must not both get username "asha".</li>
+<li><strong>Cross-channel timing</strong>: a user uploads an image (write to storage) and a message queue tells a resizer to process it; the resizer must see the image.</li>
+<li>Account balances and inventory where overselling is unacceptable.</li>
+</ul>
+<p>Implementations: single-leader with reads from the leader (and the leader verifying it is still leader — via a lease or a quorum check), consensus systems (etcd, ZooKeeper sync reads, Spanner, CockroachDB). Cost: every operation coordinates with a majority or the leader; unavailable on the minority side of a partition.</p>
+<h3 id="sequential-consistency">Sequential consistency</h3>
+<p>All operations appear in <strong>some</strong> single total order consistent with each client's program order — but that order need not respect real time across clients. Weaker than linearizability; mostly relevant to CPU memory models (Book 23).</p>
+<h3 id="causal-consistency">Causal consistency</h3>
+<p>Operations that are causally related (A happened before B, e.g., B read A's write or the same client did A then B) are seen in that order by everyone; <strong>concurrent</strong> operations may be seen in different orders. This is the strongest model that remains <strong>available during partitions</strong>. It prevents "reply before question" and similar anomalies. Implementations track causal dependencies with version vectors or hybrid clocks (MongoDB causal consistency sessions, COPS research system, some CRDT systems).</p>
+<h3 id="session-guarantees">Session guarantees</h3>
+<p>Read-your-writes, monotonic reads, monotonic writes, writes-follow-reads — per client session. Azure Cosmos DB offers <strong>Session</strong> consistency as its default among five levels (Strong, Bounded Staleness, Session, Consistent Prefix, Eventual) — a practical sweet spot for user-facing apps.</p>
+<h3 id="eventual-consistency">Eventual consistency</h3>
+<p>If writes stop, all replicas eventually converge. It says nothing about what reads return in the meantime, nor how conflicts are resolved — "eventual" without a defined convergence rule (LWW, CRDT merge, application merge) is not a complete specification.</p>
+<h3 id="isolation-vs-consistency">Isolation vs consistency</h3>
+<p><strong>Isolation levels</strong> (serializable, snapshot — Book 21, Chapter 5) describe transactions over multiple objects; <strong>consistency models</strong> (linearizable, causal) describe single-object operations in replicated systems. <strong>Strict serializability</strong> combines both: serializable transactions whose order also respects real time — what Spanner (external consistency), CockroachDB (for most cases) and FoundationDB provide.</p>
+<p>The <strong>Jepsen</strong> project (Kyle Kingsbury) tests real databases against these definitions and has found violations in many systems' claims (Chapter 8); its website's consistency map is a good reference for how the models relate.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: classify guarantees</p>
+<p>For five systems you use (for example PostgreSQL with async replicas, DynamoDB default reads, DynamoDB strongly consistent reads, Redis with a replica, a CDN cache), state the consistency model a client gets and what happens during a partition. You are ready to continue if each answer names a specific anomaly the client could observe (stale read, lost write, non-monotonic read).</p>
+</div>
+<h2 id="cap-and-pacelc">CAP and PACELC</h2>
+<p><strong>CAP</strong>: when a network <strong>P</strong>artition occurs, a replicated system must choose between <strong>C</strong>onsistency (linearizability) and <strong>A</strong>vailability (every non-failed node answers every request).</p>
+<ul>
+<li><strong>CP</strong> choice: the minority side refuses requests (or some requests) — etcd, ZooKeeper, Spanner, HBase, MongoDB with majority writes.</li>
+<li><strong>AP</strong> choice: every side keeps answering, possibly with stale or conflicting data — Cassandra/Dynamo-style stores at low consistency levels, DNS, CDNs, offline-capable apps.</li>
+</ul>
+<p>CAP is narrow: it only addresses linearizability, only total availability, and only during partitions. <strong>PACELC</strong> (Daniel Abadi) adds the more frequent trade-off: if Partition, choose Availability or Consistency; <strong>Else</strong> (normal operation), choose <strong>Latency</strong> or <strong>Consistency</strong>. Even without failures, strong consistency costs coordination latency (waiting for a quorum, possibly in other regions).</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>P: A or C</th>
+<th>E: L or C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DynamoDB (default eventually consistent reads), Cassandra (ONE/LOCAL_QUORUM)</td>
+<td>A</td>
+<td>L</td>
+</tr>
+<tr>
+<td>Spanner, CockroachDB, etcd</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>MongoDB (majority read/write concern)</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Cosmos DB</td>
+<td>Configurable per request/account</td>
+<td>Configurable</td>
+</tr>
+</tbody>
+</table>
+<p>The most useful practice: decide <strong>per operation</strong>. A social network can show slightly stale like counts (AP/L) but must enforce unique usernames and correct payment state (CP/C). Many systems mix stores or consistency settings accordingly.</p>
+<h2 id="conflict-resolution-in-multi-leader-and-leaderless-systems">Conflict resolution in multi-leader and leaderless systems</h2>
+<p>When concurrent writes happen to the same data in different places:</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>How</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last-write-wins (LWW)</td>
+<td>Keep the value with the highest timestamp</td>
+<td><strong>Silently loses</strong> concurrent writes; clock skew picks the wrong one</td>
+</tr>
+<tr>
+<td>Keep siblings</td>
+<td>Store all concurrent versions; the application merges on read (Riak, Dynamo's shopping cart)</td>
+<td>Application complexity</td>
+</tr>
+<tr>
+<td>Application-specific merge</td>
+<td>E.g., union of cart items, max of counters, field-level merge</td>
+<td>Must be carefully designed (deleted items reappearing in unions)</td>
+</tr>
+<tr>
+<td><strong>CRDTs</strong></td>
+<td>Data types with mathematically guaranteed convergent merges</td>
+<td>Limited to supported types; metadata overhead (Chapter 7)</td>
+</tr>
+<tr>
+<td>Avoid conflicts</td>
+<td>Route all writes for a given record to one "home" region/leader</td>
+<td>Higher latency for remote users of that record</td>
+</tr>
+</tbody>
+</table>
+<p>Conflict avoidance is the most common real-world approach: assign each user, tenant or entity a home region, and write there.</p>
+<h2 id="designing-with-consistency-in-mind-a-checklist">Designing with consistency in mind: a checklist</h2>
+<ol>
+<li>List operations and decide the required guarantee for each (linearizable, read-your-writes, eventual).</li>
+<li>For linearizable operations, use a single leader or consensus-backed store, and accept unavailability on partitions.</li>
+<li>For user-facing reads from replicas, implement read-your-writes and monotonic reads with session tokens (LSNs or timestamps).</li>
+<li>For multi-region writes, choose conflict avoidance (home regions), CRDTs, or explicit merges — never accidental LWW.</li>
+<li>Document what happens during partitions and failovers (which side serves what), and test it (Chapter 8).</li>
+</ol>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>Strong consistency requires nodes to agree on the order of operations despite failures. Chapter 3 covers consensus algorithms that achieve this, and how to use them correctly through coordination services.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Single-leader, multi-leader and leaderless replication trade simplicity, write locality and availability against conflicts and guarantees.</li>
+<li>Replication lag causes read-your-writes, monotonic read and consistent prefix anomalies; session techniques prevent them.</li>
+<li>Quorums with W + R &gt; N overlap but still have edge cases; read repair and Merkle-tree anti-entropy keep replicas converged.</li>
+<li>Consistency models: linearizable &gt; sequential &gt; causal &gt; session guarantees &gt; eventual; isolation levels are a different axis; strict serializability combines both.</li>
+<li>CAP covers partitions only; PACELC adds the latency vs consistency trade-off in normal operation; decide per operation.</li>
+<li>Resolve conflicts with conflict avoidance, CRDTs, siblings or explicit merges — not blind last-write-wins.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Set up a PostgreSQL primary with an async replica, write a value and immediately read it from the replica in a loop; measure how often the read is stale, then implement LSN-based read-your-writes.</li>
+<li>With a 3-node Cassandra or ScyllaDB cluster, write with <code>ONE</code> and read with <code>ONE</code> while one node is down and restarted; observe stale reads, then repeat with <code>QUORUM</code>.</li>
+<li>Construct a history of reads and writes on a register and decide whether it is linearizable; then check it with Jepsen's Knossos or Porcupine (Go).</li>
+<li>Classify five operations of an e-commerce system by required consistency and justify each choice.</li>
+<li>Implement a shopping cart with two offline replicas using (a) LWW and (b) an add/remove set merge, and show a lost item in (a).</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>With N = 3 replicas, which read and write quorum sizes guarantee that a read sees the latest acknowledged write, and why can it still fail in practice?</li>
+<li>Give an example of a "read-your-writes" violation and a fix.</li>
+<li>What does linearizability require that serializability does not?</li>
+<li>Why is last-writer-wins conflict resolution dangerous?</li>
+<li>Explain PACELC for a system like DynamoDB or Cassandra.</li>
+</ol>
+</div>
+<h1 id="consensus-raft-paxos-leader-election-leases-and-fencing">Consensus: Raft, Paxos, Leader Election, Leases and Fencing</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 showed that strong consistency needs nodes to agree. This chapter covers consensus: replicated state machines, Raft in depth (leader election, log replication, safety), Paxos, using coordination services such as etcd and ZooKeeper correctly, leases and fencing tokens, failover timing and what consensus costs. Kubernetes (Book 32) stores all its state in etcd, which uses Raft.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Majority (quorum)</strong>: more than half the nodes; any two majorities overlap (Chapter 2).</li>
+<li><strong>Replicated log</strong>: an ordered list of commands applied by every replica in the same order (Book 21, Chapter 4 used a log for one machine).</li>
+<li><strong>Split brain</strong>: two nodes both acting as leader (Book 21, Chapter 6).</li>
+</ul>
+<h2 id="the-problem_2">The problem</h2>
+<p>Kubernetes must store which pods run where so that every controller agrees. A database cluster must agree on which node is primary so there are never two. A job scheduler must run each cron job once, not zero times or three times. All of these reduce to <strong>consensus</strong>: getting several nodes to agree on a value (or a sequence of values) despite crashes and message loss. Implementing consensus yourself is almost always a mistake; using it correctly through etcd, ZooKeeper, Consul or a database is essential.</p>
+<h2 id="first-principle-a-value-is-decided-once-a-majority-of-nodes-has-durably-accepted-it-any-two-majorities-overlap-so-no-two-different-values-can-both-be-decided">First principle: a value is decided once a majority of nodes has durably accepted it; any two majorities overlap, so no two different values can both be decided</h2>
+<p>With <strong>2f + 1</strong> nodes, consensus tolerates <strong>f</strong> crashed nodes: 3 nodes tolerate 1 failure, 5 tolerate 2, 7 tolerate 3. Even numbers add cost without tolerance (4 nodes tolerate only 1, like 3). Clusters are 3 or 5 nodes almost always; more nodes make each write slower (more acknowledgements, more network).</p>
+<p>Consensus guarantees:</p>
+<ul>
+<li><strong>Safety</strong> (always): all nodes that decide, decide the same value, and the value was proposed by someone.</li>
+<li><strong>Liveness</strong> (when the system is reasonably synchronous and a majority is up): a decision is eventually reached. FLP (Chapter 1) says liveness cannot be guaranteed in a fully asynchronous system; timeouts provide it in practice.</li>
+</ul>
+<h2 id="replicated-state-machines">Replicated state machines</h2>
+<p>Consensus is used to agree on a <strong>log</strong> of commands. Every node applies the same commands in the same order to a deterministic state machine, so all nodes reach the same state:</p>
+<div class="highlight"><pre><span></span><code>client ─► leader: "SET /services/orders → 10.0.3.17"
+leader appends to its log, replicates to followers, waits for a majority, then commits
+every node applies committed entries in order → identical key-value state
+</code></pre></div>
+
+<p>This is how etcd (Kubernetes), Consul, ZooKeeper, CockroachDB ranges, TiKV regions, Kafka's KRaft metadata quorum, and MongoDB replica sets (a Raft-derived protocol) work.</p>
+<h2 id="raft-in-depth">Raft in depth</h2>
+<p>Raft (Diego Ongaro and John Ousterhout, 2014) was designed to be understandable. Each node is a <strong>follower</strong>, <strong>candidate</strong> or <strong>leader</strong>. Time is divided into numbered <strong>terms</strong>; each term has at most one leader.</p>
+<h3 id="leader-election">Leader election</h3>
+<ol>
+<li>Followers expect periodic <strong>heartbeats</strong> (empty AppendEntries) from the leader.</li>
+<li>If a follower hears nothing for its <strong>election timeout</strong> (randomized, e.g., 150–300 ms in the paper; etcd defaults to a 100 ms heartbeat and 1,000 ms election timeout), it becomes a candidate: increments the term, votes for itself, sends <strong>RequestVote</strong> to all.</li>
+<li>A node grants its vote (once per term) if the candidate's log is <strong>at least as up to date</strong> as its own (compare last entry's term, then index).</li>
+<li>A candidate with votes from a majority becomes leader and starts sending heartbeats.</li>
+<li>If two candidates split the vote, both time out and retry; randomized timeouts make repeated splits unlikely.</li>
+</ol>
+<p>The "up-to-date log" rule guarantees the new leader has every committed entry.</p>
+<h3 id="log-replication">Log replication</h3>
+<div class="highlight"><pre><span></span><code>index:    1    2    3    4    5
+leader:  [1:x][1:y][2:z][3:w][3:v]        (term:command)
+f1:      [1:x][1:y][2:z][3:w]             missing 5
+f2:      [1:x][1:y][2:z][3:w][3:v]
+</code></pre></div>
+
+<ol>
+<li>The leader appends the client's command to its log and sends <strong>AppendEntries(prevIndex, prevTerm, entries, leaderCommit)</strong>.</li>
+<li>A follower accepts only if its log contains an entry at prevIndex with prevTerm (the <strong>log matching</strong> property); otherwise it rejects, and the leader backs up and retries with earlier entries, overwriting the follower's conflicting uncommitted suffix.</li>
+<li>An entry is <strong>committed</strong> once stored on a majority (and it is from the leader's current term). The leader applies it and answers the client; followers learn the commit index in later messages.</li>
+</ol>
+<h3 id="safety-details-that-matter-in-practice">Safety details that matter in practice</h3>
+<ul>
+<li>Entries must be <strong>persisted (fsync)</strong> before a node acknowledges them; otherwise a crash-restart can "forget" a vote or an entry and break safety. etcd's performance is therefore bounded by disk fsync latency: put etcd on fast SSDs (etcd recommends p99 WAL fsync under 10 ms) and watch <code>etcd_disk_wal_fsync_duration_seconds</code>.</li>
+<li>A leader must not commit entries from previous terms by counting replicas alone (the Raft paper's Figure 8 scenario); it commits them indirectly by committing an entry from its own term (often a no-op at the start of the term).</li>
+<li><strong>Linearizable reads</strong> cannot simply read the leader's state: a deposed leader (partitioned away, not yet aware) might serve stale data. Options: append the read to the log (slow), <strong>ReadIndex</strong> (leader confirms it is still leader with a heartbeat round to a majority, then serves the read once applied up to that index), or <strong>leader leases</strong> (assume leadership for a period shorter than the election timeout — relies on bounded clock drift).</li>
+<li><strong>Pre-vote</strong> and <strong>check-quorum</strong> extensions prevent a partitioned node from disrupting the cluster with ever-increasing terms when it rejoins.</li>
+</ul>
+<h3 id="membership-changes-and-snapshots">Membership changes and snapshots</h3>
+<p>Adding or removing nodes safely needs care (joint consensus or one-at-a-time changes) — use the tool's procedure (<code>etcdctl member add</code> then start the member; learners join as non-voting first). Logs grow forever, so nodes take <strong>snapshots</strong> of the state machine and truncate the log; slow or new followers receive snapshots (InstallSnapshot). etcd's database also needs periodic <strong>compaction</strong> of old revisions and <strong>defragmentation</strong>, and has a default storage quota of 2 GB (<code>--quota-backend-bytes</code>, recommended maximum 8 GB); exceeding it puts the cluster into alarm, read-only mode — a known Kubernetes outage cause when too many objects or events accumulate.</p>
+<h2 id="paxos">Paxos</h2>
+<p>Leslie Lamport's <strong>Paxos</strong> (1989, published 1998) is the original practical consensus protocol. Single-decree Paxos has two phases:</p>
+<ol>
+<li><strong>Prepare</strong>: a proposer picks a unique proposal number n and asks acceptors to promise to ignore proposals numbered below n; acceptors reply with the highest-numbered proposal they have already accepted, if any.</li>
+<li><strong>Accept</strong>: if a majority promised, the proposer sends accept(n, v), where v is the value of the highest-numbered accepted proposal reported (or its own value if none). Acceptors accept unless they promised a higher number. A value accepted by a majority is chosen.</li>
+</ol>
+<p><strong>Multi-Paxos</strong> elects a stable leader to skip phase 1 for successive log entries — in practice similar to Raft. Variants: Fast Paxos, EPaxos (leaderless, commutative commands), Flexible Paxos (quorums for the two phases need only intersect each other, not be majorities). Google's Chubby and Spanner, Amazon's internal systems (DynamoDB replication, Physalia), and Azure Storage use Paxos variants. <strong>ZAB</strong> (ZooKeeper Atomic Broadcast) is a related protocol with primary-order guarantees.</p>
+<p><strong>Byzantine fault tolerant</strong> protocols (PBFT, Tendermint, HotStuff — used in some blockchains) tolerate malicious nodes with 3f + 1 replicas and more message rounds.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: watch an election</p>
+<p>Run a 3-node etcd cluster with Docker, write keys, then stop the leader and watch <code>etcdctl endpoint status</code> show a new leader; then stop a second node and try to write. You are ready to continue if the cluster elected a new leader within seconds with one node down, refused writes with two down, and you can explain both behaviours with majorities.</p>
+</div>
+<h2 id="using-coordination-services-correctly">Using coordination services correctly</h2>
+<p>Applications rarely run consensus directly. They use a coordination service or a database:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Tool support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leader election</td>
+<td>etcd <code>concurrency.Election</code>, ZooKeeper ephemeral sequential znodes (Curator <code>LeaderLatch</code>), Kubernetes <strong>Lease</strong> objects (<code>client-go</code> leaderelection, used by controllers), Consul sessions</td>
+</tr>
+<tr>
+<td>Distributed locks</td>
+<td>etcd/ZooKeeper locks, PostgreSQL advisory locks, DynamoDB conditional writes</td>
+</tr>
+<tr>
+<td>Configuration and service discovery</td>
+<td>etcd/Consul key-value with watches</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>Ephemeral keys tied to sessions/leases</td>
+</tr>
+</tbody>
+</table>
+<h3 id="leases">Leases</h3>
+<p>A <strong>lease</strong> is a lock with a time limit, renewed by keepalives. If the holder crashes, the lease expires and another node can acquire it — unlike a plain lock, which would be held forever.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// etcd: lease-based leader election (Go client)</span>
+<span class="nx">cli</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">clientv3</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="nx">clientv3</span><span class="p">.</span><span class="nx">Config</span><span class="p">{</span><span class="nx">Endpoints</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="kt">string</span><span class="p">{</span><span class="s">"etcd-0:2379"</span><span class="p">,</span><span class="w"> </span><span class="s">"etcd-1:2379"</span><span class="p">,</span><span class="w"> </span><span class="s">"etcd-2:2379"</span><span class="p">}})</span>
+<span class="nx">session</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">concurrency</span><span class="p">.</span><span class="nx">NewSession</span><span class="p">(</span><span class="nx">cli</span><span class="p">,</span><span class="w"> </span><span class="nx">concurrency</span><span class="p">.</span><span class="nx">WithTTL</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span><span class="w">   </span><span class="c1">// 10-second lease, auto-renewed</span>
+<span class="nx">election</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">concurrency</span><span class="p">.</span><span class="nx">NewElection</span><span class="p">(</span><span class="nx">session</span><span class="p">,</span><span class="w"> </span><span class="s">"/scheduler/leader"</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">election</span><span class="p">.</span><span class="nx">Campaign</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">hostname</span><span class="p">);</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">log</span><span class="p">.</span><span class="nx">Fatal</span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// blocks until leader</span>
+<span class="c1">// leader work here; when session.Done() is closed, leadership is lost — stop immediately</span>
+</code></pre></div>
+
+<h3 id="fencing-tokens">Fencing tokens</h3>
+<p>As Chapter 1 showed, a paused lease holder may act after its lease expired. The protection is in the <strong>resource</strong>, not the client:</p>
+<div class="highlight"><pre><span></span><code>lock service grants: client A token 33 … A pauses … lease expires … client B gets token 34
+B writes to storage with token 34 → storage records max token = 34
+A wakes, writes with token 33 → storage rejects (33 &lt; 34)
+</code></pre></div>
+
+<p>etcd provides a natural token: the lease's revision number (<code>election.Rev()</code>, or the key's <code>CreateRevision</code>); ZooKeeper's <code>zxid</code> or znode version. The storage must check tokens — e.g., a database row with a <code>fencing_token</code> column updated with <code>WHERE fencing_token &lt;= $token</code>, or object-storage conditional writes. Without fencing, any lease-based mutual exclusion is a performance optimization, not a correctness guarantee.</p>
+<p>Redis-based locks (<code>SET key value NX PX 30000</code>) are fine for <strong>efficiency</strong> (avoid duplicate work) but do not provide correctness under pauses and failover (asynchronous replication can lose the lock key); Redlock does not fix the pause problem. Use them only where occasional double execution is harmless, or add fencing/idempotency.</p>
+<h2 id="how-long-does-failover-take">How long does failover take?</h2>
+<p>Failover time = detection (timeouts) + election + clients discovering the new leader. With etcd defaults (1 s election timeout), elections take about 1–2 seconds. Database failover managers (Patroni with a 30 s TTL by default) and managed services take tens of seconds to a few minutes, because false failovers (split-brain risk, cache warmup) are expensive. Shorter timeouts mean faster recovery but more false positives during GC pauses or network blips; tune them against measured pause and latency distributions.</p>
+<h2 id="what-consensus-costs">What consensus costs</h2>
+<ul>
+<li>Every committed write: one round trip from leader to a majority + an fsync on each — ~1–5 ms within a region, cross-region RTT when replicas span regions.</li>
+<li>Throughput is limited by the leader; systems shard data into many consensus groups (CockroachDB ranges, TiKV regions, Kafka partitions under KRaft for metadata only) to scale.</li>
+<li>Consensus systems are CP: the minority side of a partition cannot make progress.</li>
+</ul>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>Consensus coordinates replicas of one system. Business operations often span several independent services and databases. Chapter 4 covers distributed transactions, sagas and durable workflow engines.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Consensus decides values via overlapping majorities; 2f + 1 nodes tolerate f crashes; use 3 or 5.</li>
+<li>Replicated state machines apply a consensus-ordered log deterministically; etcd, ZooKeeper, Consul, CockroachDB, TiKV and KRaft all work this way.</li>
+<li>Raft: randomized election timeouts, terms, up-to-date-log voting, AppendEntries consistency checks, majority commit; persist before acknowledging; ReadIndex or leases for linearizable reads; pre-vote; snapshots; etcd quotas and compaction.</li>
+<li>Paxos (prepare/accept), Multi-Paxos, ZAB and BFT protocols are the related family.</li>
+<li>Use coordination services for leader election and locks via leases; protect resources with fencing tokens; Redis locks are for efficiency only.</li>
+<li>Failover time is detection + election + rediscovery; consensus costs a majority round trip and fsync per write and is unavailable on the minority side.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Run a 3-node etcd cluster in Docker; kill the leader and measure election time with <code>etcdctl endpoint status</code> in a loop.</li>
+<li>Partition one etcd node away (<code>iptables</code> or Docker network disconnect) and show it can no longer serve linearizable reads or writes, while serializable (<code>--consistency=s</code>) reads still return possibly stale data.</li>
+<li>Work through the Raft visualization (raft.github.io) scenarios: leader crash, split vote, network partition with a stale leader.</li>
+<li>Implement leader election with Kubernetes Lease objects in a small controller and observe failover when the leader pod is deleted.</li>
+<li>Add fencing tokens to a job that writes results to PostgreSQL, and demonstrate that a paused former leader's writes are rejected.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why do consensus clusters usually have 3 or 5 nodes, not 4 or 6?</li>
+<li>In Raft, why can a node with an out-of-date log not become leader?</li>
+<li>A process holds a lock from ZooKeeper, pauses for 40 seconds in garbage collection, then writes to storage. What can go wrong, and how do fencing tokens fix it?</li>
+<li>Why is a write to a 5-node consensus cluster spread across three regions slow?</li>
+<li>Why should you not build your own consensus for application leader election?</li>
+</ol>
+</div>
+<h1 id="distributed-transactions-sagas-and-workflow-engines">Distributed Transactions, Sagas and Workflow Engines</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 covered agreement within one replicated system. This chapter covers operations across independent participants: two-phase commit and why it blocks, why microservices avoid distributed transactions, the transactional outbox, sagas with compensation, and durable workflow engines such as Temporal. It deepens Book 06, Chapter 4 and Book 05, Chapter 7.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Atomic commit</strong>: all participants commit or all abort.</li>
+<li><strong>Compensation</strong>: an action that semantically undoes an earlier step, such as a refund.</li>
+<li><strong>Idempotency</strong>: repeating an operation has no extra effect (Book 05, Chapter 3).</li>
+</ul>
+<h2 id="the-problem_3">The problem</h2>
+<p>An order requires reserving stock in the inventory service, charging the card through the payment service, and creating a shipment in the logistics service. Each has its own database. If the charge succeeds and the shipment creation fails, what happens to the money and the stock? Within one database, a transaction handles this. Across services and databases, you need a protocol — and each protocol has a cost in latency, availability or complexity.</p>
+<h2 id="first-principle-atomic-commitment-across-independent-participants-requires-them-to-promise-before-deciding-if-you-cannot-afford-blocking-promises-replace-atomicity-with-compensation">First principle: atomic commitment across independent participants requires them to promise before deciding; if you cannot afford blocking promises, replace atomicity with compensation</h2>
+<h2 id="two-phase-commit-2pc">Two-phase commit (2PC)</h2>
+<p>A <strong>coordinator</strong> runs the protocol with all <strong>participants</strong>:</p>
+<div class="highlight"><pre><span></span><code>Phase 1 (prepare / voting):
+  coordinator → all: "prepare T"
+  each participant: write all changes and a PREPARED record durably, hold locks, reply YES (or NO)
+Phase 2 (commit / abort):
+  if all YES: coordinator durably logs COMMIT, then → all: "commit T"
+  otherwise:  → all: "abort T"
+  participants apply the decision and release locks
+</code></pre></div>
+
+<p>A participant that voted YES has given up the right to abort unilaterally: it must wait for the coordinator's decision, holding its locks. If the coordinator crashes after collecting votes and before sending the decision, prepared participants are <strong>blocked</strong> — they cannot commit (others might have voted no) or abort (the coordinator might have decided commit). They wait until the coordinator recovers. This <strong>blocking</strong> is 2PC's fundamental weakness.</p>
+<p>Real implementations:</p>
+<ul>
+<li><strong>XA transactions</strong> (Java JTA with XA-capable databases and message brokers); PostgreSQL's <code>PREPARE TRANSACTION</code> / <code>COMMIT PREPARED</code>; MySQL XA.</li>
+<li><strong>Orphaned prepared transactions</strong> hold locks and prevent VACUUM from cleaning up (Book 21, Chapter 7) — operators must find and resolve them (<code>pg_prepared_xacts</code>).</li>
+<li>Latency: at least two round trips plus several fsyncs; throughput limited by lock hold times.</li>
+</ul>
+<p><strong>Three-phase commit</strong> adds a pre-commit phase to avoid blocking under some failures, but it assumes bounded network delays and is not safe under partitions; it is rarely used.</p>
+<h3 id="making-the-coordinator-fault-tolerant">Making the coordinator fault-tolerant</h3>
+<p>Modern distributed databases avoid the blocking problem by making the coordinator's state itself replicated by consensus:</p>
+<ul>
+<li><strong>Spanner</strong>: each participant is a Paxos group; the coordinator is also a Paxos group leader; 2PC runs over replicated groups, so a crashed node is replaced by another replica holding the same log.</li>
+<li><strong>CockroachDB</strong>: a <strong>transaction record</strong> stored in a Raft-replicated range; any node can find it and resolve the transaction's intents (provisional writes) after a coordinator failure. Parallel commits reduce commit latency to about one consensus round in the common case.</li>
+<li><strong>Percolator</strong> (Google, used for incremental web indexing on Bigtable; adopted by TiDB/TiKV): snapshot isolation over a key-value store using a timestamp oracle, a primary lock per transaction, and secondary locks pointing to it; the primary lock's commit is the commit point, and readers encountering abandoned locks check the primary to roll forward or back.</li>
+</ul>
+<p>The lesson: atomic commit is solved inside distributed databases. Choosing one (Book 21, Chapter 8) is usually better than building cross-database transactions yourself.</p>
+<h2 id="why-microservices-avoid-distributed-transactions">Why microservices avoid distributed transactions</h2>
+<p>Across services owned by different teams, with different databases, message brokers and third-party APIs (a payment provider will not join your XA transaction), 2PC is impractical: it couples availability (any participant down blocks everyone), holds locks across network calls, and requires all participants to support the protocol. Instead, services use <strong>local transactions plus messages</strong>, accepting <strong>eventual consistency</strong> with explicit handling of failures.</p>
+<h2 id="the-transactional-outbox">The transactional outbox</h2>
+<p>The basic building block: change your database and record an event <strong>in the same local transaction</strong>, then publish the event asynchronously.</p>
+<div class="highlight"><pre><span></span><code><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'ord_9001'</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="s1">'pending'</span><span class="p">,</span><span class="w"> </span><span class="mi">2499</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">outbox</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">aggregate_id</span><span class="p">,</span><span class="w"> </span><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="n">payload</span><span class="p">)</span>
+<span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="n">gen_random_uuid</span><span class="p">(),</span><span class="w"> </span><span class="s1">'ord_9001'</span><span class="p">,</span><span class="w"> </span><span class="s1">'OrderCreated'</span><span class="p">,</span><span class="w"> </span><span class="s1">'{"orderId":"ord_9001","total":2499}'</span><span class="p">);</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+
+<p>A relay (a polling publisher, or CDC with Debezium reading the WAL — Book 21, Chapter 6) publishes outbox rows to Kafka/RabbitMQ and marks them sent. Because publishing can happen more than once (crash after publishing, before marking), consumers must be <strong>idempotent</strong> — record processed event IDs in their own database in the same transaction as their changes (the <strong>inbox</strong> pattern):</p>
+<div class="highlight"><pre><span></span><code><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">processed_events</span><span class="w"> </span><span class="p">(</span><span class="n">event_id</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="err">$</span><span class="mi">1</span><span class="p">);</span><span class="w">         </span><span class="c1">-- unique constraint: duplicate → conflict → skip</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">inventory</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">reserved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reserved</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="err">$</span><span class="n">qty</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">sku</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">$</span><span class="n">sku</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">reserved</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="err">$</span><span class="n">qty</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+
+<p>This avoids the <strong>dual-write problem</strong> (writing to the database and publishing to a broker as two separate operations, where a crash between them leaves them inconsistent).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: design a saga</p>
+<p>Design a saga for "book a trip": reserve flight, reserve hotel, charge card, with compensations for each step. Write what happens when the hotel fails after the flight succeeded, and when a compensation itself fails. You are ready to continue if every step and compensation is idempotent, and failed compensations are retried or escalated, never silently dropped.</p>
+</div>
+<h2 id="sagas">Sagas</h2>
+<p>A <strong>saga</strong> is a sequence of local transactions, each with a <strong>compensating transaction</strong> that semantically undoes it if a later step fails.</p>
+<div class="highlight"><pre><span></span><code>1. Orders:     create order (PENDING)            compensation: mark order CANCELLED
+2. Inventory:  reserve items                       compensation: release reservation
+3. Payments:   charge card                         compensation: refund
+4. Shipping:   create shipment                     (no compensation needed if last; or cancel shipment)
+5. Orders:     mark order CONFIRMED
+
+if step 4 fails → run compensations 3, 2, 1 in reverse: refund, release, cancel
+</code></pre></div>
+
+<p>Key properties:</p>
+<ul>
+<li>Compensation is <strong>semantic</strong>, not a rollback: a refund is a new transaction; the customer may see a charge and a refund. Some actions cannot be compensated (an email was sent; a package left the warehouse) — put them <strong>last</strong> or make them pivot points after which the saga only moves forward (retry until success).</li>
+<li><strong>No isolation</strong>: other transactions can see intermediate states (an order PENDING, stock reserved). Countermeasures: semantic locks (status fields like PENDING that others respect), commutative updates, re-reading values before acting, and ordering steps so that riskier ones come first.</li>
+<li>Every step and compensation must be <strong>idempotent</strong> and <strong>retryable</strong> — they will be retried after timeouts.</li>
+</ul>
+<h3 id="choreography-vs-orchestration">Choreography vs orchestration</h3>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>How</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Choreography</strong></td>
+<td>Each service reacts to events from others (<code>OrderCreated</code> → inventory reserves → <code>StockReserved</code> → payment charges ...)</td>
+<td>Loose coupling, no central component</td>
+<td>Flow is implicit and spread across services; hard to see, change and debug; cyclic dependencies</td>
+</tr>
+<tr>
+<td><strong>Orchestration</strong></td>
+<td>A central orchestrator tells each service what to do and tracks state</td>
+<td>Explicit flow, easy to reason about, central timeouts and compensation</td>
+<td>Orchestrator is an extra component (must be durable and highly available)</td>
+</tr>
+</tbody>
+</table>
+<p>For flows with more than two or three steps, orchestration is usually easier to operate.</p>
+<h2 id="durable-workflow-engines">Durable workflow engines</h2>
+<p>Implementing orchestration reliably (persisting state after every step, retrying with backoff, timers that survive restarts, handling crashes mid-step) is hard. <strong>Durable execution</strong> engines do it for you:</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Temporal</strong> (and Cadence, its predecessor at Uber)</td>
+<td>Workflows written as ordinary code; the engine records an event history and <strong>replays</strong> it to rebuild state after failures; activities are retried per policy</td>
+</tr>
+<tr>
+<td>AWS Step Functions</td>
+<td>JSON/YAML state machines with retries, waits, parallel branches; integrates with AWS services</td>
+</tr>
+<tr>
+<td>Azure Durable Functions, Google Workflows</td>
+<td>Similar managed offerings</td>
+</tr>
+<tr>
+<td>Restate, DBOS, Inngest</td>
+<td>Lightweight durable execution with database-backed journals</td>
+</tr>
+<tr>
+<td>Camunda / Zeebe</td>
+<td>BPMN-based business process orchestration</td>
+</tr>
+</tbody>
+</table>
+<p>A Temporal workflow for the order saga (TypeScript SDK):</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proxyActivities</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@temporalio/workflow"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">acts</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./activities"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">reserveStock</span><span class="p">,</span><span class="w"> </span><span class="nx">releaseStock</span><span class="p">,</span><span class="w"> </span><span class="nx">chargeCard</span><span class="p">,</span><span class="w"> </span><span class="nx">refundCard</span><span class="p">,</span><span class="w"> </span><span class="nx">createShipment</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="nx">proxyActivities</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">acts</span><span class="o">&gt;</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">startToCloseTimeout</span><span class="o">:</span><span class="w"> </span><span class="s2">"30 seconds"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">retry</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">maximumAttempts</span><span class="o">:</span><span class="w"> </span><span class="kt">5</span><span class="p">,</span><span class="w"> </span><span class="nx">initialInterval</span><span class="o">:</span><span class="w"> </span><span class="s2">"1s"</span><span class="p">,</span><span class="w"> </span><span class="nx">backoffCoefficient</span><span class="o">:</span><span class="w"> </span><span class="kt">2</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">});</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">orderSaga</span><span class="p">(</span><span class="nx">order</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="kt">Item</span><span class="p">[];</span><span class="w"> </span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">compensations</span><span class="o">:</span><span class="w"> </span><span class="kt">Array</span><span class="o">&lt;</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">reserveStock</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">items</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">compensations</span><span class="p">.</span><span class="nx">unshift</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">releaseStock</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="p">));</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">chargeId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">chargeCard</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">amount</span><span class="p">);</span><span class="w">   </span><span class="c1">// activity uses order.id as idempotency key</span>
+<span class="w">    </span><span class="nx">compensations</span><span class="p">.</span><span class="nx">unshift</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">refundCard</span><span class="p">(</span><span class="nx">chargeId</span><span class="p">));</span>
+
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">createShipment</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">compensate</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">compensations</span><span class="p">)</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">compensate</span><span class="p">();</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="nx">err</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The workflow code must be <strong>deterministic</strong> (no direct I/O, random numbers or wall-clock reads; use the SDK's APIs) because it is replayed from history after worker crashes. Activities hold the side effects and must be idempotent.</p>
+<h2 id="exactly-once-precisely">Exactly-once, precisely</h2>
+<p>"Exactly-once" claims always mean: <strong>effects</strong> happen once, achieved by at-least-once delivery plus deduplication or idempotent processing, within a defined boundary.</p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kafka producer → broker</td>
+<td>Idempotent producer (producer ID + sequence numbers per partition; broker drops duplicates)</td>
+</tr>
+<tr>
+<td>Kafka read-process-write</td>
+<td>Transactions: consumer offsets and output records committed atomically (<code>isolation.level=read_committed</code> consumers) — exactly-once <strong>within Kafka</strong> (Chapter 6)</td>
+</tr>
+<tr>
+<td>Stream processors (Flink)</td>
+<td>Distributed snapshots (checkpoints) + transactional or idempotent sinks</td>
+</tr>
+<tr>
+<td>Service ↔ external API</td>
+<td>Idempotency keys honored by the API (Stripe's <code>Idempotency-Key</code> header)</td>
+</tr>
+<tr>
+<td>Service ↔ database</td>
+<td>Inbox table / unique constraints on event IDs</td>
+</tr>
+</tbody>
+</table>
+<p>Side effects outside the boundary (emails, third-party calls without idempotency support) can still happen twice; design them to tolerate it or to check state first.</p>
+<h2 id="reconciliation">Reconciliation</h2>
+<p>Even with careful protocols, distributed state drifts: bugs, manual fixes, partial outages, third-party discrepancies. Production financial and inventory systems run <strong>reconciliation jobs</strong> that compare sources of truth (internal ledger vs payment provider settlement reports, orders vs shipments) and raise or fix discrepancies. Treat reconciliation as a required component, not a sign of failure.</p>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Transactions and sagas coordinate operations. To scale, data itself must be split across many nodes. Chapter 5 covers partitioning, rebalancing, routing and how a cluster knows which nodes are alive.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>2PC provides atomic commit across participants but blocks when the coordinator fails after prepare; XA and prepared transactions hold locks and need operational care.</li>
+<li>Distributed databases make 2PC safe by replicating coordinator and participant state with consensus (Spanner, CockroachDB, Percolator/TiDB).</li>
+<li>Across microservices, use local transactions plus the outbox (with CDC or polling) and idempotent inbox consumers to avoid dual writes.</li>
+<li>Sagas replace atomicity with compensations; they lack isolation, so use semantic locks, idempotent retryable steps, and put non-compensable steps last.</li>
+<li>Prefer orchestration for multi-step flows; durable execution engines (Temporal, Step Functions, Restate) handle persistence, retries and timers — workflow code must be deterministic.</li>
+<li>Exactly-once means exactly-once effects inside a boundary via idempotency and transactions; reconcile sources of truth regularly.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Use PostgreSQL <code>PREPARE TRANSACTION</code> in two databases to implement a manual 2PC; kill the coordinator after prepare and observe the locks held.</li>
+<li>Implement the outbox pattern with Debezium publishing to Kafka, and an idempotent consumer with an inbox table; inject duplicate deliveries and verify correctness.</li>
+<li>Write the order saga with Temporal (local dev server), inject failures in <code>createShipment</code>, and observe compensation and retries in the Temporal UI.</li>
+<li>Identify which steps of a hotel booking flow (reserve room, charge deposit, send confirmation email, notify the hotel) are compensable, and order them accordingly.</li>
+<li>Write a reconciliation job that compares an internal payments table with a CSV settlement report and reports missing, extra and mismatched amounts.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why does two-phase commit block if the coordinator crashes after participants vote yes?</li>
+<li>What problem does the transactional outbox solve, and how?</li>
+<li>What isolation do sagas lack, and give an anomaly it can cause?</li>
+<li>Orchestration versus choreography for sagas: give one advantage of each.</li>
+<li>What does a durable workflow engine persist so that a workflow survives crashes?</li>
+</ol>
+</div>
+<h1 id="partitioning-rebalancing-membership-and-failure-detection">Partitioning, Rebalancing, Membership and Failure Detection</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapter 4 coordinated work across services. This chapter covers splitting data across nodes: partitioning strategies (range, hash, consistent hashing), rebalancing, request routing, membership and failure detection (heartbeats, phi accrual, gossip), and load balancing across partitions and replicas, including hot keys. It deepens Book 06, Chapter 3, using consistent hashing from Book 20, Chapter 8.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Partition key</strong>: the value that decides which partition holds a record (Book 21, Chapter 8).</li>
+<li><strong>Consistent hashing</strong>: a mapping that moves few keys when nodes change (Book 20, Chapter 8).</li>
+<li><strong>Heartbeat</strong>: a periodic message saying a node is alive.</li>
+</ul>
+<h2 id="the-problem_4">The problem</h2>
+<p>One node cannot hold 40 TB or serve 2 million requests per second. The data must be split across many nodes — and then every request must find the right node, nodes must be added and removed without downtime, hot keys must not overload one machine, and the cluster must notice failed nodes quickly without flagging healthy ones during a GC pause.</p>
+<h2 id="first-principle-split-data-by-key-so-each-node-owns-a-subset-keep-a-shared-consistent-map-from-keys-to-nodes-and-move-as-little-data-as-possible-when-the-map-changes">First principle: split data by key so each node owns a subset, keep a shared, consistent map from keys to nodes, and move as little data as possible when the map changes</h2>
+<h2 id="partitioning-strategies">Partitioning strategies</h2>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>How</th>
+<th>Range queries</th>
+<th>Load balance</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Key range</strong></td>
+<td>Contiguous sorted ranges of the key per partition</td>
+<td>Efficient (one or few partitions)</td>
+<td>Risk of hot ranges (e.g., current time, sequential IDs)</td>
+<td>Bigtable/HBase regions, CockroachDB/TiKV ranges, Spanner splits, MongoDB range sharding</td>
+</tr>
+<tr>
+<td><strong>Hash</strong></td>
+<td>hash(key) decides the partition</td>
+<td>Scatter to all partitions</td>
+<td>Even, unless keys themselves are hot</td>
+<td>Cassandra (token ring), DynamoDB, Redis Cluster (16,384 slots), MongoDB hashed sharding, Kafka (default partitioner)</td>
+</tr>
+<tr>
+<td>Hash + range (compound)</td>
+<td>Hash the first key part, sort by the rest</td>
+<td>Range within one hashed key</td>
+<td>Even across keys</td>
+<td>Cassandra partition key + clustering columns, DynamoDB partition key + sort key</td>
+</tr>
+<tr>
+<td>Directory / lookup</td>
+<td>A metadata service maps each key or tenant to a shard</td>
+<td>Depends</td>
+<td>Fully controllable; can move individual tenants</td>
+<td>Vitess (vindexes), many multi-tenant SaaS architectures, Slack/Notion-style "shard by workspace"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hot-spots">Hot spots</h3>
+<p>Even with good hashing, individual keys can be hot: a celebrity account, a viral product, a global counter. Techniques:</p>
+<ul>
+<li><strong>Key splitting / salting</strong>: write <code>counter:{id}:{random 0..15}</code> and sum on read (or aggregate asynchronously).</li>
+<li><strong>Caching</strong> hot reads in front (with request coalescing).</li>
+<li><strong>Write batching</strong> for counters (accumulate in memory, flush periodically).</li>
+<li>Range-partitioned stores split hot ranges automatically (CockroachDB load-based splitting; DynamoDB adaptive capacity splits hot partitions).</li>
+<li>Avoid monotonic keys in range-partitioned stores (all inserts hit the last range); use hash-prefixed or random keys, or hash-sharded indexes.</li>
+</ul>
+<h3 id="secondary-indexes-on-partitioned-data">Secondary indexes on partitioned data</h3>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>How</th>
+<th>Read</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local (document-partitioned)</strong></td>
+<td>Each partition indexes its own data</td>
+<td>Scatter/gather to all partitions</td>
+<td>Local, cheap</td>
+</tr>
+<tr>
+<td><strong>Global (term-partitioned)</strong></td>
+<td>The index itself is partitioned by the indexed value</td>
+<td>One partition</td>
+<td>Cross-partition, usually asynchronous (DynamoDB GSIs)</td>
+</tr>
+</tbody>
+</table>
+<p>Elasticsearch, MongoDB and Cassandra secondary indexes are local; DynamoDB global secondary indexes are global and eventually consistent.</p>
+<h2 id="rebalancing">Rebalancing</h2>
+<p>When nodes join or leave, partitions must move:</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>How</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hash mod N</code></td>
+<td>Recompute</td>
+<td><strong>Avoid</strong>: changing N moves most keys (Book 20, Chapter 8)</td>
+</tr>
+<tr>
+<td><strong>Fixed number of partitions</strong></td>
+<td>Create many more partitions than nodes (e.g., 1,000 for 10 nodes); move whole partitions</td>
+<td>Redis Cluster slots, Elasticsearch shards (fixed at index creation), Riak, Couchbase vBuckets (1,024)</td>
+</tr>
+<tr>
+<td><strong>Dynamic splitting/merging</strong></td>
+<td>Split ranges that grow too large or hot; merge small ones</td>
+<td>HBase, CockroachDB, TiKV, MongoDB (chunks)</td>
+</tr>
+<tr>
+<td>Proportional to nodes</td>
+<td>Fixed partitions per node (Cassandra virtual nodes/tokens)</td>
+<td>Adding a node takes ownership of random token ranges</td>
+</tr>
+<tr>
+<td>Consistent hashing / rendezvous</td>
+<td>Minimal movement</td>
+<td>Caches, load balancers</td>
+</tr>
+</tbody>
+</table>
+<p>Operational concerns: moving data consumes network and disk I/O — throttle it; ensure reads/writes keep working during moves (copy, catch up with changes, then switch ownership atomically); avoid fully automatic rebalancing triggered by transient failures (it can cascade: a slow node triggers moves, which overload other nodes). Many systems let operators approve large rebalances.</p>
+<h2 id="request-routing">Request routing</h2>
+<p>How does a client find the node for a key?</p>
+<ol>
+<li><strong>Any node forwards</strong>: the client contacts any node, which forwards or redirects (Cassandra coordinators, Redis Cluster <code>MOVED</code>/<code>ASK</code> redirections).</li>
+<li><strong>Routing tier</strong>: a proxy knows the map (Vitess VTGate, MongoDB <code>mongos</code>, Envoy/Twemproxy for caches).</li>
+<li><strong>Smart clients</strong>: clients cache the partition map and connect directly (Kafka clients fetch metadata; Redis Cluster clients cache slot maps; DynamoDB's request router is server-side).</li>
+</ol>
+<p>The map itself must be stored consistently: ZooKeeper/etcd, a Raft-based metadata service (Kafka KRaft controllers, CockroachDB's meta ranges, MongoDB config servers), or gossip (Cassandra token ownership).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: simulate rebalancing</p>
+<p>Write a script that assigns 1 million keys to 10 nodes with <code>hash mod N</code> and with consistent hashing (100 virtual nodes each), then adds an 11th node and counts moved keys. You are ready to continue if <code>mod N</code> moves about 90% of keys, consistent hashing about 9%, and you can explain how virtual nodes improve balance.</p>
+</div>
+<h2 id="membership-and-failure-detection">Membership and failure detection</h2>
+<p>Every cluster needs to know who is a member and who is alive.</p>
+<h3 id="heartbeats-and-timeouts">Heartbeats and timeouts</h3>
+<p>The simplest detector: nodes send heartbeats; a node is suspected after missing heartbeats for T seconds. Choosing T:</p>
+<ul>
+<li>Too short → false positives during GC pauses, CPU throttling, network blips → unnecessary failovers and rebalancing (often worse than the original problem).</li>
+<li>Too long → slow reaction to real failures.</li>
+</ul>
+<p><strong>Phi accrual failure detector</strong> (used by Cassandra and Akka): instead of a binary timeout, compute a suspicion level φ from the observed distribution of heartbeat inter-arrival times; φ = 8 means roughly a 10⁻⁸ probability that the delay is normal. It adapts to each link's actual behaviour.</p>
+<h3 id="gossip-protocols">Gossip protocols</h3>
+<p>In large clusters (hundreds to thousands of nodes), all-to-all heartbeats cost O(N²) messages. <strong>Gossip</strong>: each node periodically exchanges state with a few random peers; information spreads in O(log N) rounds, like epidemics. Used by Cassandra (cluster state, schema versions), Consul/Serf (membership), Redis Cluster (node states), and Amazon's S3 internals.</p>
+<p><strong>SWIM</strong> (Scalable Weakly-consistent Infection-style Membership) separates failure detection from dissemination:</p>
+<ol>
+<li>Each period, node A pings a random node B.</li>
+<li>If B does not answer, A asks k other nodes to ping B indirectly (avoiding false positives from a bad A–B link).</li>
+<li>If still no answer, B is marked <strong>suspect</strong> (not dead), giving it time to refute.</li>
+<li>Membership updates piggyback on ping messages.</li>
+</ol>
+<p>HashiCorp's <strong>memberlist</strong> (Consul, Nomad, Serf) implements SWIM with extensions (Lifeguard) that reduce false positives when the detecting node itself is slow.</p>
+<h3 id="who-decides-that-a-node-is-dead">Who decides that a node is dead?</h3>
+<p>Failure detectors give <strong>suspicion</strong>, not certainty. Decisions with safety implications (promoting a new primary, reassigning a partition's ownership) must be made through consensus or leases (Chapter 3), and the old owner must be <strong>fenced</strong>. Kubernetes is a good example: a node that stops posting its Lease is marked <code>NotReady</code> after <code>node-monitor-grace-period</code> (40 s by default in older versions; 50 s in newer ones); pods are evicted after a further toleration (300 s by default for <code>not-ready</code>/<code>unreachable</code> taints) — deliberately slow, because killing and rescheduling stateful pods on a false positive can cause two copies of a workload to run.</p>
+<h2 id="load-balancing-between-partitions-and-replicas">Load balancing between partitions and replicas</h2>
+<p>Within a replicated partition, reads can go to any replica. Strategies:</p>
+<ul>
+<li><strong>Least outstanding requests / power of two choices</strong> (Book 19, Chapter 6) to avoid slow replicas.</li>
+<li><strong>Hedged requests</strong>: send a request to one replica; if it has not answered within the p95 latency, send a second request to another replica and use whichever answers first. Google's "The Tail at Scale" reported that hedging after a short delay cut 99.9th-percentile latency dramatically (e.g., from 1,800 ms to 74 ms in one Bigtable benchmark) for only ~2% extra requests. Requires idempotent reads.</li>
+<li><strong>Tied requests</strong>: send to two replicas, each told about the other; the first to start processing cancels the other.</li>
+</ul>
+<h2 id="scaling-stateful-services-in-practice">Scaling stateful services in practice</h2>
+<table>
+<thead>
+<tr>
+<th>Concern</th>
+<th>Practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choosing the partition key</td>
+<td>High cardinality, even access, and aligned with the most important queries (tenant ID in SaaS, user ID in consumer apps)</td>
+</tr>
+<tr>
+<td>Cross-partition operations</td>
+<td>Minimize; aggregate asynchronously; denormalize</td>
+</tr>
+<tr>
+<td>Tenant isolation</td>
+<td>Large tenants on dedicated shards; small tenants packed together; ability to move a tenant</td>
+</tr>
+<tr>
+<td>Resharding</td>
+<td>Plan from the start: logical shards (many more than physical) mapped to physical nodes so resharding moves logical shards</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Per-partition metrics (request rate, latency, size) to find hot spots</td>
+</tr>
+</tbody>
+</table>
+<p>Real-world examples: Instagram mapped thousands of logical shards (PostgreSQL schemas) onto fewer physical servers, embedding the shard ID into 64-bit IDs (41 bits time + 13 bits logical shard + 10 bits sequence); Notion split its PostgreSQL database into 480 logical shards across 32 physical databases (later expanded) keyed by workspace; Discord partitions messages by channel and time bucket.</p>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>Partitioned systems need a way to move events between services in order and durably. Chapter 6 covers the log abstraction and Kafka: partitions, ordering, consumer groups, delivery semantics and stream processing.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Partition by key range (good for ranges, risk of hot spots), hash (even load, scatter for ranges), compound keys, or a directory (flexible placement).</li>
+<li>Handle hot keys with salting, caching, batching and automatic splits; avoid monotonic keys in range-partitioned stores.</li>
+<li>Local secondary indexes need scatter/gather reads; global ones need cross-partition, often asynchronous writes.</li>
+<li>Rebalance with fixed many-partitions, dynamic splitting or consistent hashing — never mod N; throttle and gate large moves.</li>
+<li>Route via any node, a routing tier, or smart clients; store the partition map consistently.</li>
+<li>Failure detection gives suspicion: heartbeats, phi accrual, gossip and SWIM; safety decisions need consensus and fencing; Kubernetes deliberately waits minutes.</li>
+<li>Hedged and tied requests cut tail latency; plan logical shards and tenant mobility from the start.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Simulate hash, range and consistent-hash partitioning of 10 million keys with Zipf-distributed access; measure load per node and keys moved when adding a node.</li>
+<li>Create a Redis Cluster with 3 masters, add a fourth and reshard slots with <code>redis-cli --cluster reshard</code>; observe <code>MOVED</code> redirections from a client.</li>
+<li>Implement a phi accrual failure detector and feed it heartbeat intervals with injected GC-like pauses; compare false positives with a fixed timeout.</li>
+<li>Implement hedged requests in a client that calls three replicas with random tail latency; measure p99 with and without hedging and the extra load.</li>
+<li>Design the shard key and ID format for a multi-tenant project-management SaaS expecting 100,000 tenants of very different sizes; describe how to move a large tenant.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>When is range partitioning better than hash partitioning, and what risk does it carry?</li>
+<li>One celebrity user's key receives 30% of all traffic. Give two mitigations.</li>
+<li>Why do failure detectors use adaptive thresholds (phi accrual) instead of a fixed timeout?</li>
+<li>How do clients find which node owns a key? Name three approaches.</li>
+<li>Why should rebalancing be throttled or done gradually?</li>
+</ol>
+</div>
+<h1 id="the-log-kafka-internals-delivery-semantics-and-stream-processing">The Log: Kafka Internals, Delivery Semantics and Stream Processing</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapter 5 covered partitioning. This chapter covers the log: an append-only sequence of events with offsets that many consumers read independently. It explains Kafka's architecture (brokers, partitions, replication, ISR), ordering, consumer groups and rebalancing, delivery semantics including exactly-once processing, compacted topics, and stream processing with windows and state. It connects the WAL of Book 21, Chapter 4 to messaging in Book 05, Chapter 7.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Offset</strong>: the position of a record in a partition.</li>
+<li><strong>At-least-once delivery</strong>: records may be redelivered, so consumers must be idempotent (Book 05, Chapter 7).</li>
+<li><strong>Event time vs processing time</strong>: when an event happened versus when it is processed.</li>
+</ul>
+<h2 id="the-problem_5">The problem</h2>
+<p>Twenty services need to react to orders: billing, analytics, search indexing, fraud detection, email, the warehouse. Point-to-point calls from the order service to each create coupling and fragility. A <strong>replicated, partitioned, append-only log</strong> decouples producers from consumers, keeps history for replay, and orders events per key. Apache Kafka is the most widely used implementation; its design shows how distributed systems principles combine in one product.</p>
+<h2 id="first-principle-an-append-only-log-with-offsets-lets-many-consumers-read-the-same-ordered-events-independently-and-at-their-own-pace-and-replication-of-that-log-makes-it-durable">First principle: an append-only log with offsets lets many consumers read the same ordered events independently and at their own pace, and replication of that log makes it durable</h2>
+<h2 id="the-log-abstraction">The log abstraction</h2>
+<div class="highlight"><pre><span></span><code>partition 0:  [0][1][2][3][4][5][6][7] ← producers append at the end
+                        ↑              ↑
+           consumer group "billing" at offset 3   "search" at offset 7
+</code></pre></div>
+
+<ul>
+<li>Records are <strong>immutable</strong> and identified by (topic, partition, offset).</li>
+<li>Consumers track their own <strong>offsets</strong>; reading does not delete data. Retention is by time or size (e.g., 7 days), or <strong>compaction</strong> (keep the latest record per key).</li>
+<li>Different consumers can be at different positions, replay from the past, or start from the end.</li>
+</ul>
+<p>The same abstraction underlies database WALs (Book 21), replicated state machines (Chapter 3), event sourcing, and CDC.</p>
+<h2 id="kafka-architecture">Kafka architecture</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Named stream of records (<code>orders</code>)</td>
+</tr>
+<tr>
+<td><strong>Partition</strong></td>
+<td>Ordered log; the unit of parallelism, ordering and replication</td>
+</tr>
+<tr>
+<td><strong>Broker</strong></td>
+<td>Server storing partitions (as segment files on disk)</td>
+</tr>
+<tr>
+<td><strong>Replica / leader / followers</strong></td>
+<td>Each partition has a leader broker that handles reads and writes and followers that replicate it</td>
+</tr>
+<tr>
+<td><strong>ISR (in-sync replicas)</strong></td>
+<td>Replicas caught up with the leader within <code>replica.lag.time.max.ms</code> (30 s default)</td>
+</tr>
+<tr>
+<td><strong>Controller (KRaft)</strong></td>
+<td>Raft-based quorum managing metadata: topics, partitions, leaders, configurations (ZooKeeper was removed in Kafka 4.0)</td>
+</tr>
+<tr>
+<td><strong>Producer</strong></td>
+<td>Chooses a partition (by key hash, or round-robin/sticky without key) and sends batches</td>
+</tr>
+<tr>
+<td><strong>Consumer group</strong></td>
+<td>Consumers sharing work: each partition is assigned to exactly one consumer in the group</td>
+</tr>
+</tbody>
+</table>
+<h3 id="storage">Storage</h3>
+<p>Each partition is a directory of <strong>segment files</strong> (default 1 GB) with an offset index and a time index. Writes are appends to the active segment; reads are mostly sequential. Kafka relies on the <strong>OS page cache</strong> rather than its own cache, and uses <strong>zero-copy</strong> (<code>sendfile</code>) to send data from page cache to sockets without copying through user space (Book 17). This is why a few brokers can sustain gigabytes per second: consumers that keep up read from memory, and the disk sees large sequential writes.</p>
+<p><strong>Tiered storage</strong> (Kafka 3.6+ GA in 3.9) moves older segments to object storage (S3), keeping brokers small while retaining long history. Several Kafka-compatible systems (Redpanda, WarpStream, AutoMQ, Confluent's Kora) rework the storage layer, some writing directly to object storage.</p>
+<h3 id="replication-and-durability">Replication and durability</h3>
+<p>A produced record is <strong>committed</strong> when all current ISR members have it. Producer settings:</p>
+<table>
+<thead>
+<tr>
+<th><code>acks</code></th>
+<th>Producer waits for</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Nothing</td>
+<td>Loss on any failure</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Leader written to its log (page cache)</td>
+<td>Loss if the leader fails before followers copy it</td>
+</tr>
+<tr>
+<td><code>all</code> (<code>-1</code>, default since 3.0)</td>
+<td>All ISR members</td>
+<td>No loss of acknowledged records while at least <code>min.insync.replicas</code> remain</td>
+</tr>
+</tbody>
+</table>
+<p>Production configuration for important data: replication factor 3, <code>min.insync.replicas = 2</code>, <code>acks = all</code>, <code>unclean.leader.election.enable = false</code> (never elect an out-of-sync replica, which would lose committed data). With these, one broker can fail without unavailability or loss; if two of three replicas fail, the partition rejects writes (CP behaviour) rather than losing data.</p>
+<p>Note that Kafka acknowledges after writing to the <strong>page cache</strong> of replicas, not after fsync; durability comes from replication across failure domains (racks/AZs via <code>broker.rack</code>), not from disk flushes. Simultaneous power loss of all replicas could lose recent data — the trade-off made for throughput.</p>
+<h2 id="ordering">Ordering</h2>
+<p>Kafka guarantees order <strong>within a partition</strong> only. Records with the same key go to the same partition (default partitioner: murmur2 hash of the key mod partition count), so per-key ordering holds: all events for <code>order_9001</code> are in order.</p>
+<p>Pitfalls:</p>
+<ul>
+<li><strong>Changing the partition count</strong> changes key → partition mapping; per-key ordering breaks across the change. Choose partition counts with headroom (e.g., 2–3× expected consumer parallelism) up front.</li>
+<li><strong>Retries with multiple in-flight requests</strong> could reorder records — unless the <strong>idempotent producer</strong> is enabled (default since Kafka 3.0), which preserves order with up to 5 in-flight requests per connection.</li>
+<li>A <strong>hot key</strong> (one huge customer) concentrates load in one partition and one consumer.</li>
+</ul>
+<h2 id="consumer-groups-and-rebalancing">Consumer groups and rebalancing</h2>
+<p>Partitions are assigned to consumers in a group; with 12 partitions and 4 consumers, each gets 3. More consumers than partitions leaves some idle — <strong>partitions cap consumer parallelism</strong>.</p>
+<p>When consumers join, leave or crash (missed heartbeats, or not calling <code>poll()</code> within <code>max.poll.interval.ms</code>, default 5 minutes), the group <strong>rebalances</strong>. The classic "eager" protocol stopped all consumers during rebalances; <strong>cooperative incremental rebalancing</strong> and the new consumer group protocol (KIP-848, GA in Kafka 4.0, server-side assignment) move only affected partitions. Static membership (<code>group.instance.id</code>) avoids rebalances on quick restarts during deploys.</p>
+<p>A consumer whose processing takes longer than <code>max.poll.interval.ms</code> is kicked out, its partitions reassigned, and its uncommitted work redone by another consumer — leading to duplicate processing loops. Keep per-poll work bounded (<code>max.poll.records</code>) or process asynchronously with careful offset management.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: consumer group behaviour</p>
+<p>Run Kafka (or Redpanda) locally, create a topic with 6 partitions, produce keyed messages, and start 1, then 3, then 7 consumers in one group. You are ready to continue if you can explain the partition assignment each time, why the 7th consumer is idle, and that messages with the same key stayed in order.</p>
+</div>
+<h2 id="delivery-semantics">Delivery semantics</h2>
+<p>Consumer offset commits decide semantics:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commit offset, then process</td>
+<td><strong>At most once</strong>: crash after commit loses the record</td>
+</tr>
+<tr>
+<td>Process, then commit offset</td>
+<td><strong>At least once</strong>: crash after processing, before commit → reprocessed (duplicates)</td>
+</tr>
+<tr>
+<td>Process and commit atomically</td>
+<td><strong>Exactly once</strong> (effect)</td>
+</tr>
+</tbody>
+</table>
+<p>At-least-once with <strong>idempotent processing</strong> is the standard choice (Chapter 4: inbox tables, upserts keyed by event ID, conditional updates).</p>
+<h3 id="kafka-exactly-once-semantics-eos">Kafka exactly-once semantics (EOS)</h3>
+<p>For read-process-write pipelines <strong>within Kafka</strong>:</p>
+<ol>
+<li><strong>Idempotent producer</strong>: each producer has an ID and per-partition sequence numbers; brokers discard duplicates from retries.</li>
+<li><strong>Transactions</strong>: a producer with a <code>transactional.id</code> writes output records to several partitions <strong>and</strong> the consumer's offsets in one atomic transaction (a transaction coordinator writes commit/abort markers).</li>
+<li>Consumers with <code>isolation.level=read_committed</code> see only committed transactional records.</li>
+</ol>
+<p>Kafka Streams enables this with <code>processing.guarantee=exactly_once_v2</code>. Effects outside Kafka (database writes, HTTP calls) are not covered — use idempotent sinks or the database as the source of truth for offsets (store offsets in the same database transaction as the results).</p>
+<h2 id="compacted-topics-and-event-carried-state">Compacted topics and event-carried state</h2>
+<p>With <code>cleanup.policy=compact</code>, Kafka retains at least the latest record per key (a record with a null value — a <strong>tombstone</strong> — deletes the key after <code>delete.retention.ms</code>). A compacted topic is a durable, replayable table of current state: CDC topics of database tables, configuration, consumer offsets (Kafka's own <code>__consumer_offsets</code> is compacted), and Kafka Streams state store changelogs.</p>
+<h2 id="schemas-and-evolution">Schemas and evolution</h2>
+<p>Events are contracts between teams. Use a schema format (Avro, Protobuf, JSON Schema) with a <strong>schema registry</strong> (Confluent, Apicurio, AWS Glue) that enforces compatibility rules:</p>
+<table>
+<thead>
+<tr>
+<th>Compatibility</th>
+<th>Allowed change</th>
+<th>Safe deployment order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backward</td>
+<td>New schema can read old data (e.g., add optional field with default, remove field)</td>
+<td>Upgrade consumers first</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td>Old schema can read new data (e.g., add field, remove optional field)</td>
+<td>Upgrade producers first</td>
+</tr>
+<tr>
+<td>Full</td>
+<td>Both</td>
+<td>Any order</td>
+</tr>
+</tbody>
+</table>
+<p>Never reuse a field number in Protobuf or change a field's type incompatibly; add new optional fields; deprecate instead of deleting.</p>
+<h2 id="stream-processing">Stream processing</h2>
+<p>Stream processors compute continuously over event streams: filters, enrichments, joins, windowed aggregations.</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kafka Streams</strong></td>
+<td>Library inside your service; state in local RocksDB stores backed by compacted changelog topics; scales with partitions</td>
+</tr>
+<tr>
+<td><strong>Apache Flink</strong></td>
+<td>Cluster; event-time processing, large state, exactly-once via distributed snapshots (Chandy–Lamport-style checkpoint barriers)</td>
+</tr>
+<tr>
+<td>Spark Structured Streaming</td>
+<td>Micro-batches (and continuous mode); integrates with Spark batch</td>
+</tr>
+<tr>
+<td>ksqlDB, Flink SQL, RisingWave, Materialize</td>
+<td>SQL over streams with incrementally maintained views</td>
+</tr>
+</tbody>
+</table>
+<h3 id="time-and-windows">Time and windows</h3>
+<ul>
+<li><strong>Event time</strong> (when it happened, a timestamp in the record) vs <strong>processing time</strong> (when the processor sees it). Mobile apps upload events hours late; network delays reorder events.</li>
+<li><strong>Windows</strong>: tumbling (fixed, non-overlapping: per minute), hopping/sliding (overlapping: last 5 minutes every minute), session (activity separated by gaps of inactivity).</li>
+<li><strong>Watermarks</strong> declare "no more events older than T are expected"; windows close when the watermark passes their end. <strong>Late events</strong> beyond allowed lateness are dropped or sent to a side output.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Flink SQL: orders per country per minute, by event time, tolerating 30 s lateness</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">order_id</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w"> </span><span class="n">country</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="w">  </span><span class="n">WATERMARK</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'30'</span><span class="w"> </span><span class="k">SECOND</span>
+<span class="p">)</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="s1">'connector'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'kafka'</span><span class="p">,</span><span class="w"> </span><span class="s1">'topic'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'orders'</span><span class="p">,</span><span class="w"> </span><span class="s1">'format'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'avro-confluent'</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">window_start</span><span class="p">,</span><span class="w"> </span><span class="n">country</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">orders</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="k">TABLE</span><span class="p">(</span><span class="n">TUMBLE</span><span class="p">(</span><span class="k">TABLE</span><span class="w"> </span><span class="n">orders</span><span class="p">,</span><span class="w"> </span><span class="k">DESCRIPTOR</span><span class="p">(</span><span class="n">ts</span><span class="p">),</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'1'</span><span class="w"> </span><span class="k">MINUTE</span><span class="p">))</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">window_start</span><span class="p">,</span><span class="w"> </span><span class="n">window_end</span><span class="p">,</span><span class="w"> </span><span class="n">country</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="streamtable-duality-and-joins">Stream–table duality and joins</h3>
+<p>A table is the latest value per key of a changelog stream; a stream is the sequence of changes to a table. Stream processors join streams with tables (enrich each order with the current customer record), streams with streams within time windows (match payment events with orders within 10 minutes), and maintain state for aggregates — all backed by fault-tolerant state (changelogs or checkpoints).</p>
+<h2 id="kafka-versus-queues">Kafka versus queues</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Kafka (log)</th>
+<th>RabbitMQ / SQS (queue)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Many independent consumers of the same events</td>
+<td>Natural (consumer groups)</td>
+<td>Needs fan-out exchanges/topics (SNS → SQS)</td>
+</tr>
+<tr>
+<td>Replay history</td>
+<td>Yes (retention, compaction)</td>
+<td>No (messages deleted on ack)</td>
+</tr>
+<tr>
+<td>Per-key ordering</td>
+<td>Per partition</td>
+<td>FIFO queues (SQS FIFO by message group)</td>
+</tr>
+<tr>
+<td>Per-message acknowledgement, delays, priorities, dead-lettering</td>
+<td>Limited (offsets per partition); Kafka 4.0 adds <strong>share groups</strong> (queue semantics, KIP-932, early access)</td>
+<td>Native</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Very high (GB/s per cluster)</td>
+<td>High, lower per node</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Partition planning, retention, rebalancing</td>
+<td>Simpler for task queues</td>
+</tr>
+</tbody>
+</table>
+<p>Use a log for event streams, CDC, analytics pipelines and event-driven integration; use a queue for task distribution with per-message retries and delays.</p>
+<h2 id="operating-kafka-what-to-watch">Operating Kafka: what to watch</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consumer lag</strong> (per group and partition)</td>
+<td>Records not yet processed; the primary health signal (Burrow, Kafka Lag Exporter, or <code>kafka-consumer-groups --describe</code>)</td>
+</tr>
+<tr>
+<td>Under-replicated partitions</td>
+<td>Followers falling out of ISR — broker or disk trouble</td>
+</tr>
+<tr>
+<td>Offline partitions</td>
+<td>No leader: data unavailable</td>
+</tr>
+<tr>
+<td>Request latency (produce/fetch p99)</td>
+<td>Broker saturation</td>
+</tr>
+<tr>
+<td>Disk usage and retention</td>
+<td>Running out of disk stops brokers</td>
+</tr>
+<tr>
+<td>Rebalance rate</td>
+<td>Unstable consumers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>Logs and consensus give a single agreed order. Some applications cannot wait for agreement: offline apps, collaborative editors and multi-region writes. Chapter 7 covers CRDTs and geo-distributed designs that converge without coordination.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>The append-only log with consumer-managed offsets decouples producers and consumers, enables replay, and unifies WALs, CDC and event streams.</li>
+<li>Kafka partitions are replicated logs on brokers, managed by a KRaft controller quorum; segments, the page cache and zero-copy give high throughput; tiered storage moves history to object storage.</li>
+<li>Durability: RF 3, <code>min.insync.replicas=2</code>, <code>acks=all</code>, no unclean leader election — CP behaviour per partition.</li>
+<li>Order is per partition (per key); partition count changes break key mapping; idempotent producers keep order under retries.</li>
+<li>Consumer groups cap parallelism at partition count; rebalances (now cooperative/server-side) and poll timeouts matter.</li>
+<li>At-least-once + idempotent processing is standard; Kafka transactions give exactly-once within Kafka.</li>
+<li>Compacted topics hold current state; schema registries enforce compatible evolution; stream processors handle event time, watermarks, windows and stateful joins.</li>
+<li>Choose logs for streams and replay, queues for task distribution; monitor consumer lag and replication health.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Run a 3-broker Kafka cluster (KRaft) locally; create a topic with RF 3 and <code>min.insync.replicas=2</code>; kill brokers one at a time while producing with <code>acks=all</code> and observe behaviour.</li>
+<li>Produce keyed records, increase the partition count, and show which keys changed partitions.</li>
+<li>Write a consumer that processes then commits, crash it mid-batch, and count duplicates; then make processing idempotent with a database unique constraint.</li>
+<li>Build a Kafka Streams or Flink job computing per-minute revenue by country with event time and watermarks; send late events and observe handling.</li>
+<li>Configure a schema registry with backward compatibility and try three schema changes (add optional field, remove field, change type); record which are rejected.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why does Kafka guarantee ordering only within a partition, and how do you keep all events for one order in sequence?</li>
+<li>What does <code>acks=all</code> with <code>min.insync.replicas=2</code> guarantee, and what happens if only one replica is in sync?</li>
+<li>A consumer processes a record, then crashes before committing its offset. What happens, and how do you avoid duplicate effects?</li>
+<li>What does Kafka's "exactly-once" actually cover, and what does it not?</li>
+<li>How does a windowed stream aggregation handle events that arrive late?</li>
+</ol>
+</div>
+<h1 id="crdts-local-first-software-and-geo-distributed-architecture">CRDTs, Local-First Software and Geo-Distributed Architecture</h1>
+<h2 id="where-we-are_6">Where we are</h2>
+<p>Chapter 6 covered ordered logs. This chapter covers designs that do not need a single order: CRDTs (data types whose replicas converge regardless of update order), sequence CRDTs for collaborative editing, their costs, local-first software that works offline, and geo-distributed architecture across regions. It builds on the real-time collaboration of Book 03, Chapter 8 and the consistency models of Chapter 2.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Commutative and idempotent operations</strong>: order and repetition do not change the result.</li>
+<li><strong>Strong eventual consistency</strong>: replicas that received the same updates are in the same state.</li>
+<li><strong>Region</strong>: a geographic group of data centres with tens to hundreds of milliseconds between regions (Book 08, Chapter 5).</li>
+</ul>
+<h2 id="the-problem_6">The problem</h2>
+<p>Two people edit the same document, one on a plane without connectivity. A shopping cart is updated in two regions during a network partition. A global application wants users in Sydney and Frankfurt to write with local latency. Without coordination there will be concurrent conflicting updates; the question is how they merge. Conflict-free replicated data types give merges that are guaranteed to converge, and geo-distribution patterns decide when coordination is worth its latency.</p>
+<h2 id="first-principle-if-every-update-commutes-or-merging-states-is-associative-commutative-and-idempotent-replicas-that-have-seen-the-same-updates-reach-the-same-state-regardless-of-order">First principle: if every update commutes — or merging states is associative, commutative and idempotent — replicas that have seen the same updates reach the same state regardless of order</h2>
+<h2 id="strong-eventual-consistency">Strong eventual consistency</h2>
+<p><strong>CRDTs</strong> (conflict-free replicated data types; Shapiro et al., 2011) guarantee <strong>strong eventual consistency</strong>: any two replicas that have received the same set of updates are in the same state — without consensus, locks or a central server. Replicas accept writes locally (always available) and exchange states or operations later.</p>
+<p>Two families:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What is sent</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>State-based (CvRDT)</strong></td>
+<td>Whole state (or deltas); receivers <strong>merge</strong></td>
+<td>Merge must be a join: commutative, associative, idempotent (states form a semilattice); tolerates duplication and reordering</td>
+</tr>
+<tr>
+<td><strong>Operation-based (CmRDT)</strong></td>
+<td>Operations</td>
+<td>Concurrent operations must commute; delivery must be exactly-once and causal (needs a reliable broadcast layer)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="basic-crdts">Basic CRDTs</h2>
+<p><strong>G-Counter</strong> (grow-only counter): one counter per replica; increment your own; merge with element-wise max; value is the sum.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">GCounter</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">replica_id</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">counts</span> <span class="o">=</span> <span class="n">replica_id</span><span class="p">,</span> <span class="p">{}</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">counts</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">other</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">counts</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">c</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">GCounter</span><span class="p">(</span><span class="s2">"A"</span><span class="p">),</span> <span class="n">GCounter</span><span class="p">(</span><span class="s2">"B"</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">increment</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span> <span class="n">b</span><span class="o">.</span><span class="n">increment</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span> <span class="n">b</span><span class="o">.</span><span class="n">increment</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">b</span><span class="p">);</span> <span class="n">b</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">a</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">==</span> <span class="n">b</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">==</span> <span class="mi">6</span>           <span class="c1"># merged in any order, any number of times</span>
+</code></pre></div>
+
+<p><strong>PN-Counter</strong>: two G-Counters (increments and decrements); value = P − N. Likes, view counts, inventory adjustments across regions.</p>
+<p><strong>LWW-Register</strong>: keep the value with the highest (timestamp, replica ID). Converges, but loses concurrent writes (Chapter 2) — acceptable for fields like "profile photo URL", not for collaborative text.</p>
+<p><strong>MV-Register</strong> (multi-value): keeps all concurrent values (detected with version vectors), letting the application or user choose — Amazon's shopping cart behaviour.</p>
+<p><strong>Sets</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Semantics</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-Set</td>
+<td>Add only</td>
+<td>No removal</td>
+</tr>
+<tr>
+<td>2P-Set</td>
+<td>Add set + remove set (tombstones)</td>
+<td>Removed elements can never be re-added</td>
+</tr>
+<tr>
+<td><strong>OR-Set</strong> (observed-remove)</td>
+<td>Each add gets a unique tag; remove deletes only tags it has observed</td>
+<td>Concurrent add and remove → <strong>add wins</strong>; the common practical choice</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Maps and JSON</strong>: nested CRDTs per key (Riak's maps; Automerge documents).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: converge two editors</p>
+<p>Use Yjs or Automerge to make two document replicas, edit both while "offline" (no sync), including edits at the same position, then sync both ways. You are ready to continue if both replicas end with identical content regardless of sync order, and you can explain how concurrent inserts at the same position are ordered.</p>
+</div>
+<h2 id="sequence-crdts-and-collaborative-editing">Sequence CRDTs and collaborative editing</h2>
+<p>Text editing is the hardest case: concurrent inserts at the same position must interleave deterministically, and deletes must not disturb positions others refer to. Sequence CRDTs give each character a unique, ordered identifier instead of an index:</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Approach</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RGA (replicated growable array)</td>
+<td>Each element references its predecessor's ID; concurrent inserts ordered by timestamp/ID</td>
+<td>Automerge (variant)</td>
+</tr>
+<tr>
+<td><strong>YATA</strong></td>
+<td>Inserts reference left and right neighbours at insertion time</td>
+<td><strong>Yjs</strong> (used by many editors, e.g., via TipTap/ProseMirror, Lexical bindings)</td>
+</tr>
+<tr>
+<td>Logoot / LSEQ</td>
+<td>Dense position identifiers between neighbours</td>
+<td>Research, some products</td>
+</tr>
+<tr>
+<td>Fugue</td>
+<td>Minimizes interleaving anomalies</td>
+<td>Recent research (2023), adopted in some libraries</td>
+</tr>
+</tbody>
+</table>
+<p>Modern implementations (Yjs, Automerge 2.x, Loro, Diamond Types) are fast: Yjs and Automerge handle documents with hundreds of thousands of operations, compress history, and run in browsers.</p>
+<p><strong>Operational transformation (OT)</strong> is the older alternative used by Google Docs: operations are transformed against concurrent operations by a central server. OT needs a server to order operations; CRDTs work peer-to-peer and offline. Figma uses a server-authoritative approach with CRDT-inspired properties for its object properties.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Yjs: two replicas converge after exchanging updates</span>
+<span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Y</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"yjs"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">docA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Y</span><span class="p">.</span><span class="nx">Doc</span><span class="p">(),</span><span class="w"> </span><span class="nx">docB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Y</span><span class="p">.</span><span class="nx">Doc</span><span class="p">();</span>
+<span class="nx">docA</span><span class="p">.</span><span class="nx">getText</span><span class="p">(</span><span class="s2">"t"</span><span class="p">).</span><span class="nx">insert</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="s2">"Hello world"</span><span class="p">);</span>
+<span class="nx">Y</span><span class="p">.</span><span class="nx">applyUpdate</span><span class="p">(</span><span class="nx">docB</span><span class="p">,</span><span class="w"> </span><span class="nx">Y</span><span class="p">.</span><span class="nx">encodeStateAsUpdate</span><span class="p">(</span><span class="nx">docA</span><span class="p">));</span><span class="w">            </span><span class="c1">// sync B from A</span>
+
+<span class="nx">docA</span><span class="p">.</span><span class="nx">getText</span><span class="p">(</span><span class="s2">"t"</span><span class="p">).</span><span class="nx">insert</span><span class="p">(</span><span class="mf">5</span><span class="p">,</span><span class="w"> </span><span class="s2">","</span><span class="p">);</span><span class="w">                             </span><span class="c1">// concurrent edits</span>
+<span class="nx">docB</span><span class="p">.</span><span class="nx">getText</span><span class="p">(</span><span class="s2">"t"</span><span class="p">).</span><span class="nx">insert</span><span class="p">(</span><span class="mf">11</span><span class="p">,</span><span class="w"> </span><span class="s2">"!"</span><span class="p">);</span>
+<span class="nx">Y</span><span class="p">.</span><span class="nx">applyUpdate</span><span class="p">(</span><span class="nx">docB</span><span class="p">,</span><span class="w"> </span><span class="nx">Y</span><span class="p">.</span><span class="nx">encodeStateAsUpdate</span><span class="p">(</span><span class="nx">docA</span><span class="p">));</span><span class="w">            </span><span class="c1">// exchange in any order</span>
+<span class="nx">Y</span><span class="p">.</span><span class="nx">applyUpdate</span><span class="p">(</span><span class="nx">docA</span><span class="p">,</span><span class="w"> </span><span class="nx">Y</span><span class="p">.</span><span class="nx">encodeStateAsUpdate</span><span class="p">(</span><span class="nx">docB</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">docA</span><span class="p">.</span><span class="nx">getText</span><span class="p">(</span><span class="s2">"t"</span><span class="p">).</span><span class="nx">toString</span><span class="p">(),</span><span class="w"> </span><span class="nx">docB</span><span class="p">.</span><span class="nx">getText</span><span class="p">(</span><span class="s2">"t"</span><span class="p">).</span><span class="nx">toString</span><span class="p">());</span><span class="w">   </span><span class="c1">// "Hello, world!" twice</span>
+</code></pre></div>
+
+<h2 id="costs-and-limits-of-crdts">Costs and limits of CRDTs</h2>
+<ul>
+<li><strong>Metadata growth</strong>: tombstones for deleted elements and per-replica vectors; garbage collection requires knowing all replicas have seen a deletion (a coordination step, done lazily).</li>
+<li><strong>Invariants that need coordination cannot be CRDTs</strong>: "balance must not go below zero", "username must be unique", "at most 100 seats sold". Concurrent operations that individually respect the invariant can violate it together. These need consensus, escrow (pre-allocating quotas to replicas — each region may sell up to 30 seats without coordinating), or reservation patterns.</li>
+<li><strong>Semantic conflicts</strong> still exist: two users rename the same file differently; the CRDT converges to one deterministic result, which may not be what users meant. Product design must surface conflicts where they matter.</li>
+</ul>
+<h2 id="local-first-software">Local-first software</h2>
+<p><strong>Local-first</strong> applications (term from Ink &amp; Switch, 2019) keep the primary copy of data on the user's device, work offline, sync in the background, and support real-time collaboration — CRDTs make this feasible. Tools: Automerge with automerge-repo, Yjs with y-websocket/Hocuspocus, Replicache/Zero, ElectricSQL and PowerSync (sync PostgreSQL to local SQLite), Liveblocks, and Apple's CloudKit-style sync. The server becomes a relay and backup, not the only source of truth.</p>
+<h2 id="geo-distributed-architectures">Geo-distributed architectures</h2>
+<p>Users are global; light is slow (Chapter 1). Patterns for multi-region systems:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Writes</th>
+<th>Reads</th>
+<th>Consistency</th>
+<th>Failover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single primary region + read replicas elsewhere</strong></td>
+<td>Remote users pay cross-region latency on writes</td>
+<td>Local, possibly stale</td>
+<td>Strong on primary</td>
+<td>Promote another region (RPO = replication lag)</td>
+</tr>
+<tr>
+<td><strong>Home region per user/tenant</strong> (geo-partitioning)</td>
+<td>Local for users in their home region</td>
+<td>Local</td>
+<td>Strong per partition</td>
+<td>Per-partition failover</td>
+</tr>
+<tr>
+<td><strong>Multi-region consensus</strong> (Spanner, CockroachDB, Aurora DSQL)</td>
+<td>Consensus round trip across regions (tens to 100+ ms), or local with regional tables</td>
+<td>Local with follower/stale reads, or leader reads</td>
+<td>Strong (strict serializable)</td>
+<td>Automatic, RPO 0</td>
+</tr>
+<tr>
+<td><strong>Active-active with conflict resolution</strong> (DynamoDB global tables, Cassandra multi-DC, CRDTs)</td>
+<td>Local</td>
+<td>Local</td>
+<td>Eventual (LWW in DynamoDB global tables by default; DynamoDB also offers a multi-region strong consistency mode)</td>
+<td>Automatic; conflicts resolved by rules</td>
+</tr>
+<tr>
+<td><strong>Active-passive (DR)</strong></td>
+<td>Primary region only</td>
+<td>Primary</td>
+<td>Strong</td>
+<td>Manual or automated switch to standby region</td>
+</tr>
+</tbody>
+</table>
+<p>CockroachDB-style <strong>locality controls</strong> make the trade-off explicit per table: <code>REGIONAL BY ROW</code> tables keep each row's leaseholder in its home region (local reads and writes for its users); <code>GLOBAL</code> tables serve fast reads everywhere at the cost of slower writes; survival goals choose between surviving zone failures (lower latency) and region failures (writes need cross-region consensus).</p>
+<h3 id="practical-rules-for-multi-region-design">Practical rules for multi-region design</h3>
+<ol>
+<li>Start with <strong>why</strong>: latency for global users, regulatory data residency (GDPR, India's DPDP Act, data localisation rules for payment data), or disaster recovery — each implies a different design.</li>
+<li>Classify data: user-owned data can be geo-partitioned; global reference data (product catalog) can be replicated read-mostly; globally unique constraints (usernames, payments idempotency) need a single authority or consensus.</li>
+<li>Make cross-region calls <strong>asynchronous</strong> wherever possible; budget explicitly for synchronous ones.</li>
+<li>Design for <strong>regional failover</strong>: stateless services in every region, data replicated, DNS/anycast routing that shifts traffic (Book 19), and regular failover drills — Netflix's region evacuation exercises are the well-known example.</li>
+<li>Watch costs: cross-region data transfer is billed per GB, and multi-region databases multiply storage and compute.</li>
+</ol>
+<h2 id="what-comes-next_6">What comes next</h2>
+<p>Distributed systems fail in rare combinations of timing and faults that normal tests miss. The final chapter covers how to test and verify them: property-based testing, fault injection and Jepsen, deterministic simulation, formal methods and learning from real outages.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>CRDTs give strong eventual consistency without coordination: state-based merges must be commutative, associative and idempotent; operation-based CRDTs need commuting ops and causal delivery.</li>
+<li>Counters (G/PN), registers (LWW, MV), sets (OR-Set, add-wins), maps and sequence CRDTs (RGA, YATA/Yjs, Fugue) cover most collaborative data; OT is the server-ordered alternative.</li>
+<li>CRDTs cost metadata and cannot enforce invariants like non-negative balances or uniqueness — those need consensus or escrow.</li>
+<li>Local-first apps keep primary data on devices and sync with CRDT-based tools.</li>
+<li>Multi-region patterns: primary + replicas, home-region partitioning, multi-region consensus, active-active with conflict resolution, and active-passive DR; choose per data class with latency, residency and failover in mind.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Implement an OR-Set with unique tags, and show that concurrent add and remove of the same element results in the element being present after merge.</li>
+<li>Build a minimal collaborative text editor with Yjs and y-websocket; edit offline in one browser tab and online in another, then reconnect.</li>
+<li>Show with a simulation that a PN-Counter cannot enforce "stock ≥ 0" across two replicas, then implement escrow (split stock into per-replica quotas).</li>
+<li>Design the data placement for a global ride-hailing app (riders, drivers, trips, payments, pricing) across three regions, stating consistency per data class.</li>
+<li>Measure write latency for a 3-region CockroachDB (or simulated with <code>tc netem</code> delays) for <code>REGIONAL BY ROW</code> vs <code>GLOBAL</code> tables.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>How does a G-Counter (grow-only counter) CRDT work, and why can it not simply store one integer?</li>
+<li>Why can a CRDT not enforce the invariant "account balance never below zero"?</li>
+<li>What metadata costs do sequence CRDTs carry, and how do libraries reduce them?</li>
+<li>A global app has users in Mumbai, Frankfurt and Virginia. Compare a single-region primary with multi-region active-active writes.</li>
+<li>What does local-first software give users, and what does it make harder?</li>
+</ol>
+</div>
+<h1 id="testing-and-verifying-distributed-systems-and-learning-from-outages">Testing and Verifying Distributed Systems, and Learning from Outages</h1>
+<h2 id="where-we-are_7">Where we are</h2>
+<p>Chapters 1–7 covered the designs. This final chapter covers making sure they work: property-based and model-based testing, fault injection and Jepsen, deterministic simulation testing (as used by FoundationDB and TigerBeetle), formal methods such as TLA+, chaos engineering in production, and learning from published outages. It extends the testing strategy of Book 12, Chapter 4 to distributed systems.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Property</strong>: a statement that must hold for all inputs, such as "no acknowledged write is lost".</li>
+<li><strong>Linearizability checker</strong>: a tool that checks whether a history of operations is consistent with some valid order (Chapter 2).</li>
+<li><strong>Chaos experiment</strong>: deliberately injecting a failure in a controlled way to test resilience (Book 06, Chapter 5).</li>
+</ul>
+<h2 id="the-problem_7">The problem</h2>
+<p>Distributed bugs appear only under specific interleavings of messages, crashes and timeouts — orderings that unit tests never produce and that happen in production once a month at 3 a.m. A database advertised as "strongly consistent" loses acknowledged writes during a partition. A retry policy that looked harmless turns a small outage into a total one. Finding these requires different testing tools: fault injection, randomized and deterministic simulation, history checkers, formal specification, and careful study of real incidents.</p>
+<h2 id="first-principle-the-bugs-live-in-rare-combinations-of-concurrency-and-failure-so-you-must-generate-those-combinations-deliberately-and-check-results-against-a-precise-specification">First principle: the bugs live in rare combinations of concurrency and failure, so you must generate those combinations deliberately and check results against a precise specification</h2>
+<h2 id="property-based-and-model-based-testing">Property-based and model-based testing</h2>
+<p>Instead of hand-written examples, generate many random operation sequences and check <strong>properties</strong> that must always hold, comparing the system with a simple <strong>model</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Hypothesis stateful test: a key-value client vs a dict model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hypothesis</span><span class="w"> </span><span class="kn">import</span> <span class="n">strategies</span> <span class="k">as</span> <span class="n">st</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hypothesis.stateful</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuleBasedStateMachine</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">invariant</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">KVMachine</span><span class="p">(</span><span class="n">RuleBasedStateMachine</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">make_test_client</span><span class="p">()</span>          <span class="c1"># your system, e.g., against a local 3-node cluster</span>
+
+    <span class="nd">@rule</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">sampled_from</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]),</span> <span class="n">v</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">())</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">put</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">);</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+
+    <span class="nd">@rule</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">sampled_from</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]))</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="n">k</span><span class="p">);</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="nd">@rule</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">sampled_from</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]))</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+
+<span class="n">TestKV</span> <span class="o">=</span> <span class="n">KVMachine</span><span class="o">.</span><span class="n">TestCase</span>
+</code></pre></div>
+
+<p>When a property fails, the framework <strong>shrinks</strong> the failing sequence to a minimal reproduction. Tools: Hypothesis (Python), QuickCheck (Haskell, Erlang — Quviq's QuickCheck found bugs in Riak, Volvo car software and more), fast-check (JavaScript), proptest (Rust), jqwik (Java).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: break a cluster deliberately</p>
+<p>Using the 3-node etcd (or a database replica set) from Chapter 3, run a client that writes increasing values while you partition the leader with <code>iptables</code> or <code>docker network disconnect</code>, then heal it. You are ready to continue if you can verify that every acknowledged write is present afterwards, and explain which writes failed and why.</p>
+</div>
+<h2 id="fault-injection-and-jepsen">Fault injection and Jepsen</h2>
+<p><strong>Jepsen</strong> (Kyle Kingsbury) tests real distributed databases by running concurrent clients against a cluster while injecting faults — network partitions (via iptables), process crashes and pauses (SIGSTOP), clock skew, disk faults — and recording every operation's invocation and completion. Afterwards, <strong>checkers</strong> verify the history against a consistency model: Knossos and Porcupine for linearizability, <strong>Elle</strong> for transactional isolation anomalies (it infers dependency cycles from list-append and register histories).</p>
+<p>Jepsen analyses have found safety violations in many systems at the time of testing — lost acknowledged writes, stale reads, isolation anomalies — in products including MongoDB, Elasticsearch, Redis Raft, etcd (early versions), CockroachDB, YugabyteDB, PostgreSQL (a serializability bug in 12.3), MySQL, Kafka and many others. Vendors usually fixed the bugs or corrected documentation. Two lessons: read Jepsen reports for any datastore you adopt, and do not trust consistency claims that have not been tested under faults.</p>
+<p>You can test your own services the same way: run them with fault injection and record histories, then check invariants (no lost acknowledged orders, no double charges, balances sum correctly).</p>
+<h2 id="deterministic-simulation-testing">Deterministic simulation testing</h2>
+<p>The most effective technique for complex distributed systems: run the <strong>entire system in one process</strong> with simulated network, disks and clocks, driven by a seeded random number generator. Every source of nondeterminism (thread scheduling, message delivery order, timeouts, failures) is controlled by the seed, so any failure is <strong>exactly reproducible</strong> by rerunning with the same seed.</p>
+<ul>
+<li><strong>FoundationDB</strong> built this from day one; its simulator runs thousands of simulated cluster-hours per real hour with injected failures ("buggification" of code paths) and is credited with its exceptional reliability.</li>
+<li><strong>TigerBeetle</strong> (financial database) runs its VOPR simulator continuously, simulating years of operation with network, storage and crash faults.</li>
+<li>Antithesis (a commercial deterministic hypervisor from FoundationDB's founders) applies this to unmodified software; Rust's <code>madsim</code> and <code>turmoil</code>, and Polar Signals' approach, bring it to async Rust.</li>
+</ul>
+<p>The design requirement: abstract time, randomness, networking and storage behind interfaces so a simulator can replace them.</p>
+<h2 id="formal-methods">Formal methods</h2>
+<p>For core protocols, testing cannot cover every interleaving; <strong>model checking</strong> can, for bounded models.</p>
+<p><strong>TLA+</strong> (Leslie Lamport) specifies a system as states and transitions; the TLC model checker explores all reachable states (for small numbers of nodes and messages) and reports violations of safety properties with a counterexample trace.</p>
+<div class="highlight"><pre><span></span><code>---- MODULE TransferSketch ----
+EXTENDS Integers
+VARIABLES alice, bob, inFlight
+
+Init == alice = 100 /\ bob = 0 /\ inFlight = 0
+
+Debit  == alice &gt;= 10 /\ alice' = alice - 10 /\ inFlight' = inFlight + 10 /\ UNCHANGED bob
+Credit == inFlight &gt;= 10 /\ bob' = bob + 10 /\ inFlight' = inFlight - 10 /\ UNCHANGED alice
+
+Next == Debit \/ Credit
+
+MoneyConserved == alice + bob + inFlight = 100      \* invariant checked in every reachable state
+NoOverdraft    == alice &gt;= 0
+====
+</code></pre></div>
+
+<p>Amazon Web Services reported (Newcombe et al., "How Amazon Web Services Uses Formal Methods", 2015) that TLA+ found serious, subtle bugs in DynamoDB, S3 and EBS designs — some requiring traces of 35 steps — that had passed extensive testing and review. Other uses: Microsoft (Azure Cosmos DB consistency levels), MongoDB (replication protocol), Elastic, and CockroachDB (parallel commits). <strong>P</strong> (Microsoft, used by AWS for S3's strong consistency work), Alloy, Ivy and proof assistants (Coq/Rocq, Isabelle, Lean; Verdi and IronFleet proved Raft and Paxos implementations correct) go further. AWS also uses lightweight formal methods and automated reasoning extensively (IAM policy analysis with Zelkova, S3 with ShardStore's executable specifications).</p>
+<h2 id="chaos-engineering">Chaos engineering</h2>
+<p><strong>Chaos engineering</strong> (Netflix, 2010s) runs controlled experiments in production-like environments to build confidence that the system tolerates failures:</p>
+<ol>
+<li>Define <strong>steady state</strong> with business metrics (orders per minute, playback starts).</li>
+<li>Hypothesize it will continue during a fault.</li>
+<li>Inject the fault: kill instances (Chaos Monkey), add latency, drop a dependency, fail an availability zone, exhaust disk, skew clocks.</li>
+<li>Compare with a control group; minimize <strong>blast radius</strong> (small percentage of traffic, quick abort).</li>
+<li>Fix what breaks; automate the experiment as a regression test.</li>
+</ol>
+<p>Tools: AWS Fault Injection Service, Azure Chaos Studio, Gremlin, Chaos Mesh and LitmusChaos (Kubernetes), Toxiproxy (network faults between services in tests), and <strong>game days</strong> where teams rehearse incidents together.</p>
+<h2 id="patterns-behind-real-outages">Patterns behind real outages</h2>
+<p>Studying public postmortems teaches failure patterns that recur across companies:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Example</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Retry storms / metastable failures</strong></td>
+<td>A brief slowdown triggers client retries that keep the system overloaded even after the original cause is gone (described in "Metastable Failures in Distributed Systems", 2021)</td>
+<td>Retry budgets, exponential backoff with jitter, load shedding, circuit breakers</td>
+</tr>
+<tr>
+<td><strong>Thundering herd after recovery</strong></td>
+<td>Caches empty, all clients reconnect simultaneously</td>
+<td>Jittered reconnects, request coalescing, gradual traffic ramp</td>
+</tr>
+<tr>
+<td><strong>Configuration change with global blast radius</strong></td>
+<td>Cloudflare 2019 (regex in WAF rules), Facebook 2021 (backbone command, Chapter 2 of Book 19), CrowdStrike 2024 (a content update crashed ~8.5 million Windows hosts)</td>
+<td>Staged rollouts for config and content, not just code; validation; fast rollback</td>
+</tr>
+<tr>
+<td><strong>Hidden dependencies and cyclic recovery</strong></td>
+<td>Tools needed to fix an outage depend on the failed system (DNS, auth, deploy pipelines)</td>
+<td>Break-glass access paths independent of production</td>
+</tr>
+<tr>
+<td><strong>Capacity limits reached by a new code path</strong></td>
+<td>AWS us-east-1 Kinesis 2020: adding servers pushed each front-end server past the OS thread limit (one thread per peer)</td>
+<td>Know and monitor every limit, including OS ones</td>
+</tr>
+<tr>
+<td><strong>Control plane overload</strong></td>
+<td>AWS 2021 internal network congestion from an automated scaling activity</td>
+<td>Separate and protect control planes; rate-limit automation</td>
+</tr>
+<tr>
+<td><strong>Race conditions in automation</strong></td>
+<td>AWS us-east-1 October 2025: a race in DynamoDB's DNS management automation left the regional endpoint with an empty DNS record, cascading into many services</td>
+<td>Automation needs the same safety reviews and invariants as code paths serving traffic</td>
+</tr>
+<tr>
+<td><strong>Clock and leap-second issues</strong></td>
+<td>2012 leap second (Chapter 1)</td>
+<td>Monotonic clocks, smearing</td>
+</tr>
+<tr>
+<td><strong>Certificate expiry</strong></td>
+<td>Many outages, e.g., Microsoft Teams 2020, Spotify 2020</td>
+<td>Automate renewal, monitor expiry</td>
+</tr>
+</tbody>
+</table>
+<p>Good postmortems are <strong>blameless</strong>, identify contributing factors (not a single "root cause"), and produce tracked action items. Reading them (the "danluu/post-mortems" list, provider status-page reports, Google SRE case studies) is among the cheapest ways to learn distributed systems.</p>
+<h2 id="a-practical-testing-strategy-for-a-team">A practical testing strategy for a team</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>Business logic with deterministic clocks and IDs injected</td>
+</tr>
+<tr>
+<td>Property-based</td>
+<td>Serializers, state machines, conflict resolution, idempotency handling</td>
+</tr>
+<tr>
+<td>Integration with faults</td>
+<td>Toxiproxy between services and dependencies: latency, resets, timeouts — verify retries, deadlines, idempotency</td>
+</tr>
+<tr>
+<td>Consistency checks</td>
+<td>Record histories in load tests and check invariants (no lost or duplicated effects)</td>
+</tr>
+<tr>
+<td>Protocol design</td>
+<td>TLA+ or P for any custom coordination protocol before implementation</td>
+</tr>
+<tr>
+<td>Simulation</td>
+<td>Deterministic simulation for core infrastructure you build (databases, schedulers)</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Chaos experiments with small blast radius, game days, failover drills, postmortem culture</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_7">What comes next</h2>
+<p>Book 22 is complete: you understand why distributed systems are hard and how they are built, tested and operated. Book 23 goes down to the level of one machine with many threads: concurrency in depth, covering memory models, locks, lock-free structures, async runtimes and concurrency bugs.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Distributed bugs hide in rare interleavings of concurrency and failure; generate them deliberately and check against precise specifications.</li>
+<li>Property-based and model-based tests with shrinking find minimal failing sequences.</li>
+<li>Jepsen-style testing injects partitions, crashes, pauses and clock skew, then checks histories (Knossos, Porcupine, Elle); many datastores have failed such tests.</li>
+<li>Deterministic simulation (FoundationDB, TigerBeetle, Antithesis) makes every failure reproducible from a seed.</li>
+<li>TLA+, P and proof tools verify protocols; AWS found deep bugs this way.</li>
+<li>Chaos engineering tests resilience with controlled experiments; outages recur in patterns: retry storms, herds, global config pushes, hidden dependencies, limits, control-plane overload, automation races, clocks and certificates.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 22 summary</p>
+<p>You can now reason about partial failure, timeouts, latency and clocks (Lamport, vector, hybrid, TrueTime); compare replication architectures and consistency models from linearizability to eventual consistency with CAP and PACELC; explain Raft and Paxos and use leases with fencing tokens; design cross-service workflows with outboxes, idempotent consumers, sagas and durable execution; partition and rebalance data and detect failures with heartbeats, phi accrual and SWIM; use Kafka with correct durability, ordering and delivery semantics and build stream processing with event time and watermarks; apply CRDTs and choose geo-distribution patterns; and test systems with property-based tests, Jepsen, deterministic simulation, TLA+ and chaos engineering. Next: <strong>Book 23 — Concurrency and Parallel Programming</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write a Hypothesis (or fast-check) stateful test for an LRU cache with TTLs against a simple model.</li>
+<li>Put Toxiproxy between a service and its database; inject 2-second latency and connection resets; verify timeouts, retries and idempotency behave as designed.</li>
+<li>Write the TLA+ transfer specification above, run TLC, then introduce a bug (credit without checking inFlight) and read the counterexample trace.</li>
+<li>Run a Jepsen test from the Jepsen repository against etcd or a database in Docker, and read the resulting report.</li>
+<li>Read three public postmortems from different companies and map each to the patterns table; list the action items you would adopt in your own systems.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why do ordinary integration tests rarely find distributed-systems bugs?</li>
+<li>What makes deterministic simulation testing so effective?</li>
+<li>What does a TLA+ model check, and what does it not?</li>
+<li>Name three properties a Jepsen-style test of a key-value store should check.</li>
+<li>What is the most common root cause in published large-scale outages, and what practice addresses it?</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="failure-models-networks-and-time_1">Failure Models, Networks and Time</h2>
+<p><strong>Checkpoint.</strong> Timeouts should come from measured latency of the healthy system, plus retries with backoff and budgets.</p>
+<ol>
+<li>It never arrived, it was processed but the reply was lost, or it is still in progress. Retries can cause duplicate effects unless the operation is idempotent.</li>
+<li>Clocks drift and are corrected with jumps; skew of milliseconds or more means a later event can have an earlier timestamp.</li>
+<li>If event a happened before b, then L(a) &lt; L(b). They do not tell you whether two events were concurrent; vector clocks do.</li>
+<li>Synchronisation has error; knowing the bound lets systems wait out the uncertainty (as Spanner does) to order transactions safely.</li>
+<li>A partial failure where a node appears healthy to some checks but fails or is slow for real requests; failure detectors miss it, so traffic keeps going to it.</li>
+</ol>
+<h2 id="replication-models-and-consistency-models_1">Replication Models and Consistency Models</h2>
+<p><strong>Checkpoint.</strong> Naming the observable anomaly turns abstract models into concrete behaviour.</p>
+<ol>
+<li>R + W &gt; N, such as W = 2 and R = 2. It can still fail with sloppy quorums, concurrent writes, clock-based conflict resolution, or failed writes that partially succeeded.</li>
+<li>A user updates their profile, then reads from a lagging replica and sees the old value. Read from the leader for that user for a short time after writes, or track the write's position and wait for a replica to reach it.</li>
+<li>Linearizability is about single objects in real time: once a write completes, every later read sees it. Serializability is about transactions appearing in some serial order, which need not match real time.</li>
+<li>Concurrent writes are silently discarded, and clock skew can make an older write win.</li>
+<li>During a partition (P) they choose availability (A) over consistency; else (E), in normal operation, they choose lower latency (L) over consistency, with tunable options for stronger reads.</li>
+</ol>
+<h2 id="consensus-raft-paxos-leader-election-leases-and-fencing_1">Consensus: Raft, Paxos, Leader Election, Leases and Fencing</h2>
+<p><strong>Checkpoint.</strong> With 3 nodes, a majority is 2: losing one node keeps a majority, losing two does not.</p>
+<ol>
+<li>A 4-node cluster tolerates one failure, the same as 3, but needs a larger majority; odd sizes give the most fault tolerance per node.</li>
+<li>Voters reject candidates whose log is less up to date than their own, so any elected leader contains every committed entry.</li>
+<li>The lock may have expired and been given to another process, so both write. A fencing token (an increasing number issued with each lock) lets storage reject writes with older tokens.</li>
+<li>Each commit needs acknowledgement from a majority, so at least one cross-region round trip (tens to hundreds of milliseconds).</li>
+<li>Consensus is subtle and full of edge cases (timing, partitions, restarts); use etcd, ZooKeeper, Consul or the database's locking, which are tested extensively.</li>
+</ol>
+<h2 id="distributed-transactions-sagas-and-workflow-engines_1">Distributed Transactions, Sagas and Workflow Engines</h2>
+<p><strong>Checkpoint.</strong> Compensations are business actions (refund, cancel), so they can fail too and need their own retries.</p>
+<ol>
+<li>Participants that voted yes must hold locks and wait; they cannot decide alone because the coordinator may have decided commit or abort.</li>
+<li>Writing to the database and publishing an event cannot be atomic across two systems. Write the event into an outbox table in the same transaction, and a relay publishes it afterwards (at-least-once).</li>
+<li>Intermediate states are visible to others: another request may see a reserved flight that is later cancelled, or read a balance before compensation (dirty reads across services).</li>
+<li>Orchestration: the flow is explicit in one place, easier to understand and monitor. Choreography: no central coordinator, services stay decoupled.</li>
+<li>The event history of each workflow (inputs, completed activity results, timers), so code can be replayed deterministically to recover state after a crash.</li>
+</ol>
+<h2 id="partitioning-rebalancing-membership-and-failure-detection_1">Partitioning, Rebalancing, Membership and Failure Detection</h2>
+<p><strong>Checkpoint.</strong> Virtual nodes give each physical node many small ranges, smoothing load and spreading moved keys across nodes.</p>
+<ol>
+<li>When queries scan ranges (time ranges, alphabetical lists). Sequential keys such as timestamps concentrate writes on one partition (hot spot).</li>
+<li>Split the hot key across several sub-keys (with a random suffix) and merge on read, or cache it heavily; for reads, replicate it to more nodes.</li>
+<li>Network latency varies; an adaptive detector learns the normal heartbeat distribution and reports a suspicion level, balancing fast detection against false positives.</li>
+<li>Any node forwards the request (gossip-based routing), a routing tier that knows the map, or partition-aware clients that fetch the map from a coordination service.</li>
+<li>Moving data uses disk and network bandwidth that normal traffic needs; moving everything at once can overload the cluster and cause cascading failures.</li>
+</ol>
+<h2 id="the-log-kafka-internals-delivery-semantics-and-stream-processing_1">The Log: Kafka Internals, Delivery Semantics and Stream Processing</h2>
+<p><strong>Checkpoint.</strong> Each partition is consumed by at most one consumer in a group, so consumers beyond the partition count sit idle.</p>
+<ol>
+<li>Each partition is an independent log on possibly different brokers; there is no total order across them. Use the order ID as the message key so all its events go to the same partition.</li>
+<li>A write is acknowledged only when at least 2 in-sync replicas have it. With one in sync, producers get errors (writes rejected) instead of risking data loss.</li>
+<li>It is redelivered after restart (at-least-once). Make processing idempotent (deduplicate by key or offset) or commit offsets in the same transaction as the output.</li>
+<li>Transactions make consume-process-produce within Kafka atomic. It does not cover external side effects (emails, payments, writes to other databases) unless they are idempotent or transactional with the offsets.</li>
+<li>Watermarks estimate event-time progress; windows stay open for an allowed lateness, after which late events are dropped or sent to a side output, and updated results may be emitted.</li>
+</ol>
+<h2 id="crdts-local-first-software-and-geo-distributed-architecture_1">CRDTs, Local-First Software and Geo-Distributed Architecture</h2>
+<p><strong>Checkpoint.</strong> Concurrent inserts at the same position are ordered deterministically by unique IDs, so all replicas choose the same order.</p>
+<ol>
+<li>Each replica keeps a count per replica ID; increment only your own entry; merge takes the per-replica maximum; the value is the sum. One integer cannot be merged safely (adding double-counts, max loses increments).</li>
+<li>Two replicas can each approve a withdrawal concurrently, and merging both breaks the invariant; it requires coordination (or escrow of allowed amounts per replica).</li>
+<li>Unique IDs per character and tombstones for deletions, which grow with editing history. Libraries use run-length encoding, compact binary formats and garbage collection of tombstones when safe.</li>
+<li>Single primary: simple and strongly consistent, but distant users pay cross-region latency on writes, and failover is needed if the region fails. Active-active: local writes and region-failure tolerance, but needs conflict resolution or partitioning of ownership, and more complexity.</li>
+<li>Instant responses, offline work and user ownership of data; harder: sync conflicts, schema migrations across many devices, access control and large histories.</li>
+</ol>
+<h2 id="testing-and-verifying-distributed-systems-and-learning-from-outages_1">Testing and Verifying Distributed Systems, and Learning from Outages</h2>
+<p><strong>Checkpoint.</strong> Clients should treat timed-out writes as "unknown", since some may have succeeded.</p>
+<ol>
+<li>Bugs need rare combinations of timing, message loss, crashes and concurrency, which normal test environments almost never produce.</li>
+<li>All sources of nondeterminism (network, time, threads, disk) are simulated from a seed, so millions of fault scenarios run quickly and any failure can be replayed exactly.</li>
+<li>It exhaustively checks a design's states for violations of specified properties (safety and liveness) up to a bound. It does not check that the implementation matches the model.</li>
+<li>No acknowledged write is lost, reads are linearizable (or match the claimed model), and the system recovers availability after partitions heal; also no duplicated or phantom values.</li>
+<li>Configuration changes and deploys (often global and fast). Staged rollouts, validation of configuration, canaries and fast rollback address it.</li>
+</ol></main></body></html>

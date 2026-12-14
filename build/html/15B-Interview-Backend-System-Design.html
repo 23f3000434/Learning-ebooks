@@ -1,0 +1,699 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Interview Question Bank: Backend and System Design</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 15B</div>
+      <h1 class="cover-title">Interview Question Bank: Backend and System Design</h1>
+      <div class="cover-subtitle">Frequently asked backend interview questions with clear model answers: HTTP and API design, databases and SQL, Node.js, caching and queues, distributed systems, system design case outlines, DevOps, cloud and security.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#http-and-api-design">HTTP and API Design</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#http">HTTP</a></li>
+<li><a href="#api-design">API design</a></li>
+<li><a href="#authentication-and-authorization">Authentication and authorization</a></li>
+<li><a href="#real-time-communication">Real-time communication</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#databases-and-sql">Databases and SQL</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#nodejs-caching-queues-and-performance">Node.js, Caching, Queues and Performance</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#nodejs">Node.js</a></li>
+<li><a href="#caching">Caching</a></li>
+<li><a href="#queues-and-asynchronous-processing">Queues and asynchronous processing</a></li>
+<li><a href="#performance">Performance</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#distributed-systems-and-system-design-cases">Distributed Systems and System Design Cases</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#concepts">Concepts</a></li>
+<li><a href="#system-design-approach">System design approach</a></li>
+<li><a href="#case-outlines">Case outlines</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#devops-cloud-and-security">DevOps, Cloud and Security</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#linux-containers-and-deployment">Linux, containers and deployment</a></li>
+<li><a href="#cloud-aws-examples">Cloud (AWS examples)</a></li>
+<li><a href="#observability-and-reliability">Observability and reliability</a></li>
+<li><a href="#security">Security</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#http-and-api-design_1">HTTP and API Design</a></li>
+<li><a href="#databases-and-sql_1">Databases and SQL</a></li>
+<li><a href="#nodejs-caching-queues-and-performance_1">Node.js, Caching, Queues and Performance</a></li>
+<li><a href="#distributed-systems-and-system-design-cases_1">Distributed Systems and System Design Cases</a></li>
+<li><a href="#devops-cloud-and-security_1">DevOps, Cloud and Security</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="http-and-api-design">HTTP and API Design</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Book 15A covered frontend interviews. Book 15B covers backend and system design interviews in the same format: questions with model answers by level, each pointing back to the chapter that teaches it (Books 05–09). Use it to find and fill gaps.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: HTTP and API design (Book 00, Chapter 6; Book 05, Chapters 2–3, 6 and 8).</li>
+<li>Chapter 2: databases and SQL (Book 05, Chapters 4–5).</li>
+<li>Chapter 3: Node.js, caching, queues and performance (Books 05–07).</li>
+<li>Chapter 4: distributed systems and system design cases (Book 06).</li>
+<li>Chapter 5: DevOps, cloud and security (Books 08–09).</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Idempotency</strong>: repeating a request has the same effect as doing it once (Book 05, Chapter 3).</li>
+<li><strong>Status codes</strong>: the HTTP response classes 2xx, 3xx, 4xx and 5xx (Book 00, Chapter 6).</li>
+</ul>
+<p>A typical backend interview loop has: coding (data structures and practical problems), backend fundamentals (this book), system design (mid/senior), and behavioral (Book 15C). Tags: <strong>[J]</strong> junior, <strong>[M]</strong> mid-level, <strong>[S]</strong> senior.</p>
+<h2 id="http">HTTP</h2>
+<h3 id="q1-explain-the-structure-of-an-http-request-and-response-j">Q1. Explain the structure of an HTTP request and response. [J]</h3>
+<p>A request has a method (GET, POST...), a target path with query string, headers (Host, Authorization, Content-Type, Accept, Cookie...) and an optional body. A response has a status code, headers (Content-Type, Cache-Control, Set-Cookie...) and an optional body. HTTP/1.1 is text over TCP; HTTP/2 uses binary frames and multiplexes many requests over one connection; HTTP/3 runs over QUIC (UDP), avoiding TCP head-of-line blocking.</p>
+<h3 id="q2-what-do-get-post-put-patch-and-delete-mean-which-are-idempotent-j">Q2. What do GET, POST, PUT, PATCH and DELETE mean? Which are idempotent? [J]</h3>
+<p>GET reads; POST creates or triggers actions; PUT replaces a resource; PATCH partially updates; DELETE removes. <strong>Safe</strong> methods (GET, HEAD, OPTIONS) do not change state. <strong>Idempotent</strong> methods (GET, PUT, DELETE, plus the safe ones) have the same effect whether called once or many times. POST and PATCH are not idempotent by default — use idempotency keys for safe retries of POSTs like payments.</p>
+<h3 id="q3-explain-common-status-codes-j">Q3. Explain common status codes. [J]</h3>
+<p>200 OK; 201 Created (with Location); 204 No Content; 301/308 permanent redirect; 302/307 temporary; 304 Not Modified; 400 Bad Request (malformed); 401 Unauthorized (not authenticated); 403 Forbidden (authenticated but not allowed); 404 Not Found; 409 Conflict (state conflict, duplicate); 422 Unprocessable (validation failed, used by some APIs); 429 Too Many Requests; 500 Internal Server Error; 502 Bad Gateway; 503 Service Unavailable; 504 Gateway Timeout.</p>
+<h3 id="q4-how-does-https-work-m">Q4. How does HTTPS work? [M]</h3>
+<p>TLS provides encryption, integrity and server authentication. In the TLS 1.3 handshake the client and server agree on algorithms and perform an ephemeral Diffie–Hellman key exchange to derive session keys (forward secrecy); the server proves its identity with a certificate chain signed by a trusted certificate authority and a signature over the handshake. Then data is encrypted with fast symmetric ciphers (AES-GCM or ChaCha20-Poly1305).</p>
+<h3 id="q5-what-are-cookies-and-their-security-attributes-jm">Q5. What are cookies and their security attributes? [J/M]</h3>
+<p>Small key-value pairs set by servers (<code>Set-Cookie</code>) and sent back automatically by browsers. Attributes: <code>HttpOnly</code> (not readable by JavaScript), <code>Secure</code> (HTTPS only), <code>SameSite=Lax|Strict|None</code> (cross-site sending rules, CSRF defense), <code>Domain</code> and <code>Path</code> (scope), <code>Max-Age</code>/<code>Expires</code> (lifetime), and the <code>__Host-</code> prefix to lock a cookie to one host.</p>
+<h3 id="q6-explain-http-caching-m">Q6. Explain HTTP caching. [M]</h3>
+<p><code>Cache-Control</code> directives: <code>max-age</code> (browser freshness), <code>s-maxage</code> (shared caches like CDNs), <code>no-cache</code> (store but revalidate), <code>no-store</code> (never store), <code>private</code>/<code>public</code>, <code>stale-while-revalidate</code>. Validators <code>ETag</code> and <code>Last-Modified</code> let clients revalidate with <code>If-None-Match</code> / <code>If-Modified-Since</code> and get <code>304 Not Modified</code>. <code>Vary</code> tells caches which request headers change the response.</p>
+<h2 id="api-design">API design</h2>
+<h3 id="q7-what-makes-a-good-rest-api-jm">Q7. What makes a good REST API? [J/M]</h3>
+<p>Resource-oriented URLs with nouns (<code>/orders/123/items</code>), correct methods and status codes, consistent JSON naming, pagination for lists, filtering and sorting via query parameters, a consistent error format, versioning strategy, idempotency for retries, authentication and authorization on every endpoint, rate limits, and documentation (OpenAPI). Predictability matters more than purity.</p>
+<h3 id="q8-how-do-you-design-pagination-offset-vs-cursor-m">Q8. How do you design pagination? Offset vs cursor? [M]</h3>
+<p>Offset pagination (<code>?page=3&amp;limit=20</code> → <code>OFFSET 40</code>) is simple and allows jumping to pages, but gets slower on deep pages (the database scans skipped rows) and shows duplicates or skips when data changes. Cursor (keyset) pagination (<code>?after=&lt;opaque cursor&gt;</code> → <code>WHERE (created_at, id) &lt; ($1, $2) ORDER BY created_at DESC, id DESC LIMIT 20</code>) is fast at any depth and stable under inserts; it cannot jump to arbitrary pages. Use cursors for feeds and large datasets.</p>
+<h3 id="q9-how-do-you-version-an-api-m">Q9. How do you version an API? [M]</h3>
+<p>URL versioning (<code>/v1/</code>) is explicit and common; header or media-type versioning keeps URLs clean; date-based versions (per-client pinned versions) are used by some large API providers. Most important: avoid breaking changes — add fields rather than change or remove them; deprecate with notice, sunset headers and usage monitoring; keep old versions alive long enough for clients to migrate.</p>
+<h3 id="q10-what-is-an-idempotency-key-and-how-do-you-implement-it-m">Q10. What is an idempotency key and how do you implement it? [M]</h3>
+<p>A unique client-generated key sent with a non-idempotent request (<code>Idempotency-Key: 7f3c…</code>). The server stores the key with the request hash and the response. If the same key arrives again, it returns the stored response instead of performing the action twice. Implement with a unique constraint on the key (scoped per user), store the in-progress state to handle concurrent duplicates, and expire keys after a period (for example 24 hours).</p>
+<h3 id="q11-rest-vs-graphql-vs-grpc-m">Q11. REST vs GraphQL vs gRPC? [M]</h3>
+<p>REST: simple, cacheable with HTTP, universal — the default for public APIs. GraphQL: clients request exactly the fields they need from a typed schema in one round trip — good for varied clients and complex UIs; needs care with N+1 queries (DataLoader), query cost limits and caching. gRPC: binary Protocol Buffers over HTTP/2 with generated clients and streaming — efficient service-to-service communication; not natively usable from browsers without a proxy.</p>
+<h3 id="q12-how-should-api-errors-look-jm">Q12. How should API errors look? [J/M]</h3>
+<p>Consistent and machine-readable, with the right status code: <code>{ "error": { "code": "VALIDATION_FAILED", "message": "Human-readable summary", "details": [{ "field": "email", "issue": "invalid format" }], "requestId": "…" } }</code>. Many APIs adopt RFC 9457 Problem Details. Never leak stack traces or internal details; include a request ID for support.</p>
+<h3 id="q13-how-do-you-handle-long-running-operations-in-an-api-m">Q13. How do you handle long-running operations in an API? [M]</h3>
+<p>Return <code>202 Accepted</code> with a job resource (<code>/jobs/123</code>) the client can poll, or notify via webhooks, SSE or WebSockets. Process in a background worker with a queue; make the job idempotent; store status and progress; allow cancellation.</p>
+<h3 id="q14-how-do-you-design-webhooks-ms">Q14. How do you design webhooks? [M/S]</h3>
+<p>Send signed requests (HMAC over the payload and a timestamp, with a per-customer secret) so receivers can verify authenticity and reject replays; include an event ID and type; retry with exponential backoff on failures; expect and document at-least-once delivery so receivers deduplicate by event ID; provide a dashboard to see and replay deliveries; let customers rotate secrets.</p>
+<h3 id="q15-how-do-you-rate-limit-an-api-m">Q15. How do you rate limit an API? [M]</h3>
+<p>Choose keys (API key, user, IP, or combinations) and limits per endpoint class. Algorithms: fixed window (simple, bursty at window edges), sliding window (smoother), token bucket (allows controlled bursts, common), leaky bucket (smooth output). Implement in a shared store such as Redis with atomic operations (Lua scripts) or at the API gateway. Return <code>429</code> with <code>Retry-After</code> and rate-limit headers.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: design an endpoint aloud</p>
+<p>Answer aloud: "Design the API for creating and listing comments on a post", covering URL design, methods, status codes, validation, pagination, authorization and errors. You are ready to continue if your answer covered cursor pagination, 401 versus 403, and a consistent error format without prompting.</p>
+</div>
+<h2 id="authentication-and-authorization">Authentication and authorization</h2>
+<h3 id="q16-authentication-vs-authorization-j">Q16. Authentication vs authorization? [J]</h3>
+<p>Authentication verifies who you are (login, tokens). Authorization decides what you can do (roles, permissions, ownership). Most real-world breaches involve broken authorization — checking that a user is logged in but not that they own the resource (IDOR).</p>
+<h3 id="q17-sessions-vs-jwts-m">Q17. Sessions vs JWTs? [M]</h3>
+<p>Sessions: a random ID in an HttpOnly cookie, state stored server-side (database or Redis) — easy to revoke, small cookie, requires a store lookup. JWTs: signed, self-contained tokens verifiable without a lookup — convenient across services, but hard to revoke before expiry and easy to misuse (algorithm confusion, storing in localStorage, long expiry). Common pattern: sessions for first-party web apps; short-lived JWT access tokens plus rotating refresh tokens for mobile apps and service-to-service.</p>
+<h3 id="q18-explain-oauth-20-and-openid-connect-ms">Q18. Explain OAuth 2.0 and OpenID Connect. [M/S]</h3>
+<p>OAuth 2.0 is a framework for <strong>delegated authorization</strong>: a user grants an application limited access (scopes) to their resources at another service, and the application receives an access token. The Authorization Code flow with <strong>PKCE</strong> is the standard for web and mobile apps. OpenID Connect adds <strong>authentication</strong> on top: an ID token (a JWT) with the user's identity — used for "Sign in with Google" and enterprise SSO.</p>
+<h3 id="q19-how-do-you-store-passwords-j">Q19. How do you store passwords? [J]</h3>
+<p>Never in plain text or with fast hashes (MD5, SHA-256). Use a slow, salted, memory-hard password hashing algorithm — <strong>Argon2id</strong> (preferred), scrypt or bcrypt — with parameters tuned to take tens to hundreds of milliseconds. Add rate limiting on login, breached-password checks, and offer MFA or passkeys.</p>
+<h3 id="q20-how-do-you-implement-role-based-access-control-m">Q20. How do you implement role-based access control? [M]</h3>
+<p>Define roles and permissions as data (<code>admin: [orders:read, orders:refund]</code>), assign roles to users (often per organization/tenant), and check permissions in a single policy layer on every request — plus <strong>object-level</strong> checks (does this order belong to this user's tenant?). For complex rules, use attribute-based policies or a policy engine (OPA, Cedar). Test the matrix of roles × actions × ownership.</p>
+<h2 id="real-time-communication">Real-time communication</h2>
+<h3 id="q21-compare-short-polling-long-polling-server-sent-events-and-websockets-m">Q21. Compare short polling, long polling, Server-Sent Events and WebSockets. [M]</h3>
+<p>Short polling: the client asks every N seconds; simple and cacheable (ETags make "no change" a cheap <code>304</code>) but delayed and wasteful at high frequency. Long polling: the server holds the request until data arrives or a timeout, then the client asks again with a cursor; near real-time over plain HTTP. <strong>SSE</strong>: one long-lived HTTP response with <code>Content-Type: text/event-stream</code>; server → client only; built-in browser reconnection and resume via <code>Last-Event-ID</code>; works with normal HTTP auth, HTTP/2 multiplexing and proxies (disable buffering). <strong>WebSockets</strong>: an HTTP <code>Upgrade</code> to a persistent two-way connection of frames; lowest latency both ways, but you design the message protocol, reconnection and heartbeats. Choose the simplest that fits: polling for slow-changing data, SSE for one-way pushes (notifications, progress, AI tokens), WebSockets for genuinely bidirectional traffic (chat, collaboration, games).</p>
+<h3 id="q22-how-do-you-secure-a-websocket-endpoint-ms">Q22. How do you secure a WebSocket endpoint? [M/S]</h3>
+<p>Use <code>wss://</code> only. Authenticate the handshake (session cookie, or a short-lived single-use ticket — never a long-lived token in the URL, which ends up in logs). <strong>Check the <code>Origin</code> header</strong> against an allow-list, because browsers send cookies with WebSocket handshakes and CORS does not apply (otherwise any site can hijack the user's socket: cross-site WebSocket hijacking). Authorize every subscription and action, not only the connection, and re-check or close sockets on logout or permission changes. Validate every message against a schema, limit message size, rate-limit per user, and apply backpressure to slow consumers.</p>
+<h3 id="q23-how-do-you-scale-websocket-or-sse-connections-to-millions-of-users-s">Q23. How do you scale WebSocket or SSE connections to millions of users? [S]</h3>
+<p>Connections are long-lived state on specific servers. Keep servers otherwise stateless and fan out through a pub/sub broker (Redis pub/sub or Streams, NATS, Kafka): a message is persisted, published to a channel, and every server delivers it to its local subscribers. Tune for connection count (file descriptors, memory per connection, event-loop efficiency), set load balancer idle timeouts above the heartbeat interval, scale on connections and memory rather than only CPU, and drain servers gracefully on deploy so clients reconnect with jitter instead of all at once. Clients resync from the database after reconnect, so the socket is only a fast notification path. Track presence with TTL keys refreshed by heartbeats. Managed services (Ably, Pusher, API Gateway WebSockets, Durable Objects) remove most of this work.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Chapter 2 covers the database questions that nearly every backend interview includes: SQL, indexes, transactions, isolation, modelling and scaling.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Which HTTP methods are idempotent, and why does that matter for retries?</li>
+<li>When do you return 400, 401, 403, 404, 409 and 422?</li>
+<li>Why is cursor pagination better than offset pagination for large, changing lists?</li>
+<li>Compare session cookies and JWTs for a web app's authentication.</li>
+<li>How would you version a public API, and what counts as a breaking change?</li>
+</ol>
+</div>
+<h1 id="databases-and-sql">Databases and SQL</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 covered APIs. This chapter covers databases and SQL, the most common source of backend interview questions: SQL versus NoSQL, ACID, isolation levels, indexes, query plans, normalisation, transactions, replication and sharding. The source chapters are Book 05, Chapters 4–5, with depth in Books 21 and 22.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Index</strong>: a B-tree or similar structure that finds rows without scanning the table (Book 05, Chapter 5).</li>
+<li><strong>Isolation level</strong>: how much concurrent transactions can see of each other's changes (Book 05, Chapter 4).</li>
+<li><strong>Replication and sharding</strong>: copying data to more machines, and splitting data across machines (Book 06, Chapter 3).</li>
+</ul>
+<h3 id="q1-sql-vs-nosql-how-do-you-choose-jm">Q1. SQL vs NoSQL — how do you choose? [J/M]</h3>
+<p>Relational databases (PostgreSQL, MySQL) give schemas, joins, transactions and flexible queries — the right default for most applications. NoSQL families fit specific needs: document stores (MongoDB) for flexible nested documents; key-value stores (Redis, DynamoDB) for simple fast lookups at scale; wide-column stores (Cassandra) for huge write-heavy workloads with known query patterns; graph databases for relationship-heavy queries; search engines (Elasticsearch/OpenSearch) for full-text search. Choose by data shape, query patterns, consistency needs and scale — not by fashion.</p>
+<h3 id="q2-what-are-acid-properties-j">Q2. What are ACID properties? [J]</h3>
+<p><strong>Atomicity</strong>: all operations in a transaction happen or none do. <strong>Consistency</strong>: transactions move the database from one valid state to another (constraints hold). <strong>Isolation</strong>: concurrent transactions do not see each other's intermediate states (to a degree set by the isolation level). <strong>Durability</strong>: committed data survives crashes (write-ahead log).</p>
+<h3 id="q3-explain-isolation-levels-and-the-anomalies-they-prevent-ms">Q3. Explain isolation levels and the anomalies they prevent. [M/S]</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Prevents</th>
+<th>Still possible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read uncommitted</td>
+<td>—</td>
+<td>Dirty reads (PostgreSQL treats it as read committed)</td>
+</tr>
+<tr>
+<td>Read committed (PostgreSQL default)</td>
+<td>Dirty reads</td>
+<td>Non-repeatable reads, phantoms, lost updates in read-modify-write</td>
+</tr>
+<tr>
+<td>Repeatable read (PostgreSQL: snapshot isolation)</td>
+<td>Non-repeatable reads, phantoms (in PostgreSQL)</td>
+<td>Write skew</td>
+</tr>
+<tr>
+<td>Serializable</td>
+<td>All anomalies; behaves like serial execution</td>
+<td>Transactions may fail and need retry</td>
+</tr>
+</tbody>
+</table>
+<p>For read-modify-write logic, use atomic updates (<code>UPDATE ... SET stock = stock - 1 WHERE stock &gt; 0</code>), row locks (<code>SELECT ... FOR UPDATE</code>), optimistic version checks, or serializable isolation with retries.</p>
+<h3 id="q4-what-is-an-index-and-how-does-a-b-tree-index-work-jm">Q4. What is an index and how does a B-tree index work? [J/M]</h3>
+<p>An index is a separate data structure that lets the database find rows without scanning the whole table. A B-tree keeps keys sorted in a balanced tree of pages, so lookups, range queries and ordered scans take O(log n) page reads. Indexes speed up reads but slow down writes and use storage, so index for actual query patterns.</p>
+<h3 id="q5-how-do-composite-indexes-work-what-is-the-left-prefix-rule-m">Q5. How do composite indexes work? What is the left-prefix rule? [M]</h3>
+<p>An index on <code>(user_id, created_at)</code> is sorted by <code>user_id</code>, then by <code>created_at</code> within each user. It serves queries filtering on <code>user_id</code>, or on <code>user_id</code> and <code>created_at</code> (including ranges and ordering by <code>created_at</code>), but not queries filtering only on <code>created_at</code>. Put equality columns first, then range or sort columns. A <strong>covering</strong> index includes all columns a query needs (<code>INCLUDE (...)</code> in PostgreSQL), enabling index-only scans.</p>
+<h3 id="q6-how-do-you-find-and-fix-a-slow-query-m">Q6. How do you find and fix a slow query? [M]</h3>
+<p>Find it (slow query log, <code>pg_stat_statements</code>, APM traces). Run <code>EXPLAIN (ANALYZE, BUFFERS)</code> to see the plan: sequential scans on large tables, bad row estimates, nested loops over many rows, sorts spilling to disk. Fixes: add or adjust indexes, rewrite the query (avoid functions on indexed columns, select only needed columns, keyset pagination), update statistics (<code>ANALYZE</code>), denormalize or precompute for hot paths, cache results. Measure before and after.</p>
+<h3 id="q7-what-is-the-n1-query-problem-jm">Q7. What is the N+1 query problem? [J/M]</h3>
+<p>Loading a list with one query, then running one more query per item to load related data (1 query for 50 orders + 50 queries for customers). Fix with joins, batched <code>WHERE id IN (...)</code> queries, ORM eager loading, or DataLoader-style batching in GraphQL.</p>
+<h3 id="q8-normalization-vs-denormalization-m">Q8. Normalization vs denormalization? [M]</h3>
+<p>Normalization organizes data to remove redundancy (each fact stored once), preventing update anomalies — the default for transactional systems. Denormalization deliberately duplicates data (cached counts, embedded author names, read models) to make reads faster, at the cost of keeping copies in sync. Normalize first; denormalize specific hot paths with a clear update strategy.</p>
+<h3 id="q9-explain-database-replication-m">Q9. Explain database replication. [M]</h3>
+<p>Copies of data on multiple servers. <strong>Primary–replica</strong> (leader–follower): writes go to the primary; replicas apply its change log and serve reads. Asynchronous replication is fast but replicas lag (stale reads, possible data loss on failover); synchronous replication is safer but slower. Handle replication lag with "read your own writes" (route a user's reads to the primary shortly after they write). Failover promotes a replica when the primary fails.</p>
+<h3 id="q10-what-is-sharding-and-what-problems-does-it-bring-ms">Q10. What is sharding and what problems does it bring? [M/S]</h3>
+<p>Splitting data across multiple databases by a shard key (user ID, tenant ID) so each holds a subset, scaling writes and storage. Strategies: hash-based (even distribution), range-based (efficient ranges, risk of hotspots), directory-based (lookup table). Problems: cross-shard queries and transactions, rebalancing when adding shards (consistent hashing helps), hotspots from skewed keys, and operational complexity. Exhaust vertical scaling, read replicas, caching and partitioning first.</p>
+<h3 id="q11-what-is-table-partitioning-m">Q11. What is table partitioning? [M]</h3>
+<p>Splitting one logical table into physical partitions within the same database (for example by month). Queries filtering by the partition key touch only relevant partitions, and old data can be dropped instantly by detaching a partition. Common for time-series data such as events and logs.</p>
+<h3 id="q12-how-do-you-run-schema-migrations-without-downtime-ms">Q12. How do you run schema migrations without downtime? [M/S]</h3>
+<p>Make every change backward compatible with the running code and roll out in steps: <strong>expand</strong> (add new nullable column or table), deploy code that writes both old and new, <strong>backfill</strong> in batches, switch reads, then <strong>contract</strong> (remove the old column) in a later deploy. Avoid long locks: create indexes <code>CONCURRENTLY</code>, add constraints as <code>NOT VALID</code> then validate, avoid rewriting large tables in one transaction.</p>
+<h3 id="q13-what-is-connection-pooling-and-why-does-it-matter-m">Q13. What is connection pooling and why does it matter? [M]</h3>
+<p>Opening database connections is expensive, and PostgreSQL uses a process per connection, so it handles a limited number well. A pool keeps a set of open connections reused by requests. With many application instances or serverless functions, use an external pooler (PgBouncer, RDS Proxy, provider poolers) to cap total connections. Size pools based on database capacity, not request volume.</p>
+<h3 id="q14-write-a-query-top-3-products-by-revenue-in-each-category-m">Q14. Write a query: top 3 products by revenue in each category. [M]</h3>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="n">product_id</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="k">SELECT</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">product_id</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">quantity</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">unit_price</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span>
+<span class="w">         </span><span class="n">RANK</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">quantity</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">unit_price</span><span class="p">)</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rnk</span>
+<span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">order_items</span><span class="w"> </span><span class="n">oi</span>
+<span class="w">  </span><span class="k">JOIN</span><span class="w"> </span><span class="n">products</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">product_id</span>
+<span class="w">  </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span>
+<span class="p">)</span><span class="w"> </span><span class="n">ranked</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">rnk</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Explain window functions (<code>RANK</code> vs <code>ROW_NUMBER</code> vs <code>DENSE_RANK</code> for ties).</p>
+<h3 id="q15-explain-the-difference-between-inner-left-and-full-joins-and-where-vs-having-j">Q15. Explain the difference between <code>INNER</code>, <code>LEFT</code>, and <code>FULL</code> joins, and <code>WHERE</code> vs <code>HAVING</code>. [J]</h3>
+<p><code>INNER JOIN</code> returns rows with matches in both tables; <code>LEFT JOIN</code> returns all rows from the left table with matches or NULLs; <code>FULL JOIN</code> returns all rows from both sides. <code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups after aggregation.</p>
+<h3 id="q16-how-do-you-prevent-sql-injection-j">Q16. How do you prevent SQL injection? [J]</h3>
+<p>Use parameterized queries or prepared statements (or an ORM/query builder that parameterizes) for all values; never concatenate user input into SQL. For identifiers that cannot be parameterized (sort columns), use allow-lists. Use least-privilege database users as defense in depth.</p>
+<h3 id="q17-how-does-postgresql-mvcc-work-and-what-is-vacuum-s">Q17. How does PostgreSQL MVCC work, and what is VACUUM? [S]</h3>
+<p>Multi-version concurrency control: updates create new row versions instead of overwriting; each transaction sees a consistent snapshot based on transaction IDs, so readers do not block writers. Old versions ("dead tuples") remain until <strong>VACUUM</strong> reclaims them; autovacuum runs automatically. Long-running transactions prevent cleanup and cause bloat; tune autovacuum for heavily updated tables.</p>
+<h3 id="q18-when-would-you-use-redis-and-what-are-its-persistence-options-m">Q18. When would you use Redis, and what are its persistence options? [M]</h3>
+<p>As a cache, session store, rate limiter, queue (lists/streams), pub/sub, leaderboard (sorted sets), distributed lock (with care) and for counters. It is in-memory and single-threaded for commands (fast, atomic operations). Persistence: RDB snapshots and/or AOF (append-only log) with configurable fsync; treat it as a cache unless configured and operated for durability.</p>
+<h3 id="q19-how-do-you-design-a-schema-for-a-multi-tenant-saas-ms">Q19. How do you design a schema for a multi-tenant SaaS? [M/S]</h3>
+<p>Options: shared tables with <code>tenant_id</code> on every row (most common; efficient; enforce with scoped queries and row-level security); schema per tenant (more isolation, harder migrations at scale); database per tenant (strongest isolation, highest cost — for large or regulated customers). Index by <code>tenant_id</code> first, include it in unique constraints, and test cross-tenant isolation.</p>
+<h3 id="q20-how-do-you-implement-full-text-search-m">Q20. How do you implement full-text search? [M]</h3>
+<p>Start with PostgreSQL full-text search (<code>tsvector</code>, GIN index, <code>websearch_to_tsquery</code>, ranking) or trigram indexes for fuzzy matching. Move to a search engine (Elasticsearch/OpenSearch, Meilisearch, Typesense) for typo tolerance, facets, relevance tuning and scale — kept in sync from the database via change events or the outbox pattern. For semantic search, add vector embeddings (pgvector) and hybrid ranking.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: explain a query plan</p>
+<p>Create a table with 1 million rows, run a query that filters on two columns and sorts by a third with <code>EXPLAIN ANALYZE</code>, then add the right composite index and run it again. You are ready to continue if you can explain why the column order of your index matters and quote the before and after times.</p>
+</div>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>Chapter 3 covers the runtime and the techniques around the database: Node.js internals, caching, queues and performance.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A query filters <code>WHERE status = 'open' AND created_at &gt; ...</code> and orders by <code>created_at</code>. What composite index would you create and why?</li>
+<li>Explain the lost-update problem with an example and two ways to prevent it.</li>
+<li>When would you denormalise, and what does it cost?</li>
+<li>Why can adding an index make writes slower, and how do you decide whether it is worth it?</li>
+<li>Read replicas lag by 2 seconds. What bug can users see, and how do you avoid it?</li>
+</ol>
+</div>
+<h1 id="nodejs-caching-queues-and-performance">Node.js, Caching, Queues and Performance</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 covered databases. This chapter covers Node.js internals (event loop, worker threads, streams, memory), caching (strategies, invalidation, stampedes), queues and asynchronous processing (delivery guarantees, idempotent consumers, retries) and performance (profiling, latency percentiles). The source chapters are Book 05, Chapters 1 and 7, Book 06, Chapter 2 and Book 07.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Blocking the event loop</strong>: long synchronous work that stops Node from handling any other request (Book 05, Chapter 1).</li>
+<li><strong>Cache-aside</strong>: the application reads from cache first and fills it from the database on a miss (Book 06, Chapter 2).</li>
+<li><strong>At-least-once delivery</strong>: a message may be delivered more than once, so consumers must be idempotent (Book 05, Chapter 7).</li>
+</ul>
+<h2 id="nodejs">Node.js</h2>
+<h3 id="q1-how-does-nodejs-handle-many-concurrent-requests-with-one-thread-jm">Q1. How does Node.js handle many concurrent requests with one thread? [J/M]</h3>
+<p>Node runs JavaScript on a single thread with an event loop. I/O (network, files, timers) is non-blocking: Node starts the operation, registers a callback, and continues with other work; the operating system (epoll/kqueue) or libuv's thread pool completes the I/O and queues the callback. This makes Node efficient for I/O-heavy workloads with many concurrent connections. CPU-heavy work blocks the loop and every request waits.</p>
+<h3 id="q2-what-blocks-the-event-loop-and-how-do-you-avoid-it-m">Q2. What blocks the event loop, and how do you avoid it? [M]</h3>
+<p>Synchronous CPU work (large JSON parsing/stringifying, image processing, crypto with sync APIs, complex regexes, big loops), synchronous file APIs, and catastrophic regex backtracking. Avoid by using async APIs, streaming large data, moving CPU work to worker threads or separate services/queues, chunking work, and monitoring event-loop delay (<code>perf_hooks.monitorEventLoopDelay</code>).</p>
+<h3 id="q3-explain-the-phases-of-the-node-event-loop-and-processnexttick-s">Q3. Explain the phases of the Node event loop and <code>process.nextTick</code>. [S]</h3>
+<p>Phases: timers (<code>setTimeout</code>/<code>setInterval</code>), pending callbacks, poll (I/O), check (<code>setImmediate</code>), close callbacks. Between each callback, Node drains the <code>process.nextTick</code> queue and then the promise microtask queue. <code>nextTick</code> runs before promise callbacks; overusing it can starve I/O.</p>
+<h3 id="q4-what-are-streams-and-why-use-them-m">Q4. What are streams and why use them? [M]</h3>
+<p>Streams process data piece by piece instead of loading everything into memory: readable, writable, duplex and transform streams. They handle <strong>backpressure</strong> (a fast producer pauses when a slow consumer's buffer is full). Use them for file uploads/downloads, large CSV processing, proxying and compression; compose with <code>stream.pipeline()</code> for proper error handling.</p>
+<h3 id="q5-how-do-you-scale-a-nodejs-service-m">Q5. How do you scale a Node.js service? [M]</h3>
+<p>Run multiple processes: several containers or instances behind a load balancer (or the cluster module on one machine), keeping the service stateless (sessions in Redis/DB, files in object storage). Use worker threads or job queues for CPU work, caching for hot reads, connection pooling, and autoscaling on CPU or request metrics.</p>
+<h3 id="q6-how-do-you-handle-errors-and-graceful-shutdown-in-node-m">Q6. How do you handle errors and graceful shutdown in Node? [M]</h3>
+<p>Handle errors in every async path (try/catch around await, error middleware); log unhandled rejections and uncaught exceptions, then exit and let the process manager restart (state may be corrupted). Graceful shutdown on <code>SIGTERM</code>: stop accepting new connections, mark readiness false, finish in-flight requests with a timeout, close database pools and queues, then exit.</p>
+<h2 id="caching">Caching</h2>
+<h3 id="q7-what-caching-strategies-do-you-know-m">Q7. What caching strategies do you know? [M]</h3>
+<p><strong>Cache-aside</strong> (lazy loading): read cache; on miss read DB and populate — most common. <strong>Read-through</strong>: the cache loads from the DB itself. <strong>Write-through</strong>: write cache and DB together (fresh cache, slower writes). <strong>Write-behind</strong>: write cache, persist asynchronously (fast, risk of loss). <strong>Refresh-ahead</strong>: refresh popular keys before expiry. Layers: browser, CDN, application memory, distributed cache (Redis), database buffer cache.</p>
+<h3 id="q8-how-do-you-handle-cache-invalidation-ms">Q8. How do you handle cache invalidation? [M/S]</h3>
+<p>TTLs as a safety net; explicit invalidation (delete keys) after writes; versioned keys (<code>product:42:v7</code>); event-driven invalidation from change streams. Prefer deleting over updating cached values on writes to avoid races, and accept bounded staleness where the product allows. Be clear about which data may be stale and for how long.</p>
+<h3 id="q9-what-is-a-cache-stampede-and-how-do-you-prevent-it-ms">Q9. What is a cache stampede and how do you prevent it? [M/S]</h3>
+<p>When a hot key expires, many requests miss at once and overload the database. Prevent with request coalescing (single-flight: one request recomputes, others wait), locks around recomputation, early probabilistic refresh, stale-while-revalidate (serve stale while one refreshes), and TTL jitter so keys do not expire together.</p>
+<h3 id="q10-what-should-and-should-not-be-cached-jm">Q10. What should and should not be cached? [J/M]</h3>
+<p>Cache data that is read often, expensive to compute, and tolerant of some staleness: product catalogs, configuration, computed aggregates, rendered pages, external API responses. Be careful with personalized or permission-dependent data (include user or tenant in keys, or do not share), and do not cache errors for long. Never cache data across users unless it is truly the same for all of them.</p>
+<h3 id="q11-what-eviction-policies-exist-j">Q11. What eviction policies exist? [J]</h3>
+<p>LRU (least recently used — common default), LFU (least frequently used), FIFO, random, TTL-based. Redis offers <code>allkeys-lru</code>, <code>volatile-lru</code>, <code>allkeys-lfu</code> and others; choose based on access patterns and whether all keys are cacheable.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: find the blocker</p>
+<p>Write a Node endpoint that does a 200 ms synchronous computation, load-test it with 50 concurrent connections, and observe latency for a separate fast endpoint. Then move the computation to a worker thread. You are ready to continue if you can show the fast endpoint's p99 before and after.</p>
+</div>
+<h2 id="queues-and-asynchronous-processing">Queues and asynchronous processing</h2>
+<h3 id="q12-why-use-a-message-queue-jm">Q12. Why use a message queue? [J/M]</h3>
+<p>To decouple producers from consumers, absorb traffic spikes (buffering), process slow work in the background (emails, image processing, reports), retry failures without losing work, and scale consumers independently. Examples: SQS, RabbitMQ, BullMQ on Redis, Kafka (a log, used for event streaming), cloud Pub/Sub.</p>
+<h3 id="q13-queue-vs-log-based-streaming-kafka-ms">Q13. Queue vs log-based streaming (Kafka)? [M/S]</h3>
+<p>A queue delivers each message to one consumer and removes it once acknowledged — work distribution. A log (Kafka) appends messages durably to partitions; consumers track offsets and can replay; many consumer groups read the same stream independently; ordering is guaranteed per partition. Use queues for tasks, logs for event streaming, multiple subscribers, replay and high throughput.</p>
+<h3 id="q14-explain-delivery-guarantees-at-most-once-at-least-once-exactly-once-m">Q14. Explain delivery guarantees: at-most-once, at-least-once, exactly-once. [M]</h3>
+<p>At-most-once: messages may be lost, never duplicated. At-least-once: never lost, may be duplicated — the common practical choice. Exactly-once delivery end to end is generally not achievable across systems; we achieve exactly-once <strong>effects</strong> with at-least-once delivery plus <strong>idempotent consumers</strong> (deduplicate by message ID, upserts, unique constraints) or transactional processing within one system.</p>
+<h3 id="q15-what-is-a-dead-letter-queue-jm">Q15. What is a dead-letter queue? [J/M]</h3>
+<p>A queue where messages go after failing processing a number of times (poison messages), so they do not block or endlessly retry. Monitor it, alert on growth, inspect and fix, then replay.</p>
+<h3 id="q16-what-is-the-transactional-outbox-pattern-ms">Q16. What is the transactional outbox pattern? [M/S]</h3>
+<p>The problem: you need to update the database and publish an event, but doing both separately can leave them inconsistent (DB committed, publish failed). Solution: in the same database transaction, write the business change and an <code>outbox</code> row describing the event; a separate relay process (polling or change data capture) publishes outbox rows to the broker and marks them sent. Delivery is at-least-once, so consumers are idempotent.</p>
+<h3 id="q17-how-do-you-implement-retries-correctly-m">Q17. How do you implement retries correctly? [M]</h3>
+<p>Retry only transient failures (timeouts, 429, 503), with exponential backoff and jitter, a maximum number of attempts, and an overall deadline. Make operations idempotent so retries are safe. Avoid retry storms with circuit breakers and retry budgets, and do not retry at every layer simultaneously.</p>
+<h2 id="performance">Performance</h2>
+<h3 id="q18-an-api-endpoint-got-slow-how-do-you-investigate-ms">Q18. An API endpoint got slow. How do you investigate? [M/S]</h3>
+<p>Confirm and quantify with metrics (latency percentiles, which endpoint, since when, which deploy). Use traces to see where time goes (database, external calls, CPU). Check database slow queries and plans, connection pool saturation, cache hit rates, event-loop delay or CPU profiles (flame graphs), GC pauses, and downstream dependencies. Form hypotheses, test one at a time, fix, and verify with the same metrics. Add alerts or tests so it does not silently regress.</p>
+<h3 id="q19-what-are-p50-p95-and-p99-latency-and-why-not-use-averages-jm">Q19. What are p50, p95 and p99 latency, and why not use averages? [J/M]</h3>
+<p>Percentiles: p95 is the latency that 95% of requests are faster than. Averages hide the slow tail that real users feel; with many requests per page or many backend calls per request, tail latency dominates the experience. Track p50 for typical, p95/p99 for tail; set SLOs on them.</p>
+<h3 id="q20-how-do-you-load-test-and-what-do-you-look-for-m">Q20. How do you load test, and what do you look for? [M]</h3>
+<p>Define realistic scenarios and target load (from production traffic and growth estimates); use tools like k6, Gatling or Locust; ramp up gradually; test against a production-like environment. Watch throughput, latency percentiles, error rates and resource saturation (CPU, memory, DB connections, queue depth). Find the bottleneck and the breaking point, fix, and repeat; use results for capacity planning.</p>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>Chapter 4 moves from one service to many: distributed systems concepts and full system design interview cases.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why does <code>JSON.parse</code> of a 50 MB body hurt all users of a Node server, and what are the fixes?</li>
+<li>A popular cache key expires and 5,000 requests hit the database at once. What is this and three fixes?</li>
+<li>A consumer charges a card, then crashes before acknowledging the message. What happens, and how do you make it safe?</li>
+<li>Why report p99 latency instead of the average?</li>
+<li>When is a queue the wrong choice for communication between services?</li>
+</ol>
+</div>
+<h1 id="distributed-systems-and-system-design-cases">Distributed Systems and System Design Cases</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 covered single-service performance. This chapter covers distributed systems concepts (CAP and PACELC, consistency models, consensus, partitioning, idempotency and sagas) and system design interview cases (URL shortener, chat, feed, rate limiter and others) with a repeatable approach. The source is Book 06, with depth in Book 22.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Partition (network)</strong>: nodes that cannot reach each other, forcing a choice between consistency and availability (Book 06, Chapter 3).</li>
+<li><strong>Back-of-the-envelope estimation</strong>: rough calculations of traffic, storage and bandwidth (Book 06, Chapter 1).</li>
+<li><strong>Saga</strong>: a sequence of local transactions with compensating actions instead of one distributed transaction (Book 06, Chapter 4).</li>
+</ul>
+<h2 id="concepts">Concepts</h2>
+<h3 id="q1-explain-the-cap-theorem-m">Q1. Explain the CAP theorem. [M]</h3>
+<p>When a network partition happens, a distributed data system must choose between <strong>consistency</strong> (every read sees the latest write, or errors) and <strong>availability</strong> (every request gets a non-error response, possibly stale). Partitions cannot be ruled out, so the real choice is CP or AP behavior during partitions. <strong>PACELC</strong> adds: even without partitions, there is a trade-off between latency and consistency. In practice, systems tune consistency per operation (for example, strongly consistent payments, eventually consistent like counts).</p>
+<h3 id="q2-what-is-eventual-consistency-give-an-example-of-handling-it-m">Q2. What is eventual consistency? Give an example of handling it. [M]</h3>
+<p>Replicas may temporarily disagree but converge if no new writes occur. Example: after a user updates their profile, a read from a lagging replica shows old data. Handling: read-your-own-writes (read from the primary for that user for a short time, or use version tokens), monotonic reads (stick a user to one replica), and UI that tolerates delays (optimistic updates).</p>
+<h3 id="q3-how-do-you-scale-a-web-application-from-one-server-to-millions-of-users-m">Q3. How do you scale a web application from one server to millions of users? [M]</h3>
+<p>Steps, each driven by a measured bottleneck: separate the database from the app server; add a load balancer and multiple stateless app servers; add caching (CDN for static assets, Redis for hot data); add read replicas; move slow work to queues and workers; use object storage for files; partition or shard data when a single primary cannot handle writes; split into services where team or scaling boundaries justify it; go multi-region for latency and resilience. Add observability throughout.</p>
+<h3 id="q4-what-does-a-load-balancer-do-l4-vs-l7-jm">Q4. What does a load balancer do? L4 vs L7? [J/M]</h3>
+<p>Distributes traffic across healthy backend instances (round robin, least connections, consistent hashing), performs health checks, and often terminates TLS. Layer 4 balancers route TCP/UDP connections by IP and port — fast and protocol-agnostic. Layer 7 balancers understand HTTP — routing by path or header, sticky sessions, rewriting, WebSocket upgrades, WAF integration.</p>
+<h3 id="q5-what-is-consistent-hashing-ms">Q5. What is consistent hashing? [M/S]</h3>
+<p>A way to map keys to nodes so that adding or removing a node moves only about 1/N of the keys, instead of nearly all (as with <code>hash % N</code>). Nodes and keys are placed on a hash ring; each key belongs to the next node clockwise; virtual nodes even out the distribution. Used in distributed caches, sharded databases and load balancing.</p>
+<h3 id="q6-monolith-vs-microservices-ms">Q6. Monolith vs microservices? [M/S]</h3>
+<p>A modular monolith is simpler to build, test, deploy and debug, with in-process calls and single-database transactions — the right default for most teams and products. Microservices allow independent deployment and scaling and team autonomy, at the cost of network failures, distributed data consistency, observability and operational complexity. Split when team size, deployment conflicts or very different scaling needs justify it, along clear domain boundaries.</p>
+<h3 id="q7-how-do-you-handle-a-transaction-that-spans-multiple-services-s">Q7. How do you handle a transaction that spans multiple services? [S]</h3>
+<p>Avoid distributed transactions (two-phase commit) in most systems. Use the <strong>saga</strong> pattern: a sequence of local transactions, each publishing an event or command; if a step fails, run compensating actions to undo previous steps (refund payment, release inventory). Orchestration (a central coordinator) or choreography (services react to events). Combine with the outbox pattern and idempotent consumers.</p>
+<h3 id="q8-what-resilience-patterns-do-you-know-ms">Q8. What resilience patterns do you know? [M/S]</h3>
+<p>Timeouts on every remote call; retries with backoff and jitter; circuit breakers (stop calling a failing dependency for a while); bulkheads (isolate resources so one failing dependency cannot exhaust everything); rate limiting and load shedding; fallbacks and graceful degradation; idempotency; health checks and automatic failover; redundancy across availability zones.</p>
+<h3 id="q9-how-do-distributed-systems-agree-on-a-leader-or-a-value-s">Q9. How do distributed systems agree on a leader or a value? [S]</h3>
+<p>Consensus algorithms such as <strong>Raft</strong> and <strong>Paxos</strong> let a cluster agree on a log of operations despite node failures, as long as a majority (quorum) is available. They are used in etcd, ZooKeeper, Consul and in many databases for leader election and replicated state. Application developers usually use these systems rather than implementing consensus.</p>
+<h3 id="q10-what-is-a-distributed-lock-and-what-are-the-pitfalls-s">Q10. What is a distributed lock, and what are the pitfalls? [S]</h3>
+<p>A lock shared across processes (Redis <code>SET key value NX PX</code>, etcd/ZooKeeper leases, or database advisory locks). Pitfalls: a lock holder can pause (GC, network) beyond the lock's expiry while another process acquires it. Use fencing tokens (monotonic numbers checked by the resource), prefer database constraints and transactions where possible, and design operations to be idempotent.</p>
+<h3 id="q11-how-do-you-generate-unique-ids-in-a-distributed-system-m">Q11. How do you generate unique IDs in a distributed system? [M]</h3>
+<p>UUIDv4 (random, no coordination, poor index locality); <strong>UUIDv7</strong> or ULID (time-ordered, good index locality — a good default); Snowflake-style 64-bit IDs (timestamp + machine ID + sequence; compact and sortable, needs machine ID assignment); database sequences (simple, single point). Avoid exposing sequential IDs publicly when they reveal volume or enable enumeration.</p>
+<h2 id="system-design-approach">System design approach</h2>
+<p>A reliable structure for 45–60 minutes:</p>
+<div class="highlight"><pre><span></span><code>1. Requirements (5–8 min): functional, non-functional (scale, latency, availability, consistency), out of scope
+2. Estimates (3–5 min): users, QPS (read/write), storage, bandwidth — order of magnitude
+3. API and data model (5–8 min)
+4. High-level design (10 min): clients, load balancer, services, databases, caches, queues, CDN
+5. Deep dives (15 min): the hardest parts the interviewer cares about
+6. Trade-offs, bottlenecks, failure modes, monitoring (5 min)
+</code></pre></div>
+
+<p>Useful numbers: 1 day ≈ 86,400 s ≈ 10⁵ s; 1 million requests/day ≈ 12 QPS average (peak 2–10×); a single PostgreSQL primary handles thousands to tens of thousands of simple queries per second on good hardware; Redis handles ~100k operations/s per node.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a timed design</p>
+<p>Do a 45-minute design of "a notification service sending 50 million notifications a day across email, SMS and push" using the approach in this chapter, timed and recorded. You are ready to continue if you covered requirements, estimates, API, data model, architecture, retries and deduplication, rate limits per provider, and at least two trade-offs.</p>
+</div>
+<h2 id="case-outlines">Case outlines</h2>
+<h3 id="c1-url-shortener">C1. URL shortener</h3>
+<ul>
+<li>Requirements: create short links, redirect fast, analytics; read-heavy (100:1).</li>
+<li>Estimates: 100M new links/month → ~40 writes/s; 4,000 redirects/s average.</li>
+<li>Design: code generation (random base62 with collision retry, or counter + encoding); key-value lookup with Redis cache; CDN/edge redirects for hot links; analytics events to a queue, aggregated asynchronously.</li>
+<li>Deep dives: cache hit ratio and negative caching; 301 vs 302 for analytics; abuse prevention; custom aliases uniqueness.</li>
+</ul>
+<h3 id="c2-rate-limiter-service">C2. Rate limiter service</h3>
+<ul>
+<li>Requirements: per-user/API-key limits, low latency, distributed across many API servers.</li>
+<li>Design: token bucket per key in Redis with atomic Lua scripts; local in-memory pre-check for hot keys; config service for limits; return 429 with headers.</li>
+<li>Deep dives: fixed vs sliding window vs token bucket accuracy; Redis failure mode (fail open vs closed); multi-region limits.</li>
+</ul>
+<h3 id="c3-chat-system">C3. Chat system</h3>
+<ul>
+<li>Requirements: 1:1 and group chat, online presence, delivery receipts, history, push notifications.</li>
+<li>Design: WebSocket gateway servers; message service persisting to a database partitioned by conversation (Cassandra/DynamoDB or sharded PostgreSQL); pub/sub (Redis or Kafka) to route messages to the gateway holding the recipient's connection; presence with heartbeats and TTL keys; push notification service for offline users.</li>
+<li>Deep dives: ordering per conversation (sequence numbers), idempotent sends, catch-up after reconnect, large groups fan-out, end-to-end encryption implications.</li>
+</ul>
+<h3 id="c4-news-feed">C4. News feed</h3>
+<ul>
+<li>Requirements: users follow others; home feed of recent posts ranked; high read volume.</li>
+<li>Design: fan-out on write (push post IDs into followers' feed caches) for most users; fan-out on read for celebrities with millions of followers (merge at read time); feed cache in Redis; ranking service; media on object storage + CDN.</li>
+<li>Deep dives: hybrid fan-out thresholds, feed pagination with cursors, ranking signals, cache memory sizing.</li>
+</ul>
+<h3 id="c5-notification-system">C5. Notification system</h3>
+<ul>
+<li>Requirements: email, SMS, push, in-app; user preferences; templates; rate limits; reliability.</li>
+<li>Design: API accepts notification requests → validation and preference checks → per-channel queues → channel workers calling providers → delivery status tracking; scheduling service; deduplication keys.</li>
+<li>Deep dives: retries and provider failover, quiet hours and time zones, priority queues, idempotency, analytics.</li>
+</ul>
+<h3 id="c6-other-cases-to-practise">C6. Other cases to practise</h3>
+<p>Distributed cache; web crawler; typeahead suggestions service; ride-hailing dispatch (geospatial indexing); ticket booking with seat locking; payment system (ledger, idempotency, reconciliation); video streaming (transcoding pipeline, CDN, adaptive bitrate); file storage and sync (chunking, deduplication, metadata service); metrics and logging system; leaderboard; ad click aggregation (stream processing, exactly-once effects).</p>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Chapter 5 covers the operational side that senior interviews increasingly include: Linux, containers, cloud, observability, reliability and security.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Estimate storage for a URL shortener with 100 million new links per month kept for 5 years, at 500 bytes per link.</li>
+<li>Explain why exactly-once delivery is not achievable over a network, and what systems do instead.</li>
+<li>How does consistent hashing reduce data movement when adding a node?</li>
+<li>In a chat system, how do you order messages within a conversation across multiple servers?</li>
+<li>Design a distributed rate limiter at 1 million requests per second. What are the trade-offs between accuracy and latency?</li>
+</ol>
+</div>
+<h1 id="devops-cloud-and-security">DevOps, Cloud and Security</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapter 4 covered distributed design. This chapter covers the operational questions: Linux and containers, deployment, cloud (AWS examples), observability and reliability, and security. The source chapters are Books 08 and 09, with depth in Books 17, 18 and 32.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Container image and layers</strong>: a packaged filesystem built in cached layers (Book 08, Chapter 3).</li>
+<li><strong>SLO and error budget</strong>: a reliability target and the failures it allows (Book 08, Chapter 7; Book 32, Chapter 5).</li>
+<li><strong>Least privilege</strong>: give each identity only the permissions it needs (Book 09, Chapter 1).</li>
+</ul>
+<h2 id="linux-containers-and-deployment">Linux, containers and deployment</h2>
+<h3 id="q1-a-server-is-slow-what-linux-commands-do-you-use-to-investigate-m">Q1. A server is slow. What Linux commands do you use to investigate? [M]</h3>
+<p><code>uptime</code> / <code>top</code> / <code>htop</code> (load, CPU, memory, top processes); <code>free -h</code> (memory, swap); <code>df -h</code> and <code>du</code> (disk space); <code>iostat</code>, <code>vmstat</code> (I/O wait, CPU breakdown); <code>ss -tlnp</code> (listening sockets, connections); <code>journalctl -u service</code> and log files; <code>dmesg</code> (kernel messages such as out-of-memory kills); <code>ps aux --sort=-%mem</code>; <code>strace</code> or <code>perf</code> for deeper investigation. Start with the USE method: utilization, saturation and errors for each resource.</p>
+<h3 id="q2-what-is-a-container-and-how-does-it-differ-from-a-virtual-machine-jm">Q2. What is a container, and how does it differ from a virtual machine? [J/M]</h3>
+<p>A container is a process (or group) isolated with Linux kernel features — namespaces (what it can see: processes, network, filesystem) and cgroups (what it can use: CPU, memory) — packaged with its dependencies in an image. Containers share the host kernel, so they start fast and are lightweight. A VM virtualizes hardware and runs its own kernel, giving stronger isolation at higher overhead.</p>
+<h3 id="q3-how-do-you-write-a-good-dockerfile-m">Q3. How do you write a good Dockerfile? [M]</h3>
+<p>Small, pinned base images (slim/distroless); multi-stage builds (build tools in one stage, only runtime artifacts in the final image); order layers for cache efficiency (copy lock files and install dependencies before copying source); <code>.dockerignore</code>; run as a non-root user; no secrets in the image; a health check; one process per container; and image scanning in CI.</p>
+<h3 id="q4-explain-kubernetes-core-objects-m">Q4. Explain Kubernetes core objects. [M]</h3>
+<p><strong>Pod</strong>: one or more containers scheduled together. <strong>Deployment</strong>: manages ReplicaSets for stateless pods with rolling updates. <strong>Service</strong>: stable virtual IP and DNS name load-balancing across pods. <strong>Ingress / Gateway API</strong>: HTTP routing from outside. <strong>ConfigMap / Secret</strong>: configuration. <strong>StatefulSet</strong>: stable identity and storage for stateful workloads. <strong>HorizontalPodAutoscaler</strong>: scales replicas by metrics. <strong>Namespace</strong>: logical isolation. Probes: liveness (restart if dead), readiness (receive traffic only when ready), startup.</p>
+<h3 id="q5-what-deployment-strategies-do-you-know-m">Q5. What deployment strategies do you know? [M]</h3>
+<p><strong>Rolling</strong> (replace instances gradually — default); <strong>blue/green</strong> (run the new version alongside, switch traffic at once, instant rollback); <strong>canary</strong> (send a small percentage of traffic to the new version, watch metrics, then increase); <strong>feature flags</strong> (deploy dark, release by configuration). All require backward-compatible database migrations.</p>
+<h3 id="q6-what-does-a-good-cicd-pipeline-include-jm">Q6. What does a good CI/CD pipeline include? [J/M]</h3>
+<p>On every pull request: install with lock file, lint, type-check, unit and integration tests, build, security scans (dependencies, secrets, images), preview deployment. On merge to main: build an immutable versioned artifact once, deploy to staging, run smoke/E2E tests, deploy to production (automatically or with approval) using a safe strategy, monitor and roll back automatically on failing health checks. Keep it fast and reliable.</p>
+<h3 id="q7-what-is-infrastructure-as-code-why-use-it-jm">Q7. What is infrastructure as code? Why use it? [J/M]</h3>
+<p>Defining infrastructure (networks, databases, clusters, permissions) in version-controlled code (Terraform/OpenTofu, Pulumi, CloudFormation, CDK). Benefits: reproducible environments, code review for infrastructure changes, history and rollback, drift detection, and documentation. Practices: remote state with locking, modules, separate state per environment, plan on PR and apply on merge.</p>
+<h2 id="cloud-aws-examples">Cloud (AWS examples)</h2>
+<h3 id="q8-design-a-highly-available-web-app-on-aws-m">Q8. Design a highly available web app on AWS. [M]</h3>
+<p>Route 53 → CloudFront (CDN, WAF) → Application Load Balancer across at least two availability zones → stateless app tier (ECS Fargate, EKS or EC2 Auto Scaling) in private subnets → RDS (Multi-AZ, automated backups, read replicas) and ElastiCache → S3 for files; NAT gateways or VPC endpoints for outbound access; Secrets Manager; CloudWatch/OpenTelemetry for observability; infrastructure as code; least-privilege IAM roles.</p>
+<h3 id="q9-explain-vpc-basics-subnets-route-tables-security-groups-nacls-m">Q9. Explain VPC basics: subnets, route tables, security groups, NACLs. [M]</h3>
+<p>A VPC is a private network. Public subnets route to an internet gateway; private subnets reach the internet through NAT (or not at all). Route tables decide where traffic goes. Security groups are stateful firewalls attached to resources (allow rules only; reference other security groups). Network ACLs are stateless subnet-level rules (allow and deny). Keep databases in private subnets reachable only from the app's security group.</p>
+<h3 id="q10-how-do-you-manage-secrets-and-credentials-in-the-cloud-m">Q10. How do you manage secrets and credentials in the cloud? [M]</h3>
+<p>Store secrets in a secret manager (AWS Secrets Manager, SSM Parameter Store, Vault), inject at runtime, never in code or images; use IAM roles for workloads instead of access keys; OIDC federation for CI/CD; least privilege; rotation; audit access with CloudTrail; secret scanning in repositories.</p>
+<h3 id="q11-how-do-you-control-cloud-costs-m">Q11. How do you control cloud costs? [M]</h3>
+<p>Billing alerts and budgets; tagging for cost allocation; right-sizing based on metrics; autoscaling and scheduling non-production environments off; Savings Plans/reserved capacity for steady workloads and spot for interruptible work; storage lifecycle policies; reducing data transfer (CDN, VPC endpoints, same-AZ traffic); reviewing managed service pricing models; regular cost reviews.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: explain an incident</p>
+<p>Explain aloud a real or realistic incident: what users saw, how it was detected, how you found the cause (with which signals), the fix, and the follow-ups. You are ready to continue if your story includes a timeline, specific metrics or log evidence, and a follow-up that prevents recurrence rather than only "be more careful".</p>
+</div>
+<h2 id="observability-and-reliability">Observability and reliability</h2>
+<h3 id="q12-what-are-the-three-pillars-of-observability-jm">Q12. What are the three pillars of observability? [J/M]</h3>
+<p><strong>Logs</strong> (discrete events with context — structured JSON with request IDs), <strong>metrics</strong> (numeric time series for dashboards and alerts — rates, errors, latency, saturation), and <strong>traces</strong> (the path of one request across services, with timing per span). OpenTelemetry standardizes collecting all three. Correlate them with shared IDs.</p>
+<h3 id="q13-what-are-slis-slos-slas-and-error-budgets-ms">Q13. What are SLIs, SLOs, SLAs and error budgets? [M/S]</h3>
+<p>An <strong>SLI</strong> is a measured indicator (percentage of requests succeeding under 300 ms). An <strong>SLO</strong> is the target (99.9% over 30 days). An <strong>SLA</strong> is a contractual promise with penalties, usually looser than the SLO. The <strong>error budget</strong> is the allowed unreliability (0.1% ≈ 43 minutes per month); while budget remains, teams ship faster; when it is spent, they prioritize reliability. Alert on burn rate rather than raw thresholds.</p>
+<h3 id="q14-how-do-you-run-an-incident-m">Q14. How do you run an incident? [M]</h3>
+<p>Detect (alert), declare with a severity, assign an incident commander, communicate on a dedicated channel and status page, mitigate first (rollback, feature flag, failover, scale), then find the root cause; after resolution, write a blameless postmortem with timeline, contributing causes and action items with owners.</p>
+<h2 id="security">Security</h2>
+<h3 id="q15-name-the-owasp-top-10-risks-you-consider-most-important-for-apis-m">Q15. Name the OWASP Top 10 risks you consider most important for APIs. [M]</h3>
+<p>Broken access control (especially object-level authorization / IDOR); security misconfiguration; software supply chain failures; cryptographic failures; injection; insecure design; authentication failures; integrity failures (unsigned updates, unsafe deserialization, CI/CD); insufficient logging and alerting; SSRF. For APIs also: excessive data exposure and unrestricted resource consumption (OWASP API Security Top 10).</p>
+<h3 id="q16-what-is-ssrf-and-how-do-you-prevent-it-ms">Q16. What is SSRF and how do you prevent it? [M/S]</h3>
+<p>Server-side request forgery: the server fetches a user-supplied URL, and an attacker points it at internal services or cloud metadata endpoints (stealing credentials). Prevent with destination allow-lists, resolving DNS and blocking private, loopback, link-local and metadata IP ranges (re-checking after redirects), disabling unnecessary schemes, egress proxies, and IMDSv2 on AWS.</p>
+<h3 id="q17-how-do-you-secure-the-software-supply-chain-ms">Q17. How do you secure the software supply chain? [M/S]</h3>
+<p>Lock files and <code>npm ci</code>; minimal, well-maintained dependencies; automated updates with a minimum release age; vulnerability scanning; restricted install scripts; private registry scoping to prevent dependency confusion; pin CI actions to commit SHAs with least-privilege tokens; SBOMs; signed artifacts (Sigstore) verified at deploy.</p>
+<h3 id="q18-how-do-you-protect-against-brute-force-and-credential-stuffing-m">Q18. How do you protect against brute force and credential stuffing? [M]</h3>
+<p>Rate limiting per account, IP and device; progressive delays or temporary lockouts (careful about lockout abuse); bot detection and CAPTCHAs on suspicious traffic; breached-password checks; MFA and passkeys; generic error messages; monitoring and alerting on login failure spikes.</p>
+<h3 id="q19-encryption-at-rest-vs-in-transit-hashing-vs-encryption-jm">Q19. Encryption at rest vs in transit? Hashing vs encryption? [J/M]</h3>
+<p>In transit: TLS between clients and services and between services. At rest: disk, database and object storage encryption with keys managed in a KMS; application-level encryption for especially sensitive fields. Hashing is one-way (passwords with Argon2id; integrity with SHA-256); encryption is reversible with a key (AES-GCM for data); encoding (Base64) is not security at all.</p>
+<h3 id="q20-how-would-you-design-audit-logging-ms">Q20. How would you design audit logging? [M/S]</h3>
+<p>Record security-relevant events (logins, permission changes, data exports, admin actions) with actor, action, target, time, IP and request ID; write them in the same transaction as the action or via a reliable outbox; store them append-only and separately from application logs with restricted access and retention policies; make them searchable for investigations; never include secrets or unnecessary personal data.</p>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>Book 15B is complete. Book 15C covers AI engineering and agents, forward deployed engineering scenarios, coding interview patterns and behavioural interviews.</p>
+<div class="admonition summary">
+<p class="admonition-title">Book 15B summary</p>
+<p>You have model answers for HTTP, API design, authentication and authorization; databases, SQL, indexing, transactions, replication and sharding; Node.js internals, caching, queues, delivery guarantees and performance; distributed systems concepts and a repeatable system design method with case outlines; and DevOps, cloud, observability, reliability and security. Practise system design cases aloud with a timer. Next: <strong>Book 15C — AI, Forward Deployed, Coding and Behavioral</strong>.</p>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A container is OOM-killed every few hours. How do you investigate?</li>
+<li>Explain blue-green versus canary deployment and when you would choose each.</li>
+<li>Why should alerts be based on symptoms (SLO burn rate) rather than causes (CPU at 80%)?</li>
+<li>A Lambda function times out connecting to RDS after being placed in a VPC. What are likely causes?</li>
+<li>How do you store and rotate a database password for a service running on Kubernetes in AWS?</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="http-and-api-design_1">HTTP and API Design</h2>
+<p><strong>Checkpoint.</strong> Precise status codes and pagination are what interviewers listen for in API design.</p>
+<ol>
+<li>GET, PUT, DELETE (and HEAD, OPTIONS) are idempotent; POST and PATCH are not by default. Clients and proxies can safely retry idempotent requests; for POST use idempotency keys.</li>
+<li>400 malformed request; 401 not authenticated; 403 authenticated but not allowed; 404 not found (or hidden); 409 conflict with current state (duplicate, version mismatch); 422 well-formed but failed validation.</li>
+<li>Offsets get slower with depth (the database skips rows) and skip or repeat items when rows are inserted or deleted; a cursor continues from a stable position using an index.</li>
+<li>Sessions are easy to revoke and keep tokens off the client; they need a session store. JWTs are stateless and work across services but are hard to revoke before expiry. For web apps, sessions in HttpOnly cookies are usually simpler and safer.</li>
+<li>Version in the URL or a header, keep old versions running with a deprecation period. Breaking changes: removing or renaming fields, changing types or meanings, adding required inputs, changing error codes.</li>
+</ol>
+<h2 id="databases-and-sql_1">Databases and SQL</h2>
+<p><strong>Checkpoint.</strong> Equality columns first, then range or sort columns: that is why column order matters.</p>
+<ol>
+<li><code>(status, created_at)</code>: equality on <code>status</code> first narrows to one range, and <code>created_at</code> order within it serves both the range filter and the sort without a separate sort step.</li>
+<li>Two transactions read a balance of 100, each adds 10 and writes 110; one update is lost. Use atomic updates (<code>SET balance = balance + 10</code>), <code>SELECT ... FOR UPDATE</code>, or optimistic locking with a version column.</li>
+<li>When reads that need joins are too slow or frequent; it costs extra storage and keeping copies consistent on every write.</li>
+<li>Every insert and update must also update the index. Measure query frequency and speedup versus write volume; check with real query statistics (<code>pg_stat_statements</code>).</li>
+<li>A user saves a change and immediately sees old data (read-your-writes violation). Read from the primary for a short time after a user's write, or route that user's reads to the primary.</li>
+</ol>
+<h2 id="nodejs-caching-queues-and-performance_1">Node.js, Caching, Queues and Performance</h2>
+<p><strong>Checkpoint.</strong> One blocking request delays every other request on the same event loop.</p>
+<ol>
+<li>Parsing is synchronous on the main thread, blocking the event loop. Limit body size, stream-parse large inputs, or move processing to a worker or a background job.</li>
+<li>Cache stampede. Request coalescing (single flight), early probabilistic refresh, stale-while-revalidate, or a lock so one request rebuilds while others wait or serve stale data.</li>
+<li>The message is redelivered and the card could be charged twice. Use an idempotency key with the payment provider and record processed message IDs in the same transaction as the effect.</li>
+<li>Averages hide the slow tail that many users hit (each page makes many requests); p99 shows the experience of the slowest 1% and reveals queueing and GC pauses.</li>
+<li>When the caller needs an immediate answer to continue (a synchronous read), or when ordering and simplicity matter more than decoupling; queues add latency and operational complexity.</li>
+</ol>
+<h2 id="distributed-systems-and-system-design-cases_1">Distributed Systems and System Design Cases</h2>
+<p><strong>Checkpoint.</strong> Deduplication and per-provider limits are the parts most candidates forget in notification design.</p>
+<ol>
+<li>100 M × 12 × 5 = 6 billion links × 500 B = 3 TB, plus indexes and replication (×3 or so, about 9–10 TB).</li>
+<li>A sender cannot distinguish a lost message from a lost acknowledgement, so it must retry (at-least-once) or not (at-most-once). Systems achieve effectively-once processing with idempotent consumers and deduplication.</li>
+<li>Keys map to positions on a ring; adding a node takes over only the keys between it and its predecessor (about 1/N of keys), instead of remapping almost everything as <code>hash mod N</code> does.</li>
+<li>Assign a per-conversation sequence number at a single authority (the conversation's partition owner or a database sequence), and have clients sort and detect gaps by it.</li>
+<li>Use local counters per node with periodic sync to a central store (fast, approximately accurate) or a central Redis check per request (accurate, adds latency and a dependency); token buckets sharded by key with local batching are a common compromise.</li>
+</ol>
+<h2 id="devops-cloud-and-security_1">DevOps, Cloud and Security</h2>
+<p><strong>Checkpoint.</strong> Specific evidence and systemic follow-ups are what make an incident story credible.</p>
+<ol>
+<li>Check memory limits and kill events (<code>kubectl describe</code>, exit code 137), graph memory over time for steady growth (leak) versus spikes (large requests), take heap snapshots, and compare runtime heap limits with the container limit.</li>
+<li>Blue-green switches all traffic to a full new environment at once (fast rollback, double capacity). Canary moves a small percentage first and watches metrics (limits blast radius, needs good metrics). Canary for risky changes at scale; blue-green when instant full switch and rollback matter.</li>
+<li>Symptoms measure user impact directly; high CPU may not hurt users, and many real failures (bad deploys, dependency errors) show no CPU change. Burn-rate alerts page only when the error budget is at risk.</li>
+<li>Security groups not allowing the function's subnet to the database port, wrong subnets or route tables, or connection exhaustion; also missing NAT/VPC endpoints if it also calls AWS APIs.</li>
+<li>Store it in AWS Secrets Manager, give the pod an IAM role through IRSA or EKS Pod Identity, sync it with External Secrets Operator or the CSI driver, and enable automatic rotation with applications reloading credentials.</li>
+</ol></main></body></html>

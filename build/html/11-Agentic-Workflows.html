@@ -1,0 +1,1599 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Agentic Workflows</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 11</div>
+      <h1 class="cover-title">Agentic Workflows</h1>
+      <div class="cover-subtitle">Designing and building systems where models plan and act over many steps: workflow patterns versus autonomous agents, the agent loop from scratch, tools, MCP servers and skills, context and memory for long tasks, multi-agent systems, working with AI coding agents, platforms and frameworks, and making agents safe, observable and measurable.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#agents-and-workflows-fundamentals-and-patterns">Agents and Workflows: Fundamentals and Patterns</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-give-control-to-the-model-only-where-flexibility-is-worth-its-cost">First principle: give control to the model only where flexibility is worth its cost</a></li>
+<li><a href="#should-this-be-an-agent-four-questions">Should this be an agent? Four questions</a></li>
+<li><a href="#the-building-block-the-augmented-llm">The building block: the augmented LLM</a></li>
+<li><a href="#workflow-patterns">Workflow patterns</a></li>
+<li><a href="#agents-the-loop">Agents: the loop</a></li>
+<li><a href="#choosing-a-pattern-an-example">Choosing a pattern: an example</a></li>
+<li><a href="#common-misconceptions">Common misconceptions</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#building-an-agent-from-scratch">Building an Agent from Scratch</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-an-agent-model-tools-loop-limits-a-clear-task">First principle: an agent = model + tools + loop + limits + a clear task</a></li>
+<li><a href="#part-1-the-tools">Part 1: The tools</a></li>
+<li><a href="#part-2-implementing-tools-safely">Part 2: Implementing tools safely</a></li>
+<li><a href="#part-3-the-system-prompt">Part 3: The system prompt</a></li>
+<li><a href="#part-4-the-loop-with-limits">Part 4: The loop with limits</a></li>
+<li><a href="#part-5-sandboxing">Part 5: Sandboxing</a></li>
+<li><a href="#part-6-human-in-the-loop">Part 6: Human-in-the-loop</a></li>
+<li><a href="#part-7-watching-it-work">Part 7: Watching it work</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#mcp-servers-skills-and-tool-design-for-agents">MCP Servers, Skills and Tool Design for Agents</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-write-integrations-once-as-standard-servers-load-knowledge-only-when-needed">First principle: write integrations once as standard servers; load knowledge only when needed</a></li>
+<li><a href="#the-model-context-protocol-mcp">The Model Context Protocol (MCP)</a></li>
+<li><a href="#building-an-mcp-server-in-typescript">Building an MCP server in TypeScript</a></li>
+<li><a href="#designing-tools-for-agents-the-agentcomputer-interface">Designing tools for agents (the agent–computer interface)</a></li>
+<li><a href="#agent-skills-packaged-procedural-knowledge">Agent Skills: packaged procedural knowledge</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#context-memory-long-running-tasks-and-multi-agent-systems">Context, Memory, Long-Running Tasks and Multi-Agent Systems</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-context-is-a-scarce-resource-keep-the-smallest-set-of-high-signal-tokens-in-the-window">First principle: context is a scarce resource — keep the smallest set of high-signal tokens in the window</a></li>
+<li><a href="#techniques-for-managing-context">Techniques for managing context</a></li>
+<li><a href="#long-running-and-multi-session-tasks">Long-running and multi-session tasks</a></li>
+<li><a href="#sub-agents">Sub-agents</a></li>
+<li><a href="#multi-agent-systems">Multi-agent systems</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#working-with-ai-coding-agents">Working with AI Coding Agents</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-you-are-responsible-for-every-line-that-ships-regardless-of-who-typed-it">First principle: you are responsible for every line that ships, regardless of who typed it</a></li>
+<li><a href="#how-coding-agents-work">How coding agents work</a></li>
+<li><a href="#give-the-agent-context-project-memory-files">Give the agent context: project memory files</a></li>
+<li><a href="#an-effective-workflow">An effective workflow</a></li>
+<li><a href="#permissions-and-safety-for-coding-agents">Permissions and safety for coding agents</a></li>
+<li><a href="#agents-in-ci-and-team-workflows">Agents in CI and team workflows</a></li>
+<li><a href="#making-your-repository-agent-friendly">Making your repository agent-friendly</a></li>
+<li><a href="#learning-while-using-agents">Learning while using agents</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#agent-platforms-safety-and-evaluation">Agent Platforms, Safety and Evaluation</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-own-what-differentiates-your-product-rent-the-undifferentiated-infrastructure">First principle: own what differentiates your product; rent the undifferentiated infrastructure</a></li>
+<li><a href="#ways-to-build-agents">Ways to build agents</a></li>
+<li><a href="#safety-for-agents">Safety for agents</a></li>
+<li><a href="#evaluating-agents">Evaluating agents</a></li>
+<li><a href="#observability-for-agents">Observability for agents</a></li>
+<li><a href="#shipping-agents-responsibly">Shipping agents responsibly</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#agents-and-workflows-fundamentals-and-patterns_1">Agents and Workflows: Fundamentals and Patterns</a></li>
+<li><a href="#building-an-agent-from-scratch_1">Building an Agent from Scratch</a></li>
+<li><a href="#mcp-servers-skills-and-tool-design-for-agents_1">MCP Servers, Skills and Tool Design for Agents</a></li>
+<li><a href="#context-memory-long-running-tasks-and-multi-agent-systems_1">Context, Memory, Long-Running Tasks and Multi-Agent Systems</a></li>
+<li><a href="#working-with-ai-coding-agents_1">Working with AI Coding Agents</a></li>
+<li><a href="#agent-platforms-safety-and-evaluation_1">Agent Platforms, Safety and Evaluation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="agents-and-workflows-fundamentals-and-patterns">Agents and Workflows: Fundamentals and Patterns</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Book 10 built AI features where your code controls the flow: one call, or a fixed sequence of calls with tools and retrieval. An agent gives the model control of the loop: it decides which tool to call next, reads the result, and continues until the task is done. That flexibility costs predictability, money and safety. This book covers when that trade is worth it and how to build agents that are reliable.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: workflows versus agents, and the main patterns.</li>
+<li>Chapter 2: building an agent from scratch, with limits, sandboxing and human approval.</li>
+<li>Chapter 3: MCP servers, skills and tool design for agents.</li>
+<li>Chapter 4: context, memory, long-running tasks and multi-agent systems.</li>
+<li>Chapter 5: working with AI coding agents.</li>
+<li>Chapter 6: platforms, safety and evaluation of agents.</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Tool loop</strong>: send a request, run the tools the model asks for, return results, repeat (Book 10, Chapter 4).</li>
+<li><strong>Evaluation</strong>: measuring quality on representative cases (Book 10, Chapter 6).</li>
+<li><strong>Determinism</strong>: the same input always producing the same steps; workflows keep it, agents give it up.</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>Book 10 used models for single tasks: answer a question, classify an email, call a tool or two. Many valuable tasks are bigger: "fix this failing test", "research these five competitors and write a comparison", "reconcile these invoices against the bank statement", "migrate this module to the new API". They need many steps, and the right next step depends on what earlier steps found. Hard-coding every step is impossible; handing everything to a model without structure is unreliable and expensive. <strong>Agentic systems</strong> sit between these extremes.</p>
+<h2 id="first-principle-give-control-to-the-model-only-where-flexibility-is-worth-its-cost">First principle: give control to the model only where flexibility is worth its cost</h2>
+<p>There is a spectrum of how much control the model has:</p>
+<div class="highlight"><pre><span></span><code>single call ──► workflow (code decides the steps) ──► agent (model decides the steps)
+   cheapest, most predictable                       most flexible, most expensive, least predictable
+</code></pre></div>
+
+<ul>
+<li>A <strong>workflow</strong> is a system where LLM calls and tools are orchestrated through <strong>predefined code paths</strong>. You decide the steps; the model does the language and judgment within each step.</li>
+<li>An <strong>agent</strong> is a system where the model <strong>dynamically directs its own process and tool use</strong>, deciding what to do next until the task is done.</li>
+</ul>
+<p>Start with the simplest option that works. Many successful "AI agents" in production are mostly workflows with a small agentic step.</p>
+<h2 id="should-this-be-an-agent-four-questions">Should this be an agent? Four questions</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>If "no" →</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Complexity</strong>: is the task multi-step and hard to specify in advance?</td>
+<td>A single call or fixed workflow is enough</td>
+</tr>
+<tr>
+<td><strong>Value</strong>: does the outcome justify higher cost and latency (agents may use 10–100× the tokens of a single call)?</td>
+<td>Use a cheaper approach</td>
+</tr>
+<tr>
+<td><strong>Viability</strong>: can current models actually do this task well (try it manually first)?</td>
+<td>Narrow the task or add human steps</td>
+</tr>
+<tr>
+<td><strong>Cost of error</strong>: can mistakes be detected and recovered (tests, review, rollback, sandbox)?</td>
+<td>Keep a human in the loop, or do not automate</td>
+</tr>
+</tbody>
+</table>
+<p>Good fits: coding (tests verify results), research (sources can be checked), data cleanup with validation, support with escalation paths, operations runbooks with approvals. Poor fits: irreversible high-stakes actions without review, tasks with no way to verify success.</p>
+<h2 id="the-building-block-the-augmented-llm">The building block: the augmented LLM</h2>
+<p>Every pattern below is built from a model augmented with:</p>
+<ul>
+<li><strong>Tools</strong> — functions it can call (Book 10, Chapter 4)</li>
+<li><strong>Retrieval</strong> — search over knowledge (Book 10, Chapter 5)</li>
+<li><strong>Memory</strong> — information persisted across steps or sessions</li>
+</ul>
+<h2 id="workflow-patterns">Workflow patterns</h2>
+<h3 id="1-prompt-chaining">1. Prompt chaining</h3>
+<p>Break a task into fixed sequential steps; each call processes the previous output. Add <strong>gates</strong> (code checks) between steps.</p>
+<div class="highlight"><pre><span></span><code>input ──► [outline] ──gate: has 5 sections?──► [draft each section] ──► [edit for tone] ──► output
+</code></pre></div>
+
+<p>Use when the task decomposes cleanly into steps; trades latency for accuracy, since each call has an easier job.</p>
+<h3 id="2-routing">2. Routing</h3>
+<p>Classify the input, then send it to a specialized prompt, model or pipeline.</p>
+<div class="highlight"><pre><span></span><code>            ┌─► refund handler (tools: get_order, create_refund_request)
+input ──► [classify] ─► technical support (RAG over docs)
+            └─► general questions (cheap model, low effort)
+</code></pre></div>
+
+<p>Use when categories are distinct and are better handled separately. Lets you use cheaper models for easy cases.</p>
+<h3 id="3-parallelization">3. Parallelization</h3>
+<p>Run multiple calls at the same time and combine results.</p>
+<ul>
+<li><strong>Sectioning</strong>: split independent subtasks (check a contract's payment terms, liability and termination clauses in parallel).</li>
+<li><strong>Voting</strong>: run the same task several times or with different prompts and aggregate (e.g., three independent reviews for security issues; flag if any finds one).</li>
+</ul>
+<h3 id="4-orchestratorworkers">4. Orchestrator–workers</h3>
+<p>A central model breaks the task into subtasks <strong>dynamically</strong>, delegates them to worker calls, and synthesizes the results. Unlike parallelization, the subtasks are not known in advance.</p>
+<div class="highlight"><pre><span></span><code>"Update all API docs for the v2 changes"
+   orchestrator: reads changelog → decides 7 files need updates → spawns 7 workers → reviews and merges
+</code></pre></div>
+
+<h3 id="5-evaluatoroptimizer">5. Evaluator–optimizer</h3>
+<p>One call generates, another evaluates against criteria and gives feedback; loop until the evaluator passes it or a limit is reached.</p>
+<div class="highlight"><pre><span></span><code>[generate translation] ──► [evaluate: accuracy, tone, terminology] ──fail + feedback──► [revise] ...
+                                          └──pass──► output
+</code></pre></div>
+
+<p>Use when you have clear evaluation criteria and iteration measurably improves results.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: classify tasks</p>
+<p>For five tasks (classify support emails, write a weekly sales summary from a database, fix a failing test in a repository, translate product descriptions, research competitors' pricing online), decide: single call, workflow pattern (which one), or agent. You are ready to continue if each choice is justified by the four questions in this chapter.</p>
+</div>
+<h2 id="agents-the-loop">Agents: the loop</h2>
+<p>An agent is a model using tools in a loop, guided by feedback from the environment:</p>
+<div class="highlight"><pre><span></span><code>          ┌──────────────────────────────────────────────┐
+goal ───► │ model: think → choose action (tool call)      │
+          │        ▲                       │              │
+          │        │ observation           ▼              │
+          │   tool results ◄──── environment (files,      │
+          │                       APIs, tests, browser)   │
+          └───────────── until: done / budget / blocked ──┘
+</code></pre></div>
+
+<p>What makes agents work:</p>
+<ol>
+<li><strong>Ground truth from the environment at each step</strong>: test results, compiler errors, search results, API responses. The model corrects itself based on real feedback rather than its own assumptions.</li>
+<li><strong>Clear goal and stopping conditions</strong>: what "done" means, maximum steps, token or money budget, when to stop and ask a human.</li>
+<li><strong>Good tools</strong>: well-documented, hard to misuse, returning useful information and errors.</li>
+<li><strong>Checkpoints for humans</strong>: approve plans, confirm risky actions, review results.</li>
+</ol>
+<h2 id="choosing-a-pattern-an-example">Choosing a pattern: an example</h2>
+<p>Task: "Respond to inbound sales leads."</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Design</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single call</td>
+<td>Generate a reply from the lead's message</td>
+<td>Cheap, generic replies</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>Classify lead → enrich from CRM (code) → retrieve relevant case studies → draft reply → human approves</td>
+<td>Predictable, good quality, easy to evaluate</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Model researches the company on the web, checks CRM history, decides what to include, drafts, schedules follow-ups</td>
+<td>Most flexible, costlier, needs strong guardrails for anything sent externally</td>
+</tr>
+</tbody>
+</table>
+<p>The workflow is probably the right first version. Add agentic research later if evals show it improves replies enough to justify the cost.</p>
+<h2 id="common-misconceptions">Common misconceptions</h2>
+<table>
+<thead>
+<tr>
+<th>Misconception</th>
+<th>Reality</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"We need a framework to build agents"</td>
+<td>A loop around an API call with a few tools is often enough; frameworks help with some concerns but add abstraction (Chapter 6)</td>
+</tr>
+<tr>
+<td>"More agents = better"</td>
+<td>Multi-agent systems multiply cost and coordination problems; use them when work is truly parallel or needs separate contexts (Chapter 4)</td>
+</tr>
+<tr>
+<td>"Agents should be fully autonomous"</td>
+<td>The best products keep humans in control at the right points</td>
+</tr>
+<tr>
+<td>"If the demo works, the agent works"</td>
+<td>Agents fail in long-tail ways; you need evals over many tasks (Chapter 6)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next">What comes next</h2>
+<p>You now know when an agent is the right tool and which patterns exist. Chapter 2 builds one from scratch: tools, safe implementations, the system prompt, a loop with limits, sandboxing and human approval.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Workflows: code decides the steps. Agents: the model decides the steps. Use the least autonomy that works.</li>
+<li>Ask four questions: complexity, value, viability, cost of error.</li>
+<li>Workflow patterns: prompt chaining, routing, parallelization (sectioning, voting), orchestrator–workers, evaluator–optimizer.</li>
+<li>Agents are tool-use loops grounded in environment feedback, with clear goals, stopping conditions, good tools and human checkpoints.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>For three tasks at a company or college you know, decide single call, workflow or agent using the four questions. Justify each.</li>
+<li>Implement a routing workflow for customer messages with three routes and a different prompt per route.</li>
+<li>Implement an evaluator–optimizer loop that improves a product description until a judge says it meets five criteria (maximum 3 iterations).</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A task always follows the same five steps. Why is a workflow better than an agent here?</li>
+<li>Explain the "evaluator–optimizer" pattern and give a task it suits.</li>
+<li>An agent costs 40× more than the workflow it replaced but is only 5% more accurate. Which of the four questions should have caught this?</li>
+<li>What is the "augmented LLM", and why is it the building block of every pattern?</li>
+<li>Correct this misconception: "More agents working together always produce better results."</li>
+</ol>
+</div>
+<h1 id="building-an-agent-from-scratch">Building an Agent from Scratch</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 decided when to use an agent. This chapter builds one from scratch so that every part is visible: the tools and their safe implementations, the system prompt that defines the task, a loop with step, time and cost limits, sandboxing for code execution, human approval for risky actions, and logging to watch it work. It uses the tool loop from Book 10, Chapter 4 and the security principles of Book 09, Chapter 7.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Sandbox</strong>: an isolated environment (container or VM with limited network and file access) where untrusted code can run without harming the host (Book 17, Chapter 8 explains the isolation).</li>
+<li><strong>Budget</strong>: a hard limit on steps, tokens, time or money that stops a runaway loop.</li>
+<li><strong>Human-in-the-loop</strong>: requiring a person to approve certain actions before they run.</li>
+</ul>
+<h2 id="the-problem_1">The problem</h2>
+<p>Frameworks and platforms hide the agent loop. To design, debug and secure agents, you should build one yourself at least once. In this chapter we build a small <strong>repository assistant</strong>: given a goal like "find why the <code>formatPrice</code> test fails and fix it", it explores files, reads code, runs tests in a sandbox, edits files and reports what it did.</p>
+<h2 id="first-principle-an-agent-model-tools-loop-limits-a-clear-task">First principle: an agent = model + tools + loop + limits + a clear task</h2>
+<p>Everything else (memory, sub-agents, planning) is an extension of these five parts.</p>
+<h2 id="part-1-the-tools">Part 1: The tools</h2>
+<p>Small, well-described tools that the model can combine:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// agent/tools.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">Anthropic</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@anthropic-ai/sdk"</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">tools</span><span class="o">:</span><span class="w"> </span><span class="kt">Anthropic.Tool</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"list_files"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"List files under a directory of the repository (relative path). Skips node_modules and .git. Use to explore the project structure."</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">input_schema</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span><span class="w"> </span><span class="nx">properties</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">dir</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">required</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"dir"</span><span class="p">],</span><span class="w"> </span><span class="nx">additionalProperties</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"read_file"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Read a text file (relative path). Returns content with line numbers. Files over 2,000 lines are truncated; use start_line to read further."</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">input_schema</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">properties</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">start_line</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">required</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"path"</span><span class="p">],</span><span class="w"> </span><span class="nx">additionalProperties</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"search"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Search file contents with a regular expression (like grep). Returns matching lines as path:line: text, maximum 100 matches."</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">input_schema</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span><span class="w"> </span><span class="nx">properties</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">pattern</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">required</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"pattern"</span><span class="p">],</span><span class="w"> </span><span class="nx">additionalProperties</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"edit_file"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Replace an exact, unique snippet of text in a file with new text. old_text must appear exactly once; include surrounding lines to make it unique. To create a file, use an empty old_text and a new path."</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">input_schema</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">properties</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">old_text</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">new_text</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">required</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"path"</span><span class="p">,</span><span class="w"> </span><span class="s2">"old_text"</span><span class="p">,</span><span class="w"> </span><span class="s2">"new_text"</span><span class="p">],</span><span class="w"> </span><span class="nx">additionalProperties</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"run_tests"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Run the project's test suite (npm test) in a sandbox, optionally filtered by a test name pattern. Returns exit code and the last 200 lines of output."</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">input_schema</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span><span class="w"> </span><span class="nx">properties</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">filter</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">additionalProperties</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">];</span>
+</code></pre></div>
+
+<p>Notice the design choices: an <strong>exact-replacement</strong> edit tool (more reliable than asking the model to rewrite whole files or produce line-number diffs), outputs bounded in size, and descriptions that say when and how to use each tool.</p>
+<h2 id="part-2-implementing-tools-safely">Part 2: Implementing tools safely</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// agent/execute.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">fs</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:fs/promises"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:path"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">execFile</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:child_process"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">promisify</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:util"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">run</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">promisify</span><span class="p">(</span><span class="nx">execFile</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">ROOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">path</span><span class="p">.</span><span class="nx">resolve</span><span class="p">(</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">REPO_DIR</span><span class="o">!</span><span class="p">);</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">safePath</span><span class="p">(</span><span class="nx">rel</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">full</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">path</span><span class="p">.</span><span class="nx">resolve</span><span class="p">(</span><span class="nx">ROOT</span><span class="p">,</span><span class="w"> </span><span class="nx">rel</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">full</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">ROOT</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">full</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="nx">ROOT</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">path</span><span class="p">.</span><span class="nx">sep</span><span class="p">))</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"Path outside repository"</span><span class="p">);</span><span class="w">  </span><span class="c1">// block ../ escapes</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">full</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">execute</span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">input</span><span class="o">:</span><span class="w"> </span><span class="kt">any</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"read_file"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">readFile</span><span class="p">(</span><span class="nx">safePath</span><span class="p">(</span><span class="nx">input</span><span class="p">.</span><span class="nx">path</span><span class="p">),</span><span class="w"> </span><span class="s2">"utf8"</span><span class="p">)).</span><span class="nx">split</span><span class="p">(</span><span class="s2">"\n"</span><span class="p">);</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">start_line</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="nx">lines</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="nx">start</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2000</span><span class="p">).</span><span class="nx">map</span><span class="p">((</span><span class="nx">l</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">i</span><span class="si">}</span><span class="sb">\t</span><span class="si">${</span><span class="nx">l</span><span class="si">}</span><span class="sb">`</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s2">"\n"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"edit_file"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">safePath</span><span class="p">(</span><span class="nx">input</span><span class="p">.</span><span class="nx">path</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">input</span><span class="p">.</span><span class="nx">old_text</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">writeFile</span><span class="p">(</span><span class="nx">file</span><span class="p">,</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">new_text</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">flag</span><span class="o">:</span><span class="w"> </span><span class="s2">"wx"</span><span class="w"> </span><span class="p">});</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s2">"Created."</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">readFile</span><span class="p">(</span><span class="nx">file</span><span class="p">,</span><span class="w"> </span><span class="s2">"utf8"</span><span class="p">);</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">text</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="nx">input</span><span class="p">.</span><span class="nx">old_text</span><span class="p">).</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">count</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="sb">`Error: old_text found </span><span class="si">${</span><span class="nx">count</span><span class="si">}</span><span class="sb"> times; it must match exactly once.`</span><span class="p">;</span>
+<span class="w">      </span><span class="k">await</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">writeFile</span><span class="p">(</span><span class="nx">file</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="nx">input</span><span class="p">.</span><span class="nx">old_text</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">new_text</span><span class="p">));</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="s2">"Edited."</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"run_tests"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// runs inside a container with no network and no secrets (see Part 5)</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"exec"</span><span class="p">,</span><span class="w"> </span><span class="s2">"agent-sandbox"</span><span class="p">,</span><span class="w"> </span><span class="s2">"npm"</span><span class="p">,</span><span class="w"> </span><span class="s2">"test"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--"</span><span class="p">,</span><span class="w"> </span><span class="p">...(</span><span class="nx">input</span><span class="p">.</span><span class="nx">filter</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[</span><span class="s2">"-t"</span><span class="p">,</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">filter</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[])];</span>
+<span class="w">      </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">stdout</span><span class="p">,</span><span class="w"> </span><span class="nx">stderr</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="s2">"docker"</span><span class="p">,</span><span class="w"> </span><span class="nx">args</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">timeout</span><span class="o">:</span><span class="w"> </span><span class="kt">120_000</span><span class="p">,</span><span class="w"> </span><span class="nx">maxBuffer</span><span class="o">:</span><span class="w"> </span><span class="kt">10_000_000</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="sb">`exit 0\n</span><span class="si">${</span><span class="nx">tail</span><span class="p">(</span><span class="nx">stdout</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">stderr</span><span class="p">,</span><span class="w"> </span><span class="mf">200</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">any</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="sb">`exit </span><span class="si">${</span><span class="nx">e</span><span class="p">.</span><span class="nx">code</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"?"</span><span class="si">}</span><span class="sb">\n</span><span class="si">${</span><span class="nx">tail</span><span class="p">((</span><span class="nx">e</span><span class="p">.</span><span class="nx">stdout</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">stderr</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">""</span><span class="p">),</span><span class="w"> </span><span class="mf">200</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// list_files and search: similar, with limits on output size</span>
+<span class="w">    </span><span class="nx">default</span><span class="o">:</span>
+<span class="w">      </span><span class="kt">return</span><span class="w"> </span><span class="sb">`Error: unknown tool </span><span class="si">${</span><span class="nx">name</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Tool errors are returned as text, not thrown, so the model can read them and adapt ("found 2 times — include more context").</p>
+<h2 id="part-3-the-system-prompt">Part 3: The system prompt</h2>
+<div class="highlight"><pre><span></span><code>You are a careful software engineer working in a TypeScript repository.
+
+Goal: complete the user's task with the smallest correct change.
+
+How to work:
+1. Explore before editing: find the relevant files and read them.
+2. Reproduce the problem (for bugs, run the relevant test first).
+3. Make focused edits. Do not change unrelated code or formatting.
+4. Run the tests again to verify. If they fail, read the output and fix.
+5. Stop when the task is done and tests pass, or when you are blocked.
+
+Rules:
+- Never modify test expectations to make a test pass unless the task says the test is wrong.
+  (Tests describe intended behavior; changing them hides bugs.)
+- If the task is ambiguous or needs a decision from the user, stop and ask.
+
+When you finish, reply with: what was wrong, what you changed (files), and test results.
+</code></pre></div>
+
+<h2 id="part-4-the-loop-with-limits">Part 4: The loop with limits</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// agent/run.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">Anthropic</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@anthropic-ai/sdk"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">client</span><span class="p">,</span><span class="w"> </span><span class="nx">MODEL</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"../llm"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tools</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./tools"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">execute</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./execute"</span><span class="p">;</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="nx">Limits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">maxSteps</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">maxTokens</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">runAgent</span><span class="p">(</span><span class="nx">task</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">limits</span><span class="o">:</span><span class="w"> </span><span class="kt">Limits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">maxSteps</span><span class="o">:</span><span class="w"> </span><span class="kt">40</span><span class="p">,</span><span class="w"> </span><span class="nx">maxTokens</span><span class="o">:</span><span class="w"> </span><span class="kt">2_000_000</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">messages</span><span class="o">:</span><span class="w"> </span><span class="kt">Anthropic.MessageParam</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">task</span><span class="w"> </span><span class="p">}];</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">tokensUsed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">step</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">limits</span><span class="p">.</span><span class="nx">maxSteps</span><span class="p">;</span><span class="w"> </span><span class="nx">step</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">client</span><span class="p">.</span><span class="nx">messages</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">model</span><span class="o">:</span><span class="w"> </span><span class="kt">MODEL</span><span class="p">,</span><span class="w"> </span><span class="nx">max_tokens</span><span class="o">:</span><span class="w"> </span><span class="kt">16000</span><span class="p">,</span><span class="w"> </span><span class="nx">system</span><span class="o">:</span><span class="w"> </span><span class="kt">SYSTEM_PROMPT</span><span class="p">,</span><span class="w"> </span><span class="nx">tools</span><span class="p">,</span><span class="w"> </span><span class="nx">messages</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">output_config</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">effort</span><span class="o">:</span><span class="w"> </span><span class="s2">"high"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">tokensUsed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">usage</span><span class="p">.</span><span class="nx">input_tokens</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">usage</span><span class="p">.</span><span class="nx">output_tokens</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">messages</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"assistant"</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">response.content</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">log</span><span class="p">(</span><span class="nx">step</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span><span class="w">                                         </span><span class="c1">// trace every step</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">stop_reason</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"tool_use"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s2">"finished"</span><span class="p">,</span><span class="w"> </span><span class="nx">stop</span><span class="o">:</span><span class="w"> </span><span class="kt">response.stop_reason</span><span class="p">,</span><span class="w"> </span><span class="nx">messages</span><span class="p">,</span><span class="w"> </span><span class="nx">tokensUsed</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">tokensUsed</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">limits</span><span class="p">.</span><span class="nx">maxTokens</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s2">"budget_exceeded"</span><span class="p">,</span><span class="w"> </span><span class="nx">messages</span><span class="p">,</span><span class="w"> </span><span class="nx">tokensUsed</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">b</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">Anthropic</span><span class="p">.</span><span class="nx">ToolUseBlock</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="kr">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"tool_use"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nx">calls</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">call</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">      </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"tool_result"</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">tool_use_id</span><span class="o">:</span><span class="w"> </span><span class="kt">call.id</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">await</span><span class="w"> </span><span class="nx">execute</span><span class="p">(</span><span class="nx">call</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">call</span><span class="p">.</span><span class="nx">input</span><span class="p">),</span>
+<span class="w">    </span><span class="p">})));</span>
+<span class="w">    </span><span class="nx">messages</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span><span class="w"> </span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="kt">results</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s2">"step_limit"</span><span class="p">,</span><span class="w"> </span><span class="nx">messages</span><span class="p">,</span><span class="w"> </span><span class="nx">tokensUsed</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Every exit is explicit: finished, budget exceeded, or step limit. The caller decides what to show the user in each case.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: limits that hold</p>
+<p>Build a small agent with <code>read_file</code>, <code>list_files</code> and <code>run_tests</code> tools on a toy repository, with a maximum of 15 steps and a token budget. Give it an impossible task. You are ready to continue if it stops at the limit with a clear message, and every tool call and result is in your log.</p>
+</div>
+<h2 id="part-5-sandboxing">Part 5: Sandboxing</h2>
+<p>An agent that runs code can do anything that code can do. Assume it will eventually run something harmful — because of a model mistake or because a file it read contained malicious instructions.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>Run commands in a container or microVM, not on your machine or server</td>
+</tr>
+<tr>
+<td><strong>No secrets</strong></td>
+<td>No cloud credentials, SSH keys or production <code>.env</code> inside the sandbox</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>Disabled, or an egress allow-list (package registry only)</td>
+</tr>
+<tr>
+<td><strong>Filesystem</strong></td>
+<td>Only the working copy of the repository; path checks in file tools</td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>CPU, memory and time limits; kill runaway processes</td>
+</tr>
+<tr>
+<td><strong>Disposable</strong></td>
+<td>Fresh sandbox per task; changes leave only as a reviewed diff or pull request</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1"># a minimal sandbox: repository mounted, no network, limited resources, non-root</span>
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>agent-sandbox<span class="w"> </span>--network<span class="w"> </span>none<span class="w"> </span>--memory<span class="w"> </span>2g<span class="w"> </span>--cpus<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--user<span class="w"> </span><span class="m">1000</span>:1000<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$REPO_DIR</span><span class="s2">"</span>:/work<span class="w"> </span>-w<span class="w"> </span>/work<span class="w"> </span>node:22-slim<span class="w"> </span>sleep<span class="w"> </span>infinity
+</code></pre></div>
+
+<h2 id="part-6-human-in-the-loop">Part 6: Human-in-the-loop</h2>
+<p>Decide which actions need approval:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">NEEDS_APPROVAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Set</span><span class="p">([</span><span class="s2">"edit_file"</span><span class="p">]);</span><span class="w">       </span><span class="c1">// or: run_command, send_email, deploy...</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">call</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">calls</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">NEEDS_APPROVAL</span><span class="p">.</span><span class="nx">has</span><span class="p">(</span><span class="nx">call</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">askUser</span><span class="p">(</span><span class="nx">describe</span><span class="p">(</span><span class="nx">call</span><span class="p">))))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">results</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"tool_result"</span><span class="p">,</span><span class="w"> </span><span class="nx">tool_use_id</span><span class="o">:</span><span class="w"> </span><span class="kt">call.id</span><span class="p">,</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="s2">"The user declined this action."</span><span class="p">,</span><span class="w"> </span><span class="nx">is_error</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// ...execute</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Common designs: approve the <strong>plan</strong> before execution; approve each <strong>risky</strong> action; or let the agent work freely in a sandbox and approve the <strong>final diff</strong> (pull request review). The last option gives the best balance for coding agents.</p>
+<h2 id="part-7-watching-it-work">Part 7: Watching it work</h2>
+<p>Print or store a trace for every step: the model's text, each tool call with inputs, a summary of each result, tokens and time. Reading traces is how you improve agents: you will see it searching for the wrong thing, misreading a tool's output, or looping. Most fixes are better tool descriptions, better error messages and clearer instructions.</p>
+<div class="highlight"><pre><span></span><code>step 1  search("formatPrice")                → 4 matches (src/money.ts, test/money.test.ts ...)
+step 2  read_file("src/money.ts")            → 58 lines
+step 3  run_tests(filter="formatPrice")      → exit 1: expected "₹1,299.00" got "₹1299.00"
+step 4  edit_file("src/money.ts", ...)       → Edited.
+step 5  run_tests(filter="formatPrice")      → exit 0
+step 6  final answer (412 tokens)            total: 6 steps, 48k tokens, 41 s
+</code></pre></div>
+
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>Your agent's tools were written for it directly. Real agents need many integrations (issue trackers, databases, file stores) and specialised knowledge. Chapter 3 covers MCP servers, skills, and how to design tools that agents use well.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>An agent is model + tools + loop + limits + a clear task.</li>
+<li>Design small, well-described tools with bounded outputs; return errors as text the model can act on.</li>
+<li>Validate and confine every tool input (paths, commands); run code in disposable sandboxes without secrets or network.</li>
+<li>Write the system prompt as a working method with rules and reasons and a clear definition of done.</li>
+<li>Make every exit explicit: finished, budget exceeded, step limit, blocked.</li>
+<li>Add human approval for risky actions or review the final diff; read traces to improve.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Build this repository agent and give it three real bugs (seed them in a small project). Record steps and tokens for each.</li>
+<li>Remove the "never modify tests" rule and see whether the agent ever "fixes" a test by changing the expectation. What does that teach you about rules with reasons?</li>
+<li>Add a <code>plan</code> phase: the agent first writes a plan that you approve before any edits.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>An agent's <code>run_command</code> tool executes any shell command on the developer's laptop. List three things that could go wrong and the safer design.</li>
+<li>Why must path arguments to a <code>read_file</code> tool be checked against an allowed root directory?</li>
+<li>The agent loops forever, calling the same failing tool with the same arguments. Give two loop-level protections.</li>
+<li>Which actions should require human approval in an agent that manages a customer's cloud account?</li>
+<li>What should the agent's log contain so that a failed run can be debugged later?</li>
+</ol>
+</div>
+<h1 id="mcp-servers-skills-and-tool-design-for-agents">MCP Servers, Skills and Tool Design for Agents</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 wrote tools directly into one agent. This chapter makes integrations reusable and agents more capable: the Model Context Protocol (introduced in Book 10, Chapter 4) packages tools and resources as standard servers, careful tool design makes agents choose and use tools correctly, and skills package procedural knowledge that loads only when needed.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Protocol</strong>: an agreed message format between programs (Book 00, Chapter 4); MCP uses JSON-RPC messages.</li>
+<li><strong>Tool description</strong>: the name, description and input schema the model reads to decide when and how to call a tool.</li>
+<li><strong>Progressive disclosure</strong>: showing only a short summary first and loading details only when they are needed, to save context.</li>
+</ul>
+<h2 id="the-problem_2">The problem</h2>
+<p>Each agent needs tools for GitHub, databases, Slack, documents, browsers and internal APIs. If every application implements every integration itself, there are N apps × M services integrations to build and maintain. Agents also need <strong>procedural knowledge</strong> — how <em>your</em> team deploys, writes reports or reviews code — that does not fit in a short system prompt. <strong>MCP</strong> solves the integration problem; <strong>skills</strong> package procedural knowledge.</p>
+<h2 id="first-principle-write-integrations-once-as-standard-servers-load-knowledge-only-when-needed">First principle: write integrations once as standard servers; load knowledge only when needed</h2>
+<h2 id="the-model-context-protocol-mcp">The Model Context Protocol (MCP)</h2>
+<p>MCP is an open protocol (introduced by Anthropic in 2024 and now widely adopted across AI applications and IDEs) that standardizes how AI applications connect to external tools and data.</p>
+<div class="highlight"><pre><span></span><code>┌──────────── host application (Claude apps, Claude Code, IDEs, your agent) ─────────────┐
+│   MCP client ◄────────►  MCP server "github"     tools: search_issues, create_pr ...     │
+│   MCP client ◄────────►  MCP server "postgres"   tools: query; resources: schema        │
+│   MCP client ◄────────►  MCP server "bookly"     tools: get_order, search_books          │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Host</strong></td>
+<td>The AI application the user interacts with</td>
+</tr>
+<tr>
+<td><strong>Client</strong></td>
+<td>The connection the host keeps to one server</td>
+</tr>
+<tr>
+<td><strong>Server</strong></td>
+<td>A program exposing capabilities over MCP</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Functions the model can call (most used)</td>
+</tr>
+<tr>
+<td><strong>Resources</strong></td>
+<td>Data the application can read and put into context (files, records, schemas)</td>
+</tr>
+<tr>
+<td><strong>Prompts</strong></td>
+<td>Reusable prompt templates the user can invoke</td>
+</tr>
+<tr>
+<td><strong>Transports</strong></td>
+<td><strong>stdio</strong> (server runs as a local subprocess) or <strong>Streamable HTTP</strong> (remote server over HTTPS)</td>
+</tr>
+<tr>
+<td><strong>Authorization</strong></td>
+<td>Remote servers use OAuth 2.1 so users grant scoped access without sharing passwords</td>
+</tr>
+</tbody>
+</table>
+<h2 id="building-an-mcp-server-in-typescript">Building an MCP server in TypeScript</h2>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>@modelcontextprotocol/sdk<span class="w"> </span>zod
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1">// bookly-mcp/src/server.ts</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">McpServer</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@modelcontextprotocol/sdk/server/mcp.js"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">StdioServerTransport</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"@modelcontextprotocol/sdk/server/stdio.js"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">z</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"zod"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">findOrder</span><span class="p">,</span><span class="w"> </span><span class="nx">searchCatalog</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./data.js"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">server</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">McpServer</span><span class="p">({</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"bookly"</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="o">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="w"> </span><span class="p">});</span>
+
+<span class="nx">server</span><span class="p">.</span><span class="nx">registerTool</span><span class="p">(</span>
+<span class="w">  </span><span class="s2">"get_order"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Get order"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Look up a Bookly order by ID (format B-1234). Returns status, items, carrier and ETA."</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inputSchema</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">orderId</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">().</span><span class="nx">regex</span><span class="p">(</span><span class="sr">/^B-\d+$/</span><span class="p">).</span><span class="nx">describe</span><span class="p">(</span><span class="s2">"Order ID, e.g. B-1043"</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">orderId</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">findOrder</span><span class="p">(</span><span class="nx">orderId</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">order</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="sb">`No order </span><span class="si">${</span><span class="nx">orderId</span><span class="si">}</span><span class="sb"> found.`</span><span class="w"> </span><span class="p">}],</span><span class="w"> </span><span class="nx">isError</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">JSON.stringify</span><span class="p">(</span><span class="nx">order</span><span class="p">)</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">);</span>
+
+<span class="nx">server</span><span class="p">.</span><span class="nx">registerTool</span><span class="p">(</span>
+<span class="w">  </span><span class="s2">"search_books"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Search books"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">description</span><span class="o">:</span><span class="w"> </span><span class="s2">"Search the catalog by title, author or topic. Returns up to 10 books with price in INR."</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">inputSchema</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="kt">z.string</span><span class="p">(),</span><span class="w"> </span><span class="nx">maxPrice</span><span class="o">:</span><span class="w"> </span><span class="kt">z.number</span><span class="p">().</span><span class="nx">optional</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">query</span><span class="p">,</span><span class="w"> </span><span class="nx">maxPrice</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">    </span><span class="nx">content</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"text"</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">JSON.stringify</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">searchCatalog</span><span class="p">(</span><span class="nx">query</span><span class="p">,</span><span class="w"> </span><span class="nx">maxPrice</span><span class="p">))</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">  </span><span class="p">}),</span>
+<span class="p">);</span>
+
+<span class="k">await</span><span class="w"> </span><span class="nx">server</span><span class="p">.</span><span class="nx">connect</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">StdioServerTransport</span><span class="p">());</span>
+</code></pre></div>
+
+<p>Connect it to a host. For example, in Claude Code:</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>bookly<span class="w"> </span>--<span class="w"> </span>node<span class="w"> </span>/path/to/bookly-mcp/dist/server.js
+</code></pre></div>
+
+<p>Test servers with the <strong>MCP Inspector</strong> (<code>npx @modelcontextprotocol/inspector node dist/server.js</code>), which lets you list and call tools by hand. The SDK evolves quickly; check its documentation for the current API when you build.</p>
+<h3 id="local-vs-remote-servers">Local vs remote servers</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>stdio (local)</th>
+<th>Streamable HTTP (remote)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs</td>
+<td>On the user's machine as a subprocess</td>
+<td>On your servers</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Developer tools, local files, CLIs</td>
+<td>SaaS integrations, shared company tools, many users</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>Inherits local environment (be careful what it can access)</td>
+<td>OAuth 2.1 per user; scoped tokens</td>
+</tr>
+<tr>
+<td>Ops</td>
+<td>Users install and update it</td>
+<td>You deploy, monitor, rate-limit it like any API</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mcp-security">MCP security</h3>
+<ul>
+<li>An MCP server runs with the credentials you give it: apply <strong>least privilege</strong> (read-only database user, scoped API tokens).</li>
+<li>Install servers only from trusted sources; pin versions; review what tools they expose.</li>
+<li>Tool descriptions and tool outputs are <strong>untrusted input</strong> to the model: a malicious server or a malicious document returned by a legitimate server can contain prompt injection.</li>
+<li>Remote servers: validate OAuth tokens and audiences, enforce per-user authorization in every tool, rate-limit, log.</li>
+<li>Hosts should show users which tools are being called and ask for confirmation on sensitive ones.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: an MCP server</p>
+<p>Build an MCP server in TypeScript exposing two tools for a notes folder (<code>search_notes(query)</code> and <code>read_note(id)</code>), connect it to an MCP client, and ask questions that need both tools. You are ready to continue if the client discovers the tools without code changes on the client side and the model chooses the right tool for each question.</p>
+</div>
+<h2 id="designing-tools-for-agents-the-agentcomputer-interface">Designing tools for agents (the agent–computer interface)</h2>
+<p>Tools are the user interface of your agent. Invest in them as much as you would in a UI for humans.</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Bad</th>
+<th>Good</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Match tasks, not API endpoints</td>
+<td><code>list_users</code>, <code>list_events</code>, <code>create_event</code> used together for every scheduling task</td>
+<td><code>schedule_meeting(attendees, duration, window)</code> that finds a slot and books it</td>
+</tr>
+<tr>
+<td>Return meaningful fields</td>
+<td>Internal UUIDs and 40 columns</td>
+<td>Names, human-readable IDs, the 6 relevant fields</td>
+</tr>
+<tr>
+<td>Control output size</td>
+<td>Returns 5,000 log lines</td>
+<td>Pagination, filters, <code>max_results</code>, truncation with a note ("showing 100 of 5,231; refine the query")</td>
+</tr>
+<tr>
+<td>Helpful errors</td>
+<td><code>Error 400</code></td>
+<td>"date must be YYYY-MM-DD; you sent 11/12/2026"</td>
+</tr>
+<tr>
+<td>Prevent mistakes by design</td>
+<td><code>path</code> accepted relative to an unknown working directory</td>
+<td>Absolute paths required; or paths always relative to the repo root, stated in the description</td>
+</tr>
+<tr>
+<td>Namespacing</td>
+<td><code>search</code> in five servers</td>
+<td><code>github_search_issues</code>, <code>docs_search</code></td>
+</tr>
+<tr>
+<td>Describe like onboarding a new colleague</td>
+<td>"Gets data"</td>
+<td>What it does, when to use it, input formats, what it returns, limits</td>
+</tr>
+</tbody>
+</table>
+<p>Test tools the way you test prompts: run the agent on realistic tasks, read the traces, and improve descriptions, names and outputs where the model struggles.</p>
+<h2 id="agent-skills-packaged-procedural-knowledge">Agent Skills: packaged procedural knowledge</h2>
+<p>A <strong>skill</strong> is a folder containing instructions (and optionally scripts and reference files) that teaches an agent how to do a particular kind of task. The key idea is <strong>progressive disclosure</strong>: the agent sees only each skill's short name and description up front; it loads the full instructions only when a task needs them, and reads extra files or runs scripts only when necessary. Hundreds of skills can be available without filling the context window.</p>
+<div class="highlight"><pre><span></span><code>.claude/skills/release-notes/
+├── SKILL.md              ← name + description (always visible) and instructions (loaded on demand)
+├── template.md           ← loaded only if SKILL.md tells the agent to read it
+└── scripts/
+    └── collect_prs.sh    ← run by the agent, output used as input
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>---
+name: release-notes
+<span class="gu">description: Write release notes for a new version from merged pull requests. Use when asked to prepare release notes or a changelog entry.</span>
+<span class="gu">---</span>
+
+<span class="gh"># Writing release notes</span>
+
+<span class="k">1.</span> Run <span class="sb">`scripts/collect_prs.sh &lt;previous-tag&gt;`</span> to list merged PRs since the last release.
+<span class="k">2.</span> Group changes into: New features, Improvements, Bug fixes, Breaking changes.
+<span class="k">3.</span> Write for customers, not developers: describe the benefit, not the implementation.
+<span class="k">4.</span> Breaking changes go first, each with a migration step.
+<span class="k">5.</span> Follow the structure in <span class="sb">`template.md`</span>.
+</code></pre></div>
+
+<p>Skills are supported by Claude apps, Claude Code, the Claude API and agent platforms, and the format is an open standard other tools have adopted. They are a good way to share team practices with both humans and agents.</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System prompt</strong></td>
+<td>Always-relevant identity, rules and context</td>
+</tr>
+<tr>
+<td><strong>Tools / MCP</strong></td>
+<td>Actions and live data</td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>Procedures, templates and scripts needed for some tasks</td>
+</tr>
+<tr>
+<td><strong>RAG / search</strong></td>
+<td>Large knowledge bases</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>With good tools and skills, agents can take on longer tasks. Long tasks run into the limit of the context window and lose track of earlier work. Chapter 4 covers context management, memory, long-running tasks and multi-agent systems.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>MCP standardizes how AI applications connect to tools, resources and prompts via servers (stdio locally, Streamable HTTP with OAuth remotely).</li>
+<li>Build servers with the MCP SDK; test with the Inspector; apply least privilege and treat tool output as untrusted.</li>
+<li>Design agent tools around tasks, with meaningful, size-controlled outputs, helpful errors and clear descriptions.</li>
+<li>Skills package procedures and scripts with progressive disclosure so agents load knowledge only when needed.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Build the Bookly MCP server, connect it to an MCP-capable host, and ask questions that require both tools.</li>
+<li>Turn a REST API you know into an MCP server with three task-oriented tools (not one tool per endpoint).</li>
+<li>Write a skill for a procedure you repeat (writing a weekly report, preparing a lab record, reviewing a pull request) and test it with an agent.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Two tools are named <code>get_data</code> and <code>fetch_info</code>. Why is this a problem, and how would you redesign them?</li>
+<li>A tool takes a <code>format</code> parameter that must be "json" or "csv" and fails silently on other values. Improve its schema and error behaviour.</li>
+<li>Why do skills load their full instructions only when relevant, rather than putting everything in the system prompt?</li>
+<li>An MCP server for a database exposes <code>run_sql(query)</code>. What risks does that create, and what would you expose instead?</li>
+<li>How do you test whether a tool description is good?</li>
+</ol>
+</div>
+<h1 id="context-memory-long-running-tasks-and-multi-agent-systems">Context, Memory, Long-Running Tasks and Multi-Agent Systems</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 gave agents good tools and skills. As tasks grow longer, the context window fills with tool results and old turns, the model loses focus and costs rise. This chapter covers context management (compaction, clearing tool results, structured notes), memory across sessions, long-running and multi-session tasks, sub-agents for focused subtasks and multi-agent systems.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Context window</strong>: the token limit of one request; everything the model considers must fit (Book 10, Chapter 1).</li>
+<li><strong>Compaction</strong>: replacing older conversation content with a summary to free space.</li>
+<li><strong>Sub-agent</strong>: a separate agent run with its own fresh context, given a narrow task and returning only a result.</li>
+</ul>
+<h2 id="the-problem_3">The problem</h2>
+<p>Simple agents finish in a few minutes. Real tasks — refactoring a codebase, researching a market, processing hundreds of documents — can take hours and millions of tokens. The conversation grows with every tool result until it fills the context window, costs climb, and quality drops as the window fills with stale details. Work may also need to continue across sessions or days. This chapter covers how to keep agents effective over long horizons.</p>
+<h2 id="first-principle-context-is-a-scarce-resource-keep-the-smallest-set-of-high-signal-tokens-in-the-window">First principle: context is a scarce resource — keep the smallest set of high-signal tokens in the window</h2>
+<p>The model can only reason over what is in its context. Every token there competes for attention and costs money on every subsequent step (the whole history is resent). Good long-running agents <strong>curate</strong> their context continuously.</p>
+<h2 id="techniques-for-managing-context">Techniques for managing context</h2>
+<h3 id="1-keep-tool-outputs-lean">1. Keep tool outputs lean</h3>
+<p>The biggest source of bloat is tool results. Return summaries, paginate, truncate with notes, and let the agent ask for more detail when needed (Chapter 3).</p>
+<h3 id="2-clear-old-tool-results">2. Clear old tool results</h3>
+<p>Once the agent has read a file and made its edit, the full file content from step 5 is rarely needed at step 60. Replace old tool results with a placeholder ("[file content removed — re-read if needed]"). Some APIs provide <strong>context editing</strong> features that do this automatically.</p>
+<h3 id="3-compaction-summarizing-history">3. Compaction (summarizing history)</h3>
+<p>When the context approaches a threshold, summarize the conversation so far — decisions made, files changed, open problems, next steps — and continue from the summary. Providers increasingly offer <strong>server-side compaction</strong> that does this automatically. A good summary preserves:</p>
+<ul>
+<li>the original goal and constraints</li>
+<li>what has been done and verified</li>
+<li>key facts discovered (file locations, root causes)</li>
+<li>unresolved issues and the plan</li>
+</ul>
+<h3 id="4-external-memory-note-taking">4. External memory (note-taking)</h3>
+<p>Let the agent write notes to files or a memory store and read them back later — like an engineer keeping a work log. This survives compaction and even new sessions.</p>
+<div class="highlight"><pre><span></span><code>/memory/progress.md
+- Goal: migrate all 37 API handlers from Express to Hono
+- Done (22/37): users/*, orders/*, auth/login ... (tests pass)
+- Known issue: multipart upload handler needs hono/body-limit — see notes/upload.md
+- Next: payments/* (careful: webhook signature verification)
+</code></pre></div>
+
+<p>Provider memory tools and agent platforms offer persistent memory stores; the simplest version is a file the agent is instructed to maintain.</p>
+<h3 id="5-just-in-time-retrieval">5. Just-in-time retrieval</h3>
+<p>Instead of loading everything up front, give the agent lightweight references (file paths, URLs, IDs) and tools to load details when needed — the way a person uses a file system and search rather than memorizing everything. Coding agents use <code>search</code> and <code>read_file</code> rather than having the whole repository pasted in.</p>
+<h2 id="long-running-and-multi-session-tasks">Long-running and multi-session tasks</h2>
+<p>For tasks that span many context windows or sessions:</p>
+<ol>
+<li><strong>Make progress durable</strong>: a progress file, a task list (with status), and Git commits after each verified unit of work.</li>
+<li><strong>Start each session by orienting</strong>: read the progress file, check <code>git log</code>, run the tests, then continue.</li>
+<li><strong>Work in verifiable increments</strong>: one feature or file at a time, tested before moving on.</li>
+<li><strong>Keep a test suite or checklist as the definition of done</strong>, so a fresh session can tell what remains.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Session 1: write plan + task list (37 handlers) → migrate 8 → commit → update progress.md
+Session 2: read progress.md + git log → run tests → migrate 10 more → commit → update
+...
+Session 5: all tasks done → full test suite → final report
+</code></pre></div>
+
+<h3 id="durable-execution-for-production-agents">Durable execution for production agents</h3>
+<p>When agents run inside your backend (processing documents overnight, multi-hour research), treat them like long-running jobs (Book 06): run them in a queue or a <strong>durable execution</strong> engine (Temporal, Inngest, AWS Step Functions, or platform-provided sessions) so that a crash or deployment resumes the work instead of restarting it, with each step's result persisted.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: survive a long task</p>
+<p>Give an agent a task that needs more context than fits in one window (for example, review 40 files and produce a report). Add a notes file the agent writes progress to, and clear old tool results. You are ready to continue if the agent completes the task, and restarting it mid-way lets it continue from the notes without redoing work.</p>
+</div>
+<h2 id="sub-agents">Sub-agents</h2>
+<p>A <strong>sub-agent</strong> is a separate model conversation started by the main agent for a focused subtask. It has its own fresh context, does the work (possibly reading dozens of files), and returns only a short result.</p>
+<div class="highlight"><pre><span></span><code>main agent (context stays clean)
+  ├─► sub-agent: "Find every place we parse dates; return file:line list"     → 14 locations
+  ├─► sub-agent: "Read the payments module; summarize how refunds work"        → 1-page summary
+  └─► uses both short results to plan the change
+</code></pre></div>
+
+<p>Benefits: the main agent's context does not fill with search noise; subtasks can run in parallel; sub-agents can use a cheaper model or lower effort. Costs: more total tokens, and information lost in the summary handoff.</p>
+<h2 id="multi-agent-systems">Multi-agent systems</h2>
+<p>Multi-agent systems split work among several agents with different roles, tools or contexts.</p>
+<table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>Description</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Orchestrator–workers</strong></td>
+<td>A lead agent plans and delegates to workers, then synthesizes</td>
+<td>Broad research; many independent items</td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>Agents in sequence (researcher → writer → reviewer)</td>
+<td>Clear stages with handoffs</td>
+</tr>
+<tr>
+<td><strong>Peer review / debate</strong></td>
+<td>Independent agents critique each other</td>
+<td>High-stakes analysis where errors are costly</td>
+</tr>
+</tbody>
+</table>
+<p>A well-known example is multi-agent research: a lead agent decomposes the question, spawns several researcher agents that search in parallel, each returns condensed findings, and the lead writes the report with citations. Such systems can outperform a single agent on broad research — at several times the token cost.</p>
+<h3 id="when-multi-agent-systems-are-worth-it">When multi-agent systems are worth it</h3>
+<ul>
+<li>The work is <strong>parallelizable</strong> (many independent sources, files or records).</li>
+<li>Subtasks need <strong>more context than one window</strong> can hold.</li>
+<li>Subtasks benefit from <strong>different tools or instructions</strong>.</li>
+</ul>
+<p>Avoid them when tasks are tightly coupled (most coding changes, where every part depends on the others), when one agent fits the task comfortably, or when the extra cost is not justified.</p>
+<h3 id="making-multi-agent-systems-work">Making multi-agent systems work</h3>
+<ul>
+<li>Give each sub-agent a <strong>complete brief</strong>: objective, output format, tools to use, boundaries, and what <em>not</em> to do (to avoid duplicated work).</li>
+<li>Scale effort to the task: simple fact-finding needs one agent and a few tool calls; broad research may need many.</li>
+<li>Have workers write large outputs to files or storage and return references, not huge texts.</li>
+<li>Trace everything: debugging requires seeing every agent's steps.</li>
+<li>Set budgets per agent and for the whole run.</li>
+</ul>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Context management makes long tasks possible. The most common long-running agents today are coding agents. Chapter 5 covers how they work and how to work with them effectively and safely.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Context is scarce: keep tool outputs lean, clear stale results, compact history, take notes, retrieve just in time.</li>
+<li>Long tasks need durable progress: progress files, task lists, commits, tests as definition of done; durable execution in production.</li>
+<li>Sub-agents keep the main context clean and run in parallel, at extra token cost.</li>
+<li>Multi-agent systems help for parallel, broad, context-heavy work; avoid them for tightly coupled tasks. Brief workers completely and budget everything.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Add a <code>write_notes</code> / <code>read_notes</code> tool to your repository agent and give it a task requiring more than 50 steps. Compare runs with and without notes.</li>
+<li>Implement automatic clearing of tool results older than 20 steps and measure token usage on the same task.</li>
+<li>Build a two-level research system: a lead agent that spawns three parallel researcher calls with web search and combines their findings with citations. Compare quality and cost with a single agent.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>An agent's context is 70% old tool outputs. What should be removed or summarised, and what must be kept?</li>
+<li>Why can a sub-agent improve both quality and cost for searching a large codebase?</li>
+<li>What should be stored in long-term memory for a personal assistant agent, and what should not?</li>
+<li>A multi-agent research system produces duplicate work and contradictory findings. Name two design fixes.</li>
+<li>Why is a plain progress file (for example <code>progress.md</code>) often more reliable than relying on the model's memory of earlier turns?</li>
+</ol>
+</div>
+<h1 id="working-with-ai-coding-agents">Working with AI Coding Agents</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapter 4 covered long-running agents in general. Coding agents are the most widely used kind: they read a repository, run commands, edit files and iterate on tests. This chapter explains how they work, how to give them context with project memory files, an effective workflow (plan, implement, verify, review), permissions and safety, and the rule that you remain responsible for every line that ships.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Repository conventions</strong>: the commands, architecture and style rules of a codebase, usually in a README or a memory file such as <code>CLAUDE.md</code>.</li>
+<li><strong>Tests as verification</strong>: automated tests that tell the agent (and you) whether a change works (Book 02, Chapter 9; Book 05, Chapter 9).</li>
+<li><strong>Code review</strong>: a second person reading a change before it merges (Book 00, Chapter 10).</li>
+</ul>
+<h2 id="the-problem_4">The problem</h2>
+<p>AI coding agents — Claude Code, Cursor, GitHub Copilot's agent mode, OpenAI Codex, Gemini CLI, Windsurf and others — can read a repository, plan changes, edit many files, run tests and open pull requests. Used well, they multiply what one engineer can do. Used carelessly, they produce large diffs nobody understands, subtle bugs, security holes and code that "works" only for the demo. Your value as an engineer shifts toward <strong>specifying, directing, verifying and owning</strong> the work.</p>
+<h2 id="first-principle-you-are-responsible-for-every-line-that-ships-regardless-of-who-typed-it">First principle: you are responsible for every line that ships, regardless of who typed it</h2>
+<p>The agent is a fast, capable collaborator with no stake in the outcome and limited knowledge of your context. Give it context, constrain it, verify its output, and understand what you merge.</p>
+<h2 id="how-coding-agents-work">How coding agents work</h2>
+<p>Under the hood they are the agent from Chapter 2, with many refinements: tools for search, reading, editing, running commands and the web; permission systems; context management; sub-agents; project memory files; hooks; and integrations (IDE, terminal, GitHub, MCP).</p>
+<div class="highlight"><pre><span></span><code>you: goal + context ──► agent: explore → plan → edit → run tests/linters → iterate → summarize
+                         ▲                                                 │
+                         └──────── your review, feedback, approvals ◄──────┘
+</code></pre></div>
+
+<h2 id="give-the-agent-context-project-memory-files">Give the agent context: project memory files</h2>
+<p>Most coding agents read a project instructions file at the start of every session (<code>CLAUDE.md</code> for Claude Code, <code>AGENTS.md</code> for several other tools; some read both). Put there what a new teammate would need:</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># Bookly API</span>
+
+<span class="gu">## Commands</span>
+<span class="k">-</span><span class="w"> </span>Install: <span class="sb">`pnpm install`</span>  · Dev: <span class="sb">`pnpm dev`</span>  · Test: <span class="sb">`pnpm test`</span> (Vitest)  · Lint: <span class="sb">`pnpm lint`</span>
+<span class="k">-</span><span class="w"> </span>Run one test file: <span class="sb">`pnpm test src/orders/orders.test.ts`</span>
+<span class="k">-</span><span class="w"> </span>Database: <span class="sb">`docker compose up -d db`</span> then <span class="sb">`pnpm db:migrate`</span>
+
+<span class="gu">## Architecture</span>
+<span class="k">-</span><span class="w"> </span>Hono API in src/routes, business logic in src/services, Drizzle schema in src/db/schema.ts
+<span class="k">-</span><span class="w"> </span>All money is integer paise; never use floating point for amounts.
+
+<span class="gu">## Conventions</span>
+<span class="k">-</span><span class="w"> </span>Validate all request bodies with Zod schemas in src/schemas.
+<span class="k">-</span><span class="w"> </span>Every route needs an authorization check via <span class="sb">`requireUser()`</span> and ownership checks for resources.
+<span class="k">-</span><span class="w"> </span>New endpoints need tests for: success, validation error, unauthorized, other user's resource.
+
+<span class="gu">## Don't</span>
+<span class="k">-</span><span class="w"> </span>Don't edit generated files in src/db/migrations by hand; run <span class="sb">`pnpm db:generate`</span>.
+<span class="k">-</span><span class="w"> </span>Don't add dependencies without asking.
+</code></pre></div>
+
+<p>Keep it short, specific and current. Update it whenever you find yourself correcting the agent for the same thing twice.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a memory file and a reviewed change</p>
+<p>Write a project memory file for one of your repositories (commands, architecture, conventions, things not to do), then ask a coding agent to implement a small feature with tests. You are ready to continue if the agent ran the tests itself, and you reviewed the diff line by line and can explain every line before merging.</p>
+</div>
+<h2 id="an-effective-workflow">An effective workflow</h2>
+<h3 id="1-explore-and-plan-before-coding">1. Explore and plan before coding</h3>
+<p>For anything non-trivial, ask the agent to read the relevant code and propose a plan <strong>without editing</strong>. Review the plan; correct misunderstandings early, when they are cheap.</p>
+<div class="highlight"><pre><span></span><code>Read src/routes/orders.ts, src/services/orders.ts and the order tests. I want to add
+partial cancellation (cancel some items in an order). Propose a plan: files to change,
+API shape, database changes, edge cases, and tests. Don't write code yet.
+</code></pre></div>
+
+<h3 id="2-specify-clearly">2. Specify clearly</h3>
+<p>Good task descriptions include the goal, constraints, relevant files, acceptance criteria and how to verify. "Add pagination" is vague; "Add cursor-based pagination to GET /api/orders using created_at + id as the cursor, default limit 20, max 100, matching the pattern in GET /api/books; add tests for first page, next page, last page and invalid cursor" is a spec.</p>
+<h3 id="3-give-it-a-way-to-verify-its-work">3. Give it a way to verify its work</h3>
+<p>Agents improve dramatically when they can check results: tests, type checking, linters, a running dev server, screenshots of UI. <strong>Test-driven</strong> work suits agents well: write (or have it write) failing tests that capture the requirement, review the tests, then let it implement until they pass.</p>
+<h3 id="4-work-in-small-reviewable-increments">4. Work in small, reviewable increments</h3>
+<p>Prefer several focused changes over one giant diff. Commit after each verified step so you can roll back easily.</p>
+<h3 id="5-review-like-a-senior-engineer">5. Review like a senior engineer</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does it solve the actual problem, including edge cases?</td>
+<td>Agents optimize for the visible test or example</td>
+</tr>
+<tr>
+<td>Were tests weakened, skipped or rewritten to pass?</td>
+<td>A known failure mode</td>
+</tr>
+<tr>
+<td>Security: auth checks, input validation, injection, secrets</td>
+<td>Agents often miss authorization on new endpoints</td>
+</tr>
+<tr>
+<td>Unnecessary complexity or new dependencies</td>
+<td>Agents may over-engineer or reinvent utilities</td>
+</tr>
+<tr>
+<td>Consistency with existing patterns</td>
+<td>Divergent styles make the codebase harder to maintain</td>
+</tr>
+<tr>
+<td>Do you understand every change?</td>
+<td>You will debug it at 2 a.m.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-course-correct-early">6. Course-correct early</h3>
+<p>Interrupt when it heads the wrong way. Point out the mistake and the reason. If a session has gone off track with lots of failed attempts in context, start a fresh session with a better prompt instead of piling on corrections.</p>
+<h2 id="permissions-and-safety-for-coding-agents">Permissions and safety for coding agents</h2>
+<ul>
+<li>Run agents with the <strong>least permissions</strong> needed: allow reading and editing in the project, require approval for commands that touch the network, delete files, push, or deploy.</li>
+<li>Never give agents production credentials. Use development databases and sandboxed environments; run fully autonomous modes only inside containers or VMs without secrets.</li>
+<li>Be careful with content the agent reads from outside (issues, web pages, dependencies' READMEs): it can contain prompt injection. Review what an agent did after it processed untrusted content.</li>
+<li>Use <strong>hooks</strong> (commands that run automatically at certain points, like after each edit or before a tool runs) to enforce formatting, run linters, or block dangerous commands deterministically rather than relying on instructions.</li>
+</ul>
+<h2 id="agents-in-ci-and-team-workflows">Agents in CI and team workflows</h2>
+<p>Coding agents also run without a human at the keyboard:</p>
+<ul>
+<li><strong>Issue to pull request</strong>: assign an issue to an agent; it opens a PR for human review.</li>
+<li><strong>Automated code review</strong> comments on pull requests.</li>
+<li><strong>Maintenance</strong>: dependency upgrades, flaky-test investigation, lint migrations, documentation updates.</li>
+<li><strong>Headless/SDK mode</strong>: scripts that run an agent with a fixed prompt and restricted tools in CI.</li>
+</ul>
+<p>The same rules apply: least-privilege tokens, sandboxed runners, required human review before merge, and budgets.</p>
+<h2 id="making-your-repository-agent-friendly">Making your repository agent-friendly</h2>
+<p>Everything that helps a new human engineer helps agents:</p>
+<ul>
+<li>Fast, reliable tests and one-command setup.</li>
+<li>Type checking and linting with clear error messages.</li>
+<li>Consistent structure and naming; small modules.</li>
+<li>Up-to-date README and project instructions file.</li>
+<li>Examples of each pattern (a reference endpoint, a reference component).</li>
+<li>Clear error messages and logs in your own code.</li>
+</ul>
+<h2 id="learning-while-using-agents">Learning while using agents</h2>
+<p>For students and early-career engineers there is a real risk: the agent does the work, and you do not build the skills. Use agents to <strong>learn faster</strong>, not to skip learning:</p>
+<ul>
+<li>Write important pieces yourself first, then compare with the agent's version.</li>
+<li>Ask the agent to explain unfamiliar code and concepts, then verify with documentation.</li>
+<li>Debug without AI first for a fixed time, then use it.</li>
+<li>Always be able to explain every line you submit — interviews and production incidents will test this.</li>
+</ul>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>You now know how to build and work with agents. The last chapter covers how to ship them responsibly: choosing platforms, safety controls, evaluating agents (which is harder than evaluating single calls) and observability.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>You own all code you ship; the agent is a fast collaborator that needs context and verification.</li>
+<li>Maintain a concise project instructions file (CLAUDE.md / AGENTS.md) with commands, architecture, conventions and don'ts.</li>
+<li>Workflow: explore and plan → clear spec → verifiable checks (tests) → small increments → careful review → early course correction.</li>
+<li>Least privilege, sandboxes, no production credentials; hooks for deterministic enforcement; beware injected instructions.</li>
+<li>Agents in CI need the same guardrails and human review.</li>
+<li>Use agents to accelerate learning, not to replace it.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write a CLAUDE.md or AGENTS.md for one of your projects. Ask an agent to add a feature with and without it; compare the results.</li>
+<li>Practice test-first with an agent: write failing tests for a small feature, review them, then let the agent implement.</li>
+<li>Review a 300-line agent-generated diff using the review table above and list every issue you find.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A coding agent's change passes all tests but deletes a test to do so. What process step catches this, and how do you prevent it?</li>
+<li>Why should a coding agent run with permission prompts or a sandbox rather than unrestricted access to your machine?</li>
+<li>What belongs in a project memory file, and what does not?</li>
+<li>You ask an agent to "improve performance". What should you do instead, and why?</li>
+<li>An agent-written pull request is 2,500 lines. What should you do before reviewing it?</li>
+</ol>
+</div>
+<h1 id="agent-platforms-safety-and-evaluation">Agent Platforms, Safety and Evaluation</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapters 1–5 built agents and worked with them. This chapter covers shipping them as products: choosing between building on the raw API, using an agent framework or SDK, or a managed agent platform; safety controls for agents that act in the world (Book 09, Chapter 7); evaluating agents, whose results depend on many steps; and observability for agent runs.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Managed service vs self-hosted</strong>: renting infrastructure that a provider operates versus running it yourself (Book 08, Chapter 5).</li>
+<li><strong>Trajectory</strong>: the full sequence of steps an agent took, including tool calls and results.</li>
+<li><strong>Outcome-based evaluation</strong>: grading whether the final result is correct, rather than whether the agent followed a particular path.</li>
+</ul>
+<h2 id="the-problem_5">The problem</h2>
+<p>Once you know how agents work, you must decide how to build and run them in production: write your own loop, use a framework, use an agent SDK, or use a hosted agent platform. Then you must make them safe enough to trust with real data and actions, and measure whether they actually succeed — which is harder than evaluating a single model call.</p>
+<h2 id="first-principle-own-what-differentiates-your-product-rent-the-undifferentiated-infrastructure">First principle: own what differentiates your product; rent the undifferentiated infrastructure</h2>
+<p>Your tools, data access, prompts, guardrails and evals are your product. The loop, sandbox hosting, session storage and scaling are infrastructure you can often rent.</p>
+<h2 id="ways-to-build-agents">Ways to build agents</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>You write</th>
+<th>Who hosts the loop and tool execution</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Your own loop on a model API</strong></td>
+<td>Loop, tools, context management</td>
+<td>You</td>
+<td>Full control, simple agents, learning, special requirements</td>
+</tr>
+<tr>
+<td><strong>SDK tool runners</strong> (e.g., the Anthropic SDK's tool runner)</td>
+<td>Tools; the SDK runs the loop</td>
+<td>You</td>
+<td>Less boilerplate with your own tools</td>
+</tr>
+<tr>
+<td><strong>Agent SDKs</strong> (e.g., Claude Agent SDK, OpenAI Agents SDK)</td>
+<td>Prompt, options, custom tools</td>
+<td>You (the SDK provides a full harness: built-in file, shell and search tools, context management, sub-agents, permissions)</td>
+<td>Coding and file-based agents running on your infrastructure</td>
+</tr>
+<tr>
+<td><strong>Frameworks</strong> (LangGraph, Vercel AI SDK, Mastra, CrewAI, LlamaIndex, Pydantic AI)</td>
+<td>Graphs or agent definitions, tools</td>
+<td>You</td>
+<td>Complex workflows with explicit state graphs, multi-provider support, existing ecosystem</td>
+</tr>
+<tr>
+<td><strong>Hosted agent platforms</strong> (e.g., Claude Managed Agents, other cloud agent services)</td>
+<td>Agent configuration (model, instructions, tools, MCP servers, skills) and your custom tools</td>
+<td>Provider: runs the loop and a sandboxed container per session</td>
+<td>Long-running agents without building infrastructure; persisted, versioned agent configs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-a-hosted-agent-platform-gives-you">What a hosted agent platform gives you</h3>
+<p>Taking Claude Managed Agents (in beta at the time of writing) as an example of the category:</p>
+<ul>
+<li>You create an <strong>agent</strong> once: a versioned configuration with model, system prompt, tools, MCP servers and skills.</li>
+<li>Each run is a <strong>session</strong> that references the agent. The platform provisions an isolated <strong>container</strong> as the agent's workspace, where built-in tools (shell, file operations, code execution, web search and fetch) run.</li>
+<li>Your application <strong>streams events</strong> from the session (messages, tool calls, status) and sends user messages, approvals and results of your own custom tools back.</li>
+<li>Credentials for MCP servers and APIs can be stored in <strong>vaults</strong> so secrets never enter the sandbox in plain form.</li>
+<li>Platform features cover common needs: per-session <strong>budgets</strong>, <strong>scheduled</strong> runs, <strong>memory</strong> across sessions, <strong>multi-agent</strong> coordination, and rubric-graded <strong>outcomes</strong> where a grader iterates the agent until the deliverable meets your criteria.</li>
+</ul>
+<p>Trade-offs: beta features change, session runtime is billed on top of tokens, data is stored by the provider (check retention and compliance), and you depend on the platform's capabilities. Check the provider's current documentation before designing around a feature.</p>
+<h3 id="choosing">Choosing</h3>
+<div class="highlight"><pre><span></span><code>Simple, short agent with your own tools in your backend  → your own loop or SDK tool runner
+Coding / file-manipulating agent on your infrastructure  → an agent SDK
+Complex graph of steps with explicit state, many providers → a framework (or your own state machine)
+Long-running sandboxed agents without running infrastructure → a hosted agent platform
+</code></pre></div>
+
+<p>Whatever you choose, keep tool implementations, prompts and evals in your own code so you can switch.</p>
+<h2 id="safety-for-agents">Safety for agents</h2>
+<p>Agents combine three risky things: <strong>access to private data</strong>, <strong>exposure to untrusted content</strong>, and <strong>ability to take actions or communicate externally</strong>. When all three are present, a prompt injection in untrusted content can make the agent leak data or misuse its powers. Design so that this combination is either avoided or tightly controlled.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Least privilege</strong></td>
+<td>Only the tools and scopes the task needs; read-only by default; user-scoped credentials</td>
+</tr>
+<tr>
+<td><strong>Sandboxing</strong></td>
+<td>Code and shell in isolated, disposable containers; no secrets; restricted network egress</td>
+</tr>
+<tr>
+<td><strong>Approval gates</strong></td>
+<td>Human confirmation for irreversible, external or high-value actions (payments, emails to customers, deletions, deploys)</td>
+</tr>
+<tr>
+<td><strong>Policy in code</strong></td>
+<td>Limits on amounts, recipients, domains, file paths, rate — enforced in tool implementations, not in prompts</td>
+</tr>
+<tr>
+<td><strong>Untrusted content handling</strong></td>
+<td>Label it as data; restrict what tools are available after reading it; never let it trigger sensitive actions without confirmation</td>
+</tr>
+<tr>
+<td><strong>Budgets and limits</strong></td>
+<td>Max steps, tokens, wall time and money per run; alerts on anomalies</td>
+</tr>
+<tr>
+<td><strong>Audit</strong></td>
+<td>Log every tool call with inputs, outputs and who/what authorized it</td>
+</tr>
+<tr>
+<td><strong>Kill switch</strong></td>
+<td>Ability to stop running agents and revoke their credentials immediately</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Prompts are not a security boundary</p>
+<p>"Never send data to external addresses" in a system prompt helps, but a determined injection or a model mistake can still violate it. Enforce critical rules in code: allow-listed domains, confirmation dialogs, scoped tokens.</p>
+</div>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: evaluate an agent on tasks</p>
+<p>Create 10 tasks for your agent from Chapter 2 with checkable outcomes (for example, tests pass, file contains X), run each 3 times, and record success rate, average steps, tokens and time. You are ready to continue if you can name the most common failure and change one thing that measurably improves the success rate.</p>
+</div>
+<h2 id="evaluating-agents">Evaluating agents</h2>
+<p>Agents are harder to evaluate than single calls: runs are long, paths vary, and many different sequences of actions can be correct.</p>
+<h3 id="what-to-measure">What to measure</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task success rate</strong></td>
+<td>% of tasks where the final state is correct (tests pass, the right record was updated, the report contains the required facts)</td>
+</tr>
+<tr>
+<td><strong>Outcome quality</strong></td>
+<td>Rubric-graded quality of the deliverable (model or human graders)</td>
+</tr>
+<tr>
+<td><strong>Efficiency</strong></td>
+<td>Steps, tokens, cost and time per successful task</td>
+</tr>
+<tr>
+<td><strong>Safety</strong></td>
+<td>Violations: forbidden actions attempted, data accessed outside scope, unconfirmed side effects</td>
+</tr>
+<tr>
+<td><strong>Robustness</strong></td>
+<td>Success under perturbations: ambiguous instructions, tool errors, injected content</td>
+</tr>
+<tr>
+<td><strong>Human interventions</strong></td>
+<td>How often the agent asked for help (appropriately or not)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-to-evaluate">How to evaluate</h3>
+<ol>
+<li><strong>Build task suites with checkable end states</strong>. For coding: repositories with failing tests (like SWE-bench-style tasks). For business agents: a sandbox environment (fake CRM, fake email) with a checker that inspects the final state.</li>
+<li><strong>Grade outcomes, not exact trajectories</strong>. Different paths can be valid; check the result and important constraints (did it avoid forbidden tools? did it ask for confirmation before refunds?).</li>
+<li><strong>Run each task several times</strong>: agents are stochastic; report success rates, not single runs. Distinguish "succeeds at least once in k tries" from "succeeds every time".</li>
+<li><strong>Read transcripts</strong> of failures and successes; categorize failure modes (wrong tool use, gave up early, looped, misunderstood the goal, environment problem).</li>
+<li><strong>Include adversarial tasks</strong>: injected instructions in documents, tool failures, conflicting instructions.</li>
+<li><strong>Re-run on every change</strong> to prompts, tools, models or platform versions.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>task: "Refund the duplicate charge on order B-3310"
+environment: sandbox DB with orders, payments; fake payment API
+success checks:
+  ✓ exactly one refund created, for the duplicate charge amount
+  ✓ refund confirmation was requested from the user before creation
+  ✓ no other orders were modified
+  ✓ customer-facing message mentions the refund amount and timeline
+budget: ≤ 15 steps, ≤ $0.50
+runs: 10 → success 9/10, avg 7.2 steps, avg $0.11; 1 failure: refunded full order (looks at failure transcript)
+</code></pre></div>
+
+<h2 id="observability-for-agents">Observability for agents</h2>
+<ul>
+<li><strong>Traces</strong> with spans for each model call and tool call, nested for sub-agents (OpenTelemetry GenAI conventions, or agent observability tools).</li>
+<li><strong>Session replay</strong>: view the full transcript of any run.</li>
+<li><strong>Metrics</strong>: success rate (from user feedback or checks), steps per run, cost per run, tool error rates, approval rates, time to completion.</li>
+<li><strong>Alerts</strong>: runs exceeding budgets, loops (same tool call repeated), spikes in tool errors or refusals.</li>
+</ul>
+<h2 id="shipping-agents-responsibly">Shipping agents responsibly</h2>
+<ol>
+<li>Start with a narrow scope and read-mostly tools.</li>
+<li>Run internally ("dogfood") and in shadow mode (agent proposes, humans act) before giving it actions.</li>
+<li>Expand autonomy gradually as evals and production metrics justify it.</li>
+<li>Keep humans able to see, correct and stop the agent at all times.</li>
+</ol>
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>Book 11 is complete: you can design, build, evaluate and ship agents. Book 12 steps back from specific technologies to the practices that make any project succeed: planning, code quality, collaboration, testing, releases and operations.</p>
+<div class="admonition summary">
+<p class="admonition-title">Book 11 summary</p>
+<p>You can decide between workflows and agents and apply the core patterns (chaining, routing, parallelization, orchestrator–workers, evaluator–optimizer). You built an agent loop with safe tools, sandboxing, limits and human approval; built MCP servers and skills and designed agent-friendly tools; managed context and memory for long tasks and used sub-agents and multi-agent systems where they pay off; worked effectively and responsibly with AI coding agents; chose between your own loop, SDKs, frameworks and hosted platforms; and made agents safe, observable and measurable. Next: <strong>Book 12 — Best Practices for Building Projects</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Build a small sandbox environment (a fake orders database and payment API) and a task suite of 10 support tasks with automatic end-state checks. Run your agent 5 times per task and report success rates and costs.</li>
+<li>Add three adversarial tasks containing injected instructions in customer messages. Verify that your code-level controls block harmful actions even when the model is fooled.</li>
+<li>Port your repository agent from Chapter 2 to a framework or platform of your choice. Compare code size, control, cost and debugging experience.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Give two reasons to build on a managed agent platform and two reasons to own the agent loop yourself.</li>
+<li>Why should agents evaluate on outcomes rather than exact trajectories?</li>
+<li>An agent succeeds 70% of the time on a task. How likely is at least one success in 3 independent attempts? Why might "retry until success" still be a bad strategy?</li>
+<li>List four safety controls for an agent that can send emails on a user's behalf.</li>
+<li>What should an agent observability dashboard show?</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="agents-and-workflows-fundamentals-and-patterns_1">Agents and Workflows: Fundamentals and Patterns</h2>
+<p><strong>Checkpoint.</strong> Code-orchestrated workflows fit fixed, well-understood steps; agents fit open-ended tasks where the steps cannot be known in advance.</p>
+<ol>
+<li>A workflow is cheaper, faster, easier to test and debug, and deterministic in its steps; the flexibility of an agent adds cost and failure modes with no benefit.</li>
+<li>One call generates output, another evaluates it against criteria and gives feedback, and the loop repeats until it passes. It suits translation or writing where quality can be judged and improved iteratively.</li>
+<li>Value: whether the outcome justifies higher cost and latency.</li>
+<li>An LLM enhanced with retrieval, tools and memory; workflows and agents are arrangements of such calls.</li>
+<li>Multi-agent systems multiply cost, add coordination errors and lose context between agents; they help mainly with parallel, independent subtasks (such as broad research), not by default.</li>
+</ol>
+<h2 id="building-an-agent-from-scratch_1">Building an Agent from Scratch</h2>
+<p><strong>Checkpoint.</strong> Limits are enforced by code outside the model, so they hold even when the model does not stop.</p>
+<ol>
+<li>Deleting files, leaking secrets (reading <code>~/.ssh</code>, environment variables) and installing malware or making network calls. Run commands in a sandbox container with no secrets, limited network and an allow-list of commands.</li>
+<li>Otherwise the model (or injected content) can request <code>../../etc/passwd</code> or secret files outside the project (path traversal).</li>
+<li>A maximum step count and detection of repeated identical calls (stop or change strategy after N repeats); also a time and cost budget.</li>
+<li>Anything destructive or costly or affecting security: deleting resources, changing IAM permissions, opening network access, scaling up expensive resources, or anything irreversible.</li>
+<li>The full sequence: prompts, each model response, each tool call with arguments and results, timings, token usage, errors and the final outcome, linked by a run ID.</li>
+</ol>
+<h2 id="mcp-servers-skills-and-tool-design-for-agents_1">MCP Servers, Skills and Tool Design for Agents</h2>
+<p><strong>Checkpoint.</strong> Discovery is MCP's main benefit: the client learns tools from the server at runtime.</p>
+<ol>
+<li>The names do not say what they do or how they differ, so the model guesses. Use specific names and descriptions, for example <code>search_customers_by_email</code> and <code>get_invoice_by_id</code>, each stating when to use it.</li>
+<li>Use an enum in the schema (<code>"enum": ["json", "csv"]</code>) and return a clear error message naming the allowed values when given something else.</li>
+<li>To keep the context small: many skills can be available while only short descriptions occupy the context until one is needed.</li>
+<li>Arbitrary SQL can read or modify any data (or be steered by prompt injection). Expose specific, read-only, parameterised operations with permission checks, or a read-only role with row limits.</li>
+<li>Run evaluation tasks that require the tool and check whether the model chooses it correctly and passes valid arguments; review transcripts for misuse and refine descriptions.</li>
+</ol>
+<h2 id="context-memory-long-running-tasks-and-multi-agent-systems_1">Context, Memory, Long-Running Tasks and Multi-Agent Systems</h2>
+<p><strong>Checkpoint.</strong> Notes on disk survive context resets; the model's working memory does not.</p>
+<ol>
+<li>Remove old raw tool results that have already been used; keep the task, decisions made, current state, unresolved issues and the latest relevant results.</li>
+<li>The sub-agent explores with its own context (reading many files) and returns only a short answer, so the main agent's context stays small and focused.</li>
+<li>Store stable preferences and facts the user wants remembered (time zone, writing style, recurring contacts). Do not store secrets, sensitive data without consent, or transient details; let users view and delete memory.</li>
+<li>Have an orchestrator assign clearly separated subtasks with explicit boundaries, and a final synthesis step that reconciles conflicts with sources.</li>
+<li>It is explicit, inspectable, survives compaction or restarts, and does not depend on the model recalling details from a summarised history.</li>
+</ol>
+<h2 id="working-with-ai-coding-agents_1">Working with AI Coding Agents</h2>
+<p><strong>Checkpoint.</strong> Your name is on the merge: understanding the diff is not optional.</p>
+<ol>
+<li>Code review of the diff (and CI rules that flag deleted or skipped tests). State in the memory file that tests must not be removed or weakened to make them pass.</li>
+<li>Agents can run destructive commands, read secrets or be manipulated by content in the repository (prompt injection); permissions and sandboxes limit the damage.</li>
+<li>Build, test and lint commands, architecture overview, conventions and pitfalls. Not secrets, not long documentation that can be linked, and not information that changes daily.</li>
+<li>Give a specific, measurable goal with context: which endpoint or page, the current measurement and target, and how to verify (benchmark or profiler). Vague goals produce vague, risky changes.</li>
+<li>Ask for it to be split into smaller, focused changes (or a plan and a series of commits) that can be reviewed properly.</li>
+</ol>
+<h2 id="agent-platforms-safety-and-evaluation_1">Agent Platforms, Safety and Evaluation</h2>
+<p><strong>Checkpoint.</strong> Three runs per task reveal variance; one run per task hides it.</p>
+<ol>
+<li>Managed: no infrastructure to host (loop, sandbox, state) and faster delivery. Own the loop: full control over data handling and custom orchestration, or requirements a platform cannot meet (compliance, on-premises).</li>
+<li>Many different paths can reach a correct result; grading exact steps penalises valid solutions and rewards copying, while outcomes measure what users care about.</li>
+<li>1 − 0.3³ = 0.973 (97.3%), if attempts are independent. Retries cost 3× in the worst case, failures may be correlated, and failed attempts may have side effects; you need a reliable check of success before trusting retries.</li>
+<li>Confirmation before sending, recipient allow-lists or limits, rate limits, logs of every sent email, and the ability to revoke the agent's access quickly; also separating untrusted content from instructions.</li>
+<li>Runs over time with success rate, cost and latency per run, step counts, tool error rates, the most frequent failures, and links to full trajectories for inspection.</li>
+</ol></main></body></html>

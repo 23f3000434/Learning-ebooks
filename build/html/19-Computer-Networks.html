@@ -1,0 +1,2551 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Computer Networks in Depth</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 19</div>
+      <h1 class="cover-title">Computer Networks in Depth</h1>
+      <div class="cover-subtitle">Ethernet, ARP and switching, IP addressing, subnetting, IPv6 and NAT, routing and BGP, TCP internals from handshake to congestion control, UDP, DNS and TLS 1.3 in depth, HTTP/1.1, HTTP/2 and HTTP/3 with QUIC, load balancing, proxies, CDNs, VPNs and cloud networking, and the path of a packet through the Linux network stack.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#links-ethernet-ip-addressing-subnetting-ipv6-and-nat">Links, Ethernet, IP Addressing, Subnetting, IPv6 and NAT</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-each-layer-solves-one-problem-and-relies-on-the-layer-below">First principle: each layer solves one problem and relies on the layer below</a></li>
+<li><a href="#the-link-layer-ethernet">The link layer: Ethernet</a></li>
+<li><a href="#ipv4-addressing">IPv4 addressing</a></li>
+<li><a href="#ipv6">IPv6</a></li>
+<li><a href="#nat">NAT</a></li>
+<li><a href="#dhcp">DHCP</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#routing-bgp-and-how-the-internet-is-connected">Routing, BGP and How the Internet Is Connected</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-each-router-forwards-each-packet-to-the-next-hop-using-the-most-specific-matching-route-routing-protocols-build-those-tables">First principle: each router forwards each packet to the next hop using the most specific matching route; routing protocols build those tables</a></li>
+<li><a href="#longest-prefix-match">Longest prefix match</a></li>
+<li><a href="#static-versus-dynamic-routing">Static versus dynamic routing</a></li>
+<li><a href="#the-structure-of-the-internet">The structure of the internet</a></li>
+<li><a href="#bgp-in-depth">BGP in depth</a></li>
+<li><a href="#bgp-and-anycast-in-your-systems">BGP and anycast in your systems</a></li>
+<li><a href="#data-center-networks">Data center networks</a></li>
+<li><a href="#routing-in-the-cloud">Routing in the cloud</a></li>
+<li><a href="#troubleshooting-routing">Troubleshooting routing</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#tcp-in-depth-and-udp">TCP in Depth, and UDP</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-tcp-builds-a-reliable-ordered-byte-stream-on-top-of-unreliable-packets-using-sequence-numbers-acknowledgements-retransmission-and-windows">First principle: TCP builds a reliable, ordered byte stream on top of unreliable packets, using sequence numbers, acknowledgements, retransmission and windows</a></li>
+<li><a href="#the-tcp-header">The TCP header</a></li>
+<li><a href="#connection-establishment-the-three-way-handshake">Connection establishment: the three-way handshake</a></li>
+<li><a href="#connection-termination-and-time_wait">Connection termination and TIME_WAIT</a></li>
+<li><a href="#reliability-acknowledgements-and-retransmission">Reliability: acknowledgements and retransmission</a></li>
+<li><a href="#flow-control-the-receive-window">Flow control: the receive window</a></li>
+<li><a href="#congestion-control">Congestion control</a></li>
+<li><a href="#latency-interactions-nagle-and-delayed-acks">Latency interactions: Nagle and delayed ACKs</a></li>
+<li><a href="#keepalives-and-idle-connections">Keepalives and idle connections</a></li>
+<li><a href="#socket-options-worth-knowing">Socket options worth knowing</a></li>
+<li><a href="#udp">UDP</a></li>
+<li><a href="#tuning-checklist-for-servers">Tuning checklist for servers</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#dns-and-tls-in-depth">DNS and TLS in Depth</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#part-1-dns">Part 1: DNS</a></li>
+<li><a href="#part-2-tls">Part 2: TLS</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#http11-http2-http3-and-quic-grpc-and-websockets-on-the-wire">HTTP/1.1, HTTP/2, HTTP/3 and QUIC, gRPC and WebSockets on the Wire</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-the-same-requestresponse-semantics-carried-by-different-framing-and-transport-designs">First principle: the same request/response semantics, carried by different framing and transport designs</a></li>
+<li><a href="#http11">HTTP/1.1</a></li>
+<li><a href="#http2">HTTP/2</a></li>
+<li><a href="#quic-and-http3">QUIC and HTTP/3</a></li>
+<li><a href="#comparison-of-connection-costs">Comparison of connection costs</a></li>
+<li><a href="#grpc-on-the-wire">gRPC on the wire</a></li>
+<li><a href="#websockets-on-the-wire">WebSockets on the wire</a></li>
+<li><a href="#practical-checklist">Practical checklist</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#load-balancers-proxies-cdns-service-meshes-vpns-and-kubernetes-networking">Load Balancers, Proxies, CDNs, Service Meshes, VPNs and Kubernetes Networking</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-every-middlebox-either-forwards-packets-l3l4-or-terminates-connections-and-creates-new-ones-l7-and-that-choice-decides-what-it-can-see-and-do">First principle: every middlebox either forwards packets (L3/L4) or terminates connections and creates new ones (L7) — and that choice decides what it can see and do</a></li>
+<li><a href="#l4-load-balancing">L4 load balancing</a></li>
+<li><a href="#l7-load-balancing-and-reverse-proxies">L7 load balancing and reverse proxies</a></li>
+<li><a href="#cdns">CDNs</a></li>
+<li><a href="#service-meshes">Service meshes</a></li>
+<li><a href="#kubernetes-networking">Kubernetes networking</a></li>
+<li><a href="#vpns-and-private-connectivity">VPNs and private connectivity</a></li>
+<li><a href="#network-security-building-blocks">Network security building blocks</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#the-path-of-a-packet-through-linux-and-high-performance-networking">The Path of a Packet Through Linux, and High-Performance Networking</a><ul>
+<li><a href="#where-we-are_6">Where we are</a></li>
+<li><a href="#the-problem_6">The problem</a></li>
+<li><a href="#first-principle-a-packet-passes-through-a-fixed-series-of-kernel-stages-each-with-its-own-queue-and-every-queue-can-overflow">First principle: a packet passes through a fixed series of kernel stages, each with its own queue — and every queue can overflow</a></li>
+<li><a href="#the-nic-and-interrupts">The NIC and interrupts</a></li>
+<li><a href="#offloads">Offloads</a></li>
+<li><a href="#socket-buffers-and-drops">Socket buffers and drops</a></li>
+<li><a href="#netfilter-and-connection-tracking">Netfilter and connection tracking</a></li>
+<li><a href="#ebpf-and-xdp">eBPF and XDP</a></li>
+<li><a href="#kernel-bypass">Kernel bypass</a></li>
+<li><a href="#benchmarking-a-network-path-properly">Benchmarking a network path properly</a></li>
+<li><a href="#a-worked-investigation">A worked investigation</a></li>
+<li><a href="#map-of-counters">Map of counters</a></li>
+<li><a href="#what-comes-next_6">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#links-ethernet-ip-addressing-subnetting-ipv6-and-nat_1">Links, Ethernet, IP Addressing, Subnetting, IPv6 and NAT</a></li>
+<li><a href="#routing-bgp-and-how-the-internet-is-connected_1">Routing, BGP and How the Internet Is Connected</a></li>
+<li><a href="#tcp-in-depth-and-udp_1">TCP in Depth, and UDP</a></li>
+<li><a href="#dns-and-tls-in-depth_1">DNS and TLS in Depth</a></li>
+<li><a href="#http11-http2-http3-and-quic-grpc-and-websockets-on-the-wire_1">HTTP/1.1, HTTP/2, HTTP/3 and QUIC, gRPC and WebSockets on the Wire</a></li>
+<li><a href="#load-balancers-proxies-cdns-service-meshes-vpns-and-kubernetes-networking_1">Load Balancers, Proxies, CDNs, Service Meshes, VPNs and Kubernetes Networking</a></li>
+<li><a href="#the-path-of-a-packet-through-linux-and-high-performance-networking_1">The Path of a Packet Through Linux, and High-Performance Networking</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="links-ethernet-ip-addressing-subnetting-ipv6-and-nat">Links, Ethernet, IP Addressing, Subnetting, IPv6 and NAT</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Book 18 gave you the command-line tools to test networks (<code>ip</code>, <code>ping</code>, <code>dig</code>, <code>ss</code>, <code>curl</code>, <code>tcpdump</code>). This book explains what those tools are testing. Book 00, Chapters 4–6 introduced the internet, DNS and HTTPS in outline. Here each layer is covered in depth, starting at the bottom: how frames move on a local link, and how IP addresses, subnets, IPv6, NAT and DHCP let packets find hosts.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: links, Ethernet, IP addressing, subnetting, IPv6 and NAT.</li>
+<li>Chapter 2: routing, BGP and how the internet is connected.</li>
+<li>Chapter 3: TCP in depth, and UDP.</li>
+<li>Chapter 4: DNS and TLS in depth.</li>
+<li>Chapter 5: HTTP/1.1, HTTP/2, HTTP/3 and QUIC, gRPC and WebSockets on the wire.</li>
+<li>Chapter 6: load balancers, proxies, CDNs, service meshes, VPNs and Kubernetes networking.</li>
+<li>Chapter 7: the path of a packet through Linux, and high-performance networking.</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Layering</strong>: each protocol solves one problem and relies on the layer below (Book 00, Chapter 4).</li>
+<li><strong>Binary and bit masks</strong>: an address is a number, and a mask selects its leading bits (Book 16, Chapter 1).</li>
+<li><strong><code>ip addr</code> and <code>ip route</code></strong>: the commands that show interfaces and routes (Book 18, Chapter 5).</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>You are asked to design a VPC with public and private subnets for three availability zones, room for growth, and peering with two other networks that must not overlap. Or a Kubernetes cluster runs out of pod IPs. Or two offices cannot connect over a VPN because both use <code>192.168.1.0/24</code>. All require exact knowledge of IP addressing and of how packets reach the next machine.</p>
+<p>Book 00, Chapter 4 introduced networks. This book goes layer by layer in depth.</p>
+<h2 id="first-principle-each-layer-solves-one-problem-and-relies-on-the-layer-below">First principle: each layer solves one problem and relies on the layer below</h2>
+<div class="highlight"><pre><span></span><code>Application   HTTP, DNS, gRPC, SSH             what the programs say
+Transport     TCP, UDP, QUIC                    process-to-process, reliability, ports
+Network       IP (v4, v6), ICMP                 host-to-host across many networks (routing)
+Link          Ethernet, Wi-Fi, (VPC fabric)     to the next device on the same network
+Physical      copper, fibre, radio              bits as signals
+</code></pre></div>
+
+<p>Each layer <strong>encapsulates</strong> the one above: an HTTP request becomes the payload of a TCP segment, which becomes the payload of an IP packet, which becomes the payload of an Ethernet frame:</p>
+<div class="highlight"><pre><span></span><code>| Ethernet header 14 B | IP header 20 B | TCP header 20–60 B | HTTP data ... | Ethernet FCS 4 B |
+</code></pre></div>
+
+<p>With a standard 1,500-byte Ethernet MTU, an IPv4 + TCP packet carries at most 1,460 bytes of data (1,500 − 20 − 20), fewer with TCP options (timestamps take 12 bytes, so 1,448 is common).</p>
+<h2 id="the-link-layer-ethernet">The link layer: Ethernet</h2>
+<p>An <strong>Ethernet frame</strong> carries:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Destination MAC</td>
+<td>6 bytes</td>
+<td>Hardware address of the next hop (e.g., <code>0a:1b:2c:3d:4e:5f</code>)</td>
+</tr>
+<tr>
+<td>Source MAC</td>
+<td>6 bytes</td>
+<td>Sender's hardware address</td>
+</tr>
+<tr>
+<td>EtherType</td>
+<td>2 bytes</td>
+<td>Payload protocol: <code>0x0800</code> IPv4, <code>0x86DD</code> IPv6, <code>0x0806</code> ARP, <code>0x8100</code> VLAN tag</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>46–1,500 bytes (MTU)</td>
+<td>The IP packet</td>
+</tr>
+<tr>
+<td>Frame check sequence</td>
+<td>4 bytes</td>
+<td>CRC-32 to detect corruption</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MAC addresses</strong> identify network interfaces on a local network. They are not routed; they matter only for the <strong>next hop</strong>.</p>
+<h3 id="switches">Switches</h3>
+<p>A <strong>switch</strong> forwards frames within one network (one <strong>broadcast domain</strong>). It learns which MAC address is reachable through which port by reading source addresses, storing them in a <strong>MAC table</strong>; frames to unknown or broadcast (<code>ff:ff:ff:ff:ff:ff</code>) destinations are flooded to all ports.</p>
+<p><strong>VLANs</strong> (802.1Q tags) split one physical switch into several isolated logical networks — the physical-world equivalent of separate subnets in a cloud VPC.</p>
+<h3 id="arp-from-ip-address-to-mac-address">ARP: from IP address to MAC address</h3>
+<p>To send an IP packet to <code>10.0.3.25</code> on the same subnet, the sender needs that host's MAC address. <strong>ARP</strong> broadcasts "who has 10.0.3.25?"; the owner replies with its MAC; the answer is cached:</p>
+<div class="highlight"><pre><span></span><code>$ ip neigh
+10.0.3.1 dev ens5 lladdr 0a:58:8c:11:22:01 REACHABLE      ← the default gateway
+10.0.3.25 dev ens5 lladdr 0a:7d:41:9b:0c:3e STALE
+</code></pre></div>
+
+<p>For destinations on <strong>other</strong> subnets, the sender uses the MAC of its <strong>default gateway</strong> (router), and the router repeats the process on the next network. At each hop, the IP addresses stay the same (except with NAT) and the MAC addresses change.</p>
+<p>IPv6 replaces ARP with <strong>Neighbor Discovery</strong> (ICMPv6).</p>
+<p>In cloud VPCs, there is no real Ethernet broadcast: the provider's virtual network (AWS's Nitro/VPC mapping service, Google's Andromeda) answers ARP and delivers frames by encapsulating them in the provider's own network. Consequences: no layer-2 tricks such as gratuitous ARP for failover (use elastic IPs, secondary IP reassignment, or load balancers), and no multicast by default.</p>
+<h3 id="mtu-and-fragmentation">MTU and fragmentation</h3>
+<p>Each link has a <strong>maximum transmission unit</strong>. Typical values: 1,500 (Ethernet, the internet), 9,001 (AWS within a VPC — "jumbo frames"), 8,896 (GCP configurable), 1,420–1,440 (inside WireGuard/VPN tunnels because of tunnel headers), 1,450 (VXLAN overlays without jumbo underlay).</p>
+<p>If a packet is larger than a link's MTU, IPv4 routers may <strong>fragment</strong> it (unless the "don't fragment" bit is set, which TCP sets); IPv6 routers never fragment. <strong>Path MTU discovery</strong> relies on ICMP "fragmentation needed / packet too big" messages coming back to the sender. When firewalls block those ICMP messages, you get a <strong>PMTU black hole</strong>: small requests work, large ones hang (TLS handshakes with big certificate chains, large POST bodies, SSH working but <code>scp</code> stalling). Fixes: allow ICMP type 3 code 4 (IPv4) / ICMPv6 type 2, or <strong>clamp TCP MSS</strong> on the tunnel/router (<code>iptables ... -j TCPMSS --clamp-mss-to-pmtu</code>).</p>
+<h2 id="ipv4-addressing">IPv4 addressing</h2>
+<p>An IPv4 address is 32 bits, written as four decimal bytes: <code>10.0.3.17</code> = <code>00001010.00000000.00000011.00010001</code>.</p>
+<h3 id="cidr-and-subnet-masks">CIDR and subnet masks</h3>
+<p>A <strong>prefix</strong> <code>/n</code> means the first n bits identify the network; the rest identify hosts within it.</p>
+<table>
+<thead>
+<tr>
+<th>CIDR</th>
+<th>Mask</th>
+<th>Addresses</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/32</td>
+<td>255.255.255.255</td>
+<td>1</td>
+<td>A single host (firewall rules, routes)</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>255.255.255.252</td>
+<td>4</td>
+<td>Point-to-point links</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>255.255.255.240</td>
+<td>16</td>
+<td>Smallest AWS subnet</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>255.255.255.0</td>
+<td>256</td>
+<td>Common subnet</td>
+</tr>
+<tr>
+<td>/20</td>
+<td>255.255.240.0</td>
+<td>4,096</td>
+<td>Large subnet</td>
+</tr>
+<tr>
+<td>/16</td>
+<td>255.255.0.0</td>
+<td>65,536</td>
+<td>Common VPC size</td>
+</tr>
+<tr>
+<td>/8</td>
+<td>255.0.0.0</td>
+<td>16,777,216</td>
+<td><code>10.0.0.0/8</code> private range</td>
+</tr>
+</tbody>
+</table>
+<p>Formula: a <code>/n</code> block contains 2^(32−n) addresses.</p>
+<h3 id="subnetting-by-hand">Subnetting by hand</h3>
+<p>Is <code>10.0.3.200</code> in <code>10.0.3.128/25</code>?</p>
+<div class="highlight"><pre><span></span><code>/25 → mask 255.255.255.128 → last byte mask 1000 0000
+10.0.3.200 → last byte 1100 1000; AND with 1000 0000 → 1000 0000 = 128
+network = 10.0.3.128 → yes, it is in 10.0.3.128/25 (range 10.0.3.128 – 10.0.3.255)
+</code></pre></div>
+
+<p>Splitting <code>10.0.0.0/16</code> into subnets: each step of one more prefix bit halves the size.</p>
+<div class="highlight"><pre><span></span><code>10.0.0.0/16
+├── 10.0.0.0/17     (10.0.0.0   – 10.0.127.255)
+│   ├── 10.0.0.0/18
+│   └── 10.0.64.0/18
+└── 10.0.128.0/17   (10.0.128.0 – 10.0.255.255)
+</code></pre></div>
+
+<p>Every subnet reserves some addresses: traditionally the <strong>network address</strong> (first) and <strong>broadcast address</strong> (last). AWS reserves <strong>5 per subnet</strong> (network, VPC router, DNS, future use, broadcast), so a /24 gives 251 usable addresses and a /28 gives 11.</p>
+<p>Tools: <code>ipcalc 10.0.3.128/25</code>, <code>sipcalc</code>, Python's <code>ipaddress</code> module:</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">ipaddress</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">net</span> <span class="o">=</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"10.0.0.0/16"</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nb">list</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">subnets</span><span class="p">(</span><span class="n">new_prefix</span><span class="o">=</span><span class="mi">20</span><span class="p">))[:</span><span class="mi">3</span><span class="p">]</span>
+<span class="p">[</span><span class="n">IPv4Network</span><span class="p">(</span><span class="s1">'10.0.0.0/20'</span><span class="p">),</span> <span class="n">IPv4Network</span><span class="p">(</span><span class="s1">'10.0.16.0/20'</span><span class="p">),</span> <span class="n">IPv4Network</span><span class="p">(</span><span class="s1">'10.0.32.0/20'</span><span class="p">)]</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_address</span><span class="p">(</span><span class="s2">"10.0.3.200"</span><span class="p">)</span> <span class="ow">in</span> <span class="n">ipaddress</span><span class="o">.</span><span class="n">ip_network</span><span class="p">(</span><span class="s2">"10.0.3.128/25"</span><span class="p">)</span>
+<span class="kc">True</span>
+</code></pre></div>
+
+<h3 id="special-ranges">Special ranges</h3>
+<table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code></td>
+<td><strong>Private</strong> (RFC 1918) — not routed on the internet</td>
+</tr>
+<tr>
+<td><code>100.64.0.0/10</code></td>
+<td>Carrier-grade NAT shared space (also used by Tailscale, some Kubernetes setups)</td>
+</tr>
+<tr>
+<td><code>127.0.0.0/8</code></td>
+<td>Loopback</td>
+</tr>
+<tr>
+<td><code>169.254.0.0/16</code></td>
+<td>Link-local; <code>169.254.169.254</code> is the <strong>cloud instance metadata</strong> service (target of SSRF attacks — Book 09)</td>
+</tr>
+<tr>
+<td><code>0.0.0.0/0</code></td>
+<td>"Everything" (default route; "any" in firewall rules)</td>
+</tr>
+<tr>
+<td><code>224.0.0.0/4</code></td>
+<td>Multicast</td>
+</tr>
+<tr>
+<td><code>192.0.2.0/24</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code></td>
+<td>Documentation examples</td>
+</tr>
+</tbody>
+</table>
+<h3 id="designing-address-plans">Designing address plans</h3>
+<p>A realistic plan for a production VPC:</p>
+<div class="highlight"><pre><span></span><code>VPC 10.20.0.0/16 (65,536 addresses) in eu-west-1
+  public   10.20.0.0/22, 10.20.4.0/22, 10.20.8.0/22        (3 AZs, load balancers, NAT gateways)
+  private  10.20.32.0/19, 10.20.64.0/19, 10.20.96.0/19     (3 AZs, apps and Kubernetes pods: 8,192 each)
+  data     10.20.128.0/22, 10.20.132.0/22, 10.20.136.0/22  (3 AZs, databases, caches)
+  reserved 10.20.160.0/19 and above for future use
+</code></pre></div>
+
+<p>Rules learned from real outages and migrations:</p>
+<ul>
+<li><strong>Never overlap</strong> with networks you might connect to: other VPCs, on-premises offices, partner networks, VPN users' home networks (<code>192.168.0.0/24</code>, <code>192.168.1.0/24</code> are taken by most home routers). Overlapping ranges cannot be peered or routed without NAT. Keep a central registry (an IPAM tool or a simple spreadsheet).</li>
+<li><strong>Size Kubernetes subnets for pods, not nodes</strong>: AWS VPC CNI gives every pod a VPC IP; a cluster of 100 nodes × 50 pods needs 5,000+ addresses plus headroom for rolling deploys. Running out of IPs blocks scaling.</li>
+<li>Leave room to add subnets later; resizing subnets in place is usually impossible.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: subnet by hand</p>
+<p>Split <code>10.20.0.0/16</code> into subnets for a VPC: four <code>/20</code> subnets for applications and four <code>/24</code> subnets for databases, with no overlap. Write each network address, broadcast address and usable host count. You are ready to continue if your answers match <code>ipcalc</code> (or Python's <code>ipaddress</code> module) and you can explain how many <code>/24</code>s fit in a <code>/20</code>.</p>
+</div>
+<h2 id="ipv6">IPv6</h2>
+<p>IPv4's 4.3 billion addresses ran out (IANA's free pool in 2011; regional registries afterwards). IPv6 uses <strong>128-bit</strong> addresses:</p>
+<div class="highlight"><pre><span></span><code>2001:0db8:0000:0000:0000:ff00:0042:8329
+→ 2001:db8::ff00:42:8329       (leading zeros dropped; one run of zero groups becomes ::)
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typical subnet</td>
+<td><strong>/64</strong> (18 quintillion addresses per subnet); hosts often self-configure (SLAAC)</td>
+</tr>
+<tr>
+<td>Typical allocation to a site/VPC</td>
+<td>/48 or /56</td>
+</tr>
+<tr>
+<td>Loopback</td>
+<td><code>::1</code></td>
+</tr>
+<tr>
+<td>Link-local</td>
+<td><code>fe80::/10</code> (every interface has one)</td>
+</tr>
+<tr>
+<td>Unique local (private-like)</td>
+<td><code>fc00::/7</code></td>
+</tr>
+<tr>
+<td>Global unicast</td>
+<td><code>2000::/3</code></td>
+</tr>
+<tr>
+<td>No broadcast</td>
+<td>Multicast and Neighbor Discovery instead</td>
+</tr>
+<tr>
+<td>No NAT needed</td>
+<td>Every device can have a globally routable address; firewalls provide protection</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>Fixed 40 bytes; extension headers; no router fragmentation</td>
+</tr>
+</tbody>
+</table>
+<p>Practical notes:</p>
+<ul>
+<li>Clouds support dual-stack (IPv4 + IPv6) VPCs and IPv6-only subnets; <strong>AWS charges for every public IPv4 address</strong> since February 2024, which pushes designs toward IPv6 and fewer public IPv4s.</li>
+<li>Mobile networks are largely IPv6; significant shares of users reach Google over IPv6 (around half in recent years).</li>
+<li>URLs need brackets: <code>http://[2001:db8::1]:8080/</code>.</li>
+<li>Applications must not assume an address fits in a 32-bit integer or a <code>VARCHAR(15)</code>; use proper types (<code>inet</code> in PostgreSQL).</li>
+<li>Programs should bind to <code>::</code> with dual-stack sockets or both families, and use <code>getaddrinfo</code> / "Happy Eyeballs" connection logic (try IPv6 and IPv4 in parallel) as browsers and modern HTTP clients do.</li>
+</ul>
+<h2 id="nat">NAT</h2>
+<p><strong>Network Address Translation</strong> rewrites addresses in packets as they pass through a router.</p>
+<p><strong>Source NAT (SNAT / masquerading)</strong>: many private hosts share one public IP for outbound connections. The NAT device records each mapping in a translation table:</p>
+<div class="highlight"><pre><span></span><code>private 10.20.33.14:51544 → 52.4.11.20:443
+   NAT rewrites source to  203.0.113.7:40001 → 52.4.11.20:443   (table: 40001 ↔ 10.20.33.14:51544)
+reply 52.4.11.20:443 → 203.0.113.7:40001 → rewritten back → 10.20.33.14:51544
+</code></pre></div>
+
+<p>Consequences:</p>
+<ul>
+<li><strong>Inbound connections are impossible</strong> without explicit port forwarding (DNAT) — which is why NAT is often (incorrectly) treated as a firewall.</li>
+<li><strong>Port exhaustion</strong>: one public IP has ~64,000 ports per destination IP and port. A NAT gateway handling many connections to the <strong>same</strong> destination (one popular API, one S3 endpoint) can run out. AWS NAT Gateway supports 55,000 simultaneous connections per destination per public IP and reports <code>ErrorPortAllocation</code> when exhausted; fixes are more public IPs on the NAT gateway, connection reuse (keep-alive, pooling), or VPC endpoints that avoid NAT entirely for AWS services.</li>
+<li><strong>Idle timeouts</strong>: NAT devices forget mappings after inactivity (AWS NAT Gateway: 350 seconds for TCP). A long-lived idle connection (database pool, gRPC stream) silently dies; the next request hangs until TCP retransmissions time out. Fix: TCP keepalives shorter than the NAT timeout (Chapter 3).</li>
+<li><strong>Cost</strong>: cloud NAT gateways charge per GB processed — routing large S3 or container-image traffic through NAT is a classic surprise on cloud bills. Use gateway/interface VPC endpoints.</li>
+<li>Peer-to-peer applications (WebRTC, games, Tailscale) need <strong>NAT traversal</strong>: STUN to discover the public mapping, hole punching, and TURN relays when direct paths fail.</li>
+</ul>
+<p><strong>Destination NAT (DNAT)</strong>: rewrite the destination — port forwarding, Kubernetes Services implemented with iptables/IPVS (Chapter 6), load balancers.</p>
+<p>Linux implements NAT through <strong>conntrack</strong> (connection tracking) in netfilter; its table size (<code>nf_conntrack_max</code>) is a real limit on busy NAT hosts and Kubernetes nodes (<code>nf_conntrack: table full, dropping packet</code> in <code>dmesg</code>) — Chapter 7.</p>
+<h2 id="dhcp">DHCP</h2>
+<p>Hosts usually get addresses automatically: <strong>DHCP</strong> clients broadcast a request; a server offers an address, gateway, DNS servers and lease time. In clouds, the provider's DHCP assigns the instance's private IP (fixed for the life of the network interface). Static configuration is used for infrastructure that must not change; reservations map MAC addresses to fixed IPs on physical networks.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Addresses identify hosts; routing decides how packets reach them across many networks. Chapter 2 covers routing tables, longest prefix match, and BGP, the protocol that connects the networks of the internet.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Layers encapsulate each other; MTU 1,500 leaves 1,460 bytes of TCP payload; MSS and PMTU black holes cause "large requests hang" bugs.</li>
+<li>Ethernet delivers frames by MAC address to the next hop; switches learn MAC tables; VLANs isolate; ARP maps IPs to MACs on the local subnet; clouds virtualize all of this.</li>
+<li>CIDR: /n has 2^(32−n) addresses; AWS reserves 5 per subnet. Plan non-overlapping ranges with room for pods and growth.</li>
+<li>IPv6: 128-bit addresses, /64 subnets, no NAT required, dual-stack is common and public IPv4 now costs money.</li>
+<li>NAT lets private hosts share public IPs, blocks inbound connections, and brings port exhaustion, idle timeouts and per-GB costs.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Split <code>10.50.0.0/16</code> into public, private and data subnets across 3 availability zones with private subnets large enough for 6,000 pods each. Verify with Python's <code>ipaddress</code>.</li>
+<li>Determine by hand whether <code>172.31.47.9</code> is in <code>172.31.32.0/20</code>, then check with <code>ipcalc</code>.</li>
+<li>Use <code>tcpdump -e</code> to see MAC addresses in frames to a host on your subnet and to an internet host; explain which MAC appears in each case.</li>
+<li>Create a WireGuard or Docker overlay network and measure the path MTU with <code>tracepath</code>; explain the value.</li>
+<li>Calculate how many concurrent connections to a single external API one NAT public IP can sustain, and how keep-alive changes the picture.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>How many usable host addresses does a <code>/26</code> have, and why not 64? How many does AWS allow in a <code>/26</code> subnet?</li>
+<li>What does ARP do, and what happens when a host sends a packet to an address outside its subnet?</li>
+<li>Why can two VPCs both using <code>10.0.0.0/16</code> not be peered directly?</li>
+<li>Explain how NAT lets 50 devices at home share one public IPv4 address, and one thing it breaks.</li>
+<li>Why does IPv6 not need NAT for address shortage, and what replaces ARP?</li>
+</ol>
+</div>
+<h1 id="routing-bgp-and-how-the-internet-is-connected">Routing, BGP and How the Internet Is Connected</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 explained addresses and the local link. This chapter explains how packets travel between networks: routing tables and longest prefix match, static versus dynamic routing, the structure of the internet (autonomous systems, transit and peering), BGP in depth, anycast (used by CDNs and DNS from Book 00, Chapter 5), data-centre networks, and routing failures that caused real outages.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Prefix</strong>: an address range such as <code>203.0.113.0/24</code> (Chapter 1).</li>
+<li><strong>Next hop</strong>: the neighbouring router a packet is sent to next.</li>
+<li><strong>Autonomous system (AS)</strong>: a network under one administration with its own routing policy, identified by an AS number.</li>
+</ul>
+<h2 id="the-problem_1">The problem</h2>
+<p>On 4 October 2021, Facebook, Instagram and WhatsApp disappeared from the internet for about six hours. Their servers were running. A configuration change withdrew the <strong>BGP</strong> routes that told the rest of the internet how to reach Facebook's networks — including its DNS servers — and engineers could not even reach their own internal tools to fix it. In 2008, Pakistan Telecom accidentally announced YouTube's address space and took YouTube offline worldwide for two hours.</p>
+<p>Routing decides how every packet crosses the internet, inside data centers and inside your VPC. You do not need to run backbone routers to benefit from understanding it: cloud networking (route tables, transit gateways, VPNs, peering), Kubernetes networking, anycast CDNs and multi-region failover all build on these ideas.</p>
+<h2 id="first-principle-each-router-forwards-each-packet-to-the-next-hop-using-the-most-specific-matching-route-routing-protocols-build-those-tables">First principle: each router forwards each packet to the next hop using the most specific matching route; routing protocols build those tables</h2>
+<p>Routers do not know complete paths. Each one looks up the destination address in its <strong>routing table</strong> and forwards the packet to a next hop. The packet's <strong>TTL</strong> (time to live, called hop limit in IPv6) decrements at each router; at 0 the packet is dropped and an ICMP "time exceeded" is sent back — which is exactly how <code>traceroute</code> discovers the path.</p>
+<h2 id="longest-prefix-match">Longest prefix match</h2>
+<p>A routing table can contain overlapping routes. The router chooses the <strong>most specific</strong> (longest prefix) one:</p>
+<div class="highlight"><pre><span></span><code>Destination        Next hop / target
+0.0.0.0/0          internet gateway          (default route)
+10.20.0.0/16       local                     (the VPC itself)
+10.30.0.0/16       peering connection pcx-1
+10.30.5.0/24       transit gateway tgw-9     ← more specific than 10.30.0.0/16
+192.168.0.0/16     VPN gateway vgw-2
+</code></pre></div>
+
+<p>A packet to <code>10.30.5.9</code> matches <code>0.0.0.0/0</code>, <code>10.30.0.0/16</code> and <code>10.30.5.0/24</code>; it goes to <code>tgw-9</code> because /24 is the longest match. A packet to <code>10.30.7.1</code> goes to the peering connection. Everything not matched more specifically goes to the internet gateway.</p>
+<p>The same rule explains a classic incident: someone adds a more specific route (or a VPN client pushes <code>0.0.0.0/1</code> and <code>128.0.0.0/1</code>, which together beat <code>0.0.0.0/0</code>) and traffic silently takes a different path.</p>
+<p>On Linux, <code>ip route get &lt;address&gt;</code> performs this lookup and shows the result (Book 18, Chapter 5). Linux also supports <strong>policy routing</strong> (<code>ip rule</code>), where the routing table depends on source address or marks — used by Kubernetes CNIs, VPNs and multi-homed hosts.</p>
+<p>Hardware routers perform longest-prefix lookups at line rate using specialized memory (TCAM) or trie data structures; the full IPv4 internet routing table has about <strong>1 million prefixes</strong> (2025), and the IPv6 table over 200,000.</p>
+<h2 id="static-versus-dynamic-routing">Static versus dynamic routing</h2>
+<ul>
+<li><strong>Static routes</strong> are configured by hand (or by IaC). Cloud route tables are mostly static, managed in Terraform.</li>
+<li><strong>Dynamic routing protocols</strong> let routers exchange reachability and adapt to failures:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Type</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OSPF, IS-IS</td>
+<td>Interior gateway protocols (link-state): every router learns the full topology of its network and computes shortest paths (Dijkstra)</td>
+<td>Inside an organization's or data center's network</td>
+</tr>
+<tr>
+<td><strong>BGP</strong></td>
+<td>Exterior gateway protocol (path-vector): networks announce which prefixes they can reach and the path of networks to them</td>
+<td><strong>Between</strong> networks on the internet; increasingly also inside data centers</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-structure-of-the-internet">The structure of the internet</h2>
+<p>The internet is a network of about <strong>75,000 autonomous systems (ASes)</strong> — networks under one administrative control, each with an <strong>AS number</strong> (ASN): ISPs, cloud providers, large companies, universities. Examples: AS15169 (Google), AS16509 (Amazon), AS32934 (Meta), AS13335 (Cloudflare).</p>
+<p>ASes connect in two economic relationships:</p>
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transit</strong></td>
+<td>A customer pays a provider to carry its traffic to the whole internet</td>
+</tr>
+<tr>
+<td><strong>Peering</strong></td>
+<td>Two networks exchange traffic between their own customers without payment, often at <strong>Internet Exchange Points (IXPs)</strong> such as DE-CIX Frankfurt, AMS-IX, or NIXI in India</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tier 1</strong> networks reach the entire internet through peering alone (no transit). Large content networks (Google, Meta, Netflix, Cloudflare, Amazon) peer directly with thousands of ISPs and place caches inside ISP networks, so most of their traffic never crosses a transit provider — a major reason their latency is low.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: trace a path</p>
+<p>Run <code>mtr</code> (or <code>traceroute</code>) to three distant sites and look up the AS of each hop's address (<code>whois</code> or an online BGP lookup). You are ready to continue if you can name the networks your packets crossed and explain why latency jumps at particular hops.</p>
+</div>
+<h2 id="bgp-in-depth">BGP in depth</h2>
+<p>A BGP router opens TCP sessions (port 179) with neighbouring routers and exchanges <strong>announcements</strong>: "prefix 157.240.0.0/16 is reachable via AS path 32934" or withdrawals of previous announcements.</p>
+<p>Each route carries attributes; a BGP router picks the best route per prefix roughly in this order:</p>
+<ol>
+<li>Highest <strong>local preference</strong> (the operator's own policy — e.g., prefer cheaper peering over paid transit).</li>
+<li>Shortest <strong>AS path</strong> (fewest networks to traverse).</li>
+<li>Lowest origin type, lowest <strong>MED</strong> (a hint from a neighbour about which entry point it prefers).</li>
+<li>eBGP over iBGP routes, lowest IGP cost to the next hop ("hot-potato" routing: hand traffic to another network as early as possible).</li>
+<li>Tie-breakers (router IDs).</li>
+</ol>
+<p>Important consequences:</p>
+<ul>
+<li><strong>BGP chooses by policy and AS-path length, not by latency or bandwidth.</strong> Internet paths are often not the fastest possible, which is why CDNs and cloud "premium tier" networks (Google's, AWS Global Accelerator, Cloudflare Argo) carry traffic over their own backbones.</li>
+<li><strong>Paths are asymmetric</strong>: the route from A to B can differ from B to A.</li>
+<li><strong>Convergence takes time</strong>: after a failure, announcements and withdrawals propagate over seconds to minutes; during this period packets can be lost or loop.</li>
+<li><strong>Trust is weak by default</strong>: any network can announce any prefix. Mistakes or attacks cause <strong>route leaks</strong> and <strong>hijacks</strong> (YouTube 2008; the 2018 hijack of Amazon Route 53 addresses to steal cryptocurrency from MyEtherWallet users).</li>
+</ul>
+<p>Defences:</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RPKI</strong> (Resource Public Key Infrastructure) + Route Origin Validation</td>
+<td>Cryptographically signed statements of which AS may originate a prefix; routers drop invalid origins. Major networks have deployed it widely since ~2019–2021</td>
+</tr>
+<tr>
+<td>Prefix filters and max-prefix limits</td>
+<td>Accept only expected prefixes from customers and peers</td>
+</tr>
+<tr>
+<td>ASPA (emerging)</td>
+<td>Validates the AS path, not just the origin</td>
+</tr>
+<tr>
+<td>BGP monitoring</td>
+<td>Services (e.g., Cloudflare Radar, RIPE RIS, BGPStream) alert on unexpected announcements of your prefixes</td>
+</tr>
+</tbody>
+</table>
+<p>You can look at real BGP data: <code>bgp.tools</code>, <code>bgp.he.net</code>, RIPEstat, or <code>whois -h whois.radb.net 157.240.0.0</code>.</p>
+<h3 id="the-2021-facebook-outage-mechanically">The 2021 Facebook outage, mechanically</h3>
+<ol>
+<li>A maintenance command meant to assess backbone capacity accidentally disconnected Facebook's data centers from each other; an audit tool failed to stop it.</li>
+<li>Facebook's DNS servers were designed to <strong>withdraw their BGP anycast announcements</strong> when they could not reach the data centers (a sensible health-check behaviour for a single site).</li>
+<li>All DNS sites withdrew at once, so <code>facebook.com</code> could not be resolved anywhere.</li>
+<li>Internal tools and even physical access systems depended on the same network and DNS, slowing recovery.</li>
+</ol>
+<p>Lessons that apply to any system: health-check-driven withdrawal needs a "never withdraw everything" safeguard; out-of-band management access must not depend on the production network; and change tooling needs safety checks that work.</p>
+<h2 id="bgp-and-anycast-in-your-systems">BGP and anycast in your systems</h2>
+<p><strong>Anycast</strong>: the same IP prefix is announced from many locations; BGP delivers each user to the "nearest" one (by routing policy). Used by:</p>
+<ul>
+<li>DNS root servers and public resolvers (<code>8.8.8.8</code>, <code>1.1.1.1</code>).</li>
+<li>CDNs (Cloudflare announces the same addresses from 300+ cities).</li>
+<li>Cloud global load balancers (Google Cloud's global external load balancer, AWS Global Accelerator).</li>
+<li>DDoS mitigation: attack traffic is spread across every location instead of concentrating at one.</li>
+</ul>
+<p>Anycast works best for short, stateless exchanges (DNS over UDP) and for TCP when routes are stable; a route change mid-connection can move a TCP flow to a different site, which is why anycast TCP services are carefully engineered (consistent hashing, connection-aware load balancers).</p>
+<p>Inside data centers, <strong>BGP is also used as the internal routing protocol</strong> in large leaf–spine fabrics (as described by Microsoft and Meta, and in RFC 7938), and Kubernetes CNIs such as <strong>Calico</strong> and <strong>Cilium</strong> can announce pod and service IPs via BGP to physical routers. MetalLB uses BGP or ARP to expose Kubernetes <code>LoadBalancer</code> services on bare metal.</p>
+<h2 id="data-center-networks">Data center networks</h2>
+<p>Modern data centers use a <strong>leaf–spine (Clos) topology</strong>:</p>
+<div class="highlight"><pre><span></span><code>        spine1     spine2     spine3     spine4
+         │ \ \ \   / / / │ ...  every leaf connects to every spine
+        leaf1   leaf2   leaf3   leaf4 ... (top-of-rack switches)
+        │││     │││     │││
+       servers servers servers
+</code></pre></div>
+
+<ul>
+<li>Any server reaches any other in at most leaf → spine → leaf: predictable latency.</li>
+<li><strong>ECMP</strong> (equal-cost multipath) spreads flows across all spines by hashing packet headers (addresses, ports), so one flow stays on one path (no reordering) while many flows use all paths.</li>
+<li>Adding spines adds bandwidth; adding leaves adds racks.</li>
+</ul>
+<p>East–west traffic (server to server) dominates in microservice and big-data systems, which is why this design replaced older tree-shaped networks with oversubscribed cores.</p>
+<h2 id="routing-in-the-cloud">Routing in the cloud</h2>
+<p>Cloud networks expose routing through <strong>route tables</strong> attached to subnets:</p>
+<table>
+<thead>
+<tr>
+<th>Construct (AWS name; others similar)</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet gateway</td>
+<td>Route <code>0.0.0.0/0</code> for public subnets (instances with public IPs)</td>
+</tr>
+<tr>
+<td>NAT gateway</td>
+<td>Route <code>0.0.0.0/0</code> for private subnets (outbound only, Chapter 1)</td>
+</tr>
+<tr>
+<td>VPC peering</td>
+<td>Direct, non-transitive connection between two VPCs</td>
+</tr>
+<tr>
+<td><strong>Transit gateway</strong> / Cloud Router / Virtual WAN hub</td>
+<td>Hub that routes between many VPCs, VPNs and on-premises links (transitive, with its own route tables)</td>
+</tr>
+<tr>
+<td>Site-to-site VPN</td>
+<td>IPsec tunnels to on-premises, with static routes or BGP</td>
+</tr>
+<tr>
+<td>Direct Connect / Interconnect / ExpressRoute</td>
+<td>Private physical links to the cloud, routed with BGP</td>
+</tr>
+<tr>
+<td>VPC endpoints / PrivateLink</td>
+<td>Reach AWS services or other accounts' services privately without NAT or internet</td>
+</tr>
+<tr>
+<td>Gateway Load Balancer, route to an appliance</td>
+<td>Insert firewalls or inspection appliances into paths</td>
+</tr>
+</tbody>
+</table>
+<p>Peering is <strong>non-transitive</strong>: if A peers with B and B with C, A cannot reach C through B. With dozens of VPCs, full-mesh peering becomes unmanageable, so organizations use transit gateways (hub and spoke) and centrally managed IP plans (Chapter 1).</p>
+<p>Hybrid connectivity to offices and data centers almost always uses <strong>BGP</strong> over VPN or dedicated links, so that routes update automatically on failure. Understanding BGP attributes (AS-path prepending, local preference, MED) lets you choose which link is primary and which is backup.</p>
+<h2 id="troubleshooting-routing">Troubleshooting routing</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traffic takes an unexpected path</td>
+<td><code>ip route get</code>, cloud route tables (effective routes), more specific routes from VPN/peering</td>
+</tr>
+<tr>
+<td>Works one way, not the other</td>
+<td>Asymmetric routing with stateful firewalls dropping return traffic; check both directions' route tables</td>
+</tr>
+<tr>
+<td>Some destinations unreachable from one region</td>
+<td>BGP/route propagation, overlapping CIDRs</td>
+</tr>
+<tr>
+<td>Latency jumped for one ISP's users</td>
+<td>Internet routing change: compare <code>mtr</code> from different networks; looking glasses; RIPE Atlas probes</td>
+</tr>
+<tr>
+<td>Your public prefix unreachable</td>
+<td>BGP announcements (bgp.tools), RPKI validity, upstream filters</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>IP delivers packets, but packets can be lost, duplicated or reordered. Chapter 3 covers TCP, which builds a reliable, ordered byte stream on top of IP, and UDP, which does not.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Routers forward hop by hop using longest prefix match; TTL limits loops and powers traceroute.</li>
+<li>Interior protocols (OSPF, IS-IS) compute shortest paths within a network; BGP exchanges reachability between ~75,000 autonomous systems using policy and AS-path length.</li>
+<li>Internet paths follow business relationships (transit, peering at IXPs), are often asymmetric and not latency-optimal.</li>
+<li>BGP trusts announcements by default; leaks and hijacks happen; RPKI and filtering reduce risk. The 2021 Facebook outage shows how routing, DNS and recovery tooling interact.</li>
+<li>Anycast delivers users to the nearest site for DNS, CDNs, global load balancers and DDoS absorption.</li>
+<li>Data centers use leaf–spine fabrics with ECMP; clouds expose routing through route tables, gateways, non-transitive peering, transit hubs and BGP-based hybrid links.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Given a route table with <code>0.0.0.0/0</code>, <code>10.0.0.0/8</code>, <code>10.1.0.0/16</code> and <code>10.1.2.0/24</code>, state where packets to <code>10.1.2.5</code>, <code>10.1.9.9</code>, <code>10.9.0.1</code> and <code>8.8.8.8</code> go.</li>
+<li>Look up your ISP's ASN and its upstream providers and peers on bgp.he.net or bgp.tools.</li>
+<li>Use RIPEstat or bgp.tools to check the RPKI status of the prefixes announcing <code>1.1.1.1</code> and <code>github.com</code>.</li>
+<li>Run <code>mtr</code> to the same website from your home network and from a cloud VM; compare paths and latency.</li>
+<li>Design hub-and-spoke routing for 10 VPCs and one office using a transit gateway; list the route tables and routes needed.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A router has routes for <code>10.0.0.0/8</code>, <code>10.1.0.0/16</code> and <code>0.0.0.0/0</code>. Where does it send a packet for <code>10.1.2.3</code>?</li>
+<li>What happened in a BGP route leak or hijack, and why can it take down large services?</li>
+<li>How does anycast route users to the nearest server, and why is it used for DNS?</li>
+<li>Why do data centres use leaf-spine topologies with ECMP?</li>
+<li>Why is BGP described as a "path-vector" protocol driven by policy, not shortest distance?</li>
+</ol>
+</div>
+<h1 id="tcp-in-depth-and-udp">TCP in Depth, and UDP</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 showed how packets travel between networks, without guarantees. This chapter covers TCP in depth: the header, the three-way handshake, connection termination and TIME_WAIT, acknowledgements and retransmission, flow control, congestion control (Reno, CUBIC, BBR), Nagle and delayed ACKs, and common production problems. It also covers UDP and when to use it.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Round-trip time (RTT)</strong>: the time for a packet to go and a reply to come back (Book 00, Chapter 4).</li>
+<li><strong>Bandwidth-delay product</strong>: bandwidth × RTT, the amount of data "in flight" needed to fill a path.</li>
+<li><strong>Socket</strong>: the kernel object a program uses to send and receive network data (Book 17, Chapter 6).</li>
+</ul>
+<h2 id="the-problem_2">The problem</h2>
+<p>Most backend performance and reliability problems that "look like the network" are TCP behaviour: a service that calls another 50 times per request is slow because each call opens a new connection; a server runs out of ports because of <code>TIME_WAIT</code>; a file transfer across continents uses 3% of the link because of window sizes; small messages are delayed by 40 ms because of Nagle's algorithm meeting delayed ACKs; idle database connections die silently behind a NAT. Knowing TCP's mechanisms turns these from mysteries into checklist items.</p>
+<h2 id="first-principle-tcp-builds-a-reliable-ordered-byte-stream-on-top-of-unreliable-packets-using-sequence-numbers-acknowledgements-retransmission-and-windows">First principle: TCP builds a reliable, ordered byte stream on top of unreliable packets, using sequence numbers, acknowledgements, retransmission and windows</h2>
+<p>IP delivers packets <strong>best effort</strong>: they can be lost, duplicated, reordered or corrupted. TCP provides:</p>
+<ul>
+<li><strong>Connection setup</strong> between two endpoints (IP + port on each side).</li>
+<li><strong>Reliability</strong>: every byte has a <strong>sequence number</strong>; the receiver <strong>acknowledges</strong> bytes received; missing data is <strong>retransmitted</strong>.</li>
+<li><strong>Ordering</strong>: data is delivered to the application in order.</li>
+<li><strong>Flow control</strong>: the sender never sends more than the receiver can buffer.</li>
+<li><strong>Congestion control</strong>: the sender slows down when the network is overloaded.</li>
+</ul>
+<p>The cost: handshake latency, head-of-line blocking (one lost packet holds back all later data), and per-connection state in the kernel.</p>
+<h2 id="the-tcp-header">The TCP header</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source port, destination port</td>
+<td>Identify the processes (16 bits each)</td>
+</tr>
+<tr>
+<td>Sequence number</td>
+<td>Position of this segment's first byte in the stream</td>
+</tr>
+<tr>
+<td>Acknowledgement number</td>
+<td>Next byte the sender expects to receive (cumulative ACK)</td>
+</tr>
+<tr>
+<td>Flags</td>
+<td><code>SYN</code> (open), <code>ACK</code>, <code>FIN</code> (close), <code>RST</code> (abort), <code>PSH</code>, <code>URG</code>, <code>ECE</code>/<code>CWR</code> (ECN)</td>
+</tr>
+<tr>
+<td>Window</td>
+<td>How many bytes the sender of this segment can accept (flow control)</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>Detects corruption</td>
+</tr>
+<tr>
+<td>Options</td>
+<td>MSS, window scaling, SACK permitted, timestamps</td>
+</tr>
+</tbody>
+</table>
+<p>A connection is identified by the <strong>4-tuple</strong> (source IP, source port, destination IP, destination port). This matters for limits: a client can open ~28,000–64,000 connections to <strong>one</strong> server IP and port from one source IP (limited by its ephemeral port range), but unlimited connections to different destinations.</p>
+<h2 id="connection-establishment-the-three-way-handshake">Connection establishment: the three-way handshake</h2>
+<div class="highlight"><pre><span></span><code>client                                   server (listening)
+  │ ── SYN, seq=x, options(MSS, wscale, SACK, TS) ──►   │   SYN queue
+  │ ◄── SYN-ACK, seq=y, ack=x+1, options ────────────   │
+  │ ── ACK, ack=y+1 ────────────────────────────────►    │   accept queue → accept()
+  │       (client may send data with this ACK)           │
+</code></pre></div>
+
+<ul>
+<li>Costs <strong>one round trip</strong> before the client can send data. From India to a US-East server (RTT ~200 ms), that is 200 ms before the first request byte — plus TLS (Chapter 4). This is why connection reuse matters so much.</li>
+<li>The server keeps half-open connections in a <strong>SYN queue</strong> and completed ones in an <strong>accept queue</strong> until the application calls <code>accept()</code>. If the accept queue overflows (<code>ListenOverflows</code> in <code>nstat</code>), new connections are dropped and clients retry after 1 s, 3 s... — visible as latency spikes of exactly ~1 second (Book 18, Chapter 5).</li>
+<li><strong>SYN floods</strong> fill the SYN queue with fake handshakes; Linux defends with <strong>SYN cookies</strong> (<code>net.ipv4.tcp_syncookies=1</code>), encoding the state in the sequence number instead of storing it.</li>
+<li><strong>TCP Fast Open</strong> lets repeat clients send data in the SYN using a cookie, saving a round trip; deployment is limited because middleboxes interfere.</li>
+</ul>
+<h3 id="connection-setup-failures-and-timeouts">Connection setup failures and timeouts</h3>
+<p>If no SYN-ACK arrives, the client retransmits the SYN with exponential backoff (1 s, 2 s, 4 s, ...). Linux's default <code>tcp_syn_retries = 6</code> means a <code>connect()</code> to a black-holed address takes about <strong>127 seconds</strong> to fail. Every client must set an explicit <strong>connect timeout</strong> (typically 1–5 s inside a data center) — Book 06, Chapter 5.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: watch a handshake</p>
+<p>Capture an HTTP request with <code>tcpdump -nn -i any port 80</code> (or open a capture in Wireshark) to a plain-HTTP site. You are ready to continue if you can identify the SYN, SYN-ACK and ACK, the data packets with their sequence numbers, and the FIN exchange, and say which side ends up in TIME_WAIT.</p>
+</div>
+<h2 id="connection-termination-and-time_wait">Connection termination and TIME_WAIT</h2>
+<div class="highlight"><pre><span></span><code>active closer                          passive closer
+  │ ── FIN ──────────────────────►       │   (CLOSE_WAIT until the app calls close())
+  │ ◄── ACK ─────────────────────        │
+  │ ◄── FIN ─────────────────────        │   (LAST_ACK)
+  │ ── ACK ──────────────────────►       │   closed
+  │ TIME_WAIT for 2×MSL (60 s on Linux)
+</code></pre></div>
+
+<p>The side that closes first enters <strong>TIME_WAIT</strong> for 60 seconds on Linux. It exists so that delayed packets from the old connection are not mistaken for a new connection with the same 4-tuple, and so the final ACK can be resent if lost.</p>
+<p>Real problems and fixes:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thousands of <code>TIME_WAIT</code> sockets on a client, <code>EADDRNOTAVAIL</code> / "cannot assign requested address"</td>
+<td>Opening and closing a new connection per request to the same destination exhausts ephemeral ports (each port is blocked for 60 s)</td>
+<td><strong>Reuse connections</strong> (HTTP keep-alive, connection pools); <code>net.ipv4.tcp_tw_reuse=1</code> (safe for outgoing connections); widen <code>ip_local_port_range</code></td>
+</tr>
+<tr>
+<td>Thousands of <code>CLOSE_WAIT</code> sockets</td>
+<td>The application received FIN but never called <code>close()</code> — a <strong>bug</strong> (leaked connections)</td>
+<td>Fix the code: close responses/streams in all paths</td>
+</tr>
+<tr>
+<td><code>TIME_WAIT</code> on a busy server</td>
+<td>Server closes connections first</td>
+<td>Usually harmless (only memory); let clients close, or use keep-alive</td>
+</tr>
+</tbody>
+</table>
+<p>Never enable the old <code>tcp_tw_recycle</code> (removed in Linux 4.12) — it broke clients behind NAT.</p>
+<p><code>RST</code> aborts a connection immediately. You see it when connecting to a closed port, when an application closes a socket with unread data, when a firewall or load balancer resets idle connections, or when a process crashes. "Connection reset by peer" in logs means the other side (or something in between) sent RST.</p>
+<h2 id="reliability-acknowledgements-and-retransmission">Reliability: acknowledgements and retransmission</h2>
+<ul>
+<li><strong>Cumulative ACKs</strong>: <code>ack=5001</code> means "I have every byte up to 5000".</li>
+<li><strong>Selective ACKs (SACK)</strong> report non-contiguous blocks received, so only missing segments are resent. Enabled by default everywhere.</li>
+<li><strong>Retransmission timeout (RTO)</strong>: computed from smoothed RTT and its variance; minimum 200 ms on Linux. Each timeout doubles the RTO (exponential backoff).</li>
+<li><strong>Fast retransmit</strong>: three duplicate ACKs (or SACK information) signal a lost segment, triggering retransmission without waiting for the timeout. Modern Linux uses <strong>RACK-TLP</strong> (time-based loss detection) for faster, more accurate recovery.</li>
+</ul>
+<p>Loss is expensive: a tail loss (last packet of a response) can cost an RTO of 200 ms+ instead of microseconds. A service with 1% packet loss to a dependency can see its p99 latency jump by hundreds of milliseconds. <code>tcpretrans</code> (eBPF), <code>ss -ti</code> (<code>retrans:</code>), and <code>nstat</code> (<code>TcpRetransSegs</code>) show retransmissions.</p>
+<h2 id="flow-control-the-receive-window">Flow control: the receive window</h2>
+<p>The receiver advertises a <strong>window</strong>: how many bytes beyond the last ACK it can accept. The sender may have at most that many unacknowledged bytes in flight.</p>
+<p>The original 16-bit window field allows only 64 KB. <strong>Window scaling</strong> (an option in the SYN) multiplies it by up to 2^14, allowing windows up to 1 GB.</p>
+<h3 id="the-bandwidth-delay-product">The bandwidth-delay product</h3>
+<p>To keep a link full, the amount of data in flight must equal <strong>bandwidth × round-trip time</strong>:</p>
+<div class="highlight"><pre><span></span><code>1 Gbit/s link, 150 ms RTT (Mumbai ↔ US East):
+BDP = 125,000,000 bytes/s × 0.150 s = 18.75 MB in flight
+
+With a 64 KB window: throughput = 64 KB / 0.150 s ≈ 437 KB/s ≈ 3.5 Mbit/s   (0.35% of the link)
+</code></pre></div>
+
+<p>Linux auto-tunes buffers up to <code>net.ipv4.tcp_rmem</code>/<code>tcp_wmem</code> maximums (often 6 MB receive / 4 MB send by default — enough for ~300 Mbit/s at 150 ms). Long-distance bulk transfers (cross-region replication, backups) may need larger maximums, or multiple parallel streams (which tools like <code>aws s3 cp</code>, <code>rclone</code> and <code>iperf3 -P</code> use).</p>
+<p>A receiver that does not read fast enough advertises a <strong>zero window</strong>; the sender stops (and probes periodically). In <code>tcpdump</code> this appears as <code>win 0</code> — a sign the receiving application is the bottleneck, not the network.</p>
+<h2 id="congestion-control">Congestion control</h2>
+<p>Flow control protects the receiver; <strong>congestion control</strong> protects the network. The sender keeps a <strong>congestion window (cwnd)</strong> and may have at most min(cwnd, receive window) bytes in flight.</p>
+<h3 id="slow-start-and-the-cost-of-new-connections">Slow start and the cost of new connections</h3>
+<p>A new connection starts with a small cwnd — <strong>10 segments</strong> (~14 KB) on Linux since 2013 (RFC 6928) — and <strong>doubles it every round trip</strong> while no loss occurs:</p>
+<div class="highlight"><pre><span></span><code>RTT 1: 14 KB    RTT 2: 28 KB    RTT 3: 56 KB    RTT 4: 112 KB    RTT 5: 224 KB ...
+</code></pre></div>
+
+<p>So a fresh connection needs several round trips to transfer even a few hundred KB, regardless of bandwidth. This is why:</p>
+<ul>
+<li>Keeping <strong>HTML and critical resources small</strong> (the first 14 KB arrive in the first round trip) matters for page load (Book 04).</li>
+<li><strong>Reusing warm connections</strong> (keep-alive, HTTP/2 multiplexing) is faster than new ones.</li>
+<li>Linux by default resets cwnd after idle periods (<code>tcp_slow_start_after_idle=1</code>); servers with bursty long-lived connections often disable it.</li>
+</ul>
+<h3 id="congestion-avoidance-algorithms">Congestion avoidance algorithms</h3>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Signal</th>
+<th>Behaviour</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reno / NewReno</td>
+<td>Packet loss</td>
+<td>Additive increase, halve on loss (AIMD)</td>
+<td>Classic</td>
+</tr>
+<tr>
+<td><strong>CUBIC</strong></td>
+<td>Packet loss</td>
+<td>Window grows as a cubic function of time since the last loss; better on high-BDP links</td>
+<td><strong>Linux, Windows, macOS default</strong></td>
+</tr>
+<tr>
+<td><strong>BBR</strong> (v1, v2, v3)</td>
+<td>Measured bottleneck bandwidth and minimum RTT</td>
+<td>Paces sending at the estimated bottleneck rate instead of filling buffers until loss</td>
+<td>Google (YouTube, google.com), available in Linux (<code>net.ipv4.tcp_congestion_control=bbr</code>)</td>
+</tr>
+<tr>
+<td>DCTCP</td>
+<td>ECN marks from switches</td>
+<td>Reacts proportionally to congestion; very low queueing</td>
+<td>Inside data centers</td>
+</tr>
+</tbody>
+</table>
+<p>Loss-based algorithms fill router buffers until packets drop, which causes <strong>bufferbloat</strong> — hundreds of milliseconds of queueing delay on home routers and mobile networks. BBR keeps queues short and handles random (non-congestion) loss better, which is why Google reported significant throughput and latency improvements on long and lossy paths. Enabling BBR on servers that send large responses to users over the internet (video, downloads, APIs to mobile clients) is a common tuning step (together with the <code>fq</code> queueing discipline for pacing).</p>
+<p><strong>ECN</strong> (Explicit Congestion Notification) lets routers mark packets instead of dropping them, signalling congestion without loss.</p>
+<h2 id="latency-interactions-nagle-and-delayed-acks">Latency interactions: Nagle and delayed ACKs</h2>
+<ul>
+<li><strong>Nagle's algorithm</strong>: while unacknowledged data is in flight, buffer small writes and send them together. Saves packets for chatty protocols like Telnet.</li>
+<li><strong>Delayed ACK</strong>: the receiver waits up to ~40 ms (Linux) hoping to piggyback the ACK on response data.</li>
+</ul>
+<p>Together they cause the classic <strong>40 ms stall</strong>: a client writes a request in two small pieces (header, then body); Nagle holds the second piece until the first is ACKed; the server delays its ACK because it is waiting for the complete request. Fix: set <strong><code>TCP_NODELAY</code></strong> (disables Nagle) — almost every RPC framework, database driver, Redis client and HTTP library does this by default — or write each message with one <code>write()</code>/<code>writev()</code> call.</p>
+<h2 id="keepalives-and-idle-connections">Keepalives and idle connections</h2>
+<p><strong>TCP keepalive</strong> sends probes on idle connections to detect dead peers and keep NAT/firewall state alive. Linux defaults are useless for that purpose: first probe after <strong>2 hours</strong> (<code>tcp_keepalive_time=7200</code>). Cloud NAT gateways and load balancers drop idle flows after 350 s (AWS NAT), 4 min (Azure), 60–350 s (various load balancers).</p>
+<p>Result: a pooled database connection idle for 10 minutes is silently dropped by a NAT; the next query is sent into the void, retransmitted for ~15 minutes (default <code>tcp_retries2=15</code>), and the request hangs. Fixes:</p>
+<ul>
+<li>Enable keepalive with intervals below the shortest idle timeout on the path (e.g., time 60 s, interval 10 s, count 6) — per socket (<code>SO_KEEPALIVE</code>, <code>TCP_KEEPIDLE</code>, <code>TCP_KEEPINTVL</code>, <code>TCP_KEEPCNT</code>) or in drivers (<code>keepalives_idle</code> in libpq, <code>tcpKeepAlive</code> in JDBC drivers).</li>
+<li>Set <strong>pool maximum idle time / max lifetime</strong> shorter than infrastructure timeouts (HikariCP <code>maxLifetime</code>, <code>idleTimeout</code>).</li>
+<li>Use application-level heartbeats (HTTP/2 PING, gRPC keepalive, WebSocket ping).</li>
+<li><code>TCP_USER_TIMEOUT</code> bounds how long unacknowledged data may remain before the connection is declared dead.</li>
+</ul>
+<h2 id="socket-options-worth-knowing">Socket options worth knowing</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TCP_NODELAY</code></td>
+<td>Disable Nagle (low-latency RPC)</td>
+</tr>
+<tr>
+<td><code>SO_KEEPALIVE</code> + <code>TCP_KEEPIDLE/INTVL/CNT</code></td>
+<td>Detect dead peers; keep NAT state</td>
+</tr>
+<tr>
+<td><code>TCP_USER_TIMEOUT</code></td>
+<td>Fail fast when data is not acknowledged</td>
+</tr>
+<tr>
+<td><code>SO_REUSEADDR</code></td>
+<td>Bind a listening port while old connections are in TIME_WAIT (servers set it to restart instantly)</td>
+</tr>
+<tr>
+<td><code>SO_REUSEPORT</code></td>
+<td>Several sockets share a port; kernel load-balances (Book 17, Chapter 6)</td>
+</tr>
+<tr>
+<td><code>SO_RCVBUF</code> / <code>SO_SNDBUF</code></td>
+<td>Buffer sizes (setting them disables auto-tuning — usually leave unset)</td>
+</tr>
+<tr>
+<td><code>SO_LINGER</code> with 0</td>
+<td>Close with RST instead of FIN (avoids TIME_WAIT; loses unsent data — use sparingly)</td>
+</tr>
+<tr>
+<td><code>TCP_FASTOPEN</code></td>
+<td>Data in SYN</td>
+</tr>
+<tr>
+<td><code>TCP_CONGESTION</code></td>
+<td>Per-socket congestion algorithm</td>
+</tr>
+</tbody>
+</table>
+<h2 id="udp">UDP</h2>
+<p><strong>UDP</strong> adds only ports and a checksum to IP: no connection, no reliability, no ordering, no flow or congestion control. Each <code>send</code> is one datagram.</p>
+<p>Why use it:</p>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS</td>
+<td>One request, one response; retrying is cheaper than a handshake</td>
+</tr>
+<tr>
+<td>Real-time media (VoIP, video calls, games)</td>
+<td>Late data is useless; better to skip a lost packet than wait for retransmission</td>
+</tr>
+<tr>
+<td><strong>QUIC / HTTP/3</strong></td>
+<td>Implements its own reliability and congestion control in user space on top of UDP (Chapter 5)</td>
+</tr>
+<tr>
+<td>Telemetry (StatsD, some syslog)</td>
+<td>Fire-and-forget, low overhead</td>
+</tr>
+<tr>
+<td>VPNs (WireGuard, OpenVPN UDP mode)</td>
+<td>Avoid TCP-over-TCP meltdown</td>
+</tr>
+<tr>
+<td>Service discovery, multicast</td>
+<td>Broadcast/multicast only work with UDP</td>
+</tr>
+</tbody>
+</table>
+<p>UDP applications must handle loss, duplication, reordering and <strong>their own congestion control</strong> (or risk overwhelming networks), and keep datagrams below the path MTU (DNS keeps responses ≤ 1,232 bytes with EDNS to avoid fragmentation, falling back to TCP for larger ones). UDP is also used for <strong>amplification DDoS attacks</strong> (a small spoofed request triggers a large response to the victim: DNS, NTP, memcached — the 2018 memcached attack reached 1.7 Tbit/s), which is why open UDP services must be rate-limited or not exposed.</p>
+<h2 id="tuning-checklist-for-servers">Tuning checklist for servers</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Typical change</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>net.core.somaxconn</code>, app <code>listen()</code> backlog</td>
+<td>4096+</td>
+<td>Accept queue for bursts</td>
+</tr>
+<tr>
+<td><code>net.ipv4.tcp_max_syn_backlog</code></td>
+<td>4096+</td>
+<td>SYN queue</td>
+</tr>
+<tr>
+<td><code>net.ipv4.ip_local_port_range</code></td>
+<td><code>10000 65000</code></td>
+<td>More ephemeral ports for clients/proxies</td>
+</tr>
+<tr>
+<td><code>net.ipv4.tcp_tw_reuse</code></td>
+<td>1</td>
+<td>Reuse TIME_WAIT ports for outgoing connections</td>
+</tr>
+<tr>
+<td><code>net.ipv4.tcp_congestion_control</code> + <code>net.core.default_qdisc</code></td>
+<td><code>bbr</code> + <code>fq</code></td>
+<td>Better throughput/latency to internet clients</td>
+</tr>
+<tr>
+<td><code>net.ipv4.tcp_rmem</code> / <code>tcp_wmem</code> max</td>
+<td>Raise for high-BDP transfers</td>
+<td>Bigger windows</td>
+</tr>
+<tr>
+<td><code>net.ipv4.tcp_keepalive_time</code></td>
+<td>60–300</td>
+<td>Detect dead peers, keep NAT state</td>
+</tr>
+<tr>
+<td><code>net.ipv4.tcp_slow_start_after_idle</code></td>
+<td>0</td>
+<td>Keep cwnd on idle long-lived connections</td>
+</tr>
+<tr>
+<td><code>fs.file-max</code>, <code>nofile</code></td>
+<td>High</td>
+<td>One FD per connection</td>
+</tr>
+</tbody>
+</table>
+<p>Change one setting at a time and measure; defaults are good for most workloads.</p>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>TCP carries bytes; applications need names and security. Chapter 4 covers DNS and TLS in depth: how names resolve, how caching and TTLs work, and how TLS 1.3 establishes encrypted, authenticated connections.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>TCP provides reliable, ordered streams with sequence numbers, ACKs (cumulative + SACK), retransmission (RTO, fast retransmit, RACK), flow control and congestion control.</li>
+<li>The handshake costs one RTT; SYN and accept queues can overflow; set connect timeouts because default SYN retries take ~2 minutes.</li>
+<li>TIME_WAIT (60 s) protects new connections; per-request connections exhaust ephemeral ports — reuse connections. CLOSE_WAIT buildup is an application bug.</li>
+<li>Throughput ≤ window / RTT; the bandwidth-delay product sets needed buffer sizes; window scaling and auto-tuning provide them.</li>
+<li>Slow start begins at ~14 KB and doubles per RTT; CUBIC is the default, BBR paces by measured bandwidth and reduces bufferbloat.</li>
+<li>Nagle + delayed ACK cause 40 ms stalls — use TCP_NODELAY; default keepalives (2 h) are too slow for NAT/LB idle timeouts.</li>
+<li>UDP is minimal; DNS, media, QUIC and VPNs use it and must handle loss and congestion themselves.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Capture a full HTTP request with <code>tcpdump</code> and label the handshake, data, ACKs, window sizes, and FIN exchange. Compute the RTT from the SYN/SYN-ACK timestamps.</li>
+<li>Write a client that opens a new connection for each of 50,000 requests to a local server; watch <code>ss -tan state time-wait | wc -l</code> and the failure. Then use keep-alive.</li>
+<li>Use <code>tc qdisc add dev lo root netem delay 100ms loss 1%</code> and measure download throughput with CUBIC and BBR (<code>iperf3 -C</code>).</li>
+<li>Reproduce the Nagle/delayed-ACK 40 ms delay with a client that writes requests in two <code>write()</code> calls; fix it with <code>TCP_NODELAY</code>.</li>
+<li>Configure keepalives on a PostgreSQL client connection so it survives a 350-second NAT idle timeout; verify with <code>ss -to</code>.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A path has 100 Mbit/s bandwidth and 200 ms RTT. How much data must be in flight to fill it, and why might a default receive window limit throughput?</li>
+<li>A client opens thousands of short connections to one server and gets "cannot assign requested address". Why?</li>
+<li>Why can Nagle's algorithm combined with delayed ACKs add 40 ms or more of latency, and what fixes it?</li>
+<li>Why does packet loss on a long-distance path reduce TCP throughput so much with loss-based congestion control?</li>
+<li>When is UDP the right choice, and what must the application then handle?</li>
+</ol>
+</div>
+<h1 id="dns-and-tls-in-depth">DNS and TLS in Depth</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 covered TCP. This chapter covers the two protocols that run before almost every request: DNS (the resolution path, record types, caching and TTLs, DNSSEC, encrypted DNS, failures) and TLS (the TLS 1.3 handshake, certificates and chains, session resumption, 0-RTT, mutual TLS and common failures). It goes deeper than Book 00, Chapters 5–6 and uses the cryptography of Book 09, Chapter 2.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Recursive resolver</strong>: the server that looks up names on your behalf and caches results (Book 00, Chapter 5).</li>
+<li><strong>Certificate and certificate authority</strong>: a signed statement that a public key belongs to a domain, and the trusted signer (Book 00, Chapter 6).</li>
+<li><strong>Key exchange</strong>: two parties agreeing on a shared secret over a public network (Book 09, Chapter 2; Book 30, Chapter 6).</li>
+</ul>
+<h2 id="the-problem_3">The problem</h2>
+<p>Two of the most common causes of large outages are DNS and certificates: a DNS change that takes hours to "propagate", a resolver overloaded by retries, a certificate that expired on a Saturday, an intermediate certificate missing from a server, a TLS handshake that adds 300 ms for users far away. Book 00 introduced both; this chapter explains the mechanisms you need to design and debug them.</p>
+<h2 id="part-1-dns">Part 1: DNS</h2>
+<h3 id="first-principle-a-hierarchical-delegated-cached-database-answered-over-mostly-udp">First principle: a hierarchical, delegated, cached database answered over (mostly) UDP</h3>
+<p>No single server knows all names. Authority is <strong>delegated</strong> down a tree, and answers are <strong>cached</strong> at many levels for a time set by the record's <strong>TTL</strong>.</p>
+<div class="highlight"><pre><span></span><code>.                         root (13 named root server identities, ~1,900+ anycast instances)
+└── com.                  TLD servers (Verisign)
+    └── example.com.      authoritative servers for the zone (e.g., Route 53, Cloudflare, NS1)
+        └── api.example.com.  A 203.0.113.10  TTL 60
+</code></pre></div>
+
+<h3 id="the-actors">The actors</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>What it does</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stub resolver</strong></td>
+<td>Library in the OS/application that asks a recursive resolver</td>
+<td>glibc <code>getaddrinfo</code>, systemd-resolved, browser DNS</td>
+</tr>
+<tr>
+<td><strong>Recursive resolver</strong></td>
+<td>Walks the tree on behalf of clients and caches results</td>
+<td>ISP resolvers, <code>8.8.8.8</code>, <code>1.1.1.1</code>, corporate resolvers, Route 53 Resolver in a VPC (<code>VPC CIDR + 2</code>), CoreDNS in Kubernetes (which forwards)</td>
+</tr>
+<tr>
+<td><strong>Authoritative server</strong></td>
+<td>Holds the zone's records and answers definitively</td>
+<td>Route 53, Cloud DNS, Cloudflare DNS, BIND, PowerDNS</td>
+</tr>
+</tbody>
+</table>
+<p>A full resolution with an empty cache: stub → recursive; recursive → root (referral to <code>.com</code> servers) → <code>.com</code> TLD (referral to <code>example.com</code> name servers, with <strong>glue</strong> addresses) → authoritative (answer). With warm caches, most lookups are answered from the recursive resolver's cache in a few milliseconds.</p>
+<h3 id="record-types-you-use">Record types you use</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Contains</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A / AAAA</td>
+<td>IPv4 / IPv6 address</td>
+<td></td>
+</tr>
+<tr>
+<td>CNAME</td>
+<td>Alias to another name</td>
+<td>Cannot coexist with other records at the same name, so not allowed at the zone apex (<code>example.com</code>) — providers offer ALIAS/ANAME/"CNAME flattening" instead</td>
+</tr>
+<tr>
+<td>NS</td>
+<td>Name servers for a zone</td>
+<td>Delegation</td>
+</tr>
+<tr>
+<td>SOA</td>
+<td>Zone metadata, including the <strong>negative-caching TTL</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>MX</td>
+<td>Mail servers with priorities</td>
+<td></td>
+</tr>
+<tr>
+<td>TXT</td>
+<td>Free text</td>
+<td>SPF, DKIM, DMARC, domain verification (Google, ACME DNS-01 challenges)</td>
+</tr>
+<tr>
+<td>SRV</td>
+<td>Service host and port</td>
+<td>Used by some protocols (SIP, XMPP, Kubernetes headless services)</td>
+</tr>
+<tr>
+<td>CAA</td>
+<td>Which certificate authorities may issue for the domain</td>
+<td>Reduces mis-issuance risk</td>
+</tr>
+<tr>
+<td>HTTPS / SVCB</td>
+<td>Connection hints: ALPN (h2, h3), ports, IP hints, ECH keys</td>
+<td>Lets browsers use HTTP/3 on first connection</td>
+</tr>
+<tr>
+<td>PTR</td>
+<td>Reverse DNS (IP → name)</td>
+<td>Mail server reputation, logs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ttls-and-propagation">TTLs and "propagation"</h3>
+<p>DNS does not propagate; <strong>caches expire</strong>. If a record had TTL 86,400 (1 day), resolvers that cached it may keep the old value for up to a day after you change it. Operational practice:</p>
+<ol>
+<li>Days before a migration, <strong>lower the TTL</strong> (e.g., to 60 s) and wait for the old TTL to pass.</li>
+<li>Make the change; traffic moves within about a minute (some clients and resolvers ignore TTLs or impose minimums — keep the old endpoint working for a while).</li>
+<li>Raise the TTL again afterwards.</li>
+</ol>
+<p><strong>Negative caching</strong>: an <code>NXDOMAIN</code> (name does not exist) answer is cached for the SOA's negative TTL. Querying a name <em>before</em> creating it can cause the "doesn't exist" answer to stick for minutes or hours.</p>
+<p>Applications cache too. The JVM caches successful lookups for 30 seconds by default when no security manager is installed (<code>networkaddress.cache.ttl</code>), but some older configurations cached forever — a classic cause of services not following a failover. Long-lived connection pools never re-resolve: after DNS changes, existing connections still go to the old addresses until they are closed. HTTP clients and database drivers need a maximum connection lifetime for DNS-based failover to work.</p>
+<h3 id="dns-in-system-design">DNS in system design</h3>
+<ul>
+<li><strong>Load distribution</strong>: multiple A records (clients pick one, often the first) — coarse, no health awareness on its own.</li>
+<li><strong>Health-checked failover and weighted/latency/geo routing</strong>: managed DNS (Route 53 routing policies, Cloudflare load balancing, NS1) answers differently based on health checks and client location (using the resolver's location, or the client subnet with EDNS Client Subnet).</li>
+<li><strong>Service discovery</strong>: Kubernetes Services (<code>orders.default.svc.cluster.local</code>), Consul DNS, AWS Cloud Map.</li>
+<li><strong>Private zones</strong>: names resolvable only inside a VPC.</li>
+</ul>
+<p>DNS-based routing is limited by caching: failover takes at least the TTL, and clients behind one resolver all get the same answer. Anycast (Chapter 2) and load balancers (Chapter 6) react faster.</p>
+<h3 id="dns-reliability-and-performance-problems">DNS reliability and performance problems</h3>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lookups add latency to every request</td>
+<td>No local caching, short TTLs, Kubernetes <code>ndots:5</code> search expansion (Book 18)</td>
+<td>Node-local DNS cache (NodeLocal DNSCache), FQDNs with trailing dot, connection reuse</td>
+</tr>
+<tr>
+<td>Resolver overloaded during an incident</td>
+<td>Retries from every client multiply query volume</td>
+<td>Caching, rate limits, sane client retry policies</td>
+</tr>
+<tr>
+<td>UDP packet loss</td>
+<td>Default resolver timeout 5 s → visible 5 s latency spikes</td>
+<td><code>options timeout:1 attempts:2</code>, <code>single-request-reopen</code> for conntrack races in older kernels/Kubernetes</td>
+</tr>
+<tr>
+<td>Single DNS provider outage</td>
+<td>Dyn DDoS (2016) took down many major sites</td>
+<td>Secondary DNS provider for critical domains</td>
+</tr>
+<tr>
+<td>Domain hijack or expiry</td>
+<td>Registrar account compromise, forgotten renewal</td>
+<td>Registrar lock, auto-renew, MFA, monitoring</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dns-security">DNS security</h3>
+<ul>
+<li><strong>DNSSEC</strong> signs zone data so resolvers can verify answers have not been forged (protecting against cache poisoning). Adoption is moderate; misconfigured DNSSEC causes outages (validating resolvers return SERVFAIL).</li>
+<li><strong>Cache poisoning</strong>: forging responses to a resolver. Defences: random source ports and query IDs (the 2008 Kaminsky attack forced this everywhere), DNSSEC, 0x20 case randomization.</li>
+<li><strong>Encrypted DNS</strong>: DNS over TLS (DoT, port 853), DNS over HTTPS (DoH), DNS over QUIC — prevent on-path observers from seeing or altering queries. Browsers support DoH; enterprises often enforce their own resolvers.</li>
+<li><strong>Email authentication</strong> lives in DNS: SPF (which servers may send for the domain), DKIM (public keys for signatures), DMARC (policy and reports). Missing these sends your transactional email to spam.</li>
+<li><strong>Subdomain takeover</strong>: a CNAME pointing to a deleted cloud resource (an S3 bucket, a Heroku app) can be claimed by an attacker who then serves content on your subdomain. Remove dangling records when deleting resources.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: trace a resolution</p>
+<p>Run <code>dig +trace www.example.com</code> and <code>dig www.example.com</code> twice, noting the TTL. You are ready to continue if you can name the root, TLD and authoritative servers in the trace, and explain why the TTL decreases between the two cached queries.</p>
+</div>
+<h2 id="part-2-tls">Part 2: TLS</h2>
+<h3 id="first-principle-authenticate-the-server-with-a-certificate-chain-to-a-trusted-root-agree-on-fresh-keys-with-diffie-hellman-then-encrypt-and-authenticate-every-record">First principle: authenticate the server with a certificate chain to a trusted root, agree on fresh keys with Diffie-Hellman, then encrypt and authenticate every record</h3>
+<p>TLS provides three things: <strong>confidentiality</strong> (encryption), <strong>integrity</strong> (tampering detected), and <strong>authentication</strong> (you are talking to the holder of the certificate for this name). Book 09, Chapter 2 introduced the cryptographic building blocks; here is the protocol.</p>
+<h3 id="the-tls-13-handshake">The TLS 1.3 handshake</h3>
+<p>TLS 1.3 (2018) completes in <strong>one round trip</strong>:</p>
+<div class="highlight"><pre><span></span><code>client                                                    server
+ClientHello ─────────────────────────────────────────────►
+  supported versions, cipher suites,
+  key_share (client's ephemeral ECDHE public key, e.g., X25519 or X25519MLKEM768),
+  SNI (server name), ALPN (h2, http/1.1)
+                                                ◄──────── ServerHello: chosen suite, server key_share
+                                                          {EncryptedExtensions}  (ALPN result)
+                                                          {Certificate}          (chain)
+                                                          {CertificateVerify}    (signature over the handshake)
+                                                          {Finished}
+{Finished} ──────────────────────────────────────────────►
+HTTP request (encrypted) ────────────────────────────────►
+</code></pre></div>
+
+<ul>
+<li>Both sides compute the same shared secret from the two ephemeral key shares (<strong>ECDHE</strong>). Because keys are ephemeral, recording traffic and later stealing the server's private key does not decrypt it: <strong>forward secrecy</strong>.</li>
+<li>Everything after ServerHello, including the certificate, is encrypted.</li>
+<li><code>CertificateVerify</code> proves the server holds the private key matching the certificate.</li>
+<li>The cipher suites are few and all modern AEADs: <code>TLS_AES_128_GCM_SHA256</code>, <code>TLS_AES_256_GCM_SHA384</code>, <code>TLS_CHACHA20_POLY1305_SHA256</code>.</li>
+<li><strong>Post-quantum key exchange</strong>: hybrid <code>X25519MLKEM768</code> (combining X25519 with ML-KEM) is enabled by default in current Chrome, Firefox, Cloudflare and recent OpenSSL/BoringSSL versions, protecting today's traffic against future quantum decryption ("harvest now, decrypt later").</li>
+</ul>
+<p>TLS 1.2 needed <strong>two</strong> round trips for a full handshake and allowed weak options (RSA key exchange without forward secrecy, CBC modes). Disable TLS 1.0/1.1 everywhere; prefer 1.3.</p>
+<p>Latency budget for a new HTTPS connection: TCP handshake (1 RTT) + TLS 1.3 (1 RTT) = 2 RTTs before the request — 400 ms from India to US-East. QUIC/HTTP/3 combines them into 1 RTT (Chapter 5). This is why TLS termination close to users (CDNs, regional load balancers) matters so much.</p>
+<h3 id="resumption-and-0-rtt">Resumption and 0-RTT</h3>
+<p>Returning clients can <strong>resume</strong> with a pre-shared key (session ticket) issued in a previous connection, skipping certificate verification work. TLS 1.3 also allows <strong>0-RTT early data</strong>: the client sends its request in the first flight. 0-RTT data can be <strong>replayed</strong> by an attacker, so servers should accept it only for idempotent requests (GET without side effects); CDNs expose this as an option.</p>
+<h3 id="certificates-and-the-pki">Certificates and the PKI</h3>
+<p>An X.509 certificate binds a <strong>public key</strong> to <strong>names</strong> (in the Subject Alternative Name extension), signed by a <strong>certificate authority (CA)</strong>. Validation by the client:</p>
+<ol>
+<li>Build a <strong>chain</strong>: server certificate → intermediate CA(s) → a <strong>root</strong> in the client's trust store (OS, browser, or language runtime — Java and Node.js ship their own).</li>
+<li>Verify each signature, validity dates (<code>notBefore</code>/<code>notAfter</code>), and key usage.</li>
+<li>Check that the requested hostname matches a SAN entry (wildcards cover one label: <code>*.example.com</code> matches <code>api.example.com</code>, not <code>a.b.example.com</code> or <code>example.com</code>).</li>
+<li>Check revocation where enforced (OCSP, CRLs; browsers rely mostly on their own pushed revocation lists; OCSP stapling lets servers attach a fresh signed status).</li>
+</ol>
+<p>Facts that shape operations:</p>
+<ul>
+<li>Servers must send the <strong>intermediate</strong> certificates; missing intermediates is the most common chain error (Book 18, Chapter 5).</li>
+<li><strong>Certificate lifetimes are shrinking</strong>: public TLS certificates are limited to 398 days today, and the CA/Browser Forum has approved a schedule reducing the maximum to <strong>200 days in March 2026, 100 days in March 2027, and 47 days in March 2029</strong>. Manual renewal is no longer viable; use <strong>ACME</strong> automation (Let's Encrypt, ZeroSSL, Google Trust Services; certbot, cert-manager in Kubernetes, Caddy, cloud-managed certificates in AWS ACM and GCP).</li>
+<li><strong>Certificate Transparency (CT)</strong> logs publicly record every issued certificate; browsers require it. Monitor CT logs (crt.sh, Cloudflare and Facebook monitors) to detect certificates issued for your domains that you did not request.</li>
+<li><strong>CAA records</strong> restrict which CAs may issue for your domain.</li>
+<li>Key types: ECDSA P-256 keys are smaller and faster than RSA-2048 and widely supported; many sites serve both.</li>
+</ul>
+<h3 id="mutual-tls-mtls">Mutual TLS (mTLS)</h3>
+<p>In mTLS, the <strong>client</strong> also presents a certificate, and the server verifies it. Uses: service-to-service authentication in service meshes (Istio, Linkerd issue short-lived workload certificates automatically, often with SPIFFE IDs like <code>spiffe://cluster.local/ns/shop/sa/orders</code>), zero-trust internal networks, B2B APIs, IoT devices. mTLS proves <strong>which workload</strong> is calling; authorization policies then decide what it may do.</p>
+<h3 id="where-tls-terminates">Where TLS terminates</h3>
+<div class="highlight"><pre><span></span><code>client ──TLS──► CDN edge ──TLS──► load balancer ──TLS or plain──► service ──mTLS──► other service
+</code></pre></div>
+
+<p>Each termination point decrypts traffic and must be trusted with it. Decide deliberately where traffic is re-encrypted; compliance regimes (PCI DSS, HIPAA) usually require encryption in transit inside the network too. Terminate at the load balancer and re-encrypt to backends, or pass TLS through (L4 load balancing) when end-to-end encryption to the application is required.</p>
+<h3 id="other-tls-features-you-will-encounter">Other TLS features you will encounter</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SNI</strong></td>
+<td>Client sends the hostname so one IP can serve many certificates; visible to observers</td>
+</tr>
+<tr>
+<td><strong>ECH</strong> (Encrypted Client Hello)</td>
+<td>Encrypts SNI and other ClientHello fields using keys published in DNS HTTPS records; deployed by Cloudflare and supported in Chrome and Firefox</td>
+</tr>
+<tr>
+<td><strong>ALPN</strong></td>
+<td>Negotiates the application protocol (h2, http/1.1) inside the handshake</td>
+</tr>
+<tr>
+<td><strong>HSTS</strong></td>
+<td>HTTP header telling browsers to always use HTTPS for the domain (and preload lists)</td>
+</tr>
+<tr>
+<td><strong>Session tickets / keys rotation</strong></td>
+<td>Resumption keys must be rotated or forward secrecy weakens</td>
+</tr>
+<tr>
+<td><strong>kTLS</strong></td>
+<td>Kernel performs record encryption, enabling <code>sendfile</code> with TLS (Book 17)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="debugging-tls">Debugging TLS</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>certificate has expired</code></td>
+<td>Renewal automation failed; monitor expiry dates</td>
+</tr>
+<tr>
+<td><code>unable to get local issuer certificate</code></td>
+<td>Missing intermediate on the server, or CA missing from the client's trust store (corporate proxy CA, custom internal CA)</td>
+</tr>
+<tr>
+<td><code>hostname mismatch</code> / <code>ERR_CERT_COMMON_NAME_INVALID</code></td>
+<td>Name not in SAN; wrong certificate served (SNI missing)</td>
+</tr>
+<tr>
+<td><code>handshake failure</code> / <code>no shared cipher</code> / <code>protocol version</code></td>
+<td>Old client or server; TLS version or algorithm mismatch</td>
+</tr>
+<tr>
+<td>Works in browser, fails in Java/Python</td>
+<td>Different trust store; missing intermediate (browsers fetch them)</td>
+</tr>
+<tr>
+<td>Slow first request, fast afterwards</td>
+<td>Handshake RTTs; consider resumption, HTTP/3, edge termination</td>
+</tr>
+</tbody>
+</table>
+<p>Tools: <code>openssl s_client</code> and <code>curl -v</code> (Book 18), <code>testssl.sh</code> for a full server audit, SSL Labs' online test, and Wireshark with <code>SSLKEYLOGFILE</code> (browsers and curl can export session keys so you can decrypt your own captured traffic for debugging).</p>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>With connections established and secured, applications exchange messages. Chapter 5 covers how HTTP/1.1, HTTP/2 and HTTP/3 over QUIC carry the same requests differently, and how gRPC and WebSockets work on the wire.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>DNS is a delegated, cached hierarchy: stub → recursive resolver → root → TLD → authoritative. Changes take effect as caches expire; lower TTLs before migrations; watch negative caching and application-level caches and pools.</li>
+<li>Know record types including CNAME restrictions at the apex, CAA, TXT (SPF/DKIM/DMARC) and HTTPS/SVCB.</li>
+<li>DNS routing (weighted, latency, geo, failover) is limited by caching; DNS failures cause many outages — use caches, short client timeouts, secondary providers, registrar locks, and remove dangling records.</li>
+<li>TLS 1.3: one-RTT handshake with ephemeral ECDHE (now hybrid post-quantum), encrypted certificates, AEAD ciphers; resumption and replay-prone 0-RTT.</li>
+<li>Certificates chain to trusted roots; send intermediates; lifetimes are shrinking toward 47 days — automate with ACME; monitor CT logs; use CAA.</li>
+<li>mTLS authenticates workloads; choose termination points deliberately; SNI, ECH, ALPN, HSTS and kTLS round out the picture.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Use <code>dig +trace</code> for three domains and draw the delegation chain for each, noting TTLs at every level.</li>
+<li>Lower a test record's TTL, change it, and measure from several public resolvers (<code>dig @8.8.8.8</code>, <code>@1.1.1.1</code>, <code>@9.9.9.9</code>) when each sees the change.</li>
+<li>Capture a TLS 1.3 handshake in Wireshark (with <code>SSLKEYLOGFILE</code> from curl) and identify ClientHello, key shares, ALPN, and encrypted extensions.</li>
+<li>Set up cert-manager with Let's Encrypt (staging) in a local Kubernetes cluster, or certbot on a VM, and confirm automatic renewal.</li>
+<li>Configure mTLS between two services using a private CA (e.g., <code>step-ca</code> or OpenSSL); show a request rejected without a client certificate.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>You change a DNS record with TTL 86,400 seconds. Why do some users still see the old address a day later, and how should you plan migrations?</li>
+<li>How many round trips does a new TLS 1.3 connection over TCP need before the first request byte is sent, compared with TLS 1.2?</li>
+<li>A certificate is valid but some clients fail with "unable to get local issuer certificate". What is wrong?</li>
+<li>Why is 0-RTT data in TLS 1.3 dangerous for non-idempotent requests?</li>
+<li>What does mutual TLS add, and where is it used?</li>
+</ol>
+</div>
+<h1 id="http11-http2-http3-and-quic-grpc-and-websockets-on-the-wire">HTTP/1.1, HTTP/2, HTTP/3 and QUIC, gRPC and WebSockets on the Wire</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapter 4 covered DNS and TLS. This chapter covers the application protocols built on them: HTTP/1.1 (text, keep-alive, head-of-line blocking), HTTP/2 (binary frames and multiplexed streams over one TCP connection), QUIC and HTTP/3 (streams over UDP with built-in TLS and connection migration), a comparison of connection costs, and gRPC and WebSockets on the wire. Book 00, Chapter 6 and Book 05, Chapter 8 used these protocols; here you see their framing.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Head-of-line blocking</strong>: one delayed item holding up everything queued behind it.</li>
+<li><strong>Multiplexing</strong>: carrying several independent streams over one connection.</li>
+<li><strong>TCP loss recovery</strong>: lost segments block delivery of later bytes until retransmitted (Chapter 3).</li>
+</ul>
+<h2 id="the-problem_4">The problem</h2>
+<p>Switching a site to HTTP/2 made it faster for most users and slower for some on lossy mobile networks. A gRPC service behind an AWS Classic Load Balancer randomly failed. A long-lived gRPC connection sent all traffic to one backend pod after scaling up. A proxy buffered server-sent events until the connection closed. Each version of HTTP changes how bytes move, and the differences matter for performance, load balancing and debugging.</p>
+<h2 id="first-principle-the-same-requestresponse-semantics-carried-by-different-framing-and-transport-designs">First principle: the same request/response semantics, carried by different framing and transport designs</h2>
+<p>HTTP semantics — methods, status codes, headers, bodies, caching (Book 00, Chapter 6) — are the same in every version (RFC 9110). What changes is <strong>how messages are encoded and multiplexed on connections</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Framing</th>
+<th>Transport</th>
+<th>Multiplexing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP/1.1 (1997)</td>
+<td>Text, one message at a time per connection</td>
+<td>TCP (+TLS)</td>
+<td>None — one outstanding request per connection</td>
+</tr>
+<tr>
+<td>HTTP/2 (2015)</td>
+<td>Binary frames, compressed headers (HPACK)</td>
+<td>TCP + TLS</td>
+<td>Many streams on one connection</td>
+</tr>
+<tr>
+<td>HTTP/3 (2022)</td>
+<td>Binary frames, QPACK headers</td>
+<td><strong>QUIC over UDP</strong> (TLS 1.3 built in)</td>
+<td>Independent streams, no TCP head-of-line blocking</td>
+</tr>
+</tbody>
+</table>
+<h2 id="http11">HTTP/1.1</h2>
+<div class="highlight"><pre><span></span><code>GET /api/products?page=2 HTTP/1.1
+Host: shop.example.com
+Accept: application/json
+Accept-Encoding: gzip, br
+Connection: keep-alive
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Encoding: br
+Content-Length: 1832
+Cache-Control: private, max-age=60
+</code></pre></div>
+
+<p>Key mechanisms:</p>
+<ul>
+<li><strong>Persistent connections (keep-alive)</strong>: default in 1.1; avoid a new TCP+TLS handshake per request.</li>
+<li><strong>Body framing</strong>: either <code>Content-Length</code>, or <code>Transfer-Encoding: chunked</code> (size-prefixed chunks, used for streaming when the length is unknown).</li>
+<li><strong>No multiplexing</strong>: a connection carries one request at a time. <strong>Pipelining</strong> (sending several requests before responses) exists but was never usable in practice — responses must come back in order, and many proxies broke it.</li>
+<li>So browsers open <strong>up to 6 connections per host</strong>, and sites used workarounds: domain sharding, bundling all JS into one file, image sprites, inlining. These workarounds are counterproductive with HTTP/2.</li>
+</ul>
+<p><strong>Request smuggling</strong>: when a front-end proxy and a back-end server disagree about where a request ends (<code>Content-Length</code> vs <code>Transfer-Encoding</code> conflicts), an attacker can hide a second request inside the first one's body and poison other users' responses. Modern proxies reject ambiguous messages; it remains a real vulnerability class (PortSwigger research, 2019 onward), and is one reason end-to-end HTTP/2 is preferred.</p>
+<h2 id="http2">HTTP/2</h2>
+<p>HTTP/2 keeps semantics but changes the wire format:</p>
+<ul>
+<li>A single TCP connection carries many concurrent <strong>streams</strong> (one per request/response), each split into <strong>frames</strong> (<code>HEADERS</code>, <code>DATA</code>, <code>SETTINGS</code>, <code>WINDOW_UPDATE</code>, <code>RST_STREAM</code>, <code>PING</code>, <code>GOAWAY</code>) that are interleaved.</li>
+<li><strong>HPACK</strong> compresses headers using static and dynamic tables — repetitive headers like cookies and user agents shrink to a few bytes.</li>
+<li><strong>Per-stream flow control</strong> with <code>WINDOW_UPDATE</code>, on top of TCP's.</li>
+<li><code>RST_STREAM</code> cancels one request without closing the connection; <code>GOAWAY</code> tells the client to stop opening new streams (used for graceful shutdown and connection rotation).</li>
+<li>Prioritization existed but was complex and widely ignored; RFC 9218 replaced it with a simpler <code>Priority</code> header (urgency + incremental) also used by HTTP/3.</li>
+<li>Server push was removed from Chrome (2022) because it rarely helped; <strong>103 Early Hints</strong> (send <code>Link: preload</code> headers before the final response) replaced its main use case.</li>
+</ul>
+<p>Benefits: one connection per origin, no 6-connection limit, no need for sharding or spriting, much smaller headers.</p>
+<h3 id="tcp-head-of-line-blocking">TCP head-of-line blocking</h3>
+<p>All HTTP/2 streams share one TCP byte stream. If <strong>one packet is lost</strong>, TCP holds back all later data until it is retransmitted — even data belonging to other streams. With HTTP/1.1's six connections, a loss stalls only one of them. On lossy networks (mobile, congested Wi-Fi), HTTP/2 can therefore perform <strong>worse</strong> than HTTP/1.1. This motivated QUIC.</p>
+<h3 id="http2-security-issue-rapid-reset">HTTP/2 security issue: Rapid Reset</h3>
+<p>In October 2023, attackers exploited HTTP/2 by opening streams and immediately cancelling them with <code>RST_STREAM</code>, forcing servers to do work per stream without being limited by concurrent stream limits. Google, Cloudflare and AWS mitigated attacks of 200–400 million requests per second. Servers and proxies were patched to limit stream resets; keep HTTP servers and proxies updated.</p>
+<h2 id="quic-and-http3">QUIC and HTTP/3</h2>
+<p><strong>QUIC</strong> is a transport protocol implemented in user space on top of <strong>UDP</strong>, with TLS 1.3 integrated:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Combined transport + TLS handshake</strong></td>
+<td>New connection in <strong>1 RTT</strong>; resumed connection can send data in <strong>0 RTT</strong></td>
+</tr>
+<tr>
+<td><strong>Independent streams</strong></td>
+<td>A lost packet blocks only the streams whose data it carried</td>
+</tr>
+<tr>
+<td><strong>Connection IDs</strong> instead of the 4-tuple</td>
+<td>Connections survive IP changes (<strong>connection migration</strong>: Wi-Fi → mobile data without reconnecting)</td>
+</tr>
+<tr>
+<td>Always encrypted, including most transport headers</td>
+<td>Middleboxes cannot inspect or "optimize" it, so the protocol can evolve</td>
+</tr>
+<tr>
+<td>Modern loss recovery and congestion control in user space</td>
+<td>Faster iteration (Google, Meta and Cloudflare tune their own stacks)</td>
+</tr>
+</tbody>
+</table>
+<p>HTTP/3 maps HTTP semantics onto QUIC streams, with <strong>QPACK</strong> header compression (designed for out-of-order delivery).</p>
+<h3 id="how-clients-discover-http3">How clients discover HTTP/3</h3>
+<p>A client first connects over TCP (HTTP/1.1 or 2). The server advertises HTTP/3 with an <strong><code>Alt-Svc: h3=":443"; ma=86400</code></strong> response header, or more efficiently with a DNS <strong>HTTPS record</strong> (<code>alpn="h3,h2"</code>), letting the client try QUIC on the first connection. Browsers race QUIC against TCP and fall back if UDP is blocked (some corporate networks block UDP 443).</p>
+<h3 id="adoption-and-trade-offs">Adoption and trade-offs</h3>
+<ul>
+<li>Supported by all major browsers, and served by Google, Meta, Cloudflare, Akamai, Fastly, AWS CloudFront and others; roughly a third of web traffic seen by large CDNs uses HTTP/3.</li>
+<li>Benefits are largest on <strong>high-latency or lossy</strong> networks (mobile users, long distances).</li>
+<li>Costs: QUIC uses more CPU than kernel TCP (user-space processing, per-packet encryption, less mature offloads such as UDP GSO/GRO), operational tooling is less mature (encrypted headers, need for <code>SSLKEYLOGFILE</code> to debug), and load balancers must route by connection ID to support migration.</li>
+<li>Typical deployment: HTTP/3 at the CDN or edge load balancer, HTTP/1.1 or HTTP/2 from the edge to origin servers.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: compare versions</p>
+<p>Use <code>curl --http1.1</code>, <code>--http2</code> and <code>--http3</code> (if your curl supports it) against a site supporting all three, with <code>-w</code> timing and <code>-v</code>. You are ready to continue if you can show which version was negotiated (ALPN) and compare connection setup time.</p>
+</div>
+<h2 id="comparison-of-connection-costs">Comparison of connection costs</h2>
+<p>For a client 100 ms RTT from the server:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Round trips before the first response byte</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP/1.1 or 2 over TLS 1.2, new connection</td>
+<td>TCP 1 + TLS 2 + request 1 = 4</td>
+<td>~400 ms</td>
+</tr>
+<tr>
+<td>HTTP/1.1 or 2 over TLS 1.3, new connection</td>
+<td>TCP 1 + TLS 1 + request 1 = 3</td>
+<td>~300 ms</td>
+</tr>
+<tr>
+<td>HTTP/3, new connection</td>
+<td>QUIC+TLS 1 + request 1 = 2</td>
+<td>~200 ms</td>
+</tr>
+<tr>
+<td>HTTP/3 with 0-RTT resumption</td>
+<td>Request in first flight = 1</td>
+<td>~100 ms</td>
+</tr>
+<tr>
+<td>Any version, reused connection</td>
+<td>Request 1</td>
+<td>~100 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Connection reuse remains the biggest win regardless of version.</p>
+<h2 id="grpc-on-the-wire">gRPC on the wire</h2>
+<p><strong>gRPC</strong> runs over <strong>HTTP/2</strong>: each RPC is one HTTP/2 stream.</p>
+<div class="highlight"><pre><span></span><code>:method POST
+:path /shop.v1.OrderService/CreateOrder
+content-type: application/grpc
+te: trailers
+grpc-timeout: 2S
+[DATA frames: 5-byte prefix (compressed flag + length) + protobuf message]
+trailers: grpc-status: 0, grpc-message: ...
+</code></pre></div>
+
+<p>Consequences:</p>
+<ul>
+<li>Requires end-to-end <strong>HTTP/2 with trailers</strong>. Proxies or load balancers that only speak HTTP/1.1 to backends break gRPC; browsers cannot use raw gRPC (they cannot read trailers) and use <strong>gRPC-Web</strong> or Connect via a proxy.</li>
+<li>Four call types: unary, server streaming, client streaming, bidirectional streaming.</li>
+<li><strong>Deadlines</strong> propagate in <code>grpc-timeout</code>; status codes (<code>UNAVAILABLE</code>, <code>DEADLINE_EXCEEDED</code>, <code>RESOURCE_EXHAUSTED</code>...) are separate from HTTP status.</li>
+</ul>
+<h3 id="load-balancing-long-lived-http2-connections">Load balancing long-lived HTTP/2 connections</h3>
+<p>An L4 (TCP) load balancer balances <strong>connections</strong>, not requests. A gRPC client opens one HTTP/2 connection and sends all RPCs over it — so all its traffic goes to <strong>one backend</strong>, and new pods added during scale-up receive nothing from existing clients. This is one of the most common gRPC production problems in Kubernetes (a plain <code>Service</code> is L4).</p>
+<p>Fixes:</p>
+<ul>
+<li><strong>L7 load balancing</strong> that understands HTTP/2 and balances per request: Envoy, Linkerd, Istio, NGINX <code>grpc_pass</code>, AWS ALB with gRPC, GCP's HTTP(S) load balancers.</li>
+<li><strong>Client-side load balancing</strong>: the client resolves all backend addresses (headless Service DNS, xDS) and opens connections to each, balancing per RPC (<code>round_robin</code> policy in gRPC clients).</li>
+<li><strong>Maximum connection age</strong> on servers (<code>MaxConnectionAge</code> in gRPC servers) so clients periodically reconnect and rebalance.</li>
+</ul>
+<p>The same applies to any long-lived connection: HTTP/2 between services, WebSockets, database connections.</p>
+<h2 id="websockets-on-the-wire">WebSockets on the wire</h2>
+<p>A WebSocket starts as an HTTP/1.1 request with <code>Upgrade: websocket</code> and receives <code>101 Switching Protocols</code> (Book 05, Chapter 8). Afterwards, the TCP connection carries <strong>frames</strong>: a small header (FIN bit, opcode — text, binary, close, ping, pong — payload length, and a <strong>mask</strong> that browsers must apply to client-to-server frames to prevent cache-poisoning attacks on transparent proxies).</p>
+<p>WebSockets over HTTP/2 (RFC 8441, extended CONNECT) and HTTP/3 (RFC 9220) exist and let a WebSocket share a multiplexed connection, but most deployments still use HTTP/1.1 upgrades. Proxies must support the upgrade and long idle timeouts.</p>
+<p><strong>Server-Sent Events</strong> are a plain long-lived HTTP response, so they work naturally over HTTP/2 and HTTP/3 (many streams per connection, no 6-connection limit) — another reason to prefer SSE for one-way updates.</p>
+<h2 id="practical-checklist">Practical checklist</h2>
+<ul>
+<li>Enable HTTP/2 (and HTTP/3 at the edge) for browsers; remove HTTP/1.1-era workarounds (sharding, sprites, giant bundles).</li>
+<li>Keep connections warm and reused between services; set sensible keep-alive and idle timeouts that agree across clients, proxies and servers (the server's idle timeout should be <strong>longer</strong> than the client's, or the client will reuse a connection the server is closing and get resets).</li>
+<li>Use L7 or client-side balancing for gRPC and other long-lived multiplexed connections.</li>
+<li>Ensure proxies support HTTP/2 to backends when needed, trailers for gRPC, upgrades and long timeouts for WebSockets, and no buffering for SSE.</li>
+<li>Use 103 Early Hints and the <code>Priority</code> header instead of server push.</li>
+</ul>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>Requests rarely go straight from client to server: load balancers, proxies, CDNs, service meshes and VPNs sit in between. Chapter 6 covers what each middlebox can see and do.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>HTTP semantics are version-independent; framing and transport differ.</li>
+<li>HTTP/1.1: text, keep-alive, one request at a time per connection, six connections per host, request smuggling risks.</li>
+<li>HTTP/2: binary frames, HPACK, many streams on one TCP connection, GOAWAY/RST_STREAM; suffers TCP head-of-line blocking on loss; Rapid Reset showed new DoS vectors.</li>
+<li>HTTP/3 runs on QUIC over UDP: 1-RTT (0-RTT resumed) setup, independent streams, connection migration, encrypted transport; discovered via Alt-Svc or DNS HTTPS records.</li>
+<li>gRPC needs end-to-end HTTP/2 with trailers; L4 balancing pins traffic to one backend — use L7 or client-side balancing and max connection age.</li>
+<li>WebSockets upgrade from HTTP/1.1 and use masked frames; SSE fits HTTP/2 and HTTP/3 naturally.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Use <code>curl --http1.1</code>, <code>--http2</code> and <code>--http3</code> (with a curl build that supports it) against a site such as cloudflare.com and compare timing with <code>-w</code>.</li>
+<li>In Chrome DevTools, enable the Protocol column on the Network tab for five large websites and note which use h2 and h3.</li>
+<li>Deploy a gRPC server with 3 replicas behind a Kubernetes ClusterIP Service and a client sending steady load; observe the per-pod distribution. Then add client-side round-robin or a mesh and compare.</li>
+<li>Use <code>nghttp -nv https://example.com</code> to see HTTP/2 frames (SETTINGS, HEADERS, DATA, WINDOW_UPDATE).</li>
+<li>Configure mismatched idle timeouts (client 120 s, server 60 s) on a keep-alive connection pool and reproduce intermittent connection resets; then fix the ordering.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>HTTP/2 removed HTTP-level head-of-line blocking. Why does it still suffer under packet loss, and how does HTTP/3 fix it?</li>
+<li>Why is domain sharding harmful with HTTP/2?</li>
+<li>How does QUIC keep a connection alive when a phone switches from Wi-Fi to mobile data?</li>
+<li>Why does gRPC require HTTP/2, and what does that mean for browser clients?</li>
+<li>What does the WebSocket upgrade handshake look like, and why do proxies sometimes break WebSockets?</li>
+</ol>
+</div>
+<h1 id="load-balancers-proxies-cdns-service-meshes-vpns-and-kubernetes-networking">Load Balancers, Proxies, CDNs, Service Meshes, VPNs and Kubernetes Networking</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapter 5 covered application protocols end to end. This chapter covers the boxes in between: L4 load balancers (forwarding packets) versus L7 load balancers and reverse proxies (terminating connections), CDNs, service meshes, Kubernetes networking (Services, kube-proxy, CNI, Ingress) and VPNs and private connectivity. It deepens Book 06, Chapter 2 and Book 08, Chapter 6.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Termination</strong>: a proxy ending the client's connection and opening a new one to the backend, so it can read and change requests.</li>
+<li><strong>Health check</strong>: a probe a load balancer uses to decide whether a backend gets traffic (Book 06, Chapter 2).</li>
+<li><strong>Overlay network</strong>: a virtual network carried inside packets of another network, such as VXLAN.</li>
+</ul>
+<h2 id="the-problem_5">The problem</h2>
+<p>Between a user and your code there are often five to ten network components: DNS, a CDN edge, a cloud load balancer, an ingress controller, a Kubernetes Service, a sidecar proxy, and maybe a NAT gateway on the way out. Each can terminate connections, rewrite headers, time out, buffer, retry or drop traffic. Book 06 used load balancers and CDNs as design building blocks; this chapter explains how they work at the network level so you can configure and debug them.</p>
+<h2 id="first-principle-every-middlebox-either-forwards-packets-l3l4-or-terminates-connections-and-creates-new-ones-l7-and-that-choice-decides-what-it-can-see-and-do">First principle: every middlebox either forwards packets (L3/L4) or terminates connections and creates new ones (L7) — and that choice decides what it can see and do</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Works on</th>
+<th>Can do</th>
+<th>Cannot do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L3/L4 (network/transport)</td>
+<td>IP addresses and TCP/UDP ports</td>
+<td>Very fast, protocol-agnostic, can preserve client IP, can pass TLS through</td>
+<td>Route by URL/host/header, retry per request, balance per HTTP request</td>
+</tr>
+<tr>
+<td>L7 (application)</td>
+<td>HTTP requests, gRPC calls</td>
+<td>Route by host/path/header, TLS termination, retries, rate limiting, auth, compression, per-request balancing</td>
+<td>Pass through end-to-end TLS (unless it re-encrypts), handle non-HTTP protocols</td>
+</tr>
+</tbody>
+</table>
+<h2 id="l4-load-balancing">L4 load balancing</h2>
+<p>An L4 load balancer chooses a backend per <strong>connection</strong> (or per flow for UDP):</p>
+<ul>
+<li><strong>NAT mode</strong>: the balancer rewrites destination addresses and keeps connection state (most cloud network load balancers, Linux IPVS, Kubernetes kube-proxy).</li>
+<li><strong>Direct server return (DSR)</strong>: the balancer forwards requests; backends reply <strong>directly</strong> to clients, so response traffic (usually the bulk) bypasses the balancer. Used by very high-scale systems (Meta's Katran, GitHub's GLB, Google's Maglev).</li>
+<li><strong>Consistent hashing</strong> (Maglev hashing, rendezvous hashing) maps flows to backends so that adding or removing a balancer or backend moves only a small fraction of flows, and multiple balancer instances agree without sharing state. This is how stateless L4 balancer fleets behind ECMP routers work.</li>
+</ul>
+<p>Cloud examples: AWS Network Load Balancer, Google Cloud's passthrough Network Load Balancer, Azure Load Balancer.</p>
+<h3 id="preserving-the-client-ip">Preserving the client IP</h3>
+<p>When a load balancer or proxy terminates connections, the backend sees the <strong>proxy's</strong> IP. Ways to pass the real client IP:</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Layer</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X-Forwarded-For</code>, <code>X-Forwarded-Proto</code>, standardized <code>Forwarded</code> header</td>
+<td>L7 HTTP</td>
+<td>Only trust values set by <strong>your own</strong> proxies; strip client-supplied copies, otherwise anyone can spoof their IP (affects rate limiting, audit logs, geo rules)</td>
+</tr>
+<tr>
+<td><strong>PROXY protocol</strong> (v1 text, v2 binary)</td>
+<td>L4</td>
+<td>The balancer prepends a header with the original addresses; the backend must be configured to expect it (Nginx <code>listen ... proxy_protocol</code>)</td>
+</tr>
+<tr>
+<td>Direct pass-through (NLB with client IP preservation, DSR)</td>
+<td>L3/L4</td>
+<td>Backend sees the real source IP; return routing must work</td>
+</tr>
+</tbody>
+</table>
+<h2 id="l7-load-balancing-and-reverse-proxies">L7 load balancing and reverse proxies</h2>
+<p>An L7 proxy (Nginx, HAProxy, Envoy, Traefik, Caddy, AWS ALB, GCP HTTP(S) LB, Cloudflare) terminates the client connection, parses each HTTP request, picks a backend, and sends the request over its own pool of backend connections.</p>
+<h3 id="balancing-algorithms">Balancing algorithms</h3>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Behaviour</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round robin / weighted</td>
+<td>Rotate through backends</td>
+<td>Uniform requests and backends</td>
+</tr>
+<tr>
+<td><strong>Least outstanding requests</strong> / least connections</td>
+<td>Prefer the backend with the fewest active requests</td>
+<td>Variable request durations (the usual best default)</td>
+</tr>
+<tr>
+<td><strong>Power of two choices</strong></td>
+<td>Pick 2 random backends, use the less loaded one</td>
+<td>Large fleets; near-optimal with little coordination (Envoy's default <code>LEAST_REQUEST</code>)</td>
+</tr>
+<tr>
+<td>Consistent hashing (by user, session, key)</td>
+<td>Same key → same backend</td>
+<td>Cache affinity, sticky sessions, sharded in-memory state</td>
+</tr>
+<tr>
+<td>Latency-aware / EWMA</td>
+<td>Prefer backends with lower recent latency</td>
+<td>Heterogeneous backends (Finagle, Linkerd)</td>
+</tr>
+</tbody>
+</table>
+<p>Round robin with slow requests concentrated on one backend produces hot spots; least-request balancing adapts.</p>
+<h3 id="health-checks-and-outlier-detection">Health checks and outlier detection</h3>
+<ul>
+<li><strong>Active health checks</strong>: the balancer polls <code>/healthz</code> on each backend; failing backends are removed. A <strong>readiness</strong> check should fail when the instance cannot serve (dependencies missing, warming up, draining); it should not fail just because a non-critical dependency is down (or the whole fleet goes unhealthy at once).</li>
+<li><strong>Passive health checks / outlier detection</strong>: remove backends that return many 5xx or time out (Envoy <code>outlier_detection</code>), with a maximum ejection percentage so the balancer never ejects everything.</li>
+<li><strong>Slow start</strong>: ramp traffic to new instances gradually (JIT warm-up, cold caches).</li>
+<li><strong>Connection draining / deregistration delay</strong>: when removing a backend, stop new requests but let in-flight ones finish (AWS target group deregistration delay, default 300 s).</li>
+</ul>
+<h3 id="timeouts-and-retries-at-the-proxy">Timeouts and retries at the proxy</h3>
+<p>Every L7 proxy has several timeouts — connect, request header, idle, upstream response — and they must be consistent along the chain:</p>
+<div class="highlight"><pre><span></span><code>client timeout  &gt;  CDN/edge timeout  &gt;  load balancer idle timeout  &gt;  ingress timeout  &gt;  app's own deadline
+</code></pre></div>
+
+<p>If an inner hop's timeout is longer than an outer one's, the outer hop gives up first and the inner work is wasted. If the <strong>backend's keep-alive idle timeout is shorter than the proxy's</strong>, the proxy reuses a connection the backend just closed and gets intermittent <code>502</code>s — the classic fix is to set the backend's keep-alive timeout longer than the load balancer's idle timeout (e.g., Node.js <code>server.keepAliveTimeout = 65_000</code> behind an ALB with a 60 s idle timeout).</p>
+<p>Proxy-level retries (Envoy <code>retry_policy</code>, Nginx <code>proxy_next_upstream</code>) must be limited to idempotent requests and budgeted, or they multiply load during incidents (Book 06, Chapter 5).</p>
+<h3 id="error-codes-from-proxies">Error codes from proxies</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Typical meaning at a proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>502 Bad Gateway</td>
+<td>Backend closed the connection, sent an invalid response, or the connection failed</td>
+</tr>
+<tr>
+<td>503 Service Unavailable</td>
+<td>No healthy backends, or overload protection/circuit breaker triggered</td>
+</tr>
+<tr>
+<td>504 Gateway Timeout</td>
+<td>Backend did not respond within the proxy's timeout</td>
+</tr>
+<tr>
+<td>499 (Nginx)</td>
+<td>Client closed the connection before the response</td>
+</tr>
+<tr>
+<td>413 / 414 / 431</td>
+<td>Request body / URL / headers too large for proxy limits</td>
+</tr>
+</tbody>
+</table>
+<p>Proxy access logs record upstream address, upstream response time and status separately from the client-facing status — the first place to look when users see 5xx.</p>
+<h2 id="cdns">CDNs</h2>
+<p>A <strong>content delivery network</strong> runs reverse proxies in hundreds of locations (points of presence, PoPs), reached via anycast or DNS steering (Chapter 2, Chapter 4).</p>
+<p>What a CDN does:</p>
+<ol>
+<li><strong>Terminates TCP/TLS/QUIC near the user</strong> — the expensive handshake round trips happen over a short distance (e.g., 10 ms to a Mumbai PoP instead of 200 ms to US-East).</li>
+<li><strong>Caches responses</strong> according to <code>Cache-Control</code>, <code>s-maxage</code>, <code>Surrogate-Control</code>, cache keys (URL, selected headers, cookies) — Book 04, Chapter 5.</li>
+<li><strong>Carries cache misses over its own optimized backbone</strong> with warm, long-lived connections to your origin, often with <strong>tiered caching / origin shield</strong> (one regional cache fetches from the origin and others fetch from it, reducing origin load).</li>
+<li><strong>Absorbs attacks</strong>: DDoS mitigation (anycast spreads traffic), WAF rules, bot management, rate limiting.</li>
+<li><strong>Runs code at the edge</strong>: Cloudflare Workers, CloudFront Functions/Lambda@Edge, Fastly Compute, Akamai EdgeWorkers — redirects, auth checks, A/B assignment, personalization, even full applications.</li>
+</ol>
+<p>Key operational concepts: <strong>cache hit ratio</strong> (and byte hit ratio), <strong>purge/invalidation</strong> (by URL, tag/surrogate key, or everything), <strong>stale-while-revalidate</strong> and <strong>stale-if-error</strong> (serve stale content while refreshing or during origin outages), and <strong>cache key design</strong> (accidentally including a session cookie or a random query parameter destroys the hit ratio; forgetting <code>Vary: Accept-Encoding</code> or an auth header can serve one user's content to another — a real class of data-leak incidents).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: proxy and observe</p>
+<p>Run nginx as a reverse proxy in front of two copies of a small app, with health checks and least-connections balancing, and log the upstream address and response time per request. You are ready to continue if stopping one backend causes no failed requests after the health check notices, and the logs show where each request went.</p>
+</div>
+<h2 id="service-meshes">Service meshes</h2>
+<p>A <strong>service mesh</strong> adds a proxy to every service instance (sidecar — Envoy in Istio, linkerd2-proxy in Linkerd) or per node (Istio ambient mode's ztunnel, Cilium's eBPF + Envoy) and configures all of them from a central control plane.</p>
+<p>It provides, without application code changes:</p>
+<ul>
+<li><strong>mTLS</strong> between all services with automatic certificate rotation (Chapter 4).</li>
+<li><strong>L7 load balancing</strong> per request (fixes the gRPC pinning problem from Chapter 5).</li>
+<li><strong>Retries, timeouts, circuit breaking, outlier detection</strong> as configuration.</li>
+<li><strong>Traffic shifting</strong> for canaries (send 5% to v2), mirroring, fault injection.</li>
+<li><strong>Uniform telemetry</strong>: request rates, errors, latencies and traces for every hop.</li>
+<li><strong>Authorization policies</strong> ("only <code>orders</code> may call <code>payments</code> on <code>POST /charges</code>").</li>
+</ul>
+<p>Costs: added latency per hop (typically sub-millisecond to a few milliseconds per proxy), CPU and memory per sidecar, operational complexity, and a powerful component whose misconfiguration can break all traffic. Adopt a mesh when you have many services and need mTLS and consistent traffic policy; small systems do fine with libraries and a good ingress.</p>
+<h2 id="kubernetes-networking">Kubernetes networking</h2>
+<p>Kubernetes' model (Book 08, Chapter 6 introduced the objects):</p>
+<ol>
+<li>Every <strong>pod</strong> gets its own IP; pods can reach each other directly without NAT.</li>
+<li>A <strong>CNI plugin</strong> implements this: overlay networks (VXLAN/Geneve encapsulation — Flannel, Calico in overlay mode), routed networks (Calico BGP), cloud-native addressing (AWS VPC CNI gives pods real VPC IPs), or eBPF-based datapaths (Cilium).</li>
+<li>A <strong>Service</strong> gets a stable virtual IP (ClusterIP) and DNS name. <strong>kube-proxy</strong> programs iptables or IPVS rules on every node to DNAT traffic for the ClusterIP to one of the pod IPs (chosen per <strong>connection</strong>); Cilium replaces kube-proxy with eBPF lookups. <code>headless</code> Services return pod IPs directly in DNS.</li>
+<li><strong>NodePort</strong> exposes a Service on every node's port; <strong>LoadBalancer</strong> asks the cloud for an external L4 load balancer; <strong>Ingress</strong> and the newer <strong>Gateway API</strong> configure L7 proxies (NGINX Ingress, Envoy Gateway, cloud controllers) for HTTP routing.</li>
+<li><strong>NetworkPolicies</strong> (enforced by the CNI) restrict which pods may talk to which — default-deny per namespace is the hardened baseline.</li>
+</ol>
+<p>Network issues specific to Kubernetes:</p>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uneven load across pods for gRPC/HTTP/2</td>
+<td>Services balance per connection (Chapter 5)</td>
+</tr>
+<tr>
+<td>Intermittent 5 s DNS delays</td>
+<td>conntrack race with parallel A/AAAA lookups over UDP (older kernels), CoreDNS overload, <code>ndots:5</code></td>
+</tr>
+<tr>
+<td><code>conntrack table full</code> drops</td>
+<td>Many short connections through kube-proxy/NAT; raise <code>nf_conntrack_max</code>, reuse connections</td>
+</tr>
+<tr>
+<td>Client IP lost</td>
+<td><code>externalTrafficPolicy: Cluster</code> SNATs traffic between nodes; <code>Local</code> preserves IP but can unbalance</td>
+</tr>
+<tr>
+<td>Pod IP exhaustion</td>
+<td>VPC CNI subnets too small (Chapter 1)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vpns-and-private-connectivity">VPNs and private connectivity</h2>
+<table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>How it works</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPsec</strong></td>
+<td>Encrypts IP packets (ESP) after key exchange (IKEv2); widely supported by routers and clouds</td>
+<td>Site-to-site VPNs between offices and cloud VPCs</td>
+</tr>
+<tr>
+<td><strong>WireGuard</strong></td>
+<td>Small, modern protocol: static public keys, Noise-based handshake, UDP transport, ChaCha20-Poly1305; in the Linux kernel since 5.6</td>
+<td>Server-to-server tunnels, remote access, basis of Tailscale</td>
+</tr>
+<tr>
+<td><strong>OpenVPN</strong></td>
+<td>TLS-based, user space, TCP or UDP</td>
+<td>Legacy remote access</td>
+</tr>
+<tr>
+<td><strong>Mesh/overlay VPNs</strong> (Tailscale, ZeroTier, Netbird)</td>
+<td>WireGuard tunnels between every pair of devices with NAT traversal and identity-based ACLs</td>
+<td>Developer and admin access without a central VPN concentrator</td>
+</tr>
+<tr>
+<td><strong>Zero-trust access proxies</strong> (Cloudflare Access, Google IAP, AWS Verified Access, Teleport)</td>
+<td>Per-request authentication and authorization to individual apps instead of network-level access</td>
+<td>Replacing "VPN gives you the whole network"</td>
+</tr>
+</tbody>
+</table>
+<p>A minimal WireGuard configuration:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># /etc/wireguard/wg0.conf on server A</span>
+<span class="k">[Interface]</span>
+<span class="na">PrivateKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&lt;A's private key&gt;</span>
+<span class="na">Address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10.99.0.1/24</span>
+<span class="na">ListenPort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">51820</span>
+
+<span class="k">[Peer]</span>
+<span class="na">PublicKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&lt;B's public key&gt;</span>
+<span class="na">AllowedIPs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">10.99.0.2/32, 10.60.0.0/16</span><span class="w">     </span><span class="c1"># traffic for these ranges goes to B (cryptokey routing)</span>
+<span class="na">Endpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">b.example.com:51820</span>
+<span class="na">PersistentKeepalive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">25</span><span class="w">                      </span><span class="c1"># keep NAT mappings alive</span>
+</code></pre></div>
+
+<p><code>wg-quick up wg0</code> brings it up; <code>wg show</code> displays peers, handshakes and transfer counters. Remember the reduced MTU inside tunnels (Chapter 1).</p>
+<h2 id="network-security-building-blocks">Network security building blocks</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Layer</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Security groups (stateful, per interface)</td>
+<td>L3/L4</td>
+<td>Allow 5432 only from the app's security group</td>
+</tr>
+<tr>
+<td>Network ACLs (stateless, per subnet)</td>
+<td>L3/L4</td>
+<td>Coarse subnet-level deny rules</td>
+</tr>
+<tr>
+<td>Host firewalls</td>
+<td>L3/L4</td>
+<td>nftables, ufw</td>
+</tr>
+<tr>
+<td>NetworkPolicies</td>
+<td>L3/L4 (L7 with Cilium)</td>
+<td>Pod-to-pod rules</td>
+</tr>
+<tr>
+<td>WAF</td>
+<td>L7</td>
+<td>Block SQL injection patterns, bad bots, rate limits</td>
+</tr>
+<tr>
+<td>DDoS protection</td>
+<td>L3–L7</td>
+<td>AWS Shield, Cloudflare, Google Cloud Armor</td>
+</tr>
+<tr>
+<td>Egress controls</td>
+<td>L3–L7</td>
+<td>Egress proxies and allow-lists to stop data exfiltration and SSRF (Book 09)</td>
+</tr>
+<tr>
+<td>mTLS and identity-aware proxies</td>
+<td>L7</td>
+<td>Zero trust: authenticate every request, not the network location</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>The final chapter goes inside one Linux machine: the path a packet takes from the network card through the kernel to your program, where it can be dropped, and how high-performance systems avoid those costs.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>L4 balancers forward connections (NAT or DSR, consistent hashing, client IP preservation, TLS pass-through); L7 proxies terminate connections and route, retry and balance per request.</li>
+<li>Prefer least-request or power-of-two-choices balancing; combine active health checks, outlier detection, slow start and draining.</li>
+<li>Align timeouts along the chain; backend keep-alive timeouts must exceed the proxy's idle timeout; limit and budget proxy retries; learn what 502/503/504/499 mean.</li>
+<li>CDNs terminate near users, cache by carefully designed keys, use their backbone and origin shields, absorb attacks and run edge code.</li>
+<li>Service meshes add mTLS, L7 balancing, retries, telemetry and policy at the cost of latency and complexity.</li>
+<li>Kubernetes networking: pod IPs via CNI, Services via kube-proxy/eBPF (per-connection), Ingress/Gateway for L7, NetworkPolicies for isolation.</li>
+<li>VPN options range from IPsec and WireGuard to mesh VPNs and zero-trust access proxies.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Put HAProxy or Envoy in front of three backend servers; compare round robin and least-request with requests of random duration (10–500 ms). Plot latency.</li>
+<li>Reproduce intermittent 502s by setting a backend keep-alive timeout shorter than the proxy's, then fix it.</li>
+<li>Configure a CDN (e.g., Cloudflare free plan or CloudFront) in front of a small site; measure hit ratio and TTFB from two continents before and after.</li>
+<li>Write a Kubernetes NetworkPolicy that allows only <code>orders</code> pods to reach <code>payments</code> on port 8443, and verify both allowed and blocked traffic.</li>
+<li>Set up WireGuard between two VMs in different clouds; measure throughput with <code>iperf3</code> and the MTU with <code>tracepath</code>.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why can an L4 load balancer not route <code>/api</code> and <code>/images</code> to different backends?</li>
+<li>A backend sees every request coming from the load balancer's IP. How do you get the client's real IP, and what security care is needed?</li>
+<li>Why does long-lived gRPC traffic often end up unbalanced behind an L4 load balancer?</li>
+<li>How does a Kubernetes Service ClusterIP reach a pod?</li>
+<li>What does a service mesh sidecar add, and what does it cost?</li>
+</ol>
+</div>
+<h1 id="the-path-of-a-packet-through-linux-and-high-performance-networking">The Path of a Packet Through Linux, and High-Performance Networking</h1>
+<h2 id="where-we-are_6">Where we are</h2>
+<p>Chapter 6 covered the network between machines. This final chapter goes inside a Linux host: the path of a packet from the network card through interrupts, offloads, queues, netfilter and connection tracking, and socket buffers to your program. Every queue can overflow and drop packets. It also covers eBPF and XDP, kernel bypass, and how to benchmark a network path properly, building on Book 17, Chapter 6.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Interrupt</strong>: a hardware signal that makes the CPU run a kernel handler (Book 17, Chapter 1).</li>
+<li><strong>Ring buffer</strong>: a fixed-size circular queue, used between the NIC and the kernel.</li>
+<li><strong>eBPF</strong>: programs loaded into the kernel to observe or process events safely (Book 18, Chapter 7).</li>
+</ul>
+<h2 id="the-problem_6">The problem</h2>
+<p>A service handles 50,000 requests per second, and then latency rises while CPU is only 40% used: one core is at 100% handling network interrupts. A Kubernetes node drops packets with <code>nf_conntrack: table full</code>. A load test from one client machine cannot exceed 20,000 connections per second. A UDP-based metrics pipeline silently loses 5% of datagrams. All of these happen inside the Linux kernel's network stack, between the network card and your <code>read()</code> call.</p>
+<h2 id="first-principle-a-packet-passes-through-a-fixed-series-of-kernel-stages-each-with-its-own-queue-and-every-queue-can-overflow">First principle: a packet passes through a fixed series of kernel stages, each with its own queue — and every queue can overflow</h2>
+<div class="highlight"><pre><span></span><code>receive path
+NIC hardware queues (RX rings)  ──DMA──►  memory
+   │ interrupt (or polling)
+   ▼
+NAPI softirq: driver polls packets, builds sk_buff structures      (ksoftirqd, per CPU)
+   │  GRO merges consecutive TCP segments into bigger ones
+   ▼
+XDP hook (eBPF, earliest point, can drop/redirect at line rate)
+   ▼
+tc ingress (eBPF/qdisc classifiers)
+   ▼
+netfilter: PREROUTING (conntrack, DNAT)  → routing decision → INPUT (filter) 
+   ▼
+IP → TCP/UDP: find the socket, process ACKs/windows
+   ▼
+socket receive buffer  ──►  application read()/recv()/epoll wakeup
+
+send path (reverse)
+write() → socket send buffer → TCP (segmentation, cwnd) → IP routing → netfilter OUTPUT/POSTROUTING (SNAT)
+→ qdisc (fq, fq_codel: queueing, pacing) → driver TX ring → NIC (TSO/GSO splits large segments)
+</code></pre></div>
+
+<p>Each stage has counters. Learning where to read them is most of high-performance network debugging.</p>
+<h2 id="the-nic-and-interrupts">The NIC and interrupts</h2>
+<p>Modern NICs have <strong>multiple receive and transmit queues</strong>. <strong>RSS (receive side scaling)</strong> hashes each packet's addresses and ports to pick a queue, and each queue raises interrupts on a particular CPU. This spreads work across cores while keeping each flow on one core (no reordering).</p>
+<div class="highlight"><pre><span></span><code>ethtool<span class="w"> </span>-l<span class="w"> </span>ens5<span class="w">                  </span><span class="c1"># number of queues (channels)</span>
+ethtool<span class="w"> </span>-g<span class="w"> </span>ens5<span class="w">                  </span><span class="c1"># ring buffer sizes (current and maximum)</span>
+ethtool<span class="w"> </span>-S<span class="w"> </span>ens5<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'drop|miss|err|fifo'</span><span class="w">    </span><span class="c1"># NIC-level drops</span>
+cat<span class="w"> </span>/proc/interrupts<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>ens5<span class="w"> </span><span class="c1"># interrupts per queue per CPU</span>
+grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'NET_RX|NET_TX'</span><span class="w"> </span>/proc/softirqs
+</code></pre></div>
+
+<p>Common problems:</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One CPU at 100% in <code>si</code> (softirq) in <code>top</code>, others idle</td>
+<td>All queues' interrupts on one CPU, or the NIC has one queue</td>
+<td>Spread IRQ affinity (<code>irqbalance</code>, or set <code>/proc/irq/N/smp_affinity</code>), enable more queues (<code>ethtool -L ens5 combined 8</code>), <strong>RPS/RFS</strong> (software steering) for single-queue virtual NICs</td>
+</tr>
+<tr>
+<td><code>rx_missed_errors</code>, <code>rx_no_buffer_count</code> rising</td>
+<td>Ring buffer overflows during bursts</td>
+<td>Larger rings (<code>ethtool -G ens5 rx 4096</code>), more queues</td>
+</tr>
+<tr>
+<td>High softirq CPU at high packet rates</td>
+<td>Per-packet overhead</td>
+<td>Bigger packets (GRO, jumbo frames), fewer packets (batching), XDP for filtering</td>
+</tr>
+</tbody>
+</table>
+<p>On cloud instances, network performance is also limited by the <strong>instance type</strong>: AWS documents baseline and burst bandwidth per type and enforces packets-per-second and connection-tracking allowances per interface (<code>ethtool -S</code> shows <code>bw_in_allowance_exceeded</code>, <code>pps_allowance_exceeded</code>, <code>conntrack_allowance_exceeded</code> on ENA). When those counters increase, the instance is too small for the traffic, regardless of CPU usage.</p>
+<h2 id="offloads">Offloads</h2>
+<p>The kernel and NIC reduce per-packet work by handling large chunks:</p>
+<table>
+<thead>
+<tr>
+<th>Offload</th>
+<th>Direction</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TSO / GSO</strong> (TCP/generic segmentation offload)</td>
+<td>Send</td>
+<td>The stack hands the NIC (or the last software layer) a 64 KB "super-packet"; it is split into MTU-sized packets at the end</td>
+</tr>
+<tr>
+<td><strong>GRO / LRO</strong> (generic/large receive offload)</td>
+<td>Receive</td>
+<td>Consecutive packets of a flow are merged into one large packet before TCP processing</td>
+</tr>
+<tr>
+<td>Checksum offload</td>
+<td>Both</td>
+<td>NIC computes/verifies checksums</td>
+</tr>
+<tr>
+<td>UDP GSO/GRO</td>
+<td>Both</td>
+<td>The same for UDP — important for QUIC performance</td>
+</tr>
+<tr>
+<td>kTLS offload</td>
+<td>Send</td>
+<td>NIC encrypts TLS records (some NICs)</td>
+</tr>
+</tbody>
+</table>
+<p><code>ethtool -k ens5</code> lists offloads. Because of offloads, <code>tcpdump</code> on the sending host may show packets larger than the MTU — they are split later; this is normal.</p>
+<h2 id="socket-buffers-and-drops">Socket buffers and drops</h2>
+<div class="highlight"><pre><span></span><code>nstat<span class="w"> </span>-az<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'RcvbufErrors|SndbufErrors|InErrors|ListenOverflows|ListenDrops|TCPBacklogDrop|PruneCalled'</span>
+ss<span class="w"> </span>-tmn<span class="w">                  </span><span class="c1"># per-socket memory: skmem:(r...,rb...,t...,tb...)</span>
+cat<span class="w"> </span>/proc/net/udp<span class="w">        </span><span class="c1"># UDP sockets with drop counters (last column)</span>
+netstat<span class="w"> </span>-su<span class="w">              </span><span class="c1"># UDP: "receive buffer errors"</span>
+</code></pre></div>
+
+<p><strong>UDP drops</strong>: when the application does not read datagrams fast enough, the socket's receive buffer fills and new datagrams are dropped (<code>RcvbufErrors</code>). There is no retransmission — metrics, logs or DNS responses vanish silently. Fixes: increase the buffer (<code>SO_RCVBUF</code>, limited by <code>net.core.rmem_max</code>), read faster (more threads, <code>recvmmsg</code> to receive many datagrams per call, <code>SO_REUSEPORT</code> to spread across sockets), or use TCP.</p>
+<p><strong>TCP accept queue overflow</strong> (<code>ListenOverflows</code>): see Chapter 3 and Book 18.</p>
+<h2 id="netfilter-and-connection-tracking">Netfilter and connection tracking</h2>
+<p><strong>Netfilter</strong> hooks (PREROUTING, INPUT, FORWARD, OUTPUT, POSTROUTING) run iptables or nftables rules. <strong>conntrack</strong> records every connection (or UDP flow) passing through NAT or stateful rules:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>conntrack<span class="w"> </span>-S<span class="w">                              </span><span class="c1"># per-CPU statistics: found, insert_failed, drop</span>
+sudo<span class="w"> </span>conntrack<span class="w"> </span>-C<span class="w">                              </span><span class="c1"># current entry count</span>
+sysctl<span class="w"> </span>net.netfilter.nf_conntrack_max<span class="w">          </span><span class="c1"># limit</span>
+sysctl<span class="w"> </span>net.netfilter.nf_conntrack_tcp_timeout_established<span class="w">   </span><span class="c1"># default 5 days (432000 s)</span>
+dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>conntrack<span class="w">                         </span><span class="c1"># "nf_conntrack: table full, dropping packet"</span>
+</code></pre></div>
+
+<p>Each entry uses ~300 bytes; the default maximum scales with memory and is often 65,536–262,144. A Kubernetes node or NAT host handling many short connections (each lingers in TIME_WAIT-equivalent states) can fill it, causing random connection failures. Fixes: raise <code>nf_conntrack_max</code> (and the hash table size), shorten timeouts for closed states, reuse connections, and exempt high-volume traffic that does not need tracking with <code>NOTRACK</code> rules (e.g., DNS on a busy resolver).</p>
+<p><strong>iptables scaling</strong>: kube-proxy in iptables mode creates rules per Service and endpoint, evaluated sequentially; with tens of thousands of Services, rule updates take seconds to minutes and per-packet evaluation grows. <strong>IPVS mode</strong> (hash tables), <strong>nftables mode</strong> (kube-proxy's newer backend) and <strong>eBPF datapaths</strong> (Cilium) scale far better.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: find the drops</p>
+<p>On a Linux machine, read <code>nstat -az | grep -i -E "drop|overflow|retrans"</code>, <code>ss -tmi</code> for one busy connection, and <code>ethtool -S &lt;interface&gt;</code> for drop counters. Generate load with <code>iperf3</code>. You are ready to continue if you can name which counters would show NIC ring overflow, socket receive-buffer overflow and TCP retransmissions.</p>
+</div>
+<h2 id="ebpf-and-xdp">eBPF and XDP</h2>
+<p><strong>eBPF</strong> lets you attach verified programs to kernel hooks. For networking:</p>
+<ul>
+<li><strong>XDP</strong> (eXpress Data Path): runs in the driver before an <code>sk_buff</code> is even allocated. It can drop, pass, rewrite or redirect packets at tens of millions of packets per second per server. Used for DDoS mitigation (Cloudflare drops attack traffic with XDP), load balancing (Meta's <strong>Katran</strong> is an XDP L4 load balancer), and firewalls.</li>
+<li><strong>tc eBPF</strong>: programmable classification and rewriting on ingress and egress, with full packet metadata.</li>
+<li><strong>Socket-level eBPF</strong> (sockops, sk_msg): accelerate local connections (Cilium can short-circuit pod-to-pod traffic on the same node).</li>
+<li><strong>Observability</strong>: the BCC tools in Book 18 (<code>tcpretrans</code>, <code>tcplife</code>, <code>tcpconnect</code>) read kernel events with eBPF.</li>
+</ul>
+<p><strong>Cilium</strong> uses eBPF to implement Kubernetes Services, NetworkPolicies (including L7 policies), encryption and observability (<strong>Hubble</strong> shows every flow and dropped packet with reasons), replacing iptables entirely.</p>
+<h2 id="kernel-bypass">Kernel bypass</h2>
+<p>For extreme packet rates, some systems skip the kernel stack entirely:</p>
+<table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>How</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DPDK</strong></td>
+<td>User-space drivers poll NIC queues directly; dedicated cores spin</td>
+<td>Telecom, software routers, some load balancers and firewalls</td>
+</tr>
+<tr>
+<td><strong>AF_XDP</strong></td>
+<td>Sockets that receive packets straight from XDP into user-space memory</td>
+<td>Middle ground: keeps the kernel driver</td>
+</tr>
+<tr>
+<td><strong>RDMA</strong> (InfiniBand, RoCE)</td>
+<td>NICs read/write remote memory directly, bypassing both kernels and CPUs</td>
+<td>HPC, ML training clusters (GPU-to-GPU across servers), storage</td>
+</tr>
+<tr>
+<td><strong>io_uring</strong> with zero-copy send/receive</td>
+<td>Batched asynchronous syscalls, fewer copies</td>
+<td>High-performance servers on standard stacks</td>
+</tr>
+</tbody>
+</table>
+<p>Typical web services do not need kernel bypass: a well-configured Linux stack handles millions of packets per second per server. Bypass adds operational cost (dedicated cores, custom stacks, no standard tools).</p>
+<h2 id="benchmarking-a-network-path-properly">Benchmarking a network path properly</h2>
+<div class="highlight"><pre><span></span><code>iperf3<span class="w"> </span>-c<span class="w"> </span>HOST<span class="w"> </span>-P<span class="w"> </span><span class="m">8</span><span class="w"> </span>-t<span class="w"> </span><span class="m">30</span><span class="w">                  </span><span class="c1"># throughput (TCP)</span>
+iperf3<span class="w"> </span>-c<span class="w"> </span>HOST<span class="w"> </span>-u<span class="w"> </span>-b<span class="w"> </span>2G<span class="w"> </span>-l<span class="w"> </span><span class="m">1400</span><span class="w">            </span><span class="c1"># UDP, loss and jitter</span>
+sockperf<span class="w"> </span>ping-pong<span class="w"> </span>-i<span class="w"> </span>HOST<span class="w"> </span>-p<span class="w"> </span><span class="m">11111</span><span class="w">        </span><span class="c1"># latency (request/response round trips)</span>
+netperf<span class="w"> </span>-H<span class="w"> </span>HOST<span class="w"> </span>-t<span class="w"> </span>TCP_RR<span class="w">                  </span><span class="c1"># transactions per second with 1-byte request/response</span>
+wrk<span class="w"> </span>-t8<span class="w"> </span>-c400<span class="w"> </span>-d30s<span class="w"> </span>--latency<span class="w"> </span>http://HOST/<span class="w"> </span><span class="c1"># HTTP load (Book 07)</span>
+</code></pre></div>
+
+<p>Rules: run the load generator on a <strong>different machine</strong> from the system under test, check that the client is not the bottleneck (its CPU, ephemeral ports, connection-tracking limits), warm up connections, report percentiles not averages, and compare with the instance's documented network limits.</p>
+<h2 id="a-worked-investigation">A worked investigation</h2>
+<p>A metrics collector (UDP, StatsD protocol) receives 400,000 datagrams/s and dashboards show gaps.</p>
+<ol>
+<li><code>netstat -su</code> → <code>receive buffer errors</code> increasing by ~20,000/s: the socket buffer overflows (5% loss).</li>
+<li><code>ss -uamn sport = :8125</code> shows <code>rb212992</code> (208 KB buffer) — the default, filled by a 50 ms pause.</li>
+<li><code>top -H</code> shows the collector's single reading thread at 100% CPU.</li>
+<li>Fixes: raise <code>net.core.rmem_max</code> and set <code>SO_RCVBUF</code> to 16 MB (absorbs pauses), use <code>SO_REUSEPORT</code> with 4 reader threads (spreads load across cores), read with <code>recvmmsg</code> in batches of 64 (fewer syscalls).</li>
+<li>Result: <code>receive buffer errors</code> flat; CPU per datagram reduced by ~60%.</li>
+</ol>
+<h2 id="map-of-counters">Map of counters</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the NIC drop?</td>
+<td><code>ethtool -S</code> (<code>rx_missed</code>, <code>*_allowance_exceeded</code>), <code>ip -s link</code></td>
+</tr>
+<tr>
+<td>Is softirq processing a bottleneck?</td>
+<td><code>top</code> <code>si</code>, <code>/proc/softirqs</code>, <code>/proc/net/softnet_stat</code> (2nd column = drops, 3rd = time squeeze)</td>
+</tr>
+<tr>
+<td>Is conntrack full?</td>
+<td><code>conntrack -S</code>, <code>dmesg</code></td>
+</tr>
+<tr>
+<td>Are firewalls dropping?</td>
+<td><code>iptables -L -v</code> counters, <code>nft list ruleset</code> counters, Cilium/Hubble drops</td>
+</tr>
+<tr>
+<td>Are listen queues overflowing?</td>
+<td><code>nstat</code> <code>ListenOverflows</code>, <code>ss -ltn</code> Recv-Q</td>
+</tr>
+<tr>
+<td>Are sockets overflowing?</td>
+<td><code>nstat</code> <code>RcvbufErrors</code>, <code>netstat -su</code></td>
+</tr>
+<tr>
+<td>Are there retransmissions?</td>
+<td><code>nstat</code> <code>TcpRetransSegs</code>, <code>tcpretrans</code>, <code>ss -ti</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_6">What comes next</h2>
+<p>Book 19 is complete: you understand networks from Ethernet frames to load balancers and the kernel's packet path. Book 20 turns to algorithms and data structures in depth: complexity, the core structures, graphs, dynamic programming and the patterns used in interviews and real systems.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>A packet passes NIC rings, NAPI softirq, GRO, XDP, tc, netfilter/conntrack, routing, TCP/UDP and socket buffers; every queue has drop counters.</li>
+<li>Spread interrupts with RSS, IRQ affinity and RPS; watch NIC and cloud allowance counters; instance size limits bandwidth, packets per second and tracked connections.</li>
+<li>Offloads (TSO/GSO, GRO, checksum, UDP GSO) reduce per-packet costs.</li>
+<li>UDP drops silently when receive buffers overflow — size buffers, batch reads, spread with SO_REUSEPORT.</li>
+<li>conntrack tables fill on busy NAT/Kubernetes nodes; iptables rule chains scale poorly — IPVS, nftables and eBPF (Cilium) scale better.</li>
+<li>XDP and eBPF provide programmable fast paths; DPDK, AF_XDP and RDMA bypass the kernel for specialized needs.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 19 summary</p>
+<p>You can now explain and debug networks from Ethernet frames and ARP to subnet plans, IPv6 and NAT; routing tables, BGP and anycast; TCP handshakes, TIME_WAIT, windows, congestion control, Nagle and keepalives; UDP; DNS resolution and caching; the TLS 1.3 handshake and certificate operations; HTTP/1.1, HTTP/2, HTTP/3 and QUIC; gRPC and WebSockets on the wire; L4 and L7 load balancing, CDNs, service meshes, Kubernetes networking and VPNs; and the Linux network stack with its queues, counters, conntrack, eBPF and XDP. Next: <strong>Book 20 — Data Structures and Algorithms in Depth</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>On a Linux VM, display the NIC's queues, ring sizes and interrupt distribution; run <code>iperf3 -P 8</code> and watch <code>/proc/interrupts</code> and <code>top</code> (<code>si</code>).</li>
+<li>Write a UDP receiver that sleeps 100 ms every second while a sender transmits 100,000 datagrams/s; measure drops with <code>netstat -su</code>, then fix them with buffer size and batching.</li>
+<li>Fill the conntrack table on a test VM (lower <code>nf_conntrack_max</code> to 1,000, then open many connections) and observe the kernel message and failures.</li>
+<li>Install Cilium in a kind or minikube cluster and use Hubble to observe flows and a NetworkPolicy drop.</li>
+<li>Write a minimal XDP program (with <code>xdp-tools</code> or libbpf examples) that drops UDP packets to one port, and measure its effect with a packet generator.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A service behind a NAT gateway or busy firewall sees random connection failures at high connection rates. Which kernel table may be full, and how do you check?</li>
+<li>What do GRO and TSO do, and why can they confuse <code>tcpdump</code> output?</li>
+<li>What is the listen backlog, and what happens when it overflows during a traffic spike?</li>
+<li>When is kernel bypass (DPDK) or XDP worth its complexity?</li>
+<li>Why should network benchmarks use several parallel streams and report both throughput and latency?</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="links-ethernet-ip-addressing-subnetting-ipv6-and-nat_1">Links, Ethernet, IP Addressing, Subnetting, IPv6 and NAT</h2>
+<p><strong>Checkpoint.</strong> A <code>/20</code> contains 16 <code>/24</code>s (2⁴).</p>
+<ol>
+<li>62 (64 minus network and broadcast addresses). AWS reserves 5 addresses per subnet, leaving 59.</li>
+<li>ARP finds the MAC address for an IP on the local link. For a destination outside the subnet, the host sends the frame to the default gateway's MAC address (resolved by ARP), with the final destination IP unchanged.</li>
+<li>Overlapping address ranges make routing ambiguous: a packet to <code>10.0.1.5</code> could belong to either side.</li>
+<li>The router rewrites source address and port for outgoing connections and keeps a translation table to map replies back. It breaks unsolicited inbound connections (peer-to-peer, hosting) without port forwarding or traversal techniques.</li>
+<li>IPv6 has 2¹²⁸ addresses, enough for every device to have a global address. Neighbor Discovery Protocol (ICMPv6) replaces ARP.</li>
+</ol>
+<h2 id="routing-bgp-and-how-the-internet-is-connected_1">Routing, BGP and How the Internet Is Connected</h2>
+<p><strong>Checkpoint.</strong> Large latency jumps usually match long physical links (crossing oceans) or congested exchange points.</p>
+<ol>
+<li>To the next hop for <code>10.1.0.0/16</code>, the longest (most specific) matching prefix.</li>
+<li>A network announced prefixes it did not own (or should not re-announce), and other networks accepted them, sending traffic to the wrong place. Because BGP trusts announcements by default, traffic for major services can be blackholed. RPKI route-origin validation and filtering reduce this.</li>
+<li>Many servers announce the same prefix from different locations; BGP routes each user to the topologically nearest announcement. DNS queries are short and stateless, so anycast gives low latency and absorbs attacks.</li>
+<li>Every leaf connects to every spine, giving many equal-cost paths; ECMP spreads flows across them for high bandwidth and resilience, with predictable hop counts.</li>
+<li>Routes carry the full AS path, and each AS chooses routes by its business policy (customer, peer, provider preferences) rather than by metric distance.</li>
+</ol>
+<h2 id="tcp-in-depth-and-udp_1">TCP in Depth, and UDP</h2>
+<p><strong>Checkpoint.</strong> The side that closes first (sends the first FIN) enters TIME_WAIT.</p>
+<ol>
+<li>100 Mbit/s × 0.2 s = 20 Mbit = 2.5 MB. A receive window smaller than that (for example 64 KB without window scaling) caps throughput at window ÷ RTT (64 KB / 0.2 s ≈ 320 KB/s).</li>
+<li>Ephemeral ports are exhausted, many held in TIME_WAIT by the client. Reuse connections (keep-alive, pooling), widen the port range, or enable <code>tcp_tw_reuse</code>.</li>
+<li>Nagle holds small writes until earlier data is acknowledged, while the receiver delays ACKs hoping to piggyback them. Set <code>TCP_NODELAY</code> for latency-sensitive protocols, or write whole messages at once.</li>
+<li>Loss-based algorithms halve the window on loss, and recovery grows the window by about one segment per RTT; with long RTTs recovery takes a long time. BBR models bandwidth and RTT instead.</li>
+<li>When late data is useless (voice, video, games), for simple request-response (DNS), or when building a custom transport (QUIC). The application handles loss, ordering, congestion and message size.</li>
+</ol>
+<h2 id="dns-and-tls-in-depth_1">DNS and TLS in Depth</h2>
+<p><strong>Checkpoint.</strong> Cached answers count down the TTL; when it reaches zero, the resolver asks the authoritative server again.</p>
+<ol>
+<li>Resolvers cached the record for up to the TTL (and some ignore TTLs). Lower the TTL (for example to 60 s) at least one old-TTL period before the migration, then change the record.</li>
+<li>TLS 1.3: 1 RTT for TCP plus 1 RTT for TLS (2 RTT total). TLS 1.2: 1 for TCP plus 2 for TLS (3 RTT).</li>
+<li>The server does not send the intermediate certificate(s), so clients without them cached cannot build a chain to a trusted root. Serve the full chain.</li>
+<li>0-RTT data can be replayed by an attacker, so a request such as "transfer money" could run twice. Accept only idempotent requests in 0-RTT.</li>
+<li>The client also presents a certificate, so both sides authenticate. It is used between services (service meshes, zero trust) and for B2B APIs.</li>
+</ol>
+<h2 id="http11-http2-http3-and-quic-grpc-and-websockets-on-the-wire_1">HTTP/1.1, HTTP/2, HTTP/3 and QUIC, gRPC and WebSockets on the Wire</h2>
+<p><strong>Checkpoint.</strong> ALPN in the TLS handshake decides HTTP/1.1 versus HTTP/2; HTTP/3 is discovered via the <code>Alt-Svc</code> header or DNS HTTPS records.</p>
+<ol>
+<li>All streams share one TCP connection, so a lost packet stalls every stream until retransmitted. QUIC handles loss per stream, so other streams continue.</li>
+<li>It opens several connections, defeating multiplexing and HPACK compression, and repeats handshakes and congestion-control ramp-ups.</li>
+<li>Connections are identified by connection IDs, not the IP and port four-tuple, so the client can continue from a new address after path validation.</li>
+<li>gRPC uses HTTP/2 features such as trailers and long-lived bidirectional streams that browsers do not expose to JavaScript; browsers need gRPC-Web through a proxy, or Connect.</li>
+<li>The client sends <code>GET</code> with <code>Upgrade: websocket</code>, <code>Connection: Upgrade</code> and a key; the server replies <code>101 Switching Protocols</code>. Proxies that do not support upgrades or that time out idle connections break it.</li>
+</ol>
+<h2 id="load-balancers-proxies-cdns-service-meshes-vpns-and-kubernetes-networking_1">Load Balancers, Proxies, CDNs, Service Meshes, VPNs and Kubernetes Networking</h2>
+<p><strong>Checkpoint.</strong> Health checks remove failed backends; retries on idempotent requests cover the gap before detection.</p>
+<ol>
+<li>It sees only IP addresses and ports, not HTTP paths, because it does not terminate or parse the connection.</li>
+<li>Use <code>X-Forwarded-For</code> (or the PROXY protocol at L4). Trust only the value added by your own proxies, since clients can send fake headers.</li>
+<li>Balancing happens per connection, and each client holds one long-lived connection with many requests multiplexed on it, so load follows connections, not requests. Use L7 (per-request) balancing or client-side balancing.</li>
+<li>kube-proxy (iptables or IPVS) or an eBPF CNI rewrites packets to the virtual IP into the address of a chosen ready pod; the CNI routes the packet to that pod's node.</li>
+<li>mTLS, retries, timeouts, traffic splitting and per-request metrics without code changes; it costs latency per hop, CPU and memory per pod, and operational complexity.</li>
+</ol>
+<h2 id="the-path-of-a-packet-through-linux-and-high-performance-networking_1">The Path of a Packet Through Linux, and High-Performance Networking</h2>
+<p><strong>Checkpoint.</strong> NIC ring overflow appears in <code>ethtool -S</code> (rx missed or dropped); socket buffer overflow in <code>nstat</code> (<code>TcpExtTCPRcvQDrop</code>, <code>UdpRcvbufErrors</code>); retransmissions in <code>TcpRetransSegs</code>.</p>
+<ol>
+<li>The conntrack table (<code>nf_conntrack</code>). Check <code>conntrack -S</code> or <code>/proc/sys/net/netfilter/nf_conntrack_count</code> against <code>nf_conntrack_max</code> and look for "table full" in <code>dmesg</code>.</li>
+<li>They combine (receive) or split (transmit) segments in the NIC or kernel to reduce per-packet overhead, so <code>tcpdump</code> may show packets larger than the MTU.</li>
+<li>The queue of completed connections waiting for <code>accept()</code>. When it overflows, new SYNs or ACKs are dropped and clients retry after a delay (often 1 s or more), causing latency spikes.</li>
+<li>For packet-processing workloads at millions of packets per second (load balancers, DDoS filtering, telecom) where per-packet kernel costs dominate; not for typical web services.</li>
+<li>One stream may be limited by one core or by TCP windowing; parallel streams reveal the path's capacity. Throughput alone hides latency and loss problems that affect real request performance.</li>
+</ol></main></body></html>

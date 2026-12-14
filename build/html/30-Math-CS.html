@@ -1,0 +1,1534 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mathematics for Computer Science</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 30</div>
+      <h1 class="cover-title">Mathematics for Computer Science</h1>
+      <div class="cover-subtitle">Logic, proofs, sets and relations; counting and probability for hashing, IDs, retries and reliability; statistics for latency, capacity and experiments; linear algebra for graphics, embeddings and machine learning; calculus and optimization; number theory and the mathematics of cryptography; information theory; and floating-point arithmetic — every result worked through with real numbers.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#logic-proofs-sets-relations-and-induction">Logic, Proofs, Sets, Relations and Induction</a><ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-precise-reasoning-means-stating-exactly-what-is-assumed-and-what-is-claimed-then-deriving-each-step-from-rules-and-the-same-rules-boolean-algebra-set-operations-induction-invariants-let-you-simplify-conditions-design-data-models-and-prove-code-correct">First principle: precise reasoning means stating exactly what is assumed and what is claimed, then deriving each step from rules — and the same rules (Boolean algebra, set operations, induction, invariants) let you simplify conditions, design data models and prove code correct</a></li>
+<li><a href="#propositional-logic">Propositional logic</a></li>
+<li><a href="#predicate-logic-and-quantifiers">Predicate logic and quantifiers</a></li>
+<li><a href="#sets">Sets</a></li>
+<li><a href="#relations-and-functions">Relations and functions</a></li>
+<li><a href="#proof-techniques">Proof techniques</a></li>
+<li><a href="#formal-methods-in-industry">Formal methods in industry</a></li>
+</ul>
+</li>
+<li><a href="#counting-and-probability-for-engineers">Counting and Probability for Engineers</a><ul>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-count-the-possible-outcomes-exactly-or-bound-them-assign-probabilities-under-clearly-stated-independence-assumptions-and-check-those-assumptions-because-the-most-damaging-errors-come-from-assuming-independence-where-failures-are-correlated">First principle: count the possible outcomes exactly (or bound them), assign probabilities under clearly stated independence assumptions, and check those assumptions — because the most damaging errors come from assuming independence where failures are correlated</a></li>
+<li><a href="#counting">Counting</a></li>
+<li><a href="#probability-basics">Probability basics</a></li>
+<li><a href="#expected-value">Expected value</a></li>
+<li><a href="#the-birthday-problem-and-id-collisions">The birthday problem and ID collisions</a></li>
+<li><a href="#bayes-theorem-and-base-rates">Bayes' theorem and base rates</a></li>
+<li><a href="#distributions-you-will-meet">Distributions you will meet</a></li>
+<li><a href="#randomized-algorithms">Randomized algorithms</a></li>
+</ul>
+</li>
+<li><a href="#statistics-for-performance-capacity-and-experiments">Statistics for Performance, Capacity and Experiments</a><ul>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-describe-distributions-not-single-numbers-use-percentiles-for-skewed-data-quantify-uncertainty-before-claiming-a-difference-and-use-queueing-relationships-to-understand-why-latency-explodes-as-utilization-approaches-100">First principle: describe distributions, not single numbers — use percentiles for skewed data, quantify uncertainty before claiming a difference, and use queueing relationships to understand why latency explodes as utilization approaches 100%</a></li>
+<li><a href="#describing-data-mean-median-percentiles">Describing data: mean, median, percentiles</a></li>
+<li><a href="#sampling-and-uncertainty">Sampling and uncertainty</a></li>
+<li><a href="#correlation-regression-and-causation">Correlation, regression and causation</a></li>
+<li><a href="#queueing-theory-why-systems-fall-over">Queueing theory: why systems fall over</a></li>
+<li><a href="#capacity-planning">Capacity planning</a></li>
+</ul>
+</li>
+<li><a href="#linear-algebra-for-graphics-search-and-machine-learning">Linear Algebra for Graphics, Search and Machine Learning</a><ul>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-vectors-represent-points-directions-or-feature-lists-matrices-represent-linear-transformations-and-datasets-and-most-of-graphics-and-machine-learning-is-computing-products-distances-and-decompositions-of-them-efficiently">First principle: vectors represent points, directions or feature lists; matrices represent linear transformations and datasets; and most of graphics and machine learning is computing products, distances and decompositions of them efficiently</a></li>
+<li><a href="#vectors">Vectors</a></li>
+<li><a href="#matrices">Matrices</a></li>
+<li><a href="#eigenvalues-eigenvectors-and-pca">Eigenvalues, eigenvectors and PCA</a></li>
+<li><a href="#singular-value-decomposition">Singular value decomposition</a></li>
+<li><a href="#linear-algebra-inside-neural-networks">Linear algebra inside neural networks</a></li>
+<li><a href="#computing-it-efficiently">Computing it efficiently</a></li>
+</ul>
+</li>
+<li><a href="#calculus-logarithms-and-optimization">Calculus, Logarithms and Optimization</a><ul>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-derivatives-measure-how-fast-an-output-changes-when-an-input-changes-optimization-follows-derivatives-downhill-to-find-good-parameters-and-exponentials-and-logarithms-describe-repeated-multiplication-growth-halving-and-information">First principle: derivatives measure how fast an output changes when an input changes; optimization follows derivatives downhill to find good parameters; and exponentials and logarithms describe repeated multiplication — growth, halving and information</a></li>
+<li><a href="#exponentials-and-logarithms">Exponentials and logarithms</a></li>
+<li><a href="#derivatives">Derivatives</a></li>
+<li><a href="#optimization-and-gradient-descent">Optimization and gradient descent</a></li>
+<li><a href="#integrals-and-areas-briefly">Integrals and areas, briefly</a></li>
+<li><a href="#asymptotics-as-calculus">Asymptotics as calculus</a></li>
+</ul>
+</li>
+<li><a href="#number-theory-cryptography-information-theory-and-floating-point">Number Theory, Cryptography, Information Theory and Floating Point</a><ul>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-modular-arithmetic-gives-operations-that-are-easy-to-compute-but-believed-hard-to-reverse-which-is-the-basis-of-public-key-cryptography-entropy-measures-information-and-unpredictability-and-floating-point-approximates-real-numbers-with-fixed-precision-so-equality-and-accumulation-need-care">First principle: modular arithmetic gives operations that are easy to compute but believed hard to reverse, which is the basis of public-key cryptography; entropy measures information and unpredictability; and floating point approximates real numbers with fixed precision, so equality and accumulation need care</a></li>
+<li><a href="#modular-arithmetic">Modular arithmetic</a></li>
+<li><a href="#public-key-cryptography">Public-key cryptography</a></li>
+<li><a href="#hash-functions-macs-and-their-properties">Hash functions, MACs and their properties</a></li>
+<li><a href="#information-theory">Information theory</a></li>
+<li><a href="#floating-point-arithmetic">Floating-point arithmetic</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="logic-proofs-sets-relations-and-induction">Logic, Proofs, Sets, Relations and Induction</h1>
+<h2 id="the-problem">The problem</h2>
+<p>A feature flag condition reads <code>!(isAdmin &amp;&amp; !isTrial) || region == "EU"</code>, and nobody is sure when it is true. A loop is "obviously correct" until it fails on an empty list. A permissions check uses "any" where it needed "all". An interviewer asks why a recursive algorithm terminates. Mathematics in software is mostly not calculus. It is precise reasoning about conditions, collections, relationships and repetition. This chapter covers the discrete mathematics that engineers use every day, often without naming it.</p>
+<h2 id="first-principle-precise-reasoning-means-stating-exactly-what-is-assumed-and-what-is-claimed-then-deriving-each-step-from-rules-and-the-same-rules-boolean-algebra-set-operations-induction-invariants-let-you-simplify-conditions-design-data-models-and-prove-code-correct">First principle: precise reasoning means stating exactly what is assumed and what is claimed, then deriving each step from rules — and the same rules (Boolean algebra, set operations, induction, invariants) let you simplify conditions, design data models and prove code correct</h2>
+<h2 id="propositional-logic">Propositional logic</h2>
+<p>A <strong>proposition</strong> is a statement that is true or false. Propositions combine with operators:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Symbol</th>
+<th>Code</th>
+<th>True when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not</td>
+<td>¬p</td>
+<td><code>!p</code></td>
+<td>p is false</td>
+</tr>
+<tr>
+<td>And</td>
+<td>p ∧ q</td>
+<td><code>p &amp;&amp; q</code></td>
+<td>both true</td>
+</tr>
+<tr>
+<td>Or</td>
+<td>p ∨ q</td>
+<td><code>p \|\| q</code></td>
+<td>at least one true</td>
+</tr>
+<tr>
+<td>Implies</td>
+<td>p → q</td>
+<td><code>!p \|\| q</code></td>
+<td>not (p true and q false)</td>
+</tr>
+<tr>
+<td>If and only if</td>
+<td>p ↔ q</td>
+<td><code>p == q</code></td>
+<td>same truth value</td>
+</tr>
+<tr>
+<td>Exclusive or</td>
+<td>p ⊕ q</td>
+<td><code>p != q</code>, <code>p ^ q</code></td>
+<td>exactly one true</td>
+</tr>
+</tbody>
+</table>
+<p>Implication confuses people. "If the user is an admin, they can delete" (admin → canDelete) says nothing about non-admins. It is false only when an admin cannot delete. Its <strong>contrapositive</strong>, ¬canDelete → ¬admin, is equivalent. Its <strong>converse</strong>, canDelete → admin, is <strong>not</strong> equivalent, and confusing the two is a classic reasoning error in access-control reviews.</p>
+<h3 id="laws-for-simplifying-conditions">Laws for simplifying conditions</h3>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De Morgan</td>
+<td>¬(p ∧ q) ≡ ¬p ∨ ¬q;  ¬(p ∨ q) ≡ ¬p ∧ ¬q</td>
+</tr>
+<tr>
+<td>Double negation</td>
+<td>¬¬p ≡ p</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)</td>
+</tr>
+<tr>
+<td>Absorption</td>
+<td>p ∨ (p ∧ q) ≡ p;  p ∧ (p ∨ q) ≡ p</td>
+</tr>
+<tr>
+<td>Implication</td>
+<td>p → q ≡ ¬p ∨ q</td>
+</tr>
+</tbody>
+</table>
+<p>Simplifying the flag from the problem statement:</p>
+<div class="highlight"><pre><span></span><code>!(isAdmin &amp;&amp; !isTrial) || region == "EU"
+= (!isAdmin || isTrial) || isEU            (De Morgan, double negation)
+= !isAdmin || isTrial || isEU
+</code></pre></div>
+
+<p>In words: the condition is true unless the user is a non-trial admin outside the EU. Writing it as <code>!(isAdmin &amp;&amp; !isTrial &amp;&amp; !isEU)</code> states that exception directly, and it is easier to review.</p>
+<p>A <strong>truth table</strong> checks equivalence exhaustively. With n variables it has 2ⁿ rows: fine for 3–4 variables, and the reason SAT solvers exist for larger problems. <strong>SAT</strong> (Boolean satisfiability) was the first problem proved NP-complete (Cook, 1971), and modern SAT and SMT solvers (Z3, CVC5) solve industrial instances with millions of variables. They are used in package dependency resolution, hardware verification, compilers, and AWS's Zelkova, which verifies IAM policies.</p>
+<h3 id="short-circuit-evaluation-is-logic-plus-order">Short-circuit evaluation is logic plus order</h3>
+<p><code>user != null &amp;&amp; user.isAdmin()</code> relies on <code>&amp;&amp;</code> not evaluating its right side when the left side is false. Logically, <code>p ∧ q ≡ q ∧ p</code>, but in code the order also controls side effects and null safety.</p>
+<h2 id="predicate-logic-and-quantifiers">Predicate logic and quantifiers</h2>
+<p><strong>Predicates</strong> take arguments: <code>paid(o)</code> is "order o is paid". <strong>Quantifiers</strong> range over a domain:</p>
+<ul>
+<li>∀o ∈ Orders: paid(o) → hasPayment(o), meaning "every paid order has a payment". This is an invariant you can test with SQL: <code>SELECT count(*) FROM orders WHERE status = 'paid' AND payment_id IS NULL</code> must return 0.</li>
+<li>∃u ∈ Users: admin(u), meaning "there is at least one admin".</li>
+</ul>
+<p><strong>Negating a quantifier</strong> swaps it: ¬∀x P(x) ≡ ∃x ¬P(x). To disprove "every request completes under 1 s", one counterexample is enough. In code:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">orders</span><span class="p">.</span><span class="nx">every</span><span class="p">(</span><span class="nx">o</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"paid"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">paymentId</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span><span class="w">    </span><span class="c1">// ∀</span>
+<span class="nx">users</span><span class="p">.</span><span class="nx">some</span><span class="p">(</span><span class="nx">u</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">u</span><span class="p">.</span><span class="nx">role</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">);</span><span class="w">                                </span><span class="c1">// ∃</span>
+<span class="p">[].</span><span class="nx">every</span><span class="p">(</span><span class="nx">x</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span><span class="w">   </span><span class="c1">// true  — a universal statement over an empty set is (vacuously) true</span>
+<span class="p">[].</span><span class="nx">some</span><span class="p">(</span><span class="nx">x</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span><span class="w">     </span><span class="c1">// false — an existential statement over an empty set is false</span>
+</code></pre></div>
+
+<p>Vacuous truth causes real bugs. "All selected items are deletable" is true when nothing is selected, so the "Delete" button becomes enabled. Check emptiness explicitly when it matters.</p>
+<p>Nested quantifier order matters. ∀user ∃role assigned(user, role) means "every user has some role". ∃role ∀user assigned(user, role) means "one role is shared by every user". These are very different policies.</p>
+<h2 id="sets">Sets</h2>
+<p>A <strong>set</strong> is an unordered collection of distinct elements.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Notation</th>
+<th>SQL</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Union</td>
+<td>A ∪ B</td>
+<td><code>UNION</code></td>
+<td><code>new Set([...a, ...b])</code>, <code>a.union(b)</code> (ES2025)</td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td>A ∩ B</td>
+<td><code>INTERSECT</code>, inner join on keys</td>
+<td><code>a.intersection(b)</code></td>
+</tr>
+<tr>
+<td>Difference</td>
+<td>A \ B</td>
+<td><code>EXCEPT</code>, anti-join (<code>NOT EXISTS</code>)</td>
+<td><code>a.difference(b)</code></td>
+</tr>
+<tr>
+<td>Symmetric difference</td>
+<td>A △ B</td>
+<td></td>
+<td><code>a.symmetricDifference(b)</code></td>
+</tr>
+<tr>
+<td>Membership</td>
+<td>x ∈ A</td>
+<td><code>IN</code>, <code>EXISTS</code></td>
+<td><code>a.has(x)</code></td>
+</tr>
+<tr>
+<td>Subset</td>
+<td>A ⊆ B</td>
+<td></td>
+<td><code>a.isSubsetOf(b)</code></td>
+</tr>
+<tr>
+<td>Cartesian product</td>
+<td>A × B</td>
+<td><code>CROSS JOIN</code></td>
+<td>nested loops</td>
+</tr>
+<tr>
+<td>Power set</td>
+<td>𝒫(A), 2^|A| subsets</td>
+<td></td>
+<td>bitmasks over n elements</td>
+</tr>
+</tbody>
+</table>
+<p>Set reasoning appears constantly:</p>
+<ul>
+<li><strong>Permission checks</strong>: the user's permissions ⊇ the permissions the action requires.</li>
+<li><strong>Diffing configurations</strong>: to-add = desired \ current, to-remove = current \ desired. Kubernetes controllers, Terraform plans and React's reconciliation all compute set differences of this kind.</li>
+<li><strong>Inclusion–exclusion</strong>: |A ∪ B| = |A| + |B| − |A ∩ B|. If 6,000 users used search and 4,000 used filters, total engaged users is not 10,000 unless no one used both. With 1,500 using both, it is 8,500. Dashboards that add up overlapping segments overcount.</li>
+<li><strong>SQL NULLs are not set elements in the usual sense</strong>: <code>x NOT IN (subquery)</code> returns no rows if the subquery contains a NULL, because <code>x &lt;&gt; NULL</code> is unknown. Use <code>NOT EXISTS</code> (Book 21).</li>
+</ul>
+<h2 id="relations-and-functions">Relations and functions</h2>
+<p>A <strong>relation</strong> from A to B is a set of pairs (a, b). Database tables are relations, and that is where the name "relational model" comes from (Codd, 1970). Properties of a relation R on one set:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflexive</td>
+<td>a R a for all a</td>
+<td>"≤", "same team as"</td>
+</tr>
+<tr>
+<td>Symmetric</td>
+<td>a R b → b R a</td>
+<td>"is friends with" (on most platforms)</td>
+</tr>
+<tr>
+<td>Antisymmetric</td>
+<td>a R b ∧ b R a → a = b</td>
+<td>"≤", "is a subfolder of"</td>
+</tr>
+<tr>
+<td>Transitive</td>
+<td>a R b ∧ b R c → a R c</td>
+<td>"is ancestor of", "depends on (transitively)"</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>An <strong>equivalence relation</strong> is reflexive, symmetric and transitive. It <strong>partitions</strong> a set into classes, for example "same email after normalization" (deduplicating accounts) or "connected" in a network. The union–find data structure maintains equivalence classes (Book 20, Chapter 5).</li>
+<li>A <strong>partial order</strong> is reflexive, antisymmetric and transitive. Task dependencies, version precedence and the happens-before relation in distributed systems (Book 22) are partial orders: some pairs are simply incomparable, meaning concurrent. A <strong>topological sort</strong> extends a partial order to a total order (build systems, Book 20).</li>
+<li><strong>Transitive closure</strong> answers reachability questions such as "which services does a failure in X eventually affect?", "who reports to this VP, directly or indirectly?" and "can this user reach this resource through group memberships?". SQL computes it with recursive CTEs:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">WITH</span><span class="w"> </span><span class="k">RECURSIVE</span><span class="w"> </span><span class="n">reports</span><span class="p">(</span><span class="n">employee_id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">employees</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">manager_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span>
+<span class="w">  </span><span class="k">UNION</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">employees</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">reports</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">manager_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">employee_id</span>
+<span class="p">)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">reports</span><span class="p">;</span>
+</code></pre></div>
+
+<p>A <strong>function</strong> f: A → B relates each element of A to <strong>exactly one</strong> element of B.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Meaning</th>
+<th>Software example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Injective (one-to-one)</td>
+<td>Different inputs → different outputs</td>
+<td>A good ID encoding; a hash function is <em>not</em> injective (collisions are unavoidable when the output space is smaller — pigeonhole, Chapter 2)</td>
+</tr>
+<tr>
+<td>Surjective (onto)</td>
+<td>Every output is produced by some input</td>
+<td>A load-balancing function that uses every backend</td>
+</tr>
+<tr>
+<td>Bijective</td>
+<td>Both; has an inverse</td>
+<td>Encryption with a key; base64 encoding; reversible ID obfuscation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pure functions</strong>, whose output depends only on their inputs and which have no side effects, are functions in this mathematical sense. That is why they are easy to test, cache (memoize) and parallelize (Book 27, Chapter 1).</p>
+<h2 id="proof-techniques">Proof techniques</h2>
+<p>Engineers rarely write formal proofs. They constantly need the reasoning patterns to convince themselves and reviewers that code is correct.</p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct</td>
+<td>Assume premises, derive conclusion</td>
+<td>"If both inputs are sorted, the merge output is sorted": each step takes the smaller head</td>
+</tr>
+<tr>
+<td>Contrapositive</td>
+<td>Prove ¬q → ¬p</td>
+<td>"If a hash table never resizes, inserts eventually degrade": show bounded table + unbounded inserts → long chains</td>
+</tr>
+<tr>
+<td>Contradiction</td>
+<td>Assume the opposite, derive an impossibility</td>
+<td>√2 is irrational; the halting problem is undecidable</td>
+</tr>
+<tr>
+<td>Counterexample</td>
+<td>One case disproves a universal claim</td>
+<td>"Caching never hurts": a cache stampede on expiry</td>
+</tr>
+<tr>
+<td>Induction</td>
+<td>Base case + step from n to n+1</td>
+<td>Correctness of recursive and iterative algorithms</td>
+</tr>
+<tr>
+<td>Invariant</td>
+<td>A property true before a loop and preserved by each iteration</td>
+<td>Binary search, two-pointer algorithms</td>
+</tr>
+</tbody>
+</table>
+<h3 id="induction">Induction</h3>
+<p>To prove P(n) for all n ≥ 0:</p>
+<ol>
+<li><strong>Base case</strong>: prove P(0).</li>
+<li><strong>Inductive step</strong>: assume P(k) and prove P(k + 1).</li>
+</ol>
+<p>Example: 1 + 2 + … + n = n(n + 1)/2.</p>
+<ul>
+<li>Base case: for n = 1, the sum is 1 and 1·2/2 = 1.</li>
+<li>Step: assume the formula holds for k. Then 1 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, which is the formula for k + 1.</li>
+</ul>
+<p>This is the formula the compiler used to replace the summation loop with a closed form (Book 25, Chapter 5).</p>
+<p><strong>Structural induction</strong> applies the same idea to recursive data: prove a property for leaves, then for a node assuming it holds for its children. Correctness proofs of recursive tree algorithms, parsers and interpreters have this shape.</p>
+<p><strong>Recursion correctness and termination</strong>: a recursive function is correct if it handles the base cases and each recursive call is on a "smaller" input that eventually reaches a base case. "Smaller" is measured by a quantity such as list length, tree height or <code>high − low</code>. Infinite recursion is a failed termination proof.</p>
+<h3 id="loop-invariants-binary-search">Loop invariants: binary search</h3>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">first_at_least</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Index of the first element &gt;= target in sorted list a (len(a) if none)."""</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="c1"># invariant: every index &lt; lo has a[i] &lt; target; every index &gt;= hi has a[i] &gt;= target</span>
+    <span class="k">while</span> <span class="n">lo</span> <span class="o">&lt;</span> <span class="n">hi</span><span class="p">:</span>
+        <span class="n">mid</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">+</span> <span class="n">hi</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">target</span><span class="p">:</span>
+            <span class="n">lo</span> <span class="o">=</span> <span class="n">mid</span> <span class="o">+</span> <span class="mi">1</span>          <span class="c1"># a[mid] &lt; target, so indices &lt;= mid satisfy the left part</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">hi</span> <span class="o">=</span> <span class="n">mid</span>              <span class="c1"># a[mid] &gt;= target, so indices &gt;= mid satisfy the right part</span>
+    <span class="k">return</span> <span class="n">lo</span>                     <span class="c1"># lo == hi: by the invariant, lo is the first index with a[i] &gt;= target</span>
+</code></pre></div>
+
+<p>The proof has three parts:</p>
+<ul>
+<li><strong>Initialization</strong>: the invariant holds trivially, because no indices are below 0 or at or above <code>len(a)</code>.</li>
+<li><strong>Maintenance</strong>: each branch preserves the invariant, as the comments show.</li>
+<li><strong>Termination</strong>: <code>hi − lo</code> strictly decreases, and when <code>lo == hi</code> the invariant gives the result.</li>
+</ul>
+<p>Thinking in invariants avoids the classic off-by-one errors in binary search, which Jon Bentley found in most programmers' first attempts. It is also how property-based tests (Hypothesis, fast-check) and formal tools (TLA+, Dafny) are used (Book 22, Chapter 8).</p>
+<h2 id="formal-methods-in-industry">Formal methods in industry</h2>
+<p>Logic scales to verification of real systems:</p>
+<ul>
+<li><strong>TLA+</strong> specifications of distributed protocols found subtle bugs in DynamoDB, S3 and other AWS systems before they shipped (Newcombe et al., 2015).</li>
+<li><strong>Model checkers</strong> explore all states of a design. <strong>SMT solvers</strong> check properties of code and policies. AWS Zelkova answers "can any request make this S3 bucket public?" for millions of IAM policies.</li>
+<li><strong>Proof assistants</strong> such as Coq/Rocq, Lean and Isabelle verify compilers (CompCert), operating-system kernels (seL4) and cryptographic code (HACL*, used in Firefox and Linux).</li>
+</ul>
+<p>Most engineers will not write proofs in these tools. Knowing that they exist, and writing precise invariants that tests can check, gives much of the benefit.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Propositional logic (¬, ∧, ∨, →, ↔, ⊕) and laws such as De Morgan simplify conditions; implication differs from its converse; SAT/SMT solvers decide large Boolean problems.</li>
+<li>Quantifiers express invariants (∀) and existence (∃); negation swaps them; universal claims over empty sets are vacuously true; quantifier order matters.</li>
+<li>Set operations model permissions, diffs, joins and deduplication; inclusion–exclusion prevents overcounting; SQL NULL breaks NOT IN.</li>
+<li>Relations: equivalence relations partition, partial orders describe dependencies and causality, transitive closure answers reachability (recursive CTEs); functions can be injective, surjective or bijective, and pure functions are mathematical functions.</li>
+<li>Proof patterns — direct, contrapositive, contradiction, counterexample, induction, structural induction and loop invariants — make correctness arguments rigorous; formal methods (TLA+, SMT, proof assistants) apply them at industrial scale.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Simplify three complex boolean conditions from a codebase you know using De Morgan and absorption, and verify equivalence with a truth table or a property-based test.</li>
+<li>Write SQL queries that check two business invariants of a database (∀ statements), and one that finds counterexamples.</li>
+<li>Implement configuration reconciliation: given desired and current sets of resources, compute creates, updates and deletes.</li>
+<li>Prove by induction that a complete binary tree of height h has 2^(h+1) − 1 nodes, and connect it to heap array sizes.</li>
+<li>Write a binary search for the last element ≤ target with an explicit invariant, and test it with Hypothesis or fast-check against a linear scan.</li>
+</ol>
+</div>
+<h1 id="counting-and-probability-for-engineers">Counting and Probability for Engineers</h1>
+<h2 id="the-problem_1">The problem</h2>
+<p>How many random bits does an ID need before collisions become a real risk? With 99.9% availability per dependency, how available is a request that needs four of them? If a fraud model is 95% accurate, what fraction of flagged transactions are actually fraud? How many retries make a failure negligible, and when do retries make things worse? These questions come up constantly in system design and debugging, and intuition gets most of them badly wrong. All the numbers in this chapter were computed for the book.</p>
+<h2 id="first-principle-count-the-possible-outcomes-exactly-or-bound-them-assign-probabilities-under-clearly-stated-independence-assumptions-and-check-those-assumptions-because-the-most-damaging-errors-come-from-assuming-independence-where-failures-are-correlated">First principle: count the possible outcomes exactly (or bound them), assign probabilities under clearly stated independence assumptions, and check those assumptions — because the most damaging errors come from assuming independence where failures are correlated</h2>
+<h2 id="counting">Counting</h2>
+<h3 id="the-rules">The rules</h3>
+<ul>
+<li><strong>Product rule</strong>: if a choice has m options and an independent second choice has n options, there are m × n combinations. A 6-digit numeric OTP has 10⁶ = 1,000,000 values. An 8-character password over 62 alphanumeric characters has 62⁸ ≈ 2.2 × 10¹⁴.</li>
+<li><strong>Sum rule</strong>: for disjoint alternatives, add.</li>
+<li><strong>Permutations</strong> (order matters): arranging k of n distinct items gives n!/(n − k)!.</li>
+<li><strong>Combinations</strong> (order does not matter): choosing k of n gives C(n, k) = n!/(k!(n − k)!). For example, C(52, 5) = 2,598,960 poker hands.</li>
+</ul>
+<p>Counting drives security reasoning. An attacker with 3 attempts at a 6-digit OTP succeeds with probability 3/1,000,000 = 3 × 10⁻⁶ per session. Rate limits and lockouts are what make short OTPs safe, so they must be enforced server-side.</p>
+<p>Counting also measures <strong>combinatorial explosion</strong>:</p>
+<ul>
+<li>A test matrix of 5 browsers × 4 OS versions × 3 locales × 2 themes has 120 configurations. Pairwise testing covers all pairs of values with far fewer.</li>
+<li>A feature with 10 independent boolean flags has 2¹⁰ = 1,024 code-path combinations, which is why flag debt matters (Book 27, Chapter 5).</li>
+<li>Brute-force search over subsets of n items is 2ⁿ: 2⁶⁰ ≈ 10¹⁸ is infeasible. This is why dynamic programming and heuristics exist (Book 20).</li>
+</ul>
+<h3 id="the-pigeonhole-principle">The pigeonhole principle</h3>
+<p>If n items go into m &lt; n boxes, some box gets at least two items. Consequences:</p>
+<ul>
+<li><strong>Hash collisions are unavoidable</strong>: any hash with fixed-length output maps infinitely many inputs to finitely many values. Systems must handle collisions (hash tables chain or probe; content-addressed storage relies on collisions being astronomically unlikely, as computed below).</li>
+<li><strong>Lossless compression cannot shrink every input.</strong> There are fewer shorter strings than strings of length n, so some inputs must grow.</li>
+<li>With 13 people, two share a birth month.</li>
+</ul>
+<h2 id="probability-basics">Probability basics</h2>
+<p>For equally likely outcomes, P(event) = favourable / total. General rules:</p>
+<ul>
+<li>P(not A) = 1 − P(A). This is often the easiest route: compute the probability that something <strong>never</strong> happens, then subtract from 1.</li>
+<li>P(A and B) = P(A) × P(B) <strong>if A and B are independent</strong>.</li>
+<li>P(A or B) = P(A) + P(B) − P(A and B).</li>
+<li><strong>Conditional probability</strong>: P(A | B) = P(A and B) / P(B).</li>
+</ul>
+<h3 id="availability-of-composed-systems">Availability of composed systems</h3>
+<p>A request that needs four dependencies <strong>in series</strong>, each 99.9% available and failing independently, succeeds only if all four are up:</p>
+<div class="highlight"><pre><span></span><code>0.999⁴ = 0.99601  →  99.60% availability ≈ 35 hours of downtime per year instead of 8.8 hours for one service
+</code></pre></div>
+
+<p>Two <strong>redundant</strong> replicas, each 99% available and failing independently, fail only if both fail:</p>
+<div class="highlight"><pre><span></span><code>1 − 0.01² = 0.9999  →  99.99%
+</code></pre></div>
+
+<p>The word <em>independently</em> carries the whole calculation. Replicas in the same availability zone, using the same software version and configuration, fed the same bad input, or sharing one power supply fail <strong>together</strong>. Correlated failures are why real-world redundancy delivers much less than the formula promises. Cloud region outages, bad configuration pushes (Book 08) and leap-second bugs hit all replicas at once. Design for independence explicitly, with different zones, staggered rollouts and diverse implementations, and do not assume it.</p>
+<h3 id="retries">Retries</h3>
+<p>If each attempt fails independently with probability 0.1, three attempts all fail with probability 0.1³ = 0.001. Retries turn a 10% failure rate into 0.1%, but only for <strong>transient, independent</strong> failures such as a dropped packet or a busy replica.</p>
+<p>When failures are caused by <strong>overload</strong>, they are not independent. Every client retrying multiplies load:</p>
+<ul>
+<li>3 retries at each of 3 layers can produce 4³ = 64 attempts at the bottom layer for one user request.</li>
+<li>The resulting <strong>retry storm</strong> keeps the system overloaded long after the original trigger.</li>
+</ul>
+<p>This is why retries need exponential backoff with jitter, retry budgets (for example, retries at most 10% of requests), and retrying at only one layer (Books 06 and 22).</p>
+<h2 id="expected-value">Expected value</h2>
+<p>The <strong>expected value</strong> is the probability-weighted average outcome: E[X] = Σ x · P(X = x). Expectation is <strong>linear</strong>: E[X + Y] = E[X] + E[Y], even for dependent variables. This makes many calculations easy.</p>
+<ul>
+<li><strong>Cost of a cache</strong>: with a hit rate h, a hit cost of 1 ms and a miss cost of 50 ms, the expected latency is h·1 + (1 − h)·50. At 90% hits it is 5.9 ms, and at 99% it is 1.49 ms. Going from a 90% to a 99% hit rate cuts average latency by 4×, because misses dominate.</li>
+<li><strong>Expected attempts until success</strong> with success probability p is 1/p (geometric distribution). If a lock acquisition succeeds 25% of the time under contention, expect 4 attempts.</li>
+<li><strong>Coupon collector</strong>: drawing uniformly at random from n items, the expected number of draws to see all of them is n·(1 + 1/2 + … + 1/n) ≈ n ln n. For n = 100 it is 518.7 draws. This is why random sampling takes a long time to cover everything: random load balancing to reach every backend, random testing to hit every branch, or sampled traces that need to include every endpoint.</li>
+</ul>
+<h2 id="the-birthday-problem-and-id-collisions">The birthday problem and ID collisions</h2>
+<p>With n items assigned uniformly at random among N values, the probability that at least two share a value is:</p>
+<div class="highlight"><pre><span></span><code>P(collision) = 1 − (N/N)·((N−1)/N)·…·((N−n+1)/N)  ≈  1 − e^(−n²/2N)
+</code></pre></div>
+
+<p>Values computed for this book:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23 people, 365 birthdays</td>
+<td>P(shared birthday) = <strong>50.7%</strong></td>
+</tr>
+<tr>
+<td>70 people</td>
+<td><strong>99.9%</strong></td>
+</tr>
+<tr>
+<td>Random 32-bit IDs: n for 50% collision chance</td>
+<td><strong>≈ 77,163</strong> items</td>
+</tr>
+<tr>
+<td>Random UUIDv4 (122 random bits): n for 50% chance</td>
+<td><strong>≈ 2.7 × 10¹⁸</strong></td>
+</tr>
+<tr>
+<td>1 billion UUIDv4s: P(any collision)</td>
+<td><strong>≈ 9.4 × 10⁻²⁰</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The rule of thumb: collisions become likely around <strong>√N</strong> items, not around N. A 32-bit random ID space has 4.3 billion values, but collisions become likely after only about 77,000 IDs. Practical consequences:</p>
+<ul>
+<li><strong>Never use random 32-bit IDs</strong> for anything at scale. Use 64-bit IDs from a coordinated generator (snowflake-style), or 128-bit random UUIDs (v4) or time-ordered UUIDs (v7).</li>
+<li><strong>Short URL codes</strong>: 7 characters of base62 give 62⁷ ≈ 3.5 × 10¹² values, so random codes start colliding after about 2 million links. Check for collisions and retry, or derive codes from a sequence.</li>
+<li><strong>Hash-based deduplication</strong>: 64-bit hashes are fine for millions of items but risky at billions (√2⁶⁴ ≈ 4 × 10⁹). Content addressing such as git and container image digests uses 256-bit hashes (SHA-256), where accidental collisions are effectively impossible.</li>
+<li>The same mathematics governs <strong>birthday attacks</strong> on cryptographic hashes. Finding any collision takes about 2^(bits/2) work, which is why 128-bit hashes such as MD5 give at most 64-bit collision resistance, and MD5's structural weaknesses make collisions practical today.</li>
+</ul>
+<h2 id="bayes-theorem-and-base-rates">Bayes' theorem and base rates</h2>
+<div class="highlight"><pre><span></span><code>P(A | B) = P(B | A) · P(A) / P(B)
+</code></pre></div>
+
+<p>The most important practical lesson of Bayes' theorem is that <strong>rare events produce mostly false alarms, even with accurate detectors</strong>.</p>
+<p>A fraud model flags 95% of fraudulent transactions (the true positive rate) and wrongly flags 1% of legitimate ones (the false positive rate). Fraud is 0.1% of transactions. What fraction of flagged transactions are fraud?</p>
+<div class="highlight"><pre><span></span><code>P(fraud | flagged) = 0.95 × 0.001 / (0.95 × 0.001 + 0.01 × 0.999) = 0.00095 / 0.010940 ≈ 8.7%
+</code></pre></div>
+
+<p>Over 91% of flags are false positives. The same calculation for a medical test that is 99% sensitive and 95% specific, applied to a condition with 1% prevalence, gives <strong>16.7%</strong>. A positive result is still probably wrong.</p>
+<p>Engineering consequences:</p>
+<ul>
+<li><strong>Alerting</strong>: an alert on a rare condition with a modest false-positive rate pages people mostly for nothing, and alert fatigue follows. Alert on symptoms with high precision, such as SLO burn rates (Book 08), or require several signals.</li>
+<li><strong>Security detection</strong>: intrusion detection systems with low false-positive rates still drown analysts on high-volume traffic.</li>
+<li><strong>ML evaluation</strong>: report precision and recall at the real base rate, not "accuracy". A model that always predicts "not fraud" is 99.9% accurate (Book 31).</li>
+</ul>
+<p><strong>Naive Bayes classifiers</strong> (classic spam filters) apply Bayes' theorem to word occurrences, assuming words are independent given the class. The assumption is false, and the classifiers still work surprisingly well.</p>
+<h2 id="distributions-you-will-meet">Distributions you will meet</h2>
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Models</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bernoulli / binomial</strong></td>
+<td>Successes in n independent yes/no trials</td>
+<td>Conversions among n visitors; failed requests among n</td>
+</tr>
+<tr>
+<td><strong>Geometric</strong></td>
+<td>Trials until first success</td>
+<td>Retries until success; mean 1/p</td>
+</tr>
+<tr>
+<td><strong>Poisson</strong></td>
+<td>Count of independent events in an interval with rate λ</td>
+<td>Requests per second; mean = variance = λ</td>
+</tr>
+<tr>
+<td><strong>Exponential</strong></td>
+<td>Time between Poisson events; memoryless</td>
+<td>Inter-arrival times; time to next failure for constant-rate failures</td>
+</tr>
+<tr>
+<td><strong>Uniform</strong></td>
+<td>Equal likelihood over a range</td>
+<td>Random jitter; hash outputs (ideally)</td>
+</tr>
+<tr>
+<td><strong>Normal (Gaussian)</strong></td>
+<td>Sums of many small independent effects</td>
+<td>Measurement noise; averages of many samples (central limit theorem)</td>
+</tr>
+<tr>
+<td><strong>Log-normal</strong></td>
+<td>Products of many positive factors</td>
+<td><strong>Latencies</strong>, file sizes, session lengths — long right tails</td>
+</tr>
+<tr>
+<td><strong>Power law / Zipf</strong></td>
+<td>Rank-frequency with heavy tails</td>
+<td>Key popularity (hot keys), word frequencies, followers, city sizes</td>
+</tr>
+</tbody>
+</table>
+<p>Two engineering facts follow from the last two rows:</p>
+<ol>
+<li><strong>Latencies are not normally distributed.</strong> They have long tails, so means and standard deviations describe them poorly. Use percentiles (Chapter 3).</li>
+<li><strong>Access patterns follow Zipf-like distributions.</strong> A small fraction of keys gets most requests. That makes caching effective (Book 06), and it also creates hot partitions and skew (Books 22 and 28).</li>
+</ol>
+<h3 id="memorylessness-and-its-traps">Memorylessness and its traps</h3>
+<p>For an exponential distribution, the time remaining until the next event does not depend on how long you have already waited. Hardware failure models often assume a constant failure rate, which gives exponentially distributed lifetimes and the "MTBF" figure. Real disks follow a <strong>bathtub curve</strong>: high infant mortality, a stable period, then wear-out. Backblaze's public drive statistics show annual failure rates varying several-fold by model and age. With 1,000 drives at a 1.5% annual failure rate, expect about 15 failures per year, or more than one per month. Fleet-scale systems therefore treat failure as routine.</p>
+<h2 id="randomized-algorithms">Randomized algorithms</h2>
+<p>Randomness is a design tool:</p>
+<ul>
+<li><strong>Random load balancing and power of two choices</strong>: picking the less-loaded of two random servers reduces the maximum load dramatically compared with one random choice. With n balls in n bins, the maximum bin load drops from about log n / log log n to about log log n (Mitzenmacher). Envoy and NGINX implement this as "P2C" or "random two".</li>
+<li><strong>Jitter</strong>: randomizing retry delays and cache expiry times desynchronizes clients and prevents thundering herds.</li>
+<li><strong>Sampling</strong>: estimating a metric from a random sample has error that shrinks with √n (Chapter 3), so 10,000 samples estimate a proportion to within about ±1%.</li>
+<li><strong>Probabilistic data structures</strong>: Bloom filters, HyperLogLog and Count-Min sketches trade a quantified error for large memory savings (Book 20, Chapter 8).</li>
+<li><strong>Randomized algorithms</strong>: quicksort with random pivots (expected O(n log n) on any input), Monte Carlo estimation, randomized primality tests used in cryptography (Chapter 6).</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Count with product and sum rules, permutations and combinations; use counts for security (OTP and password search spaces) and for complexity (2ⁿ explosion); pigeonhole makes hash collisions inevitable.</li>
+<li>Use complements, independence and conditional probability; series dependencies multiply availability (0.999⁴ = 99.6%), redundancy multiplies failure probabilities — but only for independent failures, which real systems rarely have.</li>
+<li>Retries help for independent transient failures and harm under overload (multiplying attempts); use backoff, jitter and retry budgets.</li>
+<li>Expected value is linear; cache hit rate dominates average latency; geometric waits average 1/p; coupon collector needs ≈ n ln n draws.</li>
+<li>Collisions appear around √N items (23 birthdays → 50.7%; 32-bit random IDs → ~77,000; UUIDv4 → 2.7 × 10¹⁸).</li>
+<li>Bayes' theorem: rare events make most alarms false (fraud flags 8.7% precise); latencies are log-normal and access is Zipf-like; randomness (P2C, jitter, sampling, sketches) is a powerful design tool.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Compute the collision probability for your system's ID scheme at its expected ten-year volume.</li>
+<li>Model the availability of one of your request paths with its real dependencies, then list which failures are correlated.</li>
+<li>Simulate retries with three layers and three retries each under an overload where failures persist; count the bottom-layer attempts per user request.</li>
+<li>Compute the precision of one of your alerts from its base rate and false-positive rate, and decide whether it should page.</li>
+<li>Simulate random vs power-of-two-choices load balancing for 1,000 servers and 1,000,000 requests and compare maximum loads.</li>
+</ol>
+</div>
+<h1 id="statistics-for-performance-capacity-and-experiments">Statistics for Performance, Capacity and Experiments</h1>
+<h2 id="the-problem_2">The problem</h2>
+<p>A dashboard says average latency is 60 ms. Users complain about slowness anyway. A benchmark shows that a new version is 3% faster, and nobody knows whether that is real or noise. A capacity plan says the service will handle peak traffic, and then it collapses at 75% CPU. Engineers use statistics every day, usually without the tools to do it correctly. This chapter covers the statistics that matter for systems work, with numbers computed for this book.</p>
+<h2 id="first-principle-describe-distributions-not-single-numbers-use-percentiles-for-skewed-data-quantify-uncertainty-before-claiming-a-difference-and-use-queueing-relationships-to-understand-why-latency-explodes-as-utilization-approaches-100">First principle: describe distributions, not single numbers — use percentiles for skewed data, quantify uncertainty before claiming a difference, and use queueing relationships to understand why latency explodes as utilization approaches 100%</h2>
+<h2 id="describing-data-mean-median-percentiles">Describing data: mean, median, percentiles</h2>
+<p>For 100,000 simulated request latencies drawn from a log-normal distribution with a median of 50 ms, a realistic shape for service latencies:</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td>59.9 ms</td>
+</tr>
+<tr>
+<td>Median (p50)</td>
+<td>50.0 ms</td>
+</tr>
+<tr>
+<td>p95</td>
+<td>134.7 ms</td>
+</tr>
+<tr>
+<td>p99</td>
+<td>204.2 ms</td>
+</tr>
+<tr>
+<td>p99.9</td>
+<td>319.0 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The mean sits above the median because the long right tail pulls it up. The mean also says nothing about the tail. One request in a hundred takes four times the median, and one in a thousand more than six times.</p>
+<p>Why the tail matters more than it seems:</p>
+<ul>
+<li><strong>Users make many requests.</strong> A page that triggers 50 backend calls, or a session with 50 page loads, almost certainly includes several tail requests. The p99 is a common experience, not a rare one.</li>
+<li><strong>Fan-out amplifies tails.</strong> If a request fans out to 100 servers in parallel and must wait for all of them, the probability that at least one responds slower than its p99 is 1 − 0.99¹⁰⁰ = <strong>63.4%</strong>. With 10 servers it is 9.6%. "The Tail at Scale" (Dean and Barroso, 2013) describes how Google mitigates this with hedged requests and tied requests (Book 22).</li>
+</ul>
+<p>Rules for working with percentiles:</p>
+<ul>
+<li><strong>You cannot average percentiles.</strong> The mean of each server's p99 is not the fleet's p99. Aggregate the raw data, or use mergeable structures: histograms with fixed buckets (Prometheus), HDR histograms, t-digest, or DDSketch (Book 07).</li>
+<li><strong>Percentiles need enough samples.</strong> A p99.9 computed from 500 requests is based on less than one sample.</li>
+<li><strong>Report a percentile together with the window and the count</strong>: "p99 = 204 ms over 5 minutes, 1.2M requests".</li>
+<li><strong>Watch for coordinated omission.</strong> Load generators that wait for each response before sending the next request do not send requests while the system is stalled, so they under-report tail latency (Book 07).</li>
+</ul>
+<h3 id="spread">Spread</h3>
+<ul>
+<li><strong>Variance</strong> is the average squared deviation from the mean. The <strong>standard deviation</strong> σ is its square root, in the original units.</li>
+<li>For a normal distribution, about 68% of values fall within ±1σ, 95% within ±2σ and 99.7% within ±3σ. For skewed data, "mean ± 2σ" can produce negative latencies and is meaningless.</li>
+<li><strong>Coefficient of variation</strong> (σ / mean) compares variability across metrics of different scales. A benchmark with a CV of 10% cannot reliably detect a 3% change without many runs.</li>
+<li><strong>Median absolute deviation</strong> and the <strong>interquartile range</strong> (p75 − p25) are robust measures of spread, much less affected by outliers.</li>
+</ul>
+<h3 id="histograms-and-heatmaps">Histograms and heatmaps</h3>
+<p>Plot distributions instead of summaries. A <strong>bimodal</strong> latency histogram, with two peaks, usually means two different code paths, such as cache hits and misses, two backend versions, or GC pauses. An average hides this completely. <strong>Latency heatmaps</strong>, with time on the x-axis, latency buckets on the y-axis and colour for counts, show changes in shape over time. Grafana's heatmap panels with Prometheus histograms are the standard tool.</p>
+<h2 id="sampling-and-uncertainty">Sampling and uncertainty</h2>
+<p>A statistic computed from a sample estimates the true value. Its uncertainty shrinks with the square root of the sample size.</p>
+<ul>
+<li><strong>Standard error of a mean</strong>: SE = σ / √n. For example, a benchmark with σ = 20 ms over n = 400 runs has a standard error of 20/√400 = 1.0 ms. A 95% confidence interval for the mean is roughly mean ± 2 ms.</li>
+<li><strong>Proportions</strong>: SE = √(p(1 − p)/n). Estimating an error rate near 1% from 10,000 requests gives SE ≈ 0.1 percentage points.</li>
+<li>To halve the uncertainty, you need <strong>four times</strong> the data.</li>
+</ul>
+<p>The <strong>central limit theorem</strong> says that means of many independent samples are approximately normally distributed, even when the underlying data is skewed. That is why confidence intervals for means and for A/B test differences work (Book 29, Chapter 6), even though individual latencies are log-normal.</p>
+<h3 id="is-the-difference-real">Is the difference real?</h3>
+<p>To compare two versions in a benchmark or an experiment:</p>
+<ol>
+<li>Run <strong>both versions several times</strong>, interleaved, on the same hardware. Use separate processes or forks (JMH forks, Book 26, Chapter 5), and randomize the order.</li>
+<li>Compute each version's mean and standard error, or better, the <strong>confidence interval of the difference</strong>.</li>
+<li>If the interval of the difference includes zero, you have not shown a difference.</li>
+<li>For skewed data, compare <strong>medians or percentiles with bootstrap confidence intervals</strong>: resample the data with replacement many times and compute the statistic each time. The spread of the resampled statistics estimates its uncertainty. <code>scipy.stats.bootstrap</code> does this.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="n">old</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">old_latencies_ms</span><span class="p">)</span>
+<span class="n">new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">new_latencies_ms</span><span class="p">)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">bootstrap</span><span class="p">((</span><span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">),</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">99</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">99</span><span class="p">),</span>
+                      <span class="n">n_resamples</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span> <span class="n">vectorized</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"percentile"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">confidence_interval</span><span class="p">)</span>     <span class="c1"># e.g. (-14.2, -3.1): p99 improved by 3-14 ms with 95% confidence</span>
+</code></pre></div>
+
+<p>Tools such as <code>hyperfine</code> for command-line benchmarks, <code>benchstat</code> for Go benchmarks and JMH report uncertainty automatically. Use them, and treat any performance claim without error bars as unverified.</p>
+<h3 id="statistical-significance-and-its-misuse">Statistical significance and its misuse</h3>
+<p>A <strong>p-value</strong> is the probability of seeing a difference at least as large as the observed one <strong>if there were no real difference</strong>. It is not the probability that the result is true, and a "significant" result can still be too small to matter. Practical guidance:</p>
+<ul>
+<li>Decide in advance what size of difference matters (the minimum detectable effect) and the sample size needed to detect it.</li>
+<li>Report effect sizes with confidence intervals.</li>
+<li>Every additional comparison you make increases the chance of a false positive. Twenty metrics compared at p &lt; 0.05 will usually produce one "significant" result by chance (Book 29, Chapter 6).</li>
+</ul>
+<h2 id="correlation-regression-and-causation">Correlation, regression and causation</h2>
+<p><strong>Correlation</strong> measures linear association, from −1 to +1. <strong>Linear regression</strong> fits y ≈ a + b·x by least squares.</p>
+<p>Fitting response time against payload size for five measurements (10, 20, 30, 40 and 50 KB taking 12.1, 15.9, 20.2, 23.8 and 28.0 ms) gives:</p>
+<div class="highlight"><pre><span></span><code>latency ≈ 8.09 ms + 0.397 ms/KB × size      R² = 0.9994
+prediction for 80 KB: 39.8 ms
+</code></pre></div>
+
+<p>The intercept, 8.09 ms, is fixed overhead (connection handling, routing). The slope is the cost per KB. R² near 1 means the line explains almost all variation in this range. Extrapolating far beyond the measured range, for example to 10 MB, is unreliable, because other effects such as buffering, memory and network congestion appear.</p>
+<p><strong>Correlation is not causation.</strong> CPU usage and error rates both rise during traffic peaks, but CPU does not cause the errors. Both are caused by load, a <strong>confounder</strong>. To establish cause:</p>
+<ul>
+<li>run controlled experiments (A/B tests, canary comparisons);</li>
+<li>change one thing at a time;</li>
+<li>use a mechanism: an explanation of <em>how</em> A causes B that you can verify, for example "the new query plan does a sequential scan".</li>
+</ul>
+<p><strong>Simpson's paradox</strong>: a trend can reverse when data is split into groups. For example, a new checkout can have a higher conversion rate on both mobile and desktop yet a lower overall rate, because it shifted traffic toward mobile, which converts less. Always check segments, and understand the mix.</p>
+<h2 id="queueing-theory-why-systems-fall-over">Queueing theory: why systems fall over</h2>
+<h3 id="littles-law">Little's law</h3>
+<p>For any stable system:</p>
+<div class="highlight"><pre><span></span><code>L = λ × W
+average number in the system = arrival rate × average time in the system
+</code></pre></div>
+
+<p>It needs no assumptions about distributions, and it has many uses:</p>
+<ul>
+<li>A service receiving 2,000 requests/s with an average latency of 150 ms has 2,000 × 0.15 = <strong>300 requests in flight</strong> on average. That sets the minimum number of threads or connections needed if each request occupies one (Book 26, Chapter 3).</li>
+<li>A database connection pool where queries hold a connection for 20 ms at 1,000 queries/s needs at least 20 connections busy on average, plus headroom.</li>
+<li>A queue with 50,000 messages drained at 1,000/s means a 50-second wait for new messages.</li>
+</ul>
+<h3 id="utilization-and-latency">Utilization and latency</h3>
+<p>For a single server with random (Poisson) arrivals and exponential service times, the M/M/1 queue, the average time in the system is:</p>
+<div class="highlight"><pre><span></span><code>W = S / (1 − ρ)       S = service time, ρ = utilization (arrival rate × S)
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Utilization ρ</th>
+<th>Average time W (in units of S)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50%</td>
+<td>2 × S</td>
+</tr>
+<tr>
+<td>75%</td>
+<td>4 × S</td>
+</tr>
+<tr>
+<td>90%</td>
+<td>10 × S</td>
+</tr>
+<tr>
+<td>95%</td>
+<td>20 × S</td>
+</tr>
+<tr>
+<td>99%</td>
+<td>100 × S</td>
+</tr>
+</tbody>
+</table>
+<p>Latency rises slowly up to about 70% utilization and then explodes. This is why services slow down sharply near saturation, why capacity plans target 50–70% utilization at peak, and why a small traffic increase can turn a healthy system into an outage. Real systems are not exactly M/M/1. Multiple servers (M/M/c) behave better at the same utilization, and variability in arrivals or service times makes things worse (Kingman's formula). The hockey-stick shape is universal.</p>
+<p>Consequences for design:</p>
+<ul>
+<li><strong>Leave headroom</strong>, and autoscale before you reach high utilization (Book 08).</li>
+<li><strong>Reduce variability</strong>: cap request sizes, isolate slow request types into separate queues (bulkheads), and break large batch requests apart.</li>
+<li><strong>Bound queues and shed load.</strong> When arrival rate exceeds capacity, queues grow without limit and every request becomes slow. Rejecting excess requests quickly (returning 429 or 503) keeps latency acceptable for the rest (Books 06 and 07).</li>
+</ul>
+<h3 id="the-universal-scalability-law">The Universal Scalability Law</h3>
+<p>Adding machines does not scale linearly. Neil Gunther's <strong>Universal Scalability Law</strong> models throughput with N workers:</p>
+<div class="highlight"><pre><span></span><code>X(N) = λN / (1 + σ(N − 1) + κN(N − 1))
+σ = contention (serialized fraction, as in Amdahl's law — Book 23)
+κ = coherency cost (cross-node coordination, cache coherence)
+</code></pre></div>
+
+<p>With κ &gt; 0, throughput eventually <strong>decreases</strong> as more nodes are added, because coordination costs grow quadratically. Fitting σ and κ to measurements from load tests at several sizes predicts where adding capacity stops helping. Typical causes are lock contention, distributed consensus and chatty cluster protocols.</p>
+<h2 id="capacity-planning">Capacity planning</h2>
+<p>A practical procedure:</p>
+<ol>
+<li><strong>Measure the cost per unit of work</strong> under load tests: CPU-seconds per request, bytes per request, IOPS per transaction. Measure each important endpoint separately, because they differ.</li>
+<li><strong>Forecast demand</strong>: peak requests per second from historical growth and seasonality (sales events, month-end, cricket matches). Plan for peak, not average. Peaks are often 3–10× the daily average.</li>
+<li><strong>Find the bottleneck resource</strong> (USE method, Book 07) and its safe utilization target, for example 60% CPU or 70% connection-pool usage.</li>
+<li><strong>Compute capacity</strong>: instances needed = peak load × cost per request / (capacity per instance × target utilization). Then add N+1 or N+2 redundancy for failures and deployments, and zone failure headroom. If one of three zones fails, the other two must carry everything.</li>
+<li><strong>Validate with load tests</strong> at the planned peak, and re-plan after significant releases.</li>
+</ol>
+<p>Worked example:</p>
+<ul>
+<li>Peak: 6,000 requests/s.</li>
+<li>Cost: 4 ms of CPU per request, which is 24 CPU-seconds per second.</li>
+<li>Target: 60% CPU, so each 8-vCPU instance provides 4.8 usable CPUs. That gives 24 / 4.8 = <strong>5 instances</strong>.</li>
+<li>Zone redundancy: to survive the loss of one of three zones, the remaining two zones must carry everything, so provision 5 × 3/2 = 7.5, rounded up to <strong>8 instances</strong> spread 3 + 3 + 2 across the zones. Losing a zone with 3 still leaves the 5 that are needed.</li>
+<li>Add one more for rolling deploys, for <strong>9 instances</strong>.</li>
+<li>Check other limits: database connections (9 × pool size ≤ database maximum, Book 26, Chapter 6) and downstream rate limits.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Latency distributions are skewed: report p50/p95/p99/p99.9 with windows and counts; fan-out makes tails common (100-way fan-out sees a p99 event 63% of the time); never average percentiles — use mergeable histograms and sketches.</li>
+<li>Variance and standard deviation suit symmetric data; use IQR and MAD for skewed data; plot histograms and heatmaps to see bimodality and shape changes.</li>
+<li>Uncertainty shrinks with √n; compare versions with interleaved repeated runs and confidence intervals (bootstrap for percentiles); p-values do not measure importance; beware multiple comparisons.</li>
+<li>Regression quantifies relationships (latency = 8.09 ms + 0.397 ms/KB); correlation is not causation; confounders and Simpson's paradox require experiments and segmentation.</li>
+<li>Little's law (L = λW) sizes concurrency; queueing delay grows as S/(1 − ρ), exploding beyond ~70–80% utilization; reduce variability, bound queues, shed load; USL shows when adding nodes stops helping.</li>
+<li>Capacity planning: cost per request × forecast peak ÷ (instance capacity × target utilization), plus zone and deployment redundancy, validated by load tests.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Export a day of request latencies (or simulate log-normal data) and compute mean, p50, p95, p99 and p99.9; plot a histogram and explain the differences.</li>
+<li>Benchmark two implementations of a function with 30 interleaved runs each and compute a bootstrap confidence interval for the difference in medians.</li>
+<li>Use Little's law to compute required thread-pool and connection-pool sizes for one of your services from real traffic and latency.</li>
+<li>Load-test a service at 30%, 50%, 70%, 85% and 95% CPU and plot p99 latency against utilization; compare the curve with the M/M/1 formula.</li>
+<li>Produce a capacity plan for a service's next annual peak event, including zone failure and deployment headroom.</li>
+</ol>
+</div>
+<h1 id="linear-algebra-for-graphics-search-and-machine-learning">Linear Algebra for Graphics, Search and Machine Learning</h1>
+<h2 id="the-problem_3">The problem</h2>
+<p>Embedding search returns "similar" documents, and an engineer needs to understand why two vectors count as close. A CSS transform matrix moves an element to an unexpected place. A recommendation system compresses a user–item matrix. A neural network is described as "matrix multiplications with non-linearities". Linear algebra is the language of graphics, machine learning, search and scientific computing. Engineers need a working, computational understanding of it, not abstract proofs. Every numerical example in this chapter was computed with NumPy.</p>
+<h2 id="first-principle-vectors-represent-points-directions-or-feature-lists-matrices-represent-linear-transformations-and-datasets-and-most-of-graphics-and-machine-learning-is-computing-products-distances-and-decompositions-of-them-efficiently">First principle: vectors represent points, directions or feature lists; matrices represent linear transformations and datasets; and most of graphics and machine learning is computing products, distances and decompositions of them efficiently</h2>
+<h2 id="vectors">Vectors</h2>
+<p>A vector is an ordered list of numbers. It can mean:</p>
+<ul>
+<li>a point or a direction in space: (x, y, z) in graphics and physics;</li>
+<li>a set of features describing an item: [price, weight, rating, days_since_launch];</li>
+<li>an <strong>embedding</strong>: a learned list of 384–3,072 numbers representing the meaning of a text, image or user (Book 10).</li>
+</ul>
+<p>Operations:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Definition</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Addition</td>
+<td>(a₁+b₁, a₂+b₂, …)</td>
+<td>Combine displacements; average embeddings</td>
+</tr>
+<tr>
+<td>Scalar multiplication</td>
+<td>(c·a₁, c·a₂, …)</td>
+<td>Scale</td>
+</tr>
+<tr>
+<td><strong>Dot product</strong></td>
+<td>a·b = Σ aᵢbᵢ</td>
+<td>Similarity / projection; the core operation of ML</td>
+</tr>
+<tr>
+<td><strong>Norm (length)</strong></td>
+<td>‖a‖ = √(Σ aᵢ²)</td>
+<td>Magnitude (L2 norm); L1 norm = Σ|aᵢ|</td>
+</tr>
+<tr>
+<td>Distance</td>
+<td>‖a − b‖</td>
+<td>How far apart two points are</td>
+</tr>
+</tbody>
+</table>
+<h3 id="similarity-measures">Similarity measures</h3>
+<p><strong>Cosine similarity</strong> is the dot product of two vectors divided by the product of their lengths. It is the cosine of the angle between them, ranging from −1 (opposite) through 0 (unrelated) to 1 (same direction):</p>
+<div class="highlight"><pre><span></span><code>cos(a, b) = a·b / (‖a‖ ‖b‖)
+
+a = (1, 2, 3), b = (2, 4, 6.5):   cos = 0.9993   (almost the same direction)
+a = (1, 2, 3), c = (−3, 0, 1):    cos = 0.0      (perpendicular: a·c = −3 + 0 + 3 = 0)
+</code></pre></div>
+
+<p>Cosine ignores magnitude, which suits text embeddings, where direction carries meaning. If vectors are <strong>normalized</strong> to length 1, cosine similarity equals the dot product, and Euclidean distance is a simple function of it (‖a − b‖² = 2 − 2·a·b). Vector databases therefore normalize embeddings and use dot products, which are fastest on SIMD and GPU hardware.</p>
+<p>Exact nearest-neighbour search compares the query against every vector: O(n·d). For a million 1,536-dimensional vectors, that is about 1.5 billion multiply-adds per query. <strong>Approximate nearest-neighbour</strong> indexes reduce this to milliseconds, trading a small loss in recall:</p>
+<ul>
+<li><strong>HNSW</strong>: navigable small-world graphs (pgvector, Qdrant, Weaviate, OpenSearch).</li>
+<li><strong>IVF</strong>: clustering into cells and searching only the nearest cells.</li>
+<li><strong>Product quantization</strong>: compressing vectors into short codes (FAISS).</li>
+</ul>
+<p>Book 10 covers retrieval systems that use them.</p>
+<h2 id="matrices">Matrices</h2>
+<p>A matrix is a rectangular array of numbers. It has two main roles:</p>
+<ol>
+<li><strong>A dataset</strong>: rows are samples (users, documents, pixels) and columns are features.</li>
+<li><strong>A linear transformation</strong>: multiplying a vector by a matrix rotates, scales, shears or projects it.</li>
+</ol>
+<p><strong>Matrix multiplication</strong>: (AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ. An m×n matrix times an n×p matrix gives an m×p matrix, at a cost of m·n·p multiply-adds. Properties that matter:</p>
+<ul>
+<li>It is <strong>not commutative</strong>: AB ≠ BA in general. Order matters, which is why the order of CSS and graphics transforms changes the result.</li>
+<li>It is <strong>associative</strong>: (AB)C = A(BC). The order of evaluation still changes the cost. For matrices of size 1000×10, 10×1000 and 1000×10, computing (AB)C costs 1000·10·1000 + 1000·1000·10 = 20M operations, while A(BC) costs 10·1000·10 + 1000·10·10 = 0.2M. That is a 100× difference for the same result. Tensor libraries and query optimizers choose the order for this reason.</li>
+</ul>
+<h3 id="transformations-in-graphics">Transformations in graphics</h3>
+<p>A 2×2 matrix transforms 2-D vectors. Rotating (1, 0) by 90° counter-clockwise:</p>
+<div class="highlight"><pre><span></span><code>R = [ 0  −1 ]       R · (1, 0) = (0, 1)
+    [ 1   0 ]
+general rotation by θ:  [ cos θ  −sin θ ]
+                        [ sin θ   cos θ ]
+</code></pre></div>
+
+<p><strong>Homogeneous coordinates</strong> add one dimension so that translation, which is not linear, also becomes a matrix multiplication. A 2-D point becomes (x, y, 1), and transformations become 3×3 matrices. 3-D graphics uses 4×4 matrices for points (x, y, z, 1). One combined matrix then applies scale, rotation, translation and perspective to millions of vertices on the GPU.</p>
+<p>CSS exposes the same mathematics. <code>transform: matrix(a, b, c, d, e, f)</code> is the 3×3 homogeneous matrix [[a, c, e], [b, d, f], [0, 0, 1]]. <code>transform: translateX(100px) rotate(45deg)</code> applies the functions from right to left to the element's points: rotate first, then translate. <code>rotate(45deg) translateX(100px)</code> gives a different position. GPU compositing of transforms is why animating <code>transform</code> is cheap while animating layout properties is expensive (Book 04).</p>
+<h3 id="systems-of-linear-equations-and-least-squares">Systems of linear equations and least squares</h3>
+<p>Ax = b represents many equations at once. With more equations than unknowns, which is the normal case with measured data, no exact solution exists. <strong>Least squares</strong> finds the x that minimizes ‖Ax − b‖², through the normal equations AᵀAx = Aᵀb. In practice, numerically stable QR or SVD methods are used (<code>numpy.linalg.lstsq</code>).</p>
+<p>The latency regression in Chapter 3 is exactly this. A has rows [1, size], b holds the measured latencies, and the solution x = (8.09, 0.397) gives the intercept and slope.</p>
+<h2 id="eigenvalues-eigenvectors-and-pca">Eigenvalues, eigenvectors and PCA</h2>
+<p>An <strong>eigenvector</strong> v of a square matrix A is a direction that A only stretches: Av = λv, where the <strong>eigenvalue</strong> λ is the stretch factor. Applications:</p>
+<ul>
+<li><strong>PageRank</strong> is the principal eigenvector of the web's link matrix. It is the stationary distribution of a random surfer, computed by repeatedly multiplying a vector by the matrix (power iteration).</li>
+<li><strong>Stability analysis</strong>: the eigenvalues of a system's update matrix tell whether repeated application grows, shrinks or oscillates. In neural networks, products of weight matrices whose eigenvalues are above or below 1 cause exploding or vanishing gradients (Book 31).</li>
+<li><strong>Principal component analysis (PCA)</strong>: the eigenvectors of a dataset's covariance matrix are the directions of greatest variance.</li>
+</ul>
+<p>PCA on 1,000 generated points where the second feature ≈ 2 × the first feature plus noise:</p>
+<div class="highlight"><pre><span></span><code>covariance matrix:  [[0.955  1.939]
+                     [1.939  4.199]]
+eigenvalues:        5.106 and 0.049
+explained variance: 99.1% along the first principal component, 0.9% along the second
+first component:    (0.423, 0.906) — the direction of the line y ≈ 2x (normalized)
+</code></pre></div>
+
+<p>One dimension captures 99% of the information in this data. PCA is used to reduce dimensionality before other algorithms, to visualize high-dimensional embeddings in 2-D (along with non-linear methods such as UMAP and t-SNE), to remove noise, and to compress embeddings.</p>
+<h2 id="singular-value-decomposition">Singular value decomposition</h2>
+<p>Every m×n matrix can be factored as <strong>A = U Σ Vᵀ</strong>, where U and V have orthonormal columns and Σ is diagonal with non-negative <strong>singular values</strong> in decreasing order. Keeping only the k largest singular values gives the <strong>best rank-k approximation</strong> of A in the least-squares sense (the Eckart–Young theorem).</p>
+<p>Example: a 4×4 rating matrix of 4 users × 4 movies, where users 1 and 2 like the first two movies and users 3 and 4 like the last two:</p>
+<div class="highlight"><pre><span></span><code>R = [[5, 4, 0, 1],
+     [4, 5, 1, 0],
+     [1, 0, 5, 4],
+     [0, 1, 4, 5]]
+
+singular values: 10.0, 8.0, 1.414, 1.414
+
+rank-2 approximation:
+     [[4.5, 4.5, 0.5, 0.5],
+      [4.5, 4.5, 0.5, 0.5],
+      [0.5, 0.5, 4.5, 4.5],
+      [0.5, 0.5, 4.5, 4.5]]
+</code></pre></div>
+
+<p>Two singular values (10 and 8) dominate. The rank-2 approximation keeps the structure, two groups of users with two genre preferences, and smooths away the individual noise.</p>
+<p>This is the idea behind <strong>matrix-factorization recommender systems</strong>, made famous by the Netflix Prize (2006–2009). Users and items get low-dimensional latent vectors whose dot products predict ratings, and missing entries are filled in by the approximation. SVD-based ideas also appear in:</p>
+<ul>
+<li>latent semantic analysis of text, a precursor of embeddings;</li>
+<li>image compression;</li>
+<li>pseudo-inverses for least squares;</li>
+<li><strong>LoRA</strong> fine-tuning of large language models, which learns low-rank updates ΔW = BA (with B of size d×r and A of size r×d, r ≪ d) instead of full weight matrices. It cuts trainable parameters by orders of magnitude (Books 10 and 31).</li>
+</ul>
+<h2 id="linear-algebra-inside-neural-networks">Linear algebra inside neural networks</h2>
+<p>A fully connected neural network layer computes <strong>y = activation(Wx + b)</strong>: a matrix–vector product, a bias, and a non-linear function. A batch of inputs turns this into a matrix–matrix product. Transformers (Book 31) are mostly large matrix multiplications:</p>
+<ul>
+<li>the query, key and value projections;</li>
+<li>the attention scores QKᵀ;</li>
+<li>the attention-weighted sum of values;</li>
+<li>the feed-forward layers.</li>
+</ul>
+<p>Each attention score is a dot product measuring how relevant one token is to another, scaled by √d and normalized with <strong>softmax</strong>:</p>
+<div class="highlight"><pre><span></span><code>softmax(z)ᵢ = e^(zᵢ) / Σⱼ e^(zⱼ)
+softmax([2.0, 1.0, 0.1]) = [0.659, 0.242, 0.099]
+</code></pre></div>
+
+<p>Softmax converts arbitrary scores into probabilities that sum to 1 and emphasize the largest score. Implementations subtract the maximum before exponentiating, to avoid overflow (Chapter 6, floating point).</p>
+<p>That is why AI hardware is designed around matrix multiplication: GPU tensor cores, Google's TPUs and Apple's neural engines. It is also why performance engineering for ML is about memory bandwidth and data movement between memory levels (FlashAttention's tiling, Book 16, Chapter 6) as much as about arithmetic.</p>
+<h2 id="computing-it-efficiently">Computing it efficiently</h2>
+<ul>
+<li><strong>Never write your own matrix multiplication for real work.</strong> Optimized BLAS libraries (OpenBLAS, Intel MKL, Apple Accelerate) and GPU libraries (cuBLAS) use blocking for caches, SIMD and multithreading, and run 10–100× faster than naive triple loops. NumPy, PyTorch, Eigen and ND4J all call them.</li>
+<li><strong>Vectorize</strong>: express computations as whole-array operations (<code>X @ W + b</code>), not Python loops over elements.</li>
+<li><strong>Memory layout matters</strong>: row-major (C, NumPy default) versus column-major (Fortran, MATLAB) layouts change which traversal order is cache-friendly (Book 16, Chapter 4).</li>
+<li><strong>Sparse matrices</strong> store only non-zero entries (CSR and CSC formats). Graphs, user–item interactions and bag-of-words features are mostly zeros, and dense storage of a 10⁶ × 10⁶ matrix of 8-byte doubles would need 8 TB.</li>
+<li><strong>Numerical stability</strong>: solve systems with factorizations (<code>solve</code>, <code>lstsq</code>) rather than explicit inverses, which are slower and amplify rounding errors. Watch the <strong>condition number</strong>, which measures how much a matrix amplifies input errors.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Vectors represent points, features and embeddings; dot products, norms and distances measure similarity; cosine similarity compares directions (0.9993 vs 0.0 in the worked examples), equal to the dot product for normalized vectors.</li>
+<li>Exact nearest-neighbour search is O(n·d); HNSW, IVF and product quantization make it approximate and fast.</li>
+<li>Matrices are datasets and transformations; multiplication is not commutative but is associative, and evaluation order can change cost 100×; homogeneous coordinates make translation a matrix product (CSS and GPU transforms).</li>
+<li>Least squares fits models to over-determined data; eigenvectors explain PageRank, stability and PCA (99.1% of variance in one component in the example).</li>
+<li>SVD gives optimal low-rank approximations: recommender systems, LSA, compression, LoRA.</li>
+<li>Neural networks are matrix products plus non-linearities and softmax; use BLAS/GPU libraries, vectorization, sparse formats and stable factorizations.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Embed 1,000 short texts with an embedding model, normalize them, and implement exact top-5 search with a matrix product; compare with an HNSW index on recall and speed.</li>
+<li>Compose CSS transforms in two orders, compute the resulting matrices by hand, and verify with <code>getComputedStyle</code> in a browser.</li>
+<li>Fit a latency model with <code>numpy.linalg.lstsq</code> from your own measurements of an endpoint at several payload sizes.</li>
+<li>Run PCA on a dataset with 20 features and plot explained variance; decide how many components keep 95% of the variance.</li>
+<li>Build a small matrix-factorization recommender using truncated SVD on the MovieLens 100k dataset and evaluate RMSE on held-out ratings.</li>
+</ol>
+</div>
+<h1 id="calculus-logarithms-and-optimization">Calculus, Logarithms and Optimization</h1>
+<h2 id="the-problem_4">The problem</h2>
+<p>Why does binary search on a billion items need only 30 steps? Why does a learning rate that is too high make model training diverge? How do neural networks compute gradients for billions of parameters? Why does compound growth in traffic surprise capacity planners? Calculus and its relatives — exponentials, logarithms, rates of change and optimization — explain growth, sensitivity and learning. Engineers need intuition and computational fluency here more than symbolic manipulation.</p>
+<h2 id="first-principle-derivatives-measure-how-fast-an-output-changes-when-an-input-changes-optimization-follows-derivatives-downhill-to-find-good-parameters-and-exponentials-and-logarithms-describe-repeated-multiplication-growth-halving-and-information">First principle: derivatives measure how fast an output changes when an input changes; optimization follows derivatives downhill to find good parameters; and exponentials and logarithms describe repeated multiplication — growth, halving and information</h2>
+<h2 id="exponentials-and-logarithms">Exponentials and logarithms</h2>
+<p><strong>Exponential growth</strong>: a quantity multiplied by a constant factor in each period, y = y₀ · (1 + r)ᵗ.</p>
+<ul>
+<li>Traffic growing 10% per month grows 1.1¹² ≈ 3.14× in a year. A capacity plan sized for "a bit more than now" fails within months.</li>
+<li>The <strong>doubling time</strong> is ≈ 70 / (percentage growth per period). At 10% per month, traffic doubles in about 7 months.</li>
+<li>Exponential backoff waits 1 s, 2 s, 4 s, 8 s, …, base·2ⁿ, usually capped at a maximum and randomized with jitter.</li>
+</ul>
+<p>A <strong>logarithm</strong> is the inverse of exponentiation: log_b(x) is the power to which b must be raised to get x. In computing, base 2 dominates:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>log₂(1,000,000)</td>
+<td>19.93</td>
+<td>Binary search over a million items takes ≤ 20 comparisons</td>
+</tr>
+<tr>
+<td>log₂(1,000,000,000)</td>
+<td>29.90</td>
+<td>A billion items: ≤ 30 comparisons; a balanced tree of a billion keys has height ≈ 30</td>
+</tr>
+<tr>
+<td>log₂(n) bits</td>
+<td>—</td>
+<td>Bits needed to represent n distinct values (e.g. 2³² ≈ 4.3 billion IPv4 addresses)</td>
+</tr>
+</tbody>
+</table>
+<p>Logarithms explain why O(log n) algorithms scale so well: multiplying the data by 1,000 adds only about 10 steps. B-trees with a fanout of several hundred reach billions of rows in 3–4 levels (Book 21), because the logarithm's base is the fanout: log₅₀₀(10⁹) ≈ 3.3.</p>
+<p>Useful identities:</p>
+<ul>
+<li>log(ab) = log a + log b. Products become sums, which is why ML works with log-probabilities: multiplying many small probabilities underflows, while adding their logs does not.</li>
+<li>log_b(x) = ln(x)/ln(b).</li>
+<li>e^(ln x) = x.</li>
+</ul>
+<p><strong>Log scales</strong> in charts make exponential trends straight lines, and make values spanning orders of magnitude readable, for example latency from 1 ms to 10 s. Use them for latency histograms, growth charts and error rates.</p>
+<h2 id="derivatives">Derivatives</h2>
+<p>The <strong>derivative</strong> f′(x) is the instantaneous rate of change of f at x: the slope of the tangent line, defined as the limit of [f(x + h) − f(x)] / h as h → 0.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Derivative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c (constant)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>xⁿ</td>
+<td>n·xⁿ⁻¹</td>
+</tr>
+<tr>
+<td>eˣ</td>
+<td>eˣ</td>
+</tr>
+<tr>
+<td>ln x</td>
+<td>1/x</td>
+</tr>
+<tr>
+<td>sum f + g</td>
+<td>f′ + g′</td>
+</tr>
+<tr>
+<td>product f·g</td>
+<td>f′g + fg′</td>
+</tr>
+<tr>
+<td><strong>chain rule</strong> f(g(x))</td>
+<td>f′(g(x)) · g′(x)</td>
+</tr>
+</tbody>
+</table>
+<p>Engineering uses of rates of change:</p>
+<ul>
+<li><strong>Monitoring</strong>: Prometheus's <code>rate()</code> computes per-second derivatives of counters. Alerting on the <strong>rate of change</strong> of a metric, such as disk usage growth, predicts exhaustion: <code>predict_linear(node_filesystem_avail_bytes[6h], 4*3600) &lt; 0</code> fires if the disk will fill within 4 hours at the current trend.</li>
+<li><strong>Sensitivity analysis</strong>: how much does p99 latency change per 1% increase in cache miss rate? The derivative of the queueing formula (Chapter 3) shows why systems near saturation are extremely sensitive. d/dρ [S/(1 − ρ)] = S/(1 − ρ)², which grows without bound as ρ approaches 1.</li>
+<li><strong>Control systems</strong>: autoscalers and TCP congestion control react to rates of change and errors (proportional–integral–derivative ideas). Reacting too strongly causes oscillation, known as "flapping" in autoscaling.</li>
+</ul>
+<h3 id="partial-derivatives-and-gradients">Partial derivatives and gradients</h3>
+<p>For a function of many variables, f(w₁, …, wₙ), the <strong>partial derivative</strong> ∂f/∂wᵢ is the rate of change in one variable with the others held fixed. The <strong>gradient</strong> ∇f = (∂f/∂w₁, …, ∂f/∂wₙ) points in the direction of steepest increase.</p>
+<h2 id="optimization-and-gradient-descent">Optimization and gradient descent</h2>
+<p>Training a machine-learning model means finding parameters w that minimize a <strong>loss function</strong> L(w), which measures error on the training data. <strong>Gradient descent</strong> repeatedly steps opposite the gradient:</p>
+<div class="highlight"><pre><span></span><code>w ← w − η · ∇L(w)        η = learning rate
+</code></pre></div>
+
+<p>Minimizing f(x) = (x − 3)², whose derivative is f′(x) = 2(x − 3), starting from x = 0 with η = 0.1:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.464</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1.7712</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2.017</td>
+</tr>
+</tbody>
+</table>
+<p>Each step moves 20% of the remaining distance toward the minimum at 3. The <strong>learning rate</strong> controls this. Too small, and convergence takes forever. Too large (here, η &gt; 1), and each step overshoots by more than the previous error, so x oscillates and diverges. Training curves where the loss goes to NaN or explodes are usually caused by a learning rate that is too high, sometimes by numerical overflow.</p>
+<p>Variants used in practice:</p>
+<ul>
+<li><strong>Stochastic and mini-batch gradient descent</strong> estimate the gradient from a small random batch of training examples instead of the whole dataset. That is far cheaper per step, and the noise helps escape poor regions.</li>
+<li><strong>Momentum</strong> accumulates a velocity across steps.</li>
+<li><strong>Adam</strong> and <strong>AdamW</strong> adapt the learning rate per parameter from running averages of gradients and squared gradients. AdamW is the default optimizer for transformers.</li>
+<li><strong>Learning-rate schedules</strong>: a warm-up from a small rate, then cosine or linear decay.</li>
+</ul>
+<p>Losses for neural networks are not convex, so they have many local minima and saddle points. In very high dimensions, these optimizers nevertheless find parameters that generalize well, a result that is still being studied.</p>
+<h3 id="backpropagation-the-chain-rule-at-scale">Backpropagation: the chain rule at scale</h3>
+<p>A neural network is a composition of functions: layers. The chain rule gives the derivative of the loss with respect to every parameter, computed efficiently <strong>backwards</strong> from the output. Each layer multiplies the gradient flowing in by its local derivative. This is <strong>reverse-mode automatic differentiation</strong>. It computes all n partial derivatives in roughly the cost of one or two forward passes, regardless of n. That is what makes training models with billions of parameters possible.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">],</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">])</span>
+<span class="n">y_true</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="n">y_pred</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">w</span> <span class="o">@</span> <span class="n">x</span><span class="p">)</span>              <span class="c1"># forward: dot product, then sigmoid</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_pred</span> <span class="o">-</span> <span class="n">y_true</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                            <span class="c1"># reverse-mode autodiff via the chain rule</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">grad</span><span class="p">)</span>                              <span class="c1"># ∂loss/∂w for each weight</span>
+</code></pre></div>
+
+<p>Frameworks (PyTorch, JAX, TensorFlow) build a computation graph during the forward pass and apply the chain rule backwards. The chain rule also explains <strong>vanishing and exploding gradients</strong>. Multiplying many derivatives smaller than 1 shrinks the gradient toward zero, and multiplying many larger than 1 makes it explode. Residual connections, normalization layers, careful initialization and gradient clipping are the remedies (Book 31).</p>
+<h3 id="other-optimization-in-engineering">Other optimization in engineering</h3>
+<p>Not all optimization is gradient-based:</p>
+<ul>
+<li><strong>Convex optimization</strong> has a single global minimum and efficient solvers. Examples are linear regression, logistic regression and portfolio problems.</li>
+<li><strong>Linear and integer programming</strong> handle resource allocation, scheduling, routing and capacity under constraints (OR-Tools, Gurobi, HiGHS). Kubernetes scheduling and cloud bin packing are related problems.</li>
+<li><strong>Black-box optimization</strong> suits expensive functions without gradients. Hyperparameter tuning uses Bayesian optimization (Optuna), and so does tuning configuration parameters such as database knobs (OtterTune) and JVM flags.</li>
+<li><strong>Binary search over a monotonic parameter</strong> is the simplest optimizer. Examples: finding the maximum throughput a service sustains under an SLO, or the earliest bad commit (<code>git bisect</code>).</li>
+</ul>
+<h2 id="integrals-and-areas-briefly">Integrals and areas, briefly</h2>
+<p>The <strong>integral</strong> accumulates quantities: the area under a curve. In engineering it appears as:</p>
+<ul>
+<li><strong>total from a rate</strong>: integrating requests per second over time gives total requests; integrating power gives energy;</li>
+<li><strong>probability from a density</strong>: the probability that a latency is below t is the area under its density up to t (the cumulative distribution function, CDF), and percentiles invert the CDF (Chapter 3);</li>
+<li><strong>expected values of continuous variables</strong>: E[X] = ∫ x f(x) dx;</li>
+<li><strong>error budgets</strong>: the integral of the error rate over the SLO window equals the budget consumed (Book 08).</li>
+</ul>
+<p>Numerical integration (summing small slices) is how computers do all of this. Prometheus's <code>increase()</code> is a discrete integral of a rate.</p>
+<h2 id="asymptotics-as-calculus">Asymptotics as calculus</h2>
+<p>Big-O notation (Book 20) is about how functions grow as n → ∞, which is a limit statement. Comparing growth rates is calculus on functions: n log n grows faster than n but slower than n^1.01 for large enough n, and every polynomial is eventually dominated by any exponential. In practice:</p>
+<ul>
+<li>Constants matter at real sizes. An O(n log n) algorithm with a large constant can lose to an O(n²) one for n &lt; 50, which is why sort implementations switch to insertion sort for small arrays.</li>
+<li><strong>Amortized analysis</strong> sums costs over a sequence. A dynamic array that doubles its capacity performs n appends with total copying of 1 + 2 + 4 + … + n &lt; 2n element moves, so each append costs O(1) on average.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Exponential growth compounds (10%/month ≈ 3.14×/year; doubling time ≈ 70/r%); exponential backoff doubles waits; logarithms invert exponentials: log₂(10⁹) ≈ 30 steps for binary search; log-probabilities avoid underflow; log scales show wide ranges.</li>
+<li>Derivatives measure rates of change: Prometheus <code>rate()</code> and <code>predict_linear</code>, sensitivity near saturation (S/(1 − ρ)²), control loops and flapping; gradients point uphill in many dimensions.</li>
+<li>Gradient descent steps against the gradient; the learning rate trades speed against divergence (worked example converging toward 3); SGD, momentum, Adam/AdamW and schedules are standard.</li>
+<li>Backpropagation is the chain rule applied in reverse (reverse-mode autodiff), computing all gradients in about one pass; it explains vanishing and exploding gradients.</li>
+<li>Convex, linear/integer, black-box and binary-search optimization solve engineering problems without gradients; integrals turn rates into totals and densities into probabilities; asymptotics and amortization are limit reasoning.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Project a service's traffic 18 months ahead from its monthly growth rate and compute when current capacity will be exceeded.</li>
+<li>Write a Prometheus alert using <code>predict_linear</code> that fires four hours before a disk fills, and test it with a synthetic fill.</li>
+<li>Implement gradient descent for linear regression in NumPy; plot loss against iterations for learning rates 0.001, 0.01, 0.1 and 1.0.</li>
+<li>Use PyTorch autograd to compute the gradient of a two-layer network's loss and verify one component numerically with finite differences.</li>
+<li>Use binary search with a load generator to find the maximum requests per second a service sustains with p99 &lt; 200 ms.</li>
+</ol>
+</div>
+<h1 id="number-theory-cryptography-information-theory-and-floating-point">Number Theory, Cryptography, Information Theory and Floating Point</h1>
+<h2 id="the-problem_5">The problem</h2>
+<p>TLS, SSH, JWT signatures, passkeys and blockchains all rest on a few results from number theory. Compression, error-correcting codes and the "entropy" of passwords come from information theory. And <code>0.1 + 0.2</code> printing <code>0.30000000000000004</code> comes from how computers represent real numbers. Engineers do not need to invent cryptography, and must not. They do need to understand what it guarantees, why keys have the sizes they have, why some constructions are broken, and why money must not be stored as floating point.</p>
+<h2 id="first-principle-modular-arithmetic-gives-operations-that-are-easy-to-compute-but-believed-hard-to-reverse-which-is-the-basis-of-public-key-cryptography-entropy-measures-information-and-unpredictability-and-floating-point-approximates-real-numbers-with-fixed-precision-so-equality-and-accumulation-need-care">First principle: modular arithmetic gives operations that are easy to compute but believed hard to reverse, which is the basis of public-key cryptography; entropy measures information and unpredictability; and floating point approximates real numbers with fixed precision, so equality and accumulation need care</h2>
+<h2 id="modular-arithmetic">Modular arithmetic</h2>
+<p><strong>a mod n</strong> is the remainder of a divided by n. Arithmetic modulo n "wraps around", like a clock with n hours.</p>
+<div class="highlight"><pre><span></span><code>17 mod 5 = 2        (17 = 3·5 + 2)
+(a + b) mod n = ((a mod n) + (b mod n)) mod n
+(a · b) mod n = ((a mod n) · (b mod n)) mod n
+</code></pre></div>
+
+<p>Uses throughout computing:</p>
+<ul>
+<li>hash table bucket selection: <code>hash(key) mod buckets</code> (Book 20);</li>
+<li>ring buffers: <code>index = (start + i) % capacity</code>;</li>
+<li>sharding: <code>shard = hash(user_id) % 16</code>, and why changing 16 to 17 remaps almost every key, which consistent hashing fixes (Book 22);</li>
+<li>fixed-width integer overflow: 32-bit unsigned arithmetic is arithmetic mod 2³²;</li>
+<li>check digits (ISBN, IBAN mod 97, the Luhn algorithm for card numbers).</li>
+</ul>
+<p>Watch out: in C, Java, JavaScript and Go, the <code>%</code> of a negative number is negative (<code>-7 % 3 == -1</code>). Python's <code>%</code> follows the divisor's sign (<code>-7 % 3 == 2</code>). Use <code>((a % n) + n) % n</code> when you need a non-negative result.</p>
+<h3 id="gcd-and-modular-inverses">GCD and modular inverses</h3>
+<p>The <strong>greatest common divisor</strong> comes from Euclid's algorithm, the oldest algorithm still in daily use:</p>
+<div class="highlight"><pre><span></span><code>gcd(1071, 462): 1071 = 2·462 + 147;  462 = 3·147 + 21;  147 = 7·21 + 0  →  gcd = 21
+</code></pre></div>
+
+<p>The <strong>extended Euclidean algorithm</strong> also finds x and y with ax + ny = gcd(a, n). When gcd(a, n) = 1, x is the <strong>modular inverse</strong> of a: a·x ≡ 1 (mod n). Python 3.8+ computes it with <code>pow(a, -1, n)</code>.</p>
+<h3 id="primes-and-fast-exponentiation">Primes and fast exponentiation</h3>
+<p>Primes are integers greater than 1 with no divisors other than 1 and themselves. Facts that matter:</p>
+<ul>
+<li><strong>Fermat's little theorem</strong>: for a prime p and an a not divisible by p, a^(p−1) ≡ 1 (mod p). Probabilistic primality tests such as <strong>Miller–Rabin</strong> build on this. They test 2048-bit numbers in milliseconds.</li>
+<li><strong>Modular exponentiation</strong> by repeated squaring computes a^e mod n in O(log e) multiplications, even for 2048-bit e. Python's three-argument <code>pow(a, e, n)</code> does this.</li>
+<li>Multiplying two large primes is easy. <strong>Factoring</strong> their product is believed to be infeasible for classical computers at sufficient size. The largest RSA challenge number factored publicly is RSA-250 (829 bits, in 2020), which took about 2,700 core-years.</li>
+</ul>
+<h2 id="public-key-cryptography">Public-key cryptography</h2>
+<h3 id="rsa-in-numbers-small-enough-to-follow">RSA, in numbers small enough to follow</h3>
+<ol>
+<li>Choose primes p = 61 and q = 53. Then n = p·q = <strong>3233</strong>.</li>
+<li>φ(n) = (p − 1)(q − 1) = <strong>3120</strong>.</li>
+<li>Choose a public exponent e = 17, with gcd(17, 3120) = 1.</li>
+<li>The private exponent d = e⁻¹ mod φ(n) = <strong>2753</strong> (17 · 2753 = 46801 = 15 · 3120 + 1).</li>
+<li>Encrypt the message m = 65: c = 65¹⁷ mod 3233 = <strong>2790</strong>.</li>
+<li>Decrypt: 2790²⁷⁵³ mod 3233 = <strong>65</strong>.</li>
+</ol>
+<p>The public key (n, e) can be shared. Recovering d requires φ(n), which requires factoring n. Real RSA uses moduli of 2048–4096 bits, and it uses <strong>padding</strong> schemes: OAEP for encryption, PSS for signatures. "Textbook RSA" as shown here is deterministic and malleable, and therefore insecure. <strong>Signatures</strong> reverse the roles: sign with the private key, verify with the public key.</p>
+<h3 id="diffiehellman-key-exchange">Diffie–Hellman key exchange</h3>
+<p>Two parties agree on a shared secret over a public channel. With public parameters g = 5 and p = 23:</p>
+<div class="highlight"><pre><span></span><code>Alice picks a = 6, sends A = 5⁶ mod 23 = 8
+Bob picks b = 15, sends B = 5¹⁵ mod 23 = 19
+Alice computes B^a = 19⁶ mod 23 = 2;   Bob computes A^b = 8¹⁵ mod 23 = 2   → shared secret 2
+</code></pre></div>
+
+<p>An eavesdropper sees 5, 23, 8 and 19, but computing a from 8 = 5ᵃ mod 23 is the <strong>discrete logarithm problem</strong>, which is infeasible at real sizes. TLS 1.3 uses <strong>ephemeral</strong> Diffie–Hellman, with fresh secrets for each connection, so recorded traffic stays secret even if the server's long-term key is stolen later (<strong>forward secrecy</strong>, Book 19).</p>
+<h3 id="elliptic-curves">Elliptic curves</h3>
+<p><strong>Elliptic-curve cryptography</strong> (ECC) replaces multiplication mod p with addition of points on an elliptic curve over a finite field. The equivalent "discrete log" problem is much harder per bit, so 256-bit ECC keys give security comparable to 3072-bit RSA, with faster operations and smaller signatures.</p>
+<ul>
+<li><strong>X25519</strong> is used for key exchange in TLS, SSH, Signal and WireGuard.</li>
+<li><strong>Ed25519</strong> and <strong>ECDSA P-256</strong> are used for signatures: SSH keys, JWTs with <code>EdDSA</code> or <code>ES256</code>, passkeys (WebAuthn), and code signing.</li>
+</ul>
+<h3 id="post-quantum-cryptography">Post-quantum cryptography</h3>
+<p>A large quantum computer running <strong>Shor's algorithm</strong> would break RSA and elliptic-curve cryptography by solving factoring and discrete logarithms efficiently. No such machine exists yet. The threat is "harvest now, decrypt later": recorded traffic could be decrypted years from now. NIST published the first post-quantum standards in August 2024:</p>
+<ul>
+<li><strong>ML-KEM</strong> (from Kyber; FIPS 203) for key encapsulation;</li>
+<li><strong>ML-DSA</strong> (from Dilithium; FIPS 204) and <strong>SLH-DSA</strong> (from SPHINCS+; FIPS 205) for signatures.</li>
+</ul>
+<p>Chrome, Firefox, Cloudflare and OpenSSH have deployed <strong>hybrid</strong> key exchange, X25519 combined with ML-KEM-768, so connections stay safe if either scheme holds. Expect migrations of signatures and certificates over the coming years.</p>
+<h2 id="hash-functions-macs-and-their-properties">Hash functions, MACs and their properties</h2>
+<p>A <strong>cryptographic hash function</strong> maps any input to a fixed-size digest (SHA-256: 256 bits). It must have:</p>
+<ul>
+<li><strong>preimage resistance</strong>: given h, you cannot find m with H(m) = h;</li>
+<li><strong>second-preimage resistance</strong>: given m, you cannot find another m′ with the same hash;</li>
+<li><strong>collision resistance</strong>: you cannot find any two inputs with the same hash. Generic attacks need about 2^(n/2) work, which is the birthday bound (Chapter 2).</li>
+</ul>
+<p>MD5 and SHA-1 are <strong>broken</strong> for collision resistance. A practical SHA-1 collision was demonstrated in 2017 (SHAttered). Use SHA-256, SHA-3 or BLAKE3.</p>
+<ul>
+<li><strong>HMAC</strong> (hash-based message authentication code) proves that a message came from someone holding a shared key and was not modified. It is used in webhook signatures (Stripe, GitHub), JWTs with HS256, and API request signing (AWS SigV4). Compare MACs with <strong>constant-time</strong> comparison (<code>hmac.compare_digest</code>) to avoid timing attacks.</li>
+<li><strong>Password hashing</strong> must be deliberately <strong>slow and memory-hard</strong>: Argon2id, scrypt or bcrypt with per-user salts (Book 09). A single GPU computes billions of SHA-256 hashes per second, so a fast hash makes stolen password databases easy to crack.</li>
+</ul>
+<h2 id="information-theory">Information theory</h2>
+<p>Claude Shannon (1948) defined the <strong>entropy</strong> of a random source as the average information per symbol, in bits:</p>
+<div class="highlight"><pre><span></span><code>H = −Σ pᵢ log₂ pᵢ
+fair coin:                 H = 1 bit
+coin with 90% heads:       H = 0.469 bits    (predictable → less information)
+8 equally likely values:   H = 3 bits
+</code></pre></div>
+
+<p>Consequences:</p>
+<ul>
+<li><strong>Compression limits</strong>: no lossless compressor can, on average, encode a source in fewer bits than its entropy. Text compresses well because it is predictable. Encrypted or random data does not compress at all, so compress <strong>before</strong> encrypting. Compressing secrets together with attacker-controlled data leaks information through the compressed size, which is the basis of the CRIME and BREACH attacks.</li>
+<li><strong>Huffman coding</strong> assigns shorter codes to more frequent symbols (Book 20, Chapter 7). Arithmetic coding and ANS (used in zstd) get even closer to the entropy limit.</li>
+<li><strong>Password and key strength</strong> are measured in entropy bits, <strong>if the choice is uniformly random</strong>:</li>
+<li>8 random lowercase letters: 8 · log₂ 26 = <strong>37.6 bits</strong>, which is crackable offline;</li>
+<li>12 random alphanumeric characters: 12 · log₂ 62 = <strong>71.5 bits</strong>;</li>
+<li>4 random words from a 7,776-word Diceware list: 4 · log₂ 7776 = <strong>51.7 bits</strong>; 6 words give 77.5 bits.</li>
+</ul>
+<p>Human-chosen passwords have far less entropy than their length suggests, because people pick patterns. Hence password managers, passkeys and slow password hashing.
+- <strong>Randomness for security</strong> must come from a cryptographically secure generator: <code>crypto.getRandomValues</code>, Python's <code>secrets</code>, Java's <code>SecureRandom</code>, <code>/dev/urandom</code> or <code>getrandom()</code>. Never use <code>Math.random()</code> or <code>random.random()</code> for tokens, session IDs or keys. Their outputs are predictable from previous outputs.
+- <strong>Channel capacity and error correction</strong>: Shannon proved that reliable communication over a noisy channel is possible below its capacity. Error-correcting codes are what achieve it:
+  - Reed–Solomon in QR codes, CDs and RAID 6;
+  - LDPC codes in Wi-Fi, 5G and SSDs;
+  - ECC memory, which corrects single-bit errors (Book 16);
+  - <strong>erasure coding</strong> in storage systems. S3, HDFS and Ceph store data as, for example, 10 data + 4 parity fragments: any 10 of the 14 recover the data, at 1.4× storage instead of 3× for triple replication.
+- <strong>Cross-entropy and KL divergence</strong> measure how one probability distribution differs from another. Cross-entropy is the standard loss for training classifiers and language models (Book 31). A language model's <strong>perplexity</strong> is 2 to the power of its cross-entropy in bits: the effective number of equally likely next tokens it is choosing between.</p>
+<h2 id="floating-point-arithmetic">Floating-point arithmetic</h2>
+<p>Computers represent real numbers with <strong>IEEE 754</strong> floating point: a sign, an exponent and a fraction (mantissa). A 64-bit double has 53 bits of precision, about 15–17 significant decimal digits, and covers a range of roughly 10⁻³⁰⁸ to 10³⁰⁸.</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span>
+<span class="mf">0.30000000000000004</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">==</span> <span class="mf">0.3</span>
+<span class="kc">False</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nb">float</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">53</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="mf">9007199254740992.0</span>          <span class="c1"># 2^53 + 1 is not representable; integers above 2^53 lose precision</span>
+</code></pre></div>
+
+<p>0.1 has no exact binary representation, just as 1/3 has no exact decimal one, so it is stored as the nearest double. Rules that follow:</p>
+<ul>
+<li><strong>Never compare floats with <code>==</code></strong> after arithmetic. Compare with a tolerance suited to the magnitudes: <code>math.isclose(a, b, rel_tol=1e-9)</code>.</li>
+<li><strong>Never use floating point for money.</strong> Use integer minor units (paise, cents) or decimal types (<code>BigDecimal</code>, Python <code>Decimal</code>, PostgreSQL <code>NUMERIC</code>), as in Book 26, Chapter 1 and Book 27, Chapter 3. Rounding errors accumulate across millions of transactions and create discrepancies in reconciliation.</li>
+<li><strong>JavaScript numbers are doubles.</strong> Integer IDs above 2⁵³ − 1 (9,007,199,254,740,991), such as 64-bit snowflake IDs, are silently corrupted by <code>JSON.parse</code>. Send them as strings, or use <code>BigInt</code>. Twitter's API added <code>id_str</code> fields for this reason.</li>
+<li><strong>Summation order matters.</strong> Adding many small numbers to a large one loses them, because floating-point addition is not associative. Kahan summation, or summing in sorted order, improves accuracy. Parallel reductions can produce slightly different results from run to run, which matters for reproducible ML training and for financial reports.</li>
+<li><strong>Special values</strong>: <code>+Infinity</code>, <code>−Infinity</code> and <code>NaN</code> (not a number). <code>NaN != NaN</code> is true, and NaN propagates silently through computations. Check for it explicitly in pipelines and ML training (Chapter 5).</li>
+<li><strong>Catastrophic cancellation</strong>: subtracting nearly equal numbers loses significant digits. Numerical algorithms are rearranged to avoid it, for example the stable variance formula (Welford's algorithm) instead of E[X²] − E[X]².</li>
+<li><strong>Lower-precision formats</strong> trade accuracy for speed and memory, especially in ML:</li>
+<li>float32 (24-bit precision);</li>
+<li>float16 and bfloat16. bfloat16 keeps float32's exponent range with only 8 bits of precision, and is the standard format for training large models.</li>
+<li>FP8 and 4-bit formats for inference <strong>quantization</strong>, which shrinks models 2–4× with small accuracy loss (Books 10 and 31).</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Modular arithmetic underlies hashing, sharding, ring buffers, overflow and check digits; mind negative remainders; Euclid's algorithm gives GCDs and modular inverses; primality tests and fast exponentiation make big-number crypto practical.</li>
+<li>RSA (worked: n = 3233, e = 17, d = 2753, 65 → 2790 → 65) relies on factoring; Diffie–Hellman (shared secret 2 in the example) relies on discrete logs and gives forward secrecy; elliptic curves (X25519, Ed25519, P-256) give equal security with small keys; post-quantum ML-KEM and ML-DSA are being deployed in hybrid form.</li>
+<li>Cryptographic hashes need preimage, second-preimage and collision resistance (MD5 and SHA-1 broken); HMAC authenticates messages with constant-time comparison; passwords need slow, memory-hard hashes.</li>
+<li>Entropy (1 bit fair coin, 0.469 bits at 90/10) bounds compression, measures password strength (Diceware 4 words = 51.7 bits), demands CSPRNGs for secrets, and leads to error correction and erasure coding; cross-entropy trains models.</li>
+<li>IEEE 754 doubles have 53-bit precision: compare with tolerances, never store money in floats, send 64-bit IDs as strings to JavaScript, mind summation order, NaN and cancellation, and use low-precision formats deliberately.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 30 summary</p>
+<p>You can now reason precisely with logic, quantifiers, sets, relations, induction and loop invariants; compute counts and probabilities for collisions, availability, retries, expected costs and Bayesian alert precision; describe latency with percentiles, quantify uncertainty, apply Little's law and queueing behaviour, and plan capacity; use vectors, matrices, eigenvectors and SVD for graphics, search, recommendations and neural networks; apply exponentials, logarithms, derivatives, gradient descent and backpropagation; and understand the number theory behind RSA, Diffie–Hellman and elliptic curves, the information theory behind compression and passwords, and the pitfalls of floating point. Next: <strong>Book 31 — Machine Learning and Deep Learning Foundations</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Implement the extended Euclidean algorithm and textbook RSA with small primes; then explain three reasons textbook RSA must not be used in practice.</li>
+<li>Verify a GitHub or Stripe webhook signature with HMAC-SHA256 and constant-time comparison in your language of choice.</li>
+<li>Compute the Shannon entropy of characters in a large text file and compare it with the compression ratio achieved by gzip and zstd.</li>
+<li>Demonstrate the loss of a 64-bit snowflake ID in JavaScript's <code>JSON.parse</code> and fix the API to send IDs as strings.</li>
+<li>Sum one million random floats in three orders (as generated, sorted ascending, with Kahan summation) and compare the results with an exact <code>Decimal</code> sum.</li>
+</ol>
+</div></main></body></html>

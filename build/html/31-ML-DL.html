@@ -1,0 +1,1512 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Machine Learning and Deep Learning Foundations</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 31</div>
+      <h1 class="cover-title">Machine Learning and Deep Learning Foundations</h1>
+      <div class="cover-subtitle">Framing problems for ML; linear models, trees and gradient boosting; feature engineering and leakage; evaluation, imbalance and calibration; neural networks and training in PyTorch; convolutional and sequence models; transformers and how large language models are pretrained, aligned, fine-tuned and served; and MLOps for production — with real experiments and real numbers.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#machine-learning-foundations-framing-generalization-and-linear-models">Machine Learning Foundations: Framing, Generalization and Linear Models</a><ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-machine-learning-fits-a-function-from-examples-so-that-it-generalizes-to-new-unseen-data-everything-data-splits-model-capacity-regularization-and-evaluation-serves-that-goal-of-generalization-and-the-objective-must-match-the-decision-the-model-supports">First principle: machine learning fits a function from examples so that it generalizes to new, unseen data; everything — data splits, model capacity, regularization and evaluation — serves that goal of generalization, and the objective must match the decision the model supports</a></li>
+<li><a href="#when-to-use-machine-learning">When to use machine learning</a></li>
+<li><a href="#types-of-learning">Types of learning</a></li>
+<li><a href="#framing-a-problem">Framing a problem</a></li>
+<li><a href="#data-splits-and-generalization">Data splits and generalization</a></li>
+<li><a href="#linear-regression">Linear regression</a></li>
+<li><a href="#logistic-regression">Logistic regression</a></li>
+<li><a href="#regularization">Regularization</a></li>
+<li><a href="#hyperparameter-tuning">Hyperparameter tuning</a></li>
+</ul>
+</li>
+<li><a href="#trees-ensembles-feature-engineering-and-unsupervised-learning">Trees, Ensembles, Feature Engineering and Unsupervised Learning</a><ul>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-tree-ensembles-learn-non-linear-interactions-from-tabular-features-with-little-preprocessing-and-their-quality-is-bounded-by-the-information-in-the-features-so-most-effort-should-go-into-correct-leakage-free-informative-features">First principle: tree ensembles learn non-linear interactions from tabular features with little preprocessing, and their quality is bounded by the information in the features — so most effort should go into correct, leakage-free, informative features</a></li>
+<li><a href="#decision-trees">Decision trees</a></li>
+<li><a href="#ensembles">Ensembles</a></li>
+<li><a href="#feature-engineering">Feature engineering</a></li>
+<li><a href="#interpreting-models">Interpreting models</a></li>
+<li><a href="#unsupervised-learning">Unsupervised learning</a></li>
+<li><a href="#recommendation-and-ranking-briefly">Recommendation and ranking, briefly</a></li>
+</ul>
+</li>
+<li><a href="#evaluating-models-metrics-imbalance-calibration-and-online-testing">Evaluating Models: Metrics, Imbalance, Calibration and Online Testing</a><ul>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-evaluate-a-model-with-metrics-that-reflect-the-decision-it-supports-and-the-costs-of-each-kind-of-error-on-data-that-represents-production-and-confirm-offline-gains-with-online-experiments">First principle: evaluate a model with metrics that reflect the decision it supports and the costs of each kind of error, on data that represents production, and confirm offline gains with online experiments</a></li>
+<li><a href="#classification-metrics">Classification metrics</a></li>
+<li><a href="#ranking-and-retrieval-metrics">Ranking and retrieval metrics</a></li>
+<li><a href="#regression-and-forecasting-metrics">Regression and forecasting metrics</a></li>
+<li><a href="#calibration">Calibration</a></li>
+<li><a href="#representative-evaluation-data">Representative evaluation data</a></li>
+<li><a href="#online-evaluation">Online evaluation</a></li>
+<li><a href="#evaluating-llm-based-systems">Evaluating LLM-based systems</a></li>
+</ul>
+</li>
+<li><a href="#deep-learning-neural-networks-training-and-architectures">Deep Learning: Neural Networks, Training and Architectures</a><ul>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-a-neural-network-is-a-composition-of-differentiable-layers-whose-parameters-are-adjusted-by-gradient-descent-on-a-loss-architecture-encodes-assumptions-about-the-data-locality-for-images-order-for-sequences-relevance-between-tokens-for-transformers-and-training-succeeds-when-gradients-flow-well-and-the-model-generalizes">First principle: a neural network is a composition of differentiable layers whose parameters are adjusted by gradient descent on a loss; architecture encodes assumptions about the data (locality for images, order for sequences, relevance between tokens for transformers), and training succeeds when gradients flow well and the model generalizes</a></li>
+<li><a href="#neurons-layers-and-activations">Neurons, layers and activations</a></li>
+<li><a href="#a-complete-training-loop-in-pytorch">A complete training loop in PyTorch</a></li>
+<li><a href="#making-training-work">Making training work</a></li>
+<li><a href="#architectures">Architectures</a></li>
+<li><a href="#hardware-and-scale">Hardware and scale</a></li>
+</ul>
+</li>
+<li><a href="#transformers-and-large-language-models-architecture-training-and-inference">Transformers and Large Language Models: Architecture, Training and Inference</a><ul>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-a-language-model-is-a-transformer-trained-to-predict-the-next-token-from-all-previous-tokens-attention-lets-each-position-gather-information-from-every-earlier-position-scale-makes-the-predictions-remarkably-capable-and-inference-cost-is-governed-by-memory-weights-plus-the-keyvalue-cache-more-than-by-arithmetic">First principle: a language model is a transformer trained to predict the next token from all previous tokens; attention lets each position gather information from every earlier position, scale makes the predictions remarkably capable, and inference cost is governed by memory — weights plus the key–value cache — more than by arithmetic</a></li>
+<li><a href="#tokenization">Tokenization</a></li>
+<li><a href="#the-transformer">The transformer</a></li>
+<li><a href="#pre-training">Pre-training</a></li>
+<li><a href="#post-training-from-predictor-to-assistant">Post-training: from predictor to assistant</a></li>
+<li><a href="#adapting-models-prompt-retrieve-or-fine-tune">Adapting models: prompt, retrieve or fine-tune</a></li>
+<li><a href="#inference">Inference</a></li>
+<li><a href="#multimodal-and-beyond">Multimodal and beyond</a></li>
+</ul>
+</li>
+<li><a href="#mlops-deploying-monitoring-and-governing-models-in-production">MLOps: Deploying, Monitoring and Governing Models in Production</a><ul>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-a-production-model-is-a-software-component-whose-behaviour-depends-on-data-so-its-training-data-features-code-and-parameters-must-be-versioned-together-its-inputs-and-outputs-monitored-continuously-and-its-retraining-and-rollout-automated-with-the-same-safeguards-as-any-deployment">First principle: a production model is a software component whose behaviour depends on data, so its training data, features, code and parameters must be versioned together, its inputs and outputs monitored continuously, and its retraining and rollout automated with the same safeguards as any deployment</a></li>
+<li><a href="#the-ml-lifecycle">The ML lifecycle</a></li>
+<li><a href="#reproducibility-and-tracking">Reproducibility and tracking</a></li>
+<li><a href="#trainingserving-consistency">Training–serving consistency</a></li>
+<li><a href="#serving-patterns">Serving patterns</a></li>
+<li><a href="#safe-rollout">Safe rollout</a></li>
+<li><a href="#monitoring">Monitoring</a></li>
+<li><a href="#retraining">Retraining</a></li>
+<li><a href="#responsible-ml">Responsible ML</a></li>
+<li><a href="#the-ml-engineers-checklist">The ML engineer's checklist</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="machine-learning-foundations-framing-generalization-and-linear-models">Machine Learning Foundations: Framing, Generalization and Linear Models</h1>
+<h2 id="the-problem">The problem</h2>
+<p>A team wants to "use ML to reduce churn". Months later they have a model with 99% accuracy that changes nothing. The model predicts churn that has effectively already happened, by using features recorded after customers decided to leave, and nobody defined what action the predictions would drive. Most ML failures are failures of framing, data and evaluation, not of algorithms. Engineers who understand the foundations can tell when ML is the right tool, build sound baselines, and catch the mistakes that make impressive offline numbers worthless in production.</p>
+<h2 id="first-principle-machine-learning-fits-a-function-from-examples-so-that-it-generalizes-to-new-unseen-data-everything-data-splits-model-capacity-regularization-and-evaluation-serves-that-goal-of-generalization-and-the-objective-must-match-the-decision-the-model-supports">First principle: machine learning fits a function from examples so that it generalizes to new, unseen data; everything — data splits, model capacity, regularization and evaluation — serves that goal of generalization, and the objective must match the decision the model supports</h2>
+<h2 id="when-to-use-machine-learning">When to use machine learning</h2>
+<p>ML suits problems where:</p>
+<ul>
+<li>the rules are too complex or too many to write by hand, for example spam, image recognition, ranking or fraud patterns;</li>
+<li>there are many examples of the input and the desired output, or a measurable signal of success;</li>
+<li>some errors are acceptable, and there is a way to handle them;</li>
+<li>the patterns change over time, and retraining is easier than rewriting rules.</li>
+</ul>
+<p>ML is a poor choice when:</p>
+<ul>
+<li>a simple rule or SQL query works;</li>
+<li>the decision must be fully explainable by rules, for example some regulatory calculations;</li>
+<li>there is little data;</li>
+<li>every error is unacceptable and cannot be caught.</li>
+</ul>
+<p>Martin Zinkevich's "Rules of Machine Learning" (Google) gives the classic advice: start with a heuristic, launch a simple model, and build the measurement pipeline before chasing model sophistication.</p>
+<p>Today, many tasks that used to require training a custom model can start with a pre-trained large language model and a prompt: classification of text, extraction, summarization (Book 10). Train custom models when you need lower cost and latency at scale, higher accuracy on a narrow task, or work with structured (tabular) data, where classic ML still wins.</p>
+<h2 id="types-of-learning">Types of learning</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Data</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supervised</strong></td>
+<td>Inputs with labels</td>
+<td>Fraud yes/no (classification), delivery time in minutes (regression), ranking search results</td>
+</tr>
+<tr>
+<td><strong>Unsupervised</strong></td>
+<td>Inputs only</td>
+<td>Customer segmentation (clustering), anomaly detection, dimensionality reduction (PCA, Book 30)</td>
+</tr>
+<tr>
+<td><strong>Self-supervised</strong></td>
+<td>Labels derived from the data itself</td>
+<td>Language models predicting the next token; image models predicting masked patches — how foundation models are pre-trained</td>
+</tr>
+<tr>
+<td><strong>Reinforcement learning</strong></td>
+<td>Actions, environment, rewards</td>
+<td>Game playing, robotics, recommendation policies, RLHF for LLM alignment (Chapter 5)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="framing-a-problem">Framing a problem</h2>
+<p>Write down, before collecting data:</p>
+<ol>
+<li><strong>The decision</strong>: "Each Monday, choose 500 customers for retention calls."</li>
+<li><strong>The prediction that supports it</strong>: "Probability each active customer cancels in the next 30 days."</li>
+<li><strong>The label definition</strong>: "Cancelled subscription between day t and t + 30, where t is the prediction date."</li>
+<li><strong>The features available at prediction time</strong>: only information known at t. <strong>Leakage</strong> is the use of information from after t, or information that encodes the label. A "cancellation reason" field is a perfect predictor and is useless, because it only exists after cancellation.</li>
+<li><strong>The success metric</strong>: offline (precision among the top 500 predictions) and online (reduction in churn among contacted customers compared with a randomized holdout).</li>
+<li><strong>The baseline</strong>: "Contact the 500 customers with the largest drop in usage", a simple rule. The model must beat it.</li>
+</ol>
+<h2 id="data-splits-and-generalization">Data splits and generalization</h2>
+<p>A model is useful only if it performs well on data it has not seen. Split the data:</p>
+<ul>
+<li><strong>Training set</strong>: fit the parameters.</li>
+<li><strong>Validation set</strong>: choose hyperparameters and models, and decide when to stop.</li>
+<li><strong>Test set</strong>: estimate final performance <strong>once</strong>, at the end. Using it repeatedly for decisions turns it into a validation set, and its estimate becomes optimistic.</li>
+</ul>
+<p><strong>Cross-validation</strong> (k-fold) rotates the validation fold through the training data. It gives a more reliable estimate with its spread, which is useful for small datasets.</p>
+<p>How you split matters as much as whether you split:</p>
+<ul>
+<li><strong>Time-based splits</strong> for anything temporal: train on the past and validate on the future. A random split lets the model learn from future data, and it overestimates performance (temporal leakage).</li>
+<li><strong>Group splits</strong>: keep all rows of one customer, patient or session in the same split. Otherwise the model memorizes individuals and appears to generalize.</li>
+<li><strong>Stratification</strong> keeps class proportions similar across splits, which matters for rare classes.</li>
+</ul>
+<h3 id="underfitting-overfitting-and-the-biasvariance-trade-off">Underfitting, overfitting and the bias–variance trade-off</h3>
+<ul>
+<li><strong>Underfitting</strong> (high bias): the model is too simple to capture the pattern. Both training and validation errors are high.</li>
+<li><strong>Overfitting</strong> (high variance): the model memorizes training noise. Training error is very low, and validation error is much higher.</li>
+</ul>
+<p>Decision trees of increasing depth on the scikit-learn breast cancer dataset (569 samples, 30 features, a 70/30 stratified split; run for this book with scikit-learn 1.8):</p>
+<table>
+<thead>
+<tr>
+<th>Max depth</th>
+<th>Training accuracy</th>
+<th>Test accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.932</td>
+<td>0.889</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.980</td>
+<td>0.901</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.997</td>
+<td>0.912</td>
+</tr>
+<tr>
+<td>Unlimited</td>
+<td><strong>1.000</strong></td>
+<td>0.906</td>
+</tr>
+</tbody>
+</table>
+<p>The unlimited tree memorizes the training set perfectly, and does slightly worse on new data than depth 5. The gap between training and test performance is the signature of overfitting. Remedies:</p>
+<ul>
+<li>more data;</li>
+<li>simpler models or constraints, such as depth limits and fewer features;</li>
+<li><strong>regularization</strong>;</li>
+<li>ensembles that average many models (Chapter 2);</li>
+<li>for neural networks, early stopping, dropout and data augmentation (Chapter 4).</li>
+</ul>
+<p>Modern deep learning complicates the classic picture. Very large neural networks can fit training data perfectly and still generalize well ("double descent"), helped by implicit regularization from SGD and by huge datasets. For tabular data and classic models, the trade-off above remains the right mental model.</p>
+<h2 id="linear-regression">Linear regression</h2>
+<p>Linear regression predicts a number as a weighted sum of features: ŷ = w₀ + w₁x₁ + … + wₙxₙ. Fitting minimizes the <strong>mean squared error</strong> with the least-squares solution or gradient descent (Book 30, Chapters 4–5).</p>
+<p>Practical points:</p>
+<ul>
+<li><strong>Feature scaling</strong> (standardization to mean 0 and standard deviation 1) matters for gradient-based training and for regularization, which penalizes weights on a common scale.</li>
+<li><strong>Interpretation</strong>: a coefficient is the change in prediction per unit change in its feature, <strong>holding the others fixed</strong>. Correlated features (multicollinearity) make coefficients unstable and misleading.</li>
+<li><strong>Non-linear relationships</strong> can be captured with feature transformations (log of price, polynomial terms, bins) while keeping a linear model.</li>
+<li><strong>Metrics</strong>: RMSE (in the target's units, sensitive to large errors), MAE (robust to outliers), MAPE (percentage error; undefined near zero), R² (share of variance explained).</li>
+</ul>
+<h2 id="logistic-regression">Logistic regression</h2>
+<p>Logistic regression is the workhorse classifier. It computes a linear score and turns it into a probability with the <strong>sigmoid</strong> function: p = 1 / (1 + e^(−z)), with z = w·x + b. Training minimizes <strong>log loss</strong> (cross-entropy), which heavily penalizes confident wrong predictions.</p>
+<p>On the breast cancer dataset, 5-fold cross-validated ROC AUC, run for this book:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Mean ROC AUC (± std over folds)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standardized logistic regression</td>
+<td><strong>0.9952</strong> (± 0.0040)</td>
+</tr>
+<tr>
+<td>Random forest, 300 trees</td>
+<td>0.9913 (± 0.0067)</td>
+</tr>
+<tr>
+<td>Histogram gradient boosting</td>
+<td>0.9927 (± 0.0047)</td>
+</tr>
+</tbody>
+</table>
+<p>On this small, clean dataset, the simplest model is as good as the ensembles. The differences are within the fold-to-fold variation. Always try a well-tuned linear baseline: it is fast, interpretable and hard to beat on many problems.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_val_score</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">scores</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+</code></pre></div>
+
+<p>Fitting the scaler <strong>inside</strong> the pipeline matters. Scaling with statistics computed on all the data before splitting leaks information from the validation folds into training. That is a subtle but common form of leakage.</p>
+<h2 id="regularization">Regularization</h2>
+<p>Regularization adds a penalty on weight size to the loss:</p>
+<ul>
+<li><strong>L2 (ridge)</strong>: λ Σ wᵢ². It shrinks all weights smoothly and handles correlated features well. It is the default in scikit-learn's LogisticRegression, where <code>C</code> is the inverse of λ.</li>
+<li><strong>L1 (lasso)</strong>: λ Σ |wᵢ|. It drives many weights exactly to zero, which performs feature selection.</li>
+<li><strong>Elastic net</strong> combines both.</li>
+</ul>
+<p>The penalty strength is a <strong>hyperparameter</strong>, chosen on validation data, for example with <code>LogisticRegressionCV</code> or a grid search. Stronger regularization gives simpler models, more bias and less variance.</p>
+<h2 id="hyperparameter-tuning">Hyperparameter tuning</h2>
+<ul>
+<li><strong>Grid search</strong> is exhaustive and expensive. <strong>Random search</strong> finds good settings with fewer trials when only a few hyperparameters matter (Bergstra and Bengio). <strong>Bayesian optimization</strong> (Optuna, Hyperopt) models the response surface to choose promising trials.</li>
+<li>Tune on validation folds and report on the untouched test set. <strong>Nested cross-validation</strong> gives unbiased estimates when tuning and evaluating on small data.</li>
+<li>Be suspicious of large gains from tuning alone. They often reflect overfitting to the validation set when many configurations are tried.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Use ML when rules are infeasible, examples are plentiful and errors are manageable; start from heuristics and baselines; LLM prompting now covers many text tasks, while tabular and high-volume tasks still favour trained models.</li>
+<li>Supervised, unsupervised, self-supervised and reinforcement learning differ by the signal available.</li>
+<li>Frame the decision, prediction, label window, prediction-time features (no leakage), metrics and baseline before modelling.</li>
+<li>Split train/validation/test; split by time and group where relevant; stratify rare classes; the test set is for one final estimate.</li>
+<li>Overfitting shows as a train–test gap (a depth-unlimited tree: 1.000 train vs 0.906 test); remedy with data, simpler models, regularization and ensembles.</li>
+<li>Linear and logistic regression are strong baselines (logistic regression matched ensembles at 0.995 AUC on breast cancer data); scale inside pipelines; L1/L2 regularization and careful tuning control capacity.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write a one-page framing document (decision, prediction, label, features at prediction time, metrics, baseline) for an ML idea in your product.</li>
+<li>Reproduce the decision-tree depth experiment and plot training and validation accuracy against depth.</li>
+<li>Create a temporal dataset, compare random and time-based splits, and show how the random split overestimates performance.</li>
+<li>Demonstrate leakage by scaling before splitting versus inside a pipeline on a small dataset with cross-validation.</li>
+<li>Fit L1-regularized logistic regression with decreasing C and plot how many features remain non-zero.</li>
+</ol>
+</div>
+<h1 id="trees-ensembles-feature-engineering-and-unsupervised-learning">Trees, Ensembles, Feature Engineering and Unsupervised Learning</h1>
+<h2 id="the-problem_1">The problem</h2>
+<p>Most business data is tabular: transactions, customers, events, prices, logs. On tabular data, gradient-boosted trees, not deep neural networks, win most Kaggle competitions and power most production models for fraud, credit risk, pricing, ranking and forecasting. Their accuracy depends far more on features — what information is available and how it is represented — than on tuning. This chapter covers the models and techniques that do most of the practical ML work.</p>
+<h2 id="first-principle-tree-ensembles-learn-non-linear-interactions-from-tabular-features-with-little-preprocessing-and-their-quality-is-bounded-by-the-information-in-the-features-so-most-effort-should-go-into-correct-leakage-free-informative-features">First principle: tree ensembles learn non-linear interactions from tabular features with little preprocessing, and their quality is bounded by the information in the features — so most effort should go into correct, leakage-free, informative features</h2>
+<h2 id="decision-trees">Decision trees</h2>
+<p>A decision tree splits data recursively on feature thresholds, choosing each split to make the resulting groups as pure as possible. Purity is measured by Gini impurity or entropy for classification, and by variance for regression.</p>
+<div class="highlight"><pre><span></span><code>                 amount &gt; 25,000?
+                /                \
+             no                   yes
+    new_device?                  country_mismatch?
+     /     \                       /          \
+   no      yes                   no            yes
+ 0.2%     3.1%                  1.8%          41.0%    ← fraud rate in each leaf
+</code></pre></div>
+
+<p>Strengths:</p>
+<ul>
+<li>handle mixed feature types and missing values;</li>
+<li>need no feature scaling;</li>
+<li>capture interactions ("large amount <strong>and</strong> country mismatch");</li>
+<li>are readable when shallow.</li>
+</ul>
+<p>Weakness: a single deep tree overfits (Chapter 1) and is unstable, because small data changes produce different trees.</p>
+<h2 id="ensembles">Ensembles</h2>
+<h3 id="random-forests-bagging">Random forests (bagging)</h3>
+<p>A random forest trains hundreds of trees, each on a bootstrap sample of the rows (sampling with replacement), and each split considers a random subset of features. It averages their predictions. Averaging many decorrelated, high-variance trees reduces variance dramatically. Random forests are robust, need little tuning, and parallelize well. The rows left out of each tree's bootstrap sample give a free "out-of-bag" validation estimate.</p>
+<h3 id="gradient-boosting">Gradient boosting</h3>
+<p>Gradient boosting builds trees <strong>sequentially</strong>. Each new tree fits the errors (gradients of the loss) of the ensemble so far, and its contribution is scaled by a learning rate. With careful regularization, boosting usually achieves the best accuracy on tabular data.</p>
+<p>Major implementations:</p>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XGBoost</strong></td>
+<td>Regularized boosting, sparse-aware, distributed; long the competition standard</td>
+</tr>
+<tr>
+<td><strong>LightGBM</strong></td>
+<td>Histogram-based, leaf-wise growth, very fast on large data; native categorical support</td>
+</tr>
+<tr>
+<td><strong>CatBoost</strong></td>
+<td>Ordered target statistics for categorical features (reducing target leakage), symmetric trees, strong defaults</td>
+</tr>
+<tr>
+<td>scikit-learn <code>HistGradientBoosting*</code></td>
+<td>LightGBM-style histograms; good defaults; native missing-value and categorical handling</td>
+</tr>
+</tbody>
+</table>
+<p>Key hyperparameters:</p>
+<ul>
+<li><strong>number of trees and learning rate</strong>: lower rates need more trees and generalize better; use early stopping on a validation set to choose the count;</li>
+<li><strong>tree complexity</strong>: max depth or number of leaves, minimum samples per leaf;</li>
+<li><strong>row and column subsampling</strong>;</li>
+<li><strong>L1/L2 regularization</strong> on leaf values.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">lightgbm</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">lgb</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">LGBMClassifier</span><span class="p">(</span>
+    <span class="n">n_estimators</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">num_leaves</span><span class="o">=</span><span class="mi">63</span><span class="p">,</span> <span class="n">min_child_samples</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+    <span class="n">subsample</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">subsample_freq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">colsample_bytree</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">reg_lambda</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span>
+          <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X_valid</span><span class="p">,</span> <span class="n">y_valid</span><span class="p">)],</span> <span class="n">eval_metric</span><span class="o">=</span><span class="s2">"auc"</span><span class="p">,</span>
+          <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">lgb</span><span class="o">.</span><span class="n">early_stopping</span><span class="p">(</span><span class="mi">200</span><span class="p">)])</span>            <span class="c1"># stops when validation AUC stops improving</span>
+</code></pre></div>
+
+<p>Why trees beat neural networks on tabular data, as studied by Grinsztajn et al. (2022):</p>
+<ul>
+<li>tabular features are heterogeneous and often irregular, with thresholds and interactions;</li>
+<li>they include uninformative columns;</li>
+<li>typical datasets are small to medium in size.</li>
+</ul>
+<p>Trees handle all of this naturally. Neural networks are competitive with heavy tuning or very large data, and newer tabular foundation models such as TabPFN do well on small datasets.</p>
+<h2 id="feature-engineering">Feature engineering</h2>
+<p>Features encode domain knowledge in a form the model can use.</p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aggregations over windows</strong></td>
+<td>Orders in last 7/30/90 days; average order value; days since last order</td>
+</tr>
+<tr>
+<td><strong>Ratios and differences</strong></td>
+<td>This order's amount ÷ customer's average; price vs category median</td>
+</tr>
+<tr>
+<td><strong>Time features</strong></td>
+<td>Hour of day, day of week, holiday flags, days to month end (for payroll-driven spending)</td>
+</tr>
+<tr>
+<td><strong>Velocity features</strong> (fraud)</td>
+<td>Transactions from this card in the last 10 minutes; distinct merchants in the last hour</td>
+</tr>
+<tr>
+<td><strong>Text</strong></td>
+<td>TF-IDF, keywords, or embeddings from a language model (Book 10)</td>
+</tr>
+<tr>
+<td><strong>Geographic</strong></td>
+<td>Distance between delivery address and restaurant; region-level statistics</td>
+</tr>
+<tr>
+<td><strong>Graph features</strong></td>
+<td>Shared devices or addresses with known fraud accounts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="categorical-variables">Categorical variables</h3>
+<ul>
+<li><strong>One-hot encoding</strong> works for low-cardinality features: a few dozen categories at most.</li>
+<li><strong>Target encoding</strong> replaces a category with the mean of the label for that category. It is powerful for high-cardinality features such as merchant ID or postcode, and dangerous: computing it on the training rows themselves leaks the label. Compute it <strong>out-of-fold</strong> (from other folds) with smoothing toward the global mean. CatBoost's ordered statistics automate this.</li>
+<li><strong>Native categorical support</strong> in LightGBM, CatBoost and HistGradientBoosting usually works well without manual encoding.</li>
+<li><strong>Embeddings</strong> of categories, learned by neural networks, suit very high cardinality, such as items in recommender systems.</li>
+</ul>
+<h3 id="missing-values">Missing values</h3>
+<p>Trees in XGBoost, LightGBM and HistGradientBoosting learn which branch missing values should follow. For other models, impute with the median, the mode or model-based imputation, and add a "was missing" indicator. Missingness itself is often informative: a missing phone number can correlate with fraud.</p>
+<h3 id="leakage-the-most-expensive-mistake">Leakage: the most expensive mistake</h3>
+<p>Leakage makes offline results look excellent and production results poor. Forms to check for:</p>
+<ul>
+<li><strong>Target leakage</strong>: features that are consequences of the label. Examples: "refund_issued" when predicting fraud, "discharge_code" when predicting hospital readmission.</li>
+<li><strong>Temporal leakage</strong>: features computed with data from after the prediction time. Example: "customer's total orders" computed over all time, including after the prediction date. Use <strong>point-in-time</strong> feature computation (Book 28, Chapter 6).</li>
+<li><strong>Train/test contamination</strong>: duplicate or near-duplicate rows across splits, or scalers and encoders fit on all the data before splitting.</li>
+<li><strong>Proxy leakage</strong>: IDs or timestamps that encode the label because of how the data was collected. For example, all fraud cases were loaded in a later batch and got higher IDs.</li>
+</ul>
+<p>A model that is "too good", say an AUC of 0.99 on a hard problem, or one dominated by a single feature, is a strong signal to look for leakage.</p>
+<h2 id="interpreting-models">Interpreting models</h2>
+<ul>
+<li><strong>Feature importance</strong>: built-in split-gain importances are biased toward high-cardinality features. <strong>Permutation importance</strong>, which measures the drop in validation performance when one feature is shuffled, is more reliable.</li>
+<li><strong>SHAP values</strong> attribute each prediction to features using Shapley values from game theory. TreeSHAP computes them exactly and quickly for tree ensembles. Use them to explain individual decisions ("flagged mainly because of a country mismatch and a new device") and global patterns. They are also useful for debugging leakage and bias.</li>
+<li><strong>Partial dependence and ICE plots</strong> show how predictions change with one feature.</li>
+<li>Regulated decisions such as credit may require <strong>reason codes</strong> for adverse actions, and sometimes inherently interpretable models such as scorecards or monotonic-constrained gradient boosting.</li>
+</ul>
+<h2 id="unsupervised-learning">Unsupervised learning</h2>
+<h3 id="clustering">Clustering</h3>
+<ul>
+<li><strong>k-means</strong> partitions data into k clusters by minimizing distances to cluster centres. It is fast and assumes roughly spherical clusters of similar size. Choose k with domain needs, the elbow method or silhouette scores. Scale features first.</li>
+<li><strong>DBSCAN and HDBSCAN</strong> find clusters of arbitrary shape by density and label sparse points as noise. They suit geospatial data and anomaly detection.</li>
+<li><strong>Hierarchical clustering</strong> builds a tree of merges (a dendrogram).</li>
+<li>For text and images, cluster <strong>embeddings</strong> to discover topics and duplicates, for example grouping support tickets by issue.</li>
+</ul>
+<p>Clusters are descriptions, not truths. Validate that segments are stable across samples and actionable for the business.</p>
+<h3 id="anomaly-detection">Anomaly detection</h3>
+<p>Approaches for finding unusual transactions, metrics or behaviour without labels:</p>
+<ul>
+<li><strong>Statistical baselines</strong>: z-scores, or robust ones based on median and MAD, plus seasonal decomposition for metrics with daily and weekly patterns (Book 30, Chapter 3).</li>
+<li><strong>Isolation forests</strong>: anomalies are isolated by fewer random splits.</li>
+<li><strong>Autoencoders</strong>: a high reconstruction error indicates unusual inputs.</li>
+<li><strong>Distance or density methods</strong>: k-nearest-neighbour distance, local outlier factor.</li>
+</ul>
+<p>In production, anomaly detectors face the base-rate problem (Book 30, Chapter 2). Tune for precision, add context, and combine them with rules and human review.</p>
+<h3 id="dimensionality-reduction">Dimensionality reduction</h3>
+<p>PCA (Book 30, Chapter 4) is linear. <strong>UMAP</strong> and <strong>t-SNE</strong> are non-linear and preserve local neighbourhoods for 2-D visualization of embeddings. Do not read distances between clusters in t-SNE plots as meaningful.</p>
+<h2 id="recommendation-and-ranking-briefly">Recommendation and ranking, briefly</h2>
+<p>Recommenders combine several techniques:</p>
+<ul>
+<li><strong>collaborative filtering</strong> (matrix factorization, Book 30; two-tower neural models producing user and item embeddings);</li>
+<li><strong>content features</strong>;</li>
+<li><strong>learning-to-rank</strong> models (LambdaMART with gradient-boosted trees) trained on clicks and purchases with ranking metrics such as NDCG.</li>
+</ul>
+<p>A common production architecture has two stages:</p>
+<ol>
+<li><strong>Candidate generation</strong>: retrieve hundreds of items from millions with embeddings and ANN search.</li>
+<li><strong>Ranking</strong>: score those candidates with a heavier model using rich features.</li>
+</ol>
+<p>Business rules for diversity, freshness and availability are applied after ranking. Feedback loops are a known risk, because a model trained on its own recommendations reinforces popularity. Exploration traffic and counterfactual evaluation counter them.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Decision trees split on thresholds, handle mixed and missing data, and capture interactions but overfit alone.</li>
+<li>Random forests average decorrelated bootstrap trees; gradient boosting (XGBoost, LightGBM, CatBoost, HistGradientBoosting) fits residuals sequentially with learning rate, tree limits, subsampling and early stopping — usually best on tabular data.</li>
+<li>Features carry the signal: windowed aggregates, ratios, time, velocity, text embeddings, geography and graph features; encode categoricals with one-hot, out-of-fold target encoding or native support; missingness can be informative.</li>
+<li>Leakage (target, temporal, contamination, proxy) is the costliest mistake; "too good" results demand investigation; use point-in-time features.</li>
+<li>Interpret with permutation importance, SHAP, partial dependence and reason codes.</li>
+<li>Unsupervised methods: k-means, HDBSCAN, hierarchical clustering, anomaly detection (statistical, isolation forest, autoencoders) and UMAP/t-SNE; recommenders use candidate generation plus learning-to-rank, watching feedback loops.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Train logistic regression, random forest and LightGBM on a tabular dataset (e.g. a public credit or churn dataset) with early stopping and compare validation AUC.</li>
+<li>Add windowed aggregate features computed point-in-time, and measure the improvement over static features.</li>
+<li>Implement out-of-fold target encoding for a high-cardinality feature and show the leakage of naive target encoding.</li>
+<li>Compute SHAP values for the best model and explain three individual predictions in plain language.</li>
+<li>Cluster support-ticket texts using embeddings and HDBSCAN, and name the clusters from their most typical members.</li>
+</ol>
+</div>
+<h1 id="evaluating-models-metrics-imbalance-calibration-and-online-testing">Evaluating Models: Metrics, Imbalance, Calibration and Online Testing</h1>
+<h2 id="the-problem_2">The problem</h2>
+<p>A fraud model reports 99% accuracy. It catches none of the fraud. A credit model's probabilities say 10% risk, but 25% of those customers default. A recommender improves offline NDCG by 4% and lowers revenue when launched. Evaluation decides whether a model is any good. The wrong metric, an unrepresentative test set or ignoring calibration leads teams to ship harmful models with confidence.</p>
+<h2 id="first-principle-evaluate-a-model-with-metrics-that-reflect-the-decision-it-supports-and-the-costs-of-each-kind-of-error-on-data-that-represents-production-and-confirm-offline-gains-with-online-experiments">First principle: evaluate a model with metrics that reflect the decision it supports and the costs of each kind of error, on data that represents production, and confirm offline gains with online experiments</h2>
+<h2 id="classification-metrics">Classification metrics</h2>
+<p>For a binary classifier with a decision threshold, every prediction falls in one cell of the <strong>confusion matrix</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Predicted positive</th>
+<th>Predicted negative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Actually positive</strong></td>
+<td>True positive (TP)</td>
+<td>False negative (FN)</td>
+</tr>
+<tr>
+<td><strong>Actually negative</strong></td>
+<td>False positive (FP)</td>
+<td>True negative (TN)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>(TP + TN) / all</td>
+<td>Fraction correct — misleading with imbalance</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>TP / (TP + FP)</td>
+<td>Of flagged items, how many are real? (cost of false alarms)</td>
+</tr>
+<tr>
+<td><strong>Recall</strong> (sensitivity, TPR)</td>
+<td>TP / (TP + FN)</td>
+<td>Of real positives, how many did we catch? (cost of misses)</td>
+</tr>
+<tr>
+<td>Specificity</td>
+<td>TN / (TN + FP)</td>
+<td>Of negatives, how many did we leave alone?</td>
+</tr>
+<tr>
+<td>False positive rate</td>
+<td>FP / (FP + TN)</td>
+<td>Fraction of negatives wrongly flagged</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>2·P·R / (P + R)</td>
+<td>Harmonic mean of precision and recall</td>
+</tr>
+</tbody>
+</table>
+<h3 id="imbalance-in-practice">Imbalance in practice</h3>
+<p>A synthetic dataset of 100,000 transactions with <strong>1.1% positives</strong>, a gradient-boosted classifier, and a held-out test set of 30,000 rows, run for this book:</p>
+<table>
+<thead>
+<tr>
+<th>Predictor</th>
+<th>Accuracy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Always predict "not fraud"</td>
+<td><strong>0.9889</strong></td>
+<td>—</td>
+<td>0.000</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Model, threshold 0.5</td>
+<td>0.9923</td>
+<td>0.734</td>
+<td>0.480</td>
+<td>0.581</td>
+</tr>
+<tr>
+<td>Model, threshold 0.2</td>
+<td>0.9918</td>
+<td>0.648</td>
+<td>0.565</td>
+<td>0.604</td>
+</tr>
+<tr>
+<td>Model, threshold 0.05</td>
+<td>0.9851</td>
+<td>0.399</td>
+<td>0.679</td>
+<td>0.502</td>
+</tr>
+</tbody>
+</table>
+<p>ROC AUC = 0.936; PR AUC (average precision) = 0.599.</p>
+<p>Observations:</p>
+<ul>
+<li>The useless constant predictor has 98.9% accuracy. <strong>Never report accuracy alone on imbalanced problems.</strong></li>
+<li><strong>The threshold is a business decision.</strong> Lowering it catches more fraud (recall 0.48 → 0.68) at the cost of more false alarms (precision 0.73 → 0.40). The right point depends on the cost of a missed fraud compared with the cost of a manual review or a blocked legitimate customer.</li>
+<li>ROC AUC (0.936) looks excellent, while <strong>PR AUC</strong> (0.599) shows that it is hard to achieve high precision at useful recall. With rare positives, the precision–recall curve is more informative than the ROC curve, because the ROC's false positive rate is diluted by the huge number of negatives.</li>
+</ul>
+<h3 id="choosing-a-threshold-by-cost">Choosing a threshold by cost</h3>
+<p>Choose the threshold that minimizes expected cost on validation data. For example:</p>
+<ul>
+<li>a missed fraud costs ₹8,000 on average (the chargeback plus fees);</li>
+<li>a manual review costs ₹60;</li>
+<li>a wrongly declined good customer costs ₹400 in lost margin and goodwill.</li>
+</ul>
+<p>Compute the total cost at each threshold and pick the minimum. Another way to frame it is to set the threshold by <strong>capacity</strong>: "the review team can handle 500 cases per day", so flag the 500 highest-scoring transactions. Then the relevant metric is <strong>precision at k</strong>.</p>
+<h3 id="handling-imbalance">Handling imbalance</h3>
+<ul>
+<li>Use appropriate metrics (PR AUC, recall at a fixed precision, precision at k) and thresholds, rather than resampling by reflex.</li>
+<li><strong>Class weights</strong> in the loss (<code>class_weight="balanced"</code>, <code>scale_pos_weight</code> in XGBoost) make errors on rare positives cost more.</li>
+<li><strong>Resampling</strong>: undersampling the majority class speeds up training. Oversampling or SMOTE rarely beats class weights with gradient boosting, and it distorts probabilities. If you resample, recalibrate afterwards.</li>
+<li>Get <strong>more positive labels</strong>: from investigations, by relabelling or with active learning.</li>
+</ul>
+<h2 id="ranking-and-retrieval-metrics">Ranking and retrieval metrics</h2>
+<p>For search, recommendations and RAG retrieval (Book 10):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision@k / Recall@k</td>
+<td>Fraction of the top k that is relevant; fraction of all relevant items found in top k</td>
+</tr>
+<tr>
+<td>MRR (mean reciprocal rank)</td>
+<td>Average of 1/rank of the first relevant result</td>
+</tr>
+<tr>
+<td><strong>NDCG@k</strong></td>
+<td>Rewards relevant items more when ranked higher, with graded relevance; normalized to [0, 1]</td>
+</tr>
+<tr>
+<td>MAP</td>
+<td>Mean average precision across queries</td>
+</tr>
+<tr>
+<td>Hit rate@k</td>
+<td>Fraction of queries with at least one relevant item in top k</td>
+</tr>
+</tbody>
+</table>
+<h2 id="regression-and-forecasting-metrics">Regression and forecasting metrics</h2>
+<ul>
+<li><strong>MAE</strong> is robust and interpretable in units ("off by 4.2 minutes on average").</li>
+<li><strong>RMSE</strong> penalizes large errors more.</li>
+<li><strong>MAPE</strong> and <strong>sMAPE</strong> give percentage errors. They break near zero and are asymmetric.</li>
+<li><strong>Quantile (pinball) loss</strong> evaluates prediction intervals. For example, a p90 delivery-time estimate should be exceeded only 10% of the time.</li>
+<li>Always compare against <strong>naive baselines</strong>: the last value, the same period last week, the moving average. Many forecasting models fail to beat seasonal naive baselines.</li>
+<li>For forecasts, evaluate with <strong>rolling-origin backtesting</strong>: train up to time t, forecast t + 1…t + h, move t forward, and repeat.</li>
+</ul>
+<h2 id="calibration">Calibration</h2>
+<p>A model is <strong>calibrated</strong> if, among cases it scores at 0.3, about 30% are actually positive. Calibration matters whenever probabilities are used as probabilities:</p>
+<ul>
+<li>expected-cost decisions;</li>
+<li>pricing risk;</li>
+<li>combining models;</li>
+<li>
+<p>showing likelihoods to users ("80% chance of arriving on time").</p>
+</li>
+<li>
+<p><strong>Reliability diagrams</strong> plot predicted probability (binned) against observed frequency. A calibrated model lies on the diagonal.</p>
+</li>
+<li><strong>Brier score</strong> (mean squared error of probabilities) and <strong>expected calibration error</strong> summarize calibration.</li>
+<li>Logistic regression is often well calibrated. Boosted trees, random forests, resampled training and neural networks often are not.</li>
+<li><strong>Fix</strong> calibration with Platt scaling (a logistic fit on scores) or isotonic regression, fitted on held-out data (<code>CalibratedClassifierCV</code>). Calibration does not change the ranking, so AUC is unchanged.</li>
+</ul>
+<p>Discrimination (ranking positives above negatives, measured by AUC) and calibration (probabilities that mean what they say) are different properties. A model can be strong in one and weak in the other.</p>
+<h2 id="representative-evaluation-data">Representative evaluation data</h2>
+<p>Offline metrics are only as good as the test data:</p>
+<ul>
+<li><strong>Distribution match</strong>: the test data should reflect production traffic: recent periods, all regions and platforms, the real class balance.</li>
+<li><strong>Slices</strong>: report metrics per segment: new vs returning users, regions, device types, languages, and protected attributes where lawful and appropriate. A model can improve overall while getting worse for a group (Book 29, Chapter 6).</li>
+<li><strong>Label quality</strong>: noisy or biased labels cap measurable performance and can mislead. Audit a sample of labels. Fraud labels, for example, exist only for transactions that were investigated.</li>
+<li><strong>Selection bias from the current system</strong>: you observe outcomes only for actions taken. Loans denied by the old model have no repayment labels, and recommendations never shown have no clicks. Counterfactual methods (inverse propensity weighting) and exploration traffic address this.</li>
+</ul>
+<h2 id="online-evaluation">Online evaluation</h2>
+<p>Offline improvements must be confirmed in production:</p>
+<ol>
+<li><strong>Shadow mode</strong>: the new model scores live traffic without affecting decisions. Compare its outputs, latency and errors with the current model.</li>
+<li><strong>Canary or A/B test</strong>: route a fraction of traffic to the new model and compare <strong>business metrics</strong> (fraud losses, conversion, revenue, user retention) with guardrails, using the statistical care from Book 29, Chapter 6.</li>
+<li><strong>Interleaving</strong> for ranking: mix results from two rankers in one list and see which ranker's items users choose. It is far more sensitive than A/B tests for ranking changes.</li>
+<li><strong>Long-term holdouts</strong> detect slow effects, such as recommendation diversity collapsing or fraudsters adapting.</li>
+</ol>
+<p>Offline–online gaps are common. They come from leakage, distribution shift, feedback effects, latency changing user behaviour, or offline metrics that do not reflect business value. Track the relationship between the offline metric and the online impact across launches, to learn how much to trust offline gains.</p>
+<h2 id="evaluating-llm-based-systems">Evaluating LLM-based systems</h2>
+<p>Generative systems need additional methods (Book 10, Chapter 8, and Book 11):</p>
+<ul>
+<li>task-specific test sets with reference answers;</li>
+<li>rubric-based grading by humans or LLM judges calibrated against human labels;</li>
+<li>pairwise comparisons;</li>
+<li>retrieval metrics for RAG;</li>
+<li>safety and refusal tests;</li>
+<li>online feedback signals.</li>
+</ul>
+<p>Everything in this chapter still applies: representative data, slices, cost-aware decisions and online confirmation.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Use the confusion matrix and precision, recall, specificity, FPR and F1; accuracy misleads under imbalance (a constant predictor scored 98.9% while catching nothing).</li>
+<li>The threshold is a business decision: choose by expected cost or review capacity; PR AUC (0.60) reveals difficulty that ROC AUC (0.94) hides for rare positives; prefer class weights and good metrics to blind resampling.</li>
+<li>Ranking metrics (precision/recall@k, MRR, NDCG, MAP) and regression/forecast metrics (MAE, RMSE, quantile loss, backtesting against naive baselines) fit other tasks.</li>
+<li>Calibration makes probabilities trustworthy; check reliability diagrams and Brier scores; fix with Platt or isotonic scaling.</li>
+<li>Test data must match production, be sliced by segment, have audited labels, and account for selection bias.</li>
+<li>Confirm offline gains with shadow mode, A/B tests, interleaving and holdouts; LLM systems add rubric, pairwise and safety evaluation.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Reproduce the imbalanced-classification experiment and plot precision and recall against the threshold.</li>
+<li>Define error costs for a fraud or churn scenario and select the cost-minimizing threshold on validation data.</li>
+<li>Plot a reliability diagram for a gradient-boosted model, calibrate it with isotonic regression, and compare Brier scores before and after.</li>
+<li>Evaluate a model on five data slices and find the slice where it performs worst; propose a fix.</li>
+<li>Build a rolling-origin backtest for a demand forecast and compare a gradient-boosted model with a seasonal-naive baseline.</li>
+</ol>
+</div>
+<h1 id="deep-learning-neural-networks-training-and-architectures">Deep Learning: Neural Networks, Training and Architectures</h1>
+<h2 id="the-problem_3">The problem</h2>
+<p>Images, audio, text and other unstructured data do not fit into tidy feature columns. Neural networks learn the features themselves from raw inputs, and they power vision, speech recognition, translation and large language models. Training them involves choices about architecture, loss, optimizer, initialization, normalization, regularization and hardware, and each choice affects whether training converges, how good the model gets, and what it costs. This chapter builds the working knowledge to train, debug and reason about neural networks.</p>
+<h2 id="first-principle-a-neural-network-is-a-composition-of-differentiable-layers-whose-parameters-are-adjusted-by-gradient-descent-on-a-loss-architecture-encodes-assumptions-about-the-data-locality-for-images-order-for-sequences-relevance-between-tokens-for-transformers-and-training-succeeds-when-gradients-flow-well-and-the-model-generalizes">First principle: a neural network is a composition of differentiable layers whose parameters are adjusted by gradient descent on a loss; architecture encodes assumptions about the data (locality for images, order for sequences, relevance between tokens for transformers), and training succeeds when gradients flow well and the model generalizes</h2>
+<h2 id="neurons-layers-and-activations">Neurons, layers and activations</h2>
+<p>A layer computes y = f(Wx + b): a linear transformation followed by a non-linear <strong>activation function</strong> f. Without non-linearities, any stack of layers collapses into a single linear map. With them, networks can approximate very complex functions (the universal approximation theorem).</p>
+<table>
+<thead>
+<tr>
+<th>Activation</th>
+<th>Formula</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReLU</td>
+<td>max(0, x)</td>
+<td>Default for hidden layers in CNNs and MLPs; cheap; can "die" at 0</td>
+</tr>
+<tr>
+<td>GELU / SiLU (Swish)</td>
+<td>smooth ReLU variants</td>
+<td>Transformers (GELU, SwiGLU in LLaMA-family models)</td>
+</tr>
+<tr>
+<td>Sigmoid</td>
+<td>1/(1 + e⁻ˣ)</td>
+<td>Binary output probabilities; gates in LSTMs</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td>(eˣ − e⁻ˣ)/(eˣ + e⁻ˣ)</td>
+<td>Older RNNs</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>e^(zᵢ)/Σe^(zⱼ)</td>
+<td>Multi-class output distribution (Book 30, Chapter 4)</td>
+</tr>
+</tbody>
+</table>
+<p>Output layers and losses go together:</p>
+<ul>
+<li>regression: linear output with MSE loss;</li>
+<li>binary classification: one logit with binary cross-entropy (<code>BCEWithLogitsLoss</code>, which is numerically stable);</li>
+<li>multi-class classification: logits with cross-entropy (<code>CrossEntropyLoss</code>, which applies log-softmax internally).</li>
+</ul>
+<h2 id="a-complete-training-loop-in-pytorch">A complete training loop in PyTorch</h2>
+<p>A two-layer network classifying 8×8 handwritten digits (scikit-learn's digits dataset: 1,797 images, 10 classes, 75/25 split), run for this book with PyTorch 2.13 on a laptop CPU:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span><span class="o">,</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_digits</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">);</span> <span class="n">X</span> <span class="o">=</span> <span class="n">X</span> <span class="o">/</span> <span class="mf">16.0</span>                       <span class="c1"># scale pixels to [0, 1]</span>
+<span class="n">Xtr</span><span class="p">,</span> <span class="n">Xte</span><span class="p">,</span> <span class="n">ytr</span><span class="p">,</span> <span class="n">yte</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">)</span>
+<span class="n">Xtr</span><span class="p">,</span> <span class="n">Xte</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">Xtr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">Xte</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">ytr</span><span class="p">,</span> <span class="n">yte</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">ytr</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">yte</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">opt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">AdamW</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span>
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+    <span class="n">perm</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randperm</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Xtr</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">Xtr</span><span class="p">),</span> <span class="mi">64</span><span class="p">):</span>                                     <span class="c1"># mini-batches of 64</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">perm</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">64</span><span class="p">]</span>
+        <span class="n">opt</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>                                                  <span class="c1"># clear old gradients</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">Xtr</span><span class="p">[</span><span class="n">idx</span><span class="p">]),</span> <span class="n">ytr</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span>                         <span class="c1"># forward pass</span>
+        <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                                                  <span class="c1"># backpropagation</span>
+        <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                                                       <span class="c1"># parameter update</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>                                                         <span class="c1"># disables dropout</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="n">acc</span> <span class="o">=</span> <span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">Xte</span><span class="p">)</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">yte</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Results (9,610 parameters):</p>
+<table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>Training loss</th>
+<th>Test accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2.040</td>
+<td>0.664</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.764</td>
+<td>0.884</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.329</td>
+<td>0.918</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.106</td>
+<td>0.962</td>
+</tr>
+</tbody>
+</table>
+<p>Every deep-learning training loop has this shape. The loop runs forward, computes the loss, calls <code>backward()</code> and steps the optimizer, with <code>train()</code> and <code>eval()</code> modes and <code>no_grad()</code> for evaluation. The real systems differ only in scale and in the data pipeline.</p>
+<h2 id="making-training-work">Making training work</h2>
+<h3 id="initialization-and-normalization">Initialization and normalization</h3>
+<ul>
+<li><strong>Initialization</strong> scaled to layer width (Xavier/Glorot for tanh, He/Kaiming for ReLU) keeps activations and gradients at stable magnitudes through deep stacks. PyTorch's defaults are reasonable.</li>
+<li><strong>Batch normalization</strong> normalizes activations across the batch. It is standard in CNNs and speeds up training.</li>
+<li><strong>Layer normalization</strong>, and its cheaper variant RMSNorm, normalizes across features for each example. It is standard in transformers.</li>
+<li><strong>Residual connections</strong> (y = x + F(x), from ResNet, 2015) give gradients a direct path through many layers. They made networks with 100+ layers trainable, and every transformer block uses them.</li>
+</ul>
+<h3 id="optimizers-and-learning-rates">Optimizers and learning rates</h3>
+<p>AdamW with a <strong>warm-up</strong> followed by cosine decay is the common default. The learning rate is the most important hyperparameter. A <strong>learning-rate range test</strong> increases the rate exponentially during a short run and picks a value below where the loss starts to rise. <strong>Gradient clipping</strong> (for example, clipping the global norm to 1.0) prevents occasional huge updates.</p>
+<h3 id="regularization_1">Regularization</h3>
+<p>The main regularizers for neural networks:</p>
+<ul>
+<li>weight decay;</li>
+<li><strong>dropout</strong>, which randomly zeros activations during training;</li>
+<li><strong>data augmentation</strong>: crops, flips and colour jitter for images, noise for audio;</li>
+<li><strong>early stopping</strong>, at the epoch with the best validation loss;</li>
+<li><strong>label smoothing</strong>;</li>
+<li>more data.</li>
+</ul>
+<h3 id="debugging-training">Debugging training</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely causes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss does not decrease at all</td>
+<td>Learning rate far too low or high; bug in labels/data pipeline; forgot <code>zero_grad</code>; wrong loss for the output</td>
+</tr>
+<tr>
+<td>Loss becomes NaN</td>
+<td>Learning rate too high; log of zero; division by zero; fp16 overflow (use bf16 or loss scaling)</td>
+</tr>
+<tr>
+<td>Training loss falls, validation loss rises</td>
+<td>Overfitting: regularize, augment, get more data, stop early</td>
+</tr>
+<tr>
+<td>Both losses plateau high</td>
+<td>Underfitting: bigger model, better features/architecture, train longer</td>
+</tr>
+<tr>
+<td>Great validation, bad production</td>
+<td>Leakage, preprocessing mismatch between training and serving, distribution shift</td>
+</tr>
+</tbody>
+</table>
+<p>A powerful sanity check is to <strong>overfit a tiny batch</strong> first. A correct model and pipeline should drive training loss near zero on 10 examples. If they cannot, there is a bug.</p>
+<h2 id="architectures">Architectures</h2>
+<h3 id="convolutional-neural-networks-cnns">Convolutional neural networks (CNNs)</h3>
+<p>Convolutions slide small learned filters, such as 3×3, over an image. The same weights are applied at every position (<strong>weight sharing</strong>), and the filters detect local patterns: edges in early layers, textures and parts in middle layers, objects in deep layers. Pooling or strides reduce spatial size. Weight sharing and locality are the <strong>inductive biases</strong> that made CNNs data-efficient for images. Milestones:</p>
+<ul>
+<li>LeNet (1998);</li>
+<li>AlexNet (2012), whose GPU-trained win on ImageNet started the deep-learning era;</li>
+<li>VGG and ResNet (2015).</li>
+</ul>
+<p>CNNs remain efficient for edge and mobile vision (MobileNet, EfficientNet). <strong>Vision transformers</strong> now dominate when data and compute are large.</p>
+<p><strong>Transfer learning</strong> is the practical default for vision and many other tasks. Start from a model pre-trained on a large dataset, replace the output layer, and fine-tune on your data. A few hundred labelled images per class can then give strong results.</p>
+<h3 id="recurrent-networks">Recurrent networks</h3>
+<p>RNNs process sequences one step at a time, carrying a hidden state forward. <strong>LSTMs</strong> and <strong>GRUs</strong> add gates that control what is remembered, which mitigates vanishing gradients. They powered translation and speech recognition in the 2010s. Their sequential nature prevents parallelism across time steps during training, and long-range dependencies remain hard. Transformers replaced them for most tasks. <strong>State-space models</strong> (Mamba and related designs) revive recurrence with parallelizable training for very long sequences.</p>
+<h3 id="embeddings">Embeddings</h3>
+<p>An <strong>embedding layer</strong> maps discrete IDs (words, tokens, products, users) to learned dense vectors. Similar items end up close together (Book 30, Chapter 4). Embeddings are the bridge between symbolic data and neural networks, and they are the representations used in semantic search and RAG (Book 10).</p>
+<h3 id="autoencoders-and-generative-models">Autoencoders and generative models</h3>
+<ul>
+<li><strong>Autoencoders</strong> compress inputs to a small latent vector and reconstruct them. Uses include denoising, anomaly detection and representation learning.</li>
+<li><strong>Variational autoencoders</strong>, <strong>GANs</strong> and especially <strong>diffusion models</strong> generate new data. Diffusion models learn to reverse a gradual noising process, and power image and video generation (Stable Diffusion, DALL·E, Imagen, Sora-class video models).</li>
+</ul>
+<h2 id="hardware-and-scale">Hardware and scale</h2>
+<p>Neural network training is dominated by matrix multiplications (Book 30, Chapter 4), so it runs on accelerators:</p>
+<ul>
+<li><strong>GPUs</strong> (NVIDIA with CUDA and Tensor Cores; AMD with ROCm), <strong>TPUs</strong> (Google), and custom chips such as AWS Trainium and Inferentia.</li>
+<li><strong>Mixed precision</strong>: compute in bf16 or fp16 with fp32 master weights. This is about 2× faster and halves activation memory (Book 30, Chapter 6).</li>
+<li><strong>Memory</strong> is usually the binding constraint. Training with Adam in mixed precision needs about 16 bytes per parameter for weights, gradients and optimizer states, before counting activations. An 8-billion-parameter model therefore needs about <strong>128 GB</strong> just for those, more than one 80 GB GPU.</li>
+<li><strong>Distributed training</strong> splits the work:</li>
+<li><strong>data parallelism</strong> (DDP): replicate the model and split batches;</li>
+<li><strong>sharded data parallelism</strong> (FSDP, ZeRO): shard parameters, gradients and optimizer states across GPUs;</li>
+<li><strong>tensor and pipeline parallelism</strong>: split layers or matrices across GPUs, needed for the largest models.</li>
+</ul>
+<p>Interconnect bandwidth (NVLink, InfiniBand) determines how efficient these are.
+- <strong>Input pipelines</strong>: GPUs often wait for data. Use <code>DataLoader</code> with multiple workers, pinned memory, pre-processed and sharded datasets in fast formats (WebDataset, Parquet, Mosaic Streaming), and profile GPU utilization with <code>nvidia-smi</code> or the PyTorch profiler.
+- <code>torch.compile</code> fuses operations into optimized kernels (Book 25's compiler ideas applied to ML), often giving 1.3–2× speed-ups.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Networks compose linear layers and non-linear activations (ReLU, GELU/SwiGLU, sigmoid, softmax), paired with matching losses (MSE, BCE-with-logits, cross-entropy).</li>
+<li>The PyTorch loop — forward, loss, <code>backward()</code>, optimizer step, train/eval modes, <code>no_grad</code> — took a 9,610-parameter MLP to 96.2% test accuracy on digits in 30 epochs.</li>
+<li>Training stability comes from good initialization, batch/layer/RMS normalization, residual connections, AdamW with warm-up and decay, and gradient clipping; regularize with weight decay, dropout, augmentation and early stopping; debug by overfitting a tiny batch.</li>
+<li>CNNs exploit locality and weight sharing; transfer learning is the default; RNNs/LSTMs gave way to transformers, with state-space models for long sequences; embeddings map IDs to vectors; diffusion models generate images and video.</li>
+<li>Accelerators, mixed precision, memory budgets (~16 bytes/parameter with Adam), data/sharded/tensor/pipeline parallelism, fast input pipelines and <code>torch.compile</code> determine training cost and speed.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Reproduce the digits MLP, then add a second hidden layer and batch normalization; compare test accuracy and training curves.</li>
+<li>Deliberately break training three ways (no <code>zero_grad</code>, learning rate 10, labels shuffled) and record the symptoms.</li>
+<li>Fine-tune a pre-trained ResNet or ViT from torchvision on a small image dataset of your choice using transfer learning.</li>
+<li>Run a learning-rate range test and train with a warm-up plus cosine schedule; compare with a constant learning rate.</li>
+<li>Profile a training loop with the PyTorch profiler, find whether it is data-loading or compute bound, and fix the bottleneck.</li>
+</ol>
+</div>
+<h1 id="transformers-and-large-language-models-architecture-training-and-inference">Transformers and Large Language Models: Architecture, Training and Inference</h1>
+<h2 id="the-problem_4">The problem</h2>
+<p>Large language models are now a standard component of software (Books 10 and 11), and engineers make daily decisions about them. Which model? How long a context? Fine-tune or prompt? How much GPU memory for self-hosting? Why does latency grow with prompt length? Why do models hallucinate? Answering these well requires understanding what happens inside: tokenization, attention, pre-training, alignment, and the mechanics of inference.</p>
+<h2 id="first-principle-a-language-model-is-a-transformer-trained-to-predict-the-next-token-from-all-previous-tokens-attention-lets-each-position-gather-information-from-every-earlier-position-scale-makes-the-predictions-remarkably-capable-and-inference-cost-is-governed-by-memory-weights-plus-the-keyvalue-cache-more-than-by-arithmetic">First principle: a language model is a transformer trained to predict the next token from all previous tokens; attention lets each position gather information from every earlier position, scale makes the predictions remarkably capable, and inference cost is governed by memory — weights plus the key–value cache — more than by arithmetic</h2>
+<h2 id="tokenization">Tokenization</h2>
+<p>Models operate on <strong>tokens</strong>: sub-word units from a fixed vocabulary of typically 32,000 to 260,000 entries, learned with byte-pair encoding (BPE) or similar algorithms. Common words are single tokens, and rare words split into pieces.</p>
+<div class="highlight"><pre><span></span><code>"Unbelievably fast checkout"   → ["Un", "bel", "iev", "ably", " fast", " checkout"]   (illustrative split)
+</code></pre></div>
+
+<p>Consequences:</p>
+<ul>
+<li><strong>Costs and limits are in tokens.</strong> English averages roughly 0.75 words per token. Many other languages, including Hindi and other Indic scripts, have historically needed <strong>several times more tokens</strong> for the same text with English-centric tokenizers. Newer tokenizers with larger multilingual vocabularies have reduced the gap. Check by counting tokens with the provider's tokenizer or token-counting API.</li>
+<li><strong>Character-level tasks are hard</strong>, such as counting letters or reversing strings, because the model never sees individual characters.</li>
+<li>Numbers tokenize inconsistently, which contributes to arithmetic errors. Tools such as a code interpreter or calculator fix this in applications (Book 11).</li>
+</ul>
+<h2 id="the-transformer">The transformer</h2>
+<p>The transformer ("Attention Is All You Need", Vaswani et al., 2017) processes all positions in parallel. A decoder-only language model, the GPT-style architecture used by most LLMs today, stacks N identical blocks:</p>
+<div class="highlight"><pre><span></span><code>tokens → embedding (+ position information) →
+  [ block × N:
+      x = x + Attention(Norm(x))        ← mixes information across positions
+      x = x + MLP(Norm(x))              ← transforms each position independently
+  ] → final Norm → linear projection to vocabulary → softmax → next-token probabilities
+</code></pre></div>
+
+<h3 id="self-attention">Self-attention</h3>
+<p>For each position, the model computes three vectors from its representation: a <strong>query</strong> (what this position is looking for), a <strong>key</strong> (what it contains) and a <strong>value</strong> (what it passes on):</p>
+<div class="highlight"><pre><span></span><code>Attention(Q, K, V) = softmax(Q Kᵀ / √d + mask) V
+</code></pre></div>
+
+<ul>
+<li>Q Kᵀ gives a score for every pair of positions. Each score is a dot product measuring relevance (Book 30, Chapter 4).</li>
+<li>Dividing by √d keeps the scores in a range where softmax gradients are healthy.</li>
+<li>The <strong>causal mask</strong> sets scores for future positions to −∞, so each token attends only to itself and earlier tokens. That is what makes next-token prediction training valid.</li>
+<li>Softmax turns the scores into weights, and the output is the weighted sum of the value vectors.</li>
+</ul>
+<p><strong>Multi-head attention</strong> runs several attention operations in parallel, with different learned projections, so different heads can track different relationships (syntax, coreference, position). <strong>Grouped-query attention</strong> (GQA), used in LLaMA 2/3 and Mistral, shares key/value heads across several query heads to shrink the KV cache.</p>
+<p>Attention cost grows with the <strong>square of the sequence length</strong> (n² scores per head per layer). Long-context models depend on memory-efficient kernels (<strong>FlashAttention</strong> computes attention in tiles inside fast on-chip memory, without materializing the n×n matrix), sparse or sliding-window attention, and position encodings that extrapolate, such as <strong>RoPE</strong>, rotary position embeddings, with scaling.</p>
+<h3 id="parameters">Parameters</h3>
+<p>GPT-2 small has a 768-dimensional model, 12 layers, a 50,257-token vocabulary and a 1,024-token context. Counting the embeddings plus about 12·d² parameters per block gives <strong>≈ 124 million parameters</strong>, matching its published size. Most parameters in large models sit in the MLP and attention projection matrices. Modern LLMs range from about 1 billion to several hundred billion parameters. <strong>Mixture-of-experts</strong> (MoE) models route each token through a few of many expert MLPs, so a model can have, for example, 400B total parameters while using about 17B per token. That gives large capacity at lower compute per token, with high memory requirements.</p>
+<h2 id="pre-training">Pre-training</h2>
+<p>Pre-training minimizes <strong>cross-entropy on next-token prediction</strong> (Book 30, Chapter 6) over trillions of tokens of web text, books, code, scientific papers and curated or synthetic data. The training compute is approximately:</p>
+<div class="highlight"><pre><span></span><code>C ≈ 6 · N · D       N = parameters, D = training tokens
+8B parameters × 15T tokens:  6 × 8×10⁹ × 15×10¹² = 7.2 × 10²³ FLOPs
+≈ 20,800 GPU-days at an effective 400 TFLOP/s per GPU  (e.g. ~1,000 GPUs for ~3 weeks)
+</code></pre></div>
+
+<p><strong>Scaling laws</strong> (Kaplan et al., 2020; Hoffmann et al., 2022 — "Chinchilla") show that loss falls predictably as a power law in parameters, data and compute. Chinchilla found that compute-optimal training uses about <strong>20 tokens per parameter</strong>, which is 160B tokens for an 8B model. Modern small models are trained far beyond that (15T tokens for 8B, about 1,900 per parameter), because a smaller model that is cheaper to <strong>serve</strong> is worth extra training compute.</p>
+<p>Data quality matters as much as quantity. Pre-training pipelines deduplicate, filter by quality classifiers, remove personal data and toxic content, balance domains, and increasingly add synthetic data generated by stronger models. Capabilities such as following few-shot examples, multi-step reasoning and coding improve smoothly with scale and data, sometimes appearing abruptly on specific benchmarks.</p>
+<h2 id="post-training-from-predictor-to-assistant">Post-training: from predictor to assistant</h2>
+<p>A pre-trained model continues text. It does not follow instructions or behave safely. Post-training changes that:</p>
+<ol>
+<li><strong>Supervised fine-tuning (SFT)</strong> on curated examples of instructions and good responses, including multi-turn conversations and tool use.</li>
+<li><strong>Preference optimization</strong>:
+   - <strong>RLHF</strong> trains a reward model on human comparisons between responses and then optimizes the policy against it with reinforcement learning (PPO).
+   - <strong>DPO</strong> (direct preference optimization) optimizes directly on preference pairs without a separate reward model.
+   - <strong>Constitutional AI / RLAIF</strong> (Anthropic) uses AI feedback guided by written principles to scale preference data.</li>
+<li><strong>Reinforcement learning on verifiable tasks</strong>: rewarding correct answers to math problems, passing unit tests or successful tool use. This trains extended <strong>reasoning</strong> (models that think step by step before answering, using more compute at inference time) and agentic behaviour.</li>
+<li><strong>Safety training and evaluation</strong>: refusing harmful requests, resisting prompt injection (Book 09), being honest about uncertainty.</li>
+</ol>
+<h3 id="why-models-hallucinate">Why models hallucinate</h3>
+<p>The training objective rewards <strong>plausible continuations</strong>, not verified truth. When the model lacks knowledge, a fluent guess often scores better during training than abstaining, unless post-training explicitly rewards calibrated uncertainty. Knowledge is also frozen at the training cutoff. Engineering mitigations (Book 10):</p>
+<ul>
+<li>grounding answers in retrieved documents with citations (RAG);</li>
+<li>tools for facts and computation;</li>
+<li>structured outputs validated against schemas;</li>
+<li>evaluation on your own tasks;</li>
+<li>designing user experiences that make verification easy.</li>
+</ul>
+<h2 id="adapting-models-prompt-retrieve-or-fine-tune">Adapting models: prompt, retrieve or fine-tune</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>When</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prompting</strong> (instructions, examples, structured output)</td>
+<td>First choice; most tasks</td>
+<td>Lowest; iterate in minutes</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Model needs your private or current knowledge</td>
+<td>Retrieval infrastructure (Book 10)</td>
+</tr>
+<tr>
+<td><strong>Fine-tuning</strong> (full or parameter-efficient)</td>
+<td>Consistent format/style/behaviour at scale; narrow tasks where a smaller fine-tuned model can replace a large one; domain language</td>
+<td>Training data (hundreds to thousands of quality examples), training and evaluation pipeline</td>
+</tr>
+<tr>
+<td><strong>Distillation</strong></td>
+<td>Use a large model's outputs to train a smaller, cheaper one for a specific task</td>
+<td>Data generation + training</td>
+</tr>
+</tbody>
+</table>
+<p>Fine-tuning teaches <strong>behaviour and format</strong> much better than it teaches <strong>facts</strong>. Use retrieval for knowledge.</p>
+<p><strong>Parameter-efficient fine-tuning</strong>: <strong>LoRA</strong> freezes the base weights and learns low-rank updates ΔW = BA for selected matrices (Book 30, Chapter 4). The trainable parameters fall to well under 1% of the model, so adapters are megabytes in size, and many adapters can be served on one base model. <strong>QLoRA</strong> quantizes the frozen base model to 4 bits, which allows fine-tuning a 70B model on a single 80 GB GPU. Hugging Face PEFT, Unsloth and Axolotl are common tools, and hosted APIs offer managed fine-tuning for some models.</p>
+<h2 id="inference">Inference</h2>
+<p>Generation has two phases:</p>
+<ol>
+<li><strong>Prefill</strong> processes the whole prompt in parallel. It is compute-bound, and it determines <strong>time to first token</strong> (TTFT).</li>
+<li><strong>Decode</strong> generates one token at a time. Each new token attends to all previous ones. Decode is <strong>memory-bandwidth-bound</strong>, because every step reads all the weights and the cache to produce a single token. It determines the <strong>time per output token</strong> and the throughput.</li>
+</ol>
+<h3 id="the-kv-cache">The KV cache</h3>
+<p>To avoid recomputing attention keys and values for earlier tokens at every step, the model caches them. Size per token:</p>
+<div class="highlight"><pre><span></span><code>KV bytes per token = 2 (K and V) × layers × KV heads × head dimension × bytes per value
+
+Llama-3-8B (32 layers, 8 KV heads via GQA, head dim 128, 16-bit):
+  2 × 32 × 8 × 128 × 2 bytes = 131,072 bytes = 128 KB per token
+  8,192-token context:   1.0 GB per sequence
+  131,072-token context: 16 GB per sequence
+</code></pre></div>
+
+<p>Model weights also need memory: 8B parameters in bf16 take 16 GB, and 70B parameters take 140 GB in bf16 or 35 GB at 4-bit. The KV cache and the weights together decide:</p>
+<ul>
+<li>how many concurrent requests fit on a GPU;</li>
+<li>why long contexts cost more;</li>
+<li>why <strong>prompt caching</strong> helps. Providers reuse the KV cache of a repeated prompt prefix, such as a long system prompt or a document, so repeated prefixes are cheaper and faster (Book 10).</li>
+</ul>
+<h3 id="serving-optimizations">Serving optimizations</h3>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Continuous batching</strong></td>
+<td>Add and remove sequences from the running batch every step, keeping GPUs busy (vLLM, TGI, TensorRT-LLM, SGLang)</td>
+</tr>
+<tr>
+<td><strong>PagedAttention</strong></td>
+<td>Store KV cache in fixed-size blocks like virtual memory pages, eliminating fragmentation (vLLM)</td>
+</tr>
+<tr>
+<td><strong>Quantization</strong></td>
+<td>8-bit or 4-bit weights (GPTQ, AWQ, FP8, GGUF for llama.cpp) cut memory and bandwidth 2–4× with small quality loss</td>
+</tr>
+<tr>
+<td><strong>Speculative decoding</strong></td>
+<td>A small draft model proposes several tokens; the large model verifies them in one pass; output is identical, 2–3× faster</td>
+</tr>
+<tr>
+<td><strong>Prefix caching</strong></td>
+<td>Reuse KV for shared prefixes across requests</td>
+</tr>
+<tr>
+<td><strong>Tensor parallelism</strong></td>
+<td>Split large models across GPUs within a node</td>
+</tr>
+</tbody>
+</table>
+<p>Practical latency rules:</p>
+<ul>
+<li>Output tokens are far more expensive in time than input tokens, so ask for concise outputs where possible.</li>
+<li><strong>Stream</strong> tokens to users (Book 10).</li>
+<li>Smaller models are dramatically faster.</li>
+<li>Long prompts raise TTFT and cost unless their prefixes are cached.</li>
+</ul>
+<h3 id="sampling">Sampling</h3>
+<p>Next-token probabilities are turned into text by a <strong>decoding</strong> method:</p>
+<ul>
+<li><strong>greedy</strong> decoding always takes the most likely token;</li>
+<li><strong>temperature</strong> scaling controls randomness: lower values are more deterministic, higher values more varied;</li>
+<li><strong>top-p</strong> (nucleus) and <strong>top-k</strong> sampling restrict choices to the likely candidates;</li>
+<li><strong>constrained decoding</strong> forces outputs to match a grammar or JSON schema, which is how providers implement structured outputs.</li>
+</ul>
+<p>Some current models and APIs fix or remove sampling parameters and control behaviour through other settings, such as reasoning effort. Check the provider's documentation (Book 10).</p>
+<h2 id="multimodal-and-beyond">Multimodal and beyond</h2>
+<p>Modern foundation models process images, audio and video along with text. Images are split into patches and encoded by a vision transformer into tokens in the same sequence as the text. They can read documents and screenshots, describe images, operate computer interfaces, and generate speech. Embedding models (Book 10) are transformers trained with contrastive objectives so that similar meanings land close together.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Models operate on BPE tokens: costs, limits and some failure modes (characters, numbers, multilingual inflation) follow from tokenization.</li>
+<li>Decoder-only transformers stack attention + MLP blocks with residuals and normalization; causal self-attention softmax(QKᵀ/√d)V costs O(n²), mitigated by FlashAttention, GQA and RoPE scaling; MoE decouples total and active parameters.</li>
+<li>Pre-training minimizes next-token cross-entropy with C ≈ 6ND compute (8B × 15T tokens ≈ 7.2 × 10²³ FLOPs); scaling laws and data quality drive capability; Chinchilla's ~20 tokens/parameter is now exceeded to make cheaper-to-serve models.</li>
+<li>Post-training (SFT, RLHF/DPO/RLAIF, RL on verifiable tasks, safety training) produces assistants and reasoning models; hallucination follows from the objective and is mitigated by grounding, tools and evaluation.</li>
+<li>Prompt first, retrieve for knowledge, fine-tune (LoRA/QLoRA) for behaviour, distil for cost.</li>
+<li>Inference: compute-bound prefill (TTFT) and bandwidth-bound decode; the KV cache (128 KB/token for Llama-3-8B; 16 GB at 128k tokens) plus weights (16 GB for 8B bf16) set capacity; continuous batching, PagedAttention, quantization, speculative decoding and prefix caching make serving efficient; decoding strategies and constraints shape outputs.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Count tokens for the same paragraph in English, Hindi and another language with two different tokenizers and compare costs.</li>
+<li>Implement single-head causal self-attention in NumPy for a 6-token input and verify it against <code>torch.nn.functional.scaled_dot_product_attention</code>.</li>
+<li>Compute weights and KV-cache memory for serving a model of your choice at 32 concurrent requests with 16k-token contexts, and choose a GPU configuration.</li>
+<li>Serve a small open model with vLLM; measure TTFT and tokens per second at concurrency 1, 8 and 32.</li>
+<li>Fine-tune a small model with LoRA on a few hundred examples of a structured-extraction task and compare it with prompting a larger model on the same test set.</li>
+</ol>
+</div>
+<h1 id="mlops-deploying-monitoring-and-governing-models-in-production">MLOps: Deploying, Monitoring and Governing Models in Production</h1>
+<h2 id="the-problem_5">The problem</h2>
+<p>A model that scored well in a notebook goes to production. Two months later its precision has halved. Fraudsters adapted, a partner changed an input field's format, and the feature computed in the serving path differs slightly from the training version. Nobody noticed, because nobody monitored the model's inputs or outcomes. Google's paper "Hidden Technical Debt in Machine Learning Systems" (Sculley et al., 2015) observed that the model code is a small part of a real ML system. Data pipelines, feature management, serving, monitoring and retraining dominate, and they are engineering problems.</p>
+<h2 id="first-principle-a-production-model-is-a-software-component-whose-behaviour-depends-on-data-so-its-training-data-features-code-and-parameters-must-be-versioned-together-its-inputs-and-outputs-monitored-continuously-and-its-retraining-and-rollout-automated-with-the-same-safeguards-as-any-deployment">First principle: a production model is a software component whose behaviour depends on data, so its training data, features, code and parameters must be versioned together, its inputs and outputs monitored continuously, and its retraining and rollout automated with the same safeguards as any deployment</h2>
+<h2 id="the-ml-lifecycle">The ML lifecycle</h2>
+<div class="highlight"><pre><span></span><code>problem framing → data collection &amp; labelling → feature engineering → training &amp; tuning
+     ↑                                                                       ↓
+monitoring &amp; feedback ← deployment (shadow → canary → full) ← evaluation &amp; approval
+</code></pre></div>
+
+<p><strong>MLOps</strong> applies DevOps practices to this loop: version control, CI/CD, testing, monitoring and automation (Book 08). It also adds data and model versioning, experiment tracking and drift monitoring.</p>
+<h2 id="reproducibility-and-tracking">Reproducibility and tracking</h2>
+<p>Every model in production should be traceable to:</p>
+<ul>
+<li>the <strong>training data snapshot</strong>: an Iceberg or Delta table version, a dataset hash, or DVC/lakeFS references (Book 28);</li>
+<li>the <strong>feature definitions and code</strong>, as a git commit;</li>
+<li><strong>hyperparameters, random seeds and environment</strong>: container image, library versions, hardware;</li>
+<li><strong>evaluation results</strong> on the agreed test sets and slices.</li>
+</ul>
+<p><strong>Experiment tracking</strong> tools such as MLflow, Weights &amp; Biases and Neptune record runs, parameters, metrics and artefacts. A <strong>model registry</strong> (MLflow Model Registry, SageMaker, Vertex AI) stores versioned models with their lineage, stage (staging, production, archived), approval status and <strong>model cards</strong>. A model card documents intended use, training data, performance by slice, limitations and ethical considerations.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">mlflow</span>
+
+<span class="k">with</span> <span class="n">mlflow</span><span class="o">.</span><span class="n">start_run</span><span class="p">(</span><span class="n">run_name</span><span class="o">=</span><span class="s2">"fraud-lgbm-2026-03"</span><span class="p">):</span>
+    <span class="n">mlflow</span><span class="o">.</span><span class="n">log_params</span><span class="p">({</span><span class="s2">"num_leaves"</span><span class="p">:</span> <span class="mi">63</span><span class="p">,</span> <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="mf">0.03</span><span class="p">,</span> <span class="s2">"train_snapshot"</span><span class="p">:</span> <span class="s2">"orders@v8812"</span><span class="p">})</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">eval_set</span><span class="o">=</span><span class="p">[(</span><span class="n">X_valid</span><span class="p">,</span> <span class="n">y_valid</span><span class="p">)])</span>
+    <span class="n">mlflow</span><span class="o">.</span><span class="n">log_metrics</span><span class="p">({</span><span class="s2">"val_pr_auc"</span><span class="p">:</span> <span class="n">pr_auc</span><span class="p">,</span> <span class="s2">"val_recall_at_p80"</span><span class="p">:</span> <span class="n">recall_at_p80</span><span class="p">})</span>
+    <span class="n">mlflow</span><span class="o">.</span><span class="n">lightgbm</span><span class="o">.</span><span class="n">log_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">,</span> <span class="n">registered_model_name</span><span class="o">=</span><span class="s2">"fraud-detector"</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="trainingserving-consistency">Training–serving consistency</h2>
+<p><strong>Training–serving skew</strong> happens when features are computed differently in training (batch SQL or pandas over historical data) and in serving (application code over live requests). Examples:</p>
+<ul>
+<li>a different time-zone handling;</li>
+<li>a window of "last 30 days" against "last 30 calendar days";</li>
+<li>missing values filled differently;</li>
+<li>a lookup table that changed.</li>
+</ul>
+<p>Remedies:</p>
+<ul>
+<li><strong>Feature stores</strong> (Book 28, Chapter 6). Features are defined once, computed point-in-time for training, and served from the same definitions online.</li>
+<li><strong>One preprocessing code path</strong>: package transformations with the model (scikit-learn pipelines, exported preprocessing graphs).</li>
+<li><strong>Log the features at serving time</strong> and use the logs for the next training run ("log and wait"). Training data then matches exactly what the model saw.</li>
+<li><strong>Compare distributions</strong> of training features and live features as part of monitoring.</li>
+</ul>
+<h2 id="serving-patterns">Serving patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Batch scoring</strong></td>
+<td>Daily churn scores, recommendations precomputed overnight</td>
+<td>Simple, cheap; results written to a table or cache</td>
+</tr>
+<tr>
+<td><strong>Online (real-time) inference</strong></td>
+<td>Fraud checks during payment, ranking per request</td>
+<td>Latency budgets (often &lt; 50 ms); features from online store</td>
+</tr>
+<tr>
+<td><strong>Streaming inference</strong></td>
+<td>Scoring events as they flow through Kafka/Flink</td>
+<td>Near-real-time without request coupling</td>
+</tr>
+<tr>
+<td><strong>On-device / edge</strong></td>
+<td>Keyboards, camera effects, offline apps</td>
+<td>Small quantized models (Core ML, TFLite/LiteRT, ONNX Runtime Mobile); privacy</td>
+</tr>
+<tr>
+<td><strong>LLM APIs and self-hosted LLMs</strong></td>
+<td>Generative features</td>
+<td>Book 10; serving engines from Chapter 5</td>
+</tr>
+</tbody>
+</table>
+<p>Implementation options for online serving:</p>
+<ul>
+<li>package the model in the service itself (a LightGBM model in a Python or Java service; ONNX Runtime for portable, fast inference);</li>
+<li>use a dedicated model server: NVIDIA Triton, TorchServe, KServe on Kubernetes, BentoML, Ray Serve;</li>
+<li>use managed endpoints: SageMaker, Vertex AI, Azure ML.</li>
+</ul>
+<p>Optimize with batching, quantization, compiled runtimes (ONNX Runtime, TensorRT) and caching for repeated inputs.</p>
+<p><strong>Fallbacks</strong> are essential. If the model service times out or fails, the product must still work, with a rule-based default, the previous model, or a safe decision such as "send to manual review". Combine them with timeouts and circuit breakers (Book 06).</p>
+<h2 id="safe-rollout">Safe rollout</h2>
+<p>Model changes are deployments, and they are riskier than code changes because their failures are statistical rather than crashes:</p>
+<ol>
+<li><strong>Offline gates</strong>: the new model must beat the current one on agreed metrics and slices, with no regressions in critical segments or in fairness metrics.</li>
+<li><strong>Shadow deployment</strong>: score live traffic without acting on the scores, and compare distributions and disagreements with the current model.</li>
+<li><strong>Canary or A/B test</strong> with business metrics and guardrails (Chapter 3).</li>
+<li><strong>Gradual ramp-up</strong> with automated rollback triggers.</li>
+<li><strong>Keep the previous model deployable</strong> for instant rollback.</li>
+</ol>
+<h2 id="monitoring">Monitoring</h2>
+<p>Monitor at four levels:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Signals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service health</strong></td>
+<td>Latency percentiles, errors, throughput, resource use (Book 07)</td>
+</tr>
+<tr>
+<td><strong>Data quality</strong></td>
+<td>Missing values, schema violations, out-of-range values, unseen categories in inputs</td>
+</tr>
+<tr>
+<td><strong>Drift</strong></td>
+<td>Changes in input feature distributions (data drift) and in prediction distribution</td>
+</tr>
+<tr>
+<td><strong>Outcomes</strong></td>
+<td>Model performance against actual labels when they arrive; business KPIs</td>
+</tr>
+</tbody>
+</table>
+<p>Kinds of drift:</p>
+<ul>
+<li><strong>Data drift (covariate shift)</strong>: the input distribution changes. Examples are a new customer segment, a marketing campaign, or a new app version that sends different values.</li>
+<li><strong>Concept drift</strong>: the relationship between inputs and outcomes changes. Fraudsters adapt, customer preferences shift, the economy changes.</li>
+<li><strong>Label drift</strong>: the base rate changes, which affects precision and calibration (Book 30, Chapter 2).</li>
+</ul>
+<p>Measure drift with distribution comparisons: the population stability index (PSI), Kolmogorov–Smirnov tests, Jensen–Shannon divergence, or tests on summary statistics. Use them per feature, prioritized by feature importance. Tools: Evidently, WhyLabs, Arize, Fiddler, or custom jobs over the logged features.</p>
+<p><strong>Label delay</strong> complicates outcome monitoring. Fraud chargebacks arrive weeks later, and loan defaults months later. Use leading indicators in the meantime: drift, prediction distributions, and the agreement rate of manual reviews with the model.</p>
+<h2 id="retraining">Retraining</h2>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheduled (weekly, monthly)</td>
+<td>Stable domains with gradual drift</td>
+</tr>
+<tr>
+<td>Triggered by drift or performance drops</td>
+<td>Volatile domains</td>
+</tr>
+<tr>
+<td>Continuous / online learning</td>
+<td>Very fast-changing domains (ads, some recommendations); higher risk, needs strong safeguards</td>
+</tr>
+</tbody>
+</table>
+<p>Automate the pipeline end to end: data extraction with point-in-time features, training, evaluation against the current production model, registration, and rollout through the same gates. Kubeflow Pipelines, Vertex Pipelines, SageMaker Pipelines, Airflow or Dagster can orchestrate it. Human approval remains common for high-stakes models.</p>
+<p>Watch for <strong>feedback loops</strong>:</p>
+<ul>
+<li>A fraud model that blocks transactions never sees whether they were fraudulent.</li>
+<li>A recommender trains on clicks on items it chose to show.</li>
+</ul>
+<p>Keep random exploration or holdout traffic to get unbiased labels.</p>
+<h2 id="responsible-ml">Responsible ML</h2>
+<p>Models affect people, so production ML must address the following.</p>
+<ul>
+<li><strong>Fairness</strong>: measure performance and error rates across groups, including protected attributes where lawful and appropriate. A model can be accurate overall and much worse for some groups, or encode historical discrimination present in its labels, as in hiring and lending. Fairness definitions such as equal opportunity, demographic parity and calibration within groups can conflict, so choose deliberately, document the choice, and involve domain and legal experts.</li>
+<li><strong>Explainability</strong>: give reason codes for individual decisions where people are affected (Chapter 2), and use model cards and documentation.</li>
+<li><strong>Privacy</strong>: minimize personal data in training and features, control access to training data, and consider differential privacy for sensitive aggregates. Models can memorize and leak training data, especially LLMs fine-tuned on raw records. Comply with DPDP and GDPR (Book 28, Chapter 6).</li>
+<li><strong>Security</strong>: adversarial inputs, data poisoning of training pipelines, model theft through APIs, and for LLM systems prompt injection and data exfiltration through tools (Books 09 and 11).</li>
+<li><strong>Regulation</strong>: the <strong>EU AI Act</strong>, in force since August 2024 and phasing in obligations through 2026–2027, classifies AI systems by risk. High-risk uses such as credit scoring, hiring, education and critical infrastructure must meet requirements for risk management, data governance, documentation, human oversight, accuracy and robustness. General-purpose AI model providers have their own obligations. Sector regulators, such as the RBI for lending in India and bank model-risk guidance like the US SR 11-7, expect model validation and monitoring.</li>
+</ul>
+<h2 id="the-ml-engineers-checklist">The ML engineer's checklist</h2>
+<p>Before launch:</p>
+<ul>
+<li>[ ] Problem framed with a decision, a label definition, point-in-time features and a baseline (Chapter 1).</li>
+<li>[ ] No leakage; time and group splits; slices evaluated; calibration checked (Chapters 2–3).</li>
+<li>[ ] Data, code and parameters versioned; model registered with a model card.</li>
+<li>[ ] Training–serving consistency verified on logged live features.</li>
+<li>[ ] Latency and cost within budget; fallback behaviour defined.</li>
+<li>[ ] Shadow and canary plan with business metrics, guardrails and rollback.</li>
+<li>[ ] Monitoring for service health, data quality, drift and outcomes, with owners and alerts.</li>
+<li>[ ] Retraining plan, feedback-loop mitigation and responsible-AI review.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Most of a production ML system is data, features, serving, monitoring and automation; MLOps applies DevOps with data and model versioning.</li>
+<li>Track experiments and register models with data snapshots, code commits, parameters, environments, slice metrics and model cards.</li>
+<li>Prevent training–serving skew with feature stores, shared preprocessing and serving-time feature logging.</li>
+<li>Serve in batch, online, streaming or on-device modes with model servers or embedded runtimes, always with fallbacks; roll out through offline gates, shadow, canary and gradual ramps with rollback.</li>
+<li>Monitor service health, data quality, data/concept/label drift (PSI, KS) and outcomes despite label delays; retrain on schedules or triggers with automated pipelines while countering feedback loops.</li>
+<li>Address fairness, explainability, privacy, security and regulation (EU AI Act, sector model-risk rules) as part of engineering.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 31 summary</p>
+<p>You can now frame ML problems around decisions with leakage-free labels and features; build and compare linear models, decision trees, random forests and gradient boosting with sound splits, feature engineering and interpretation; evaluate with the right metrics for imbalance, ranking, regression and forecasting, choose thresholds by cost, and calibrate probabilities; train and debug neural networks in PyTorch and understand CNNs, RNNs, embeddings, generative models and training at scale; explain transformers, LLM pre-training, post-training, fine-tuning and the memory-bound mechanics of inference; and run models in production with versioning, consistent features, safe rollouts, drift monitoring, retraining and responsible-AI practices. Next: <strong>Book 32 — Kubernetes, Cloud Architecture and Site Reliability Engineering</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Track three training runs of a model with MLflow and register the best one with a model card that includes slice metrics.</li>
+<li>Serve a gradient-boosted model behind a FastAPI or Java endpoint with ONNX Runtime, a 30 ms timeout and a rule-based fallback; load-test it.</li>
+<li>Log serving features for a week (or simulate it) and compute PSI against the training distribution for the top five features.</li>
+<li>Simulate concept drift in a synthetic dataset, detect it with a monitoring job, and trigger an automated retraining pipeline.</li>
+<li>Evaluate a credit or hiring model on a public dataset for error-rate differences across groups and document the trade-offs between two fairness definitions.</li>
+</ol>
+</div></main></body></html>

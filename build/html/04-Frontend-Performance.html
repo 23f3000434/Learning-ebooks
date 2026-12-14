@@ -1,0 +1,1787 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Frontend Performance and Optimization</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 04</div>
+      <h1 class="cover-title">Frontend Performance and Optimization</h1>
+      <div class="cover-subtitle">How browsers turn bytes into pixels, Core Web Vitals and how to measure them, loading performance (network, resource hints, images, fonts), JavaScript and main-thread performance, caching at every layer, rendering and memory, and building a performance culture with budgets.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#how-browsers-turn-bytes-into-pixels">How Browsers Turn Bytes Into Pixels</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-performance-is-about-the-users-perception-of-time">First principle: performance is about the user's perception of time</a></li>
+<li><a href="#step-1-navigation-and-the-network">Step 1: Navigation and the network</a></li>
+<li><a href="#step-2-parsing-html-and-building-the-dom">Step 2: Parsing HTML and building the DOM</a></li>
+<li><a href="#step-3-css-cssom">Step 3: CSS → CSSOM</a></li>
+<li><a href="#step-4-render-tree-style-layout-paint-composite">Step 4: Render tree, style, layout, paint, composite</a></li>
+<li><a href="#the-critical-rendering-path">The critical rendering path</a></li>
+<li><a href="#the-main-thread-the-single-biggest-bottleneck">The main thread: the single biggest bottleneck</a></li>
+<li><a href="#frames-and-60-fps">Frames and 60 fps</a></li>
+<li><a href="#device-reality">Device reality</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#core-web-vitals-and-measuring-performance">Core Web Vitals and Measuring Performance</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-measure-user-centric-outcomes-at-the-75th-percentile">First principle: measure user-centric outcomes at the 75th percentile</a></li>
+<li><a href="#the-three-core-web-vitals">The three Core Web Vitals</a></li>
+<li><a href="#understanding-lcp">Understanding LCP</a></li>
+<li><a href="#understanding-inp">Understanding INP</a></li>
+<li><a href="#understanding-cls">Understanding CLS</a></li>
+<li><a href="#lab-vs-field-data">Lab vs field data</a></li>
+<li><a href="#lab-tools-you-must-know">Lab tools you must know</a></li>
+<li><a href="#performance-budgets">Performance budgets</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#loading-performance-network-resources-images-and-fonts">Loading Performance: Network, Resources, Images and Fonts</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#first-principle-fewer-bytes-fewer-round-trips-right-priority-right-time">First principle: fewer bytes, fewer round trips, right priority, right time</a></li>
+<li><a href="#server-response-time-ttfb">Server response time (TTFB)</a></li>
+<li><a href="#compression-and-protocols">Compression and protocols</a></li>
+<li><a href="#resource-hints-and-priorities">Resource hints and priorities</a></li>
+<li><a href="#javascript-loading">JavaScript loading</a></li>
+<li><a href="#css-loading">CSS loading</a></li>
+<li><a href="#images-usually-the-largest-bytes">Images: usually the largest bytes</a></li>
+<li><a href="#fonts">Fonts</a></li>
+<li><a href="#video">Video</a></li>
+<li><a href="#adapting-to-the-users-conditions">Adapting to the user's conditions</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#javascript-and-main-thread-performance">JavaScript and Main-Thread Performance</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-the-cheapest-javascript-is-the-javascript-you-do-not-ship">First principle: the cheapest JavaScript is the JavaScript you do not ship</a></li>
+<li><a href="#bundle-analysis">Bundle analysis</a></li>
+<li><a href="#code-splitting-strategies">Code splitting strategies</a></li>
+<li><a href="#hydration-cost">Hydration cost</a></li>
+<li><a href="#breaking-up-long-tasks-improving-inp">Breaking up long tasks (improving INP)</a></li>
+<li><a href="#web-workers-for-heavy-computation">Web Workers for heavy computation</a></li>
+<li><a href="#third-party-script-governance">Third-party script governance</a></li>
+<li><a href="#modern-javascript-and-browser-targets">Modern JavaScript and browser targets</a></li>
+<li><a href="#memory-and-long-sessions">Memory and long sessions</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#caching-at-every-layer">Caching at Every Layer</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-a-cache-trades-freshness-for-speed">First principle: a cache trades freshness for speed</a></li>
+<li><a href="#the-layers">The layers</a></li>
+<li><a href="#http-caching-headers">HTTP caching headers</a></li>
+<li><a href="#the-standard-recipe-for-web-apps">The standard recipe for web apps</a></li>
+<li><a href="#cdn-caching">CDN caching</a></li>
+<li><a href="#service-worker-caching-strategies">Service worker caching strategies</a></li>
+<li><a href="#backforward-cache-bfcache">Back/forward cache (bfcache)</a></li>
+<li><a href="#application-level-client-caches">Application-level client caches</a></li>
+<li><a href="#cache-invalidation-strategies">Cache invalidation strategies</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#rendering-performance-layout-stability-and-a-performance-culture">Rendering Performance, Layout Stability and a Performance Culture</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#part-1-smooth-rendering">Part 1: Smooth rendering</a></li>
+<li><a href="#part-2-preventing-layout-shift-cls">Part 2: Preventing layout shift (CLS)</a></li>
+<li><a href="#part-3-performance-on-the-server-side-of-the-frontend">Part 3: Performance on the server side of the frontend</a></li>
+<li><a href="#part-4-a-performance-culture">Part 4: A performance culture</a></li>
+<li><a href="#part-5-a-step-by-step-audit-playbook">Part 5: A step-by-step audit playbook</a></li>
+<li><a href="#case-study-a-slow-product-page">Case study: a slow product page</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#frontend-performance-measured-interactions-layout-shifts-and-loading">Frontend Performance, Measured: Interactions, Layout, Shifts and Loading</a><ul>
+<li><a href="#where-we-are_6">Where we are</a></li>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-every-frontend-metric-is-a-timeline-find-what-the-main-thread-or-the-network-was-doing-between-the-users-action-or-navigation-and-the-pixels-appearing-and-remove-or-reorder-that-work">First principle: every frontend metric is a timeline — find what the main thread or the network was doing between the user's action (or navigation) and the pixels appearing, and remove or reorder that work</a></li>
+<li><a href="#measurement-1-a-blocking-click-handler-versus-a-yielding-one">Measurement 1: a blocking click handler versus a yielding one</a></li>
+<li><a href="#measurement-2-layout-thrashing">Measurement 2: layout thrashing</a></li>
+<li><a href="#measurement-3-dom-size">Measurement 3: DOM size</a></li>
+<li><a href="#measurement-4-layout-shift-from-images-without-dimensions">Measurement 4: layout shift from images without dimensions</a></li>
+<li><a href="#measurement-5-preloading-the-lcp-image">Measurement 5: preloading the LCP image</a></li>
+<li><a href="#a-diagnosis-workflow-for-a-real-page">A diagnosis workflow for a real page</a></li>
+<li><a href="#what-comes-next_6">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#how-browsers-turn-bytes-into-pixels_1">How Browsers Turn Bytes Into Pixels</a></li>
+<li><a href="#core-web-vitals-and-measuring-performance_1">Core Web Vitals and Measuring Performance</a></li>
+<li><a href="#loading-performance-network-resources-images-and-fonts_1">Loading Performance: Network, Resources, Images and Fonts</a></li>
+<li><a href="#javascript-and-main-thread-performance_1">JavaScript and Main-Thread Performance</a></li>
+<li><a href="#caching-at-every-layer_1">Caching at Every Layer</a></li>
+<li><a href="#rendering-performance-layout-stability-and-a-performance-culture_1">Rendering Performance, Layout Stability and a Performance Culture</a></li>
+<li><a href="#frontend-performance-measured-interactions-layout-shifts-and-loading_1">Frontend Performance, Measured: Interactions, Layout, Shifts and Loading</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="how-browsers-turn-bytes-into-pixels">How Browsers Turn Bytes Into Pixels</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Book 03 designed frontend systems and named performance as a requirement in every design. This book explains performance from the browser's side, so that budgets like "LCP under 2.5 s" become things you can achieve and verify. Book 00, Chapter 7 gave a first tour of the page-load pipeline; this chapter goes through each step in detail, because every later optimisation shortens one of them.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: the rendering pipeline and the main thread.</li>
+<li>Chapter 2: measuring what users experience (Core Web Vitals, lab and field).</li>
+<li>Chapters 3–5: the three big levers: loading, JavaScript cost and caching.</li>
+<li>Chapter 6: rendering smoothness, layout stability and a performance culture.</li>
+<li>Chapter 7: each technique measured in a real browser.</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Round trip</strong>: one message to the server and back; each new connection and dependent request costs at least one (Book 00, Chapter 4).</li>
+<li><strong>DOM and CSSOM</strong>: the trees the browser builds from HTML and CSS (Book 00, Chapter 7; Book 01, Chapters 1–2).</li>
+<li><strong>Frame</strong>: one image drawn on screen; at 60 frames per second each frame has about 16.7 ms.</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>"The page is slow." Slow <em>where</em>? Downloading? Parsing JavaScript? Calculating layout? Painting? You cannot fix performance until you know exactly what the browser is doing. This chapter explains the full pipeline, so every later optimization makes sense.</p>
+<h2 id="first-principle-performance-is-about-the-users-perception-of-time">First principle: performance is about the user's perception of time</h2>
+<p>Users do not care about your server's response time or your bundle size directly. They care about three questions:</p>
+<ol>
+<li><strong>Is it happening?</strong> (Did something appear quickly?)</li>
+<li><strong>Is it useful?</strong> (Can I see the main content?)</li>
+<li><strong>Is it usable?</strong> (Does it respond when I tap? Does it stay stable?)</li>
+</ol>
+<p>Every metric and technique in this book maps to one of these.</p>
+<h2 id="step-1-navigation-and-the-network">Step 1: Navigation and the network</h2>
+<p>When the user opens <code>https://shop.example.com/p/red-runner</code>:</p>
+<div class="highlight"><pre><span></span><code>DNS lookup ─► TCP connect ─► TLS handshake ─► HTTP request ─► server think time ─► response bytes
+   (Book 00)     1 RTT          1 RTT (TLS 1.3)     │                                  │
+                                                    └──── Time To First Byte (TTFB) ───┘
+</code></pre></div>
+
+<p>On a mobile network with 100 ms round-trip time, the connection setup alone can cost 300+ ms before the first byte of HTML. That is why <strong>reducing round trips</strong> (reusing connections, HTTP/2 and HTTP/3, CDNs close to users, preconnect) matters so much.</p>
+<h2 id="step-2-parsing-html-and-building-the-dom">Step 2: Parsing HTML and building the DOM</h2>
+<p>The browser parses HTML <strong>incrementally</strong> as bytes arrive and builds the DOM. While parsing, it discovers resources:</p>
+<ul>
+<li><code>&lt;link rel="stylesheet"&gt;</code> → download CSS. <strong>CSS is render-blocking</strong>: the browser will not paint until it has the CSS (to avoid a flash of unstyled content).</li>
+<li><code>&lt;script src&gt;</code> without <code>defer</code>/<code>async</code> → <strong>parser-blocking</strong>: parsing stops until the script downloads and runs (because the script might call <code>document.write</code> or change the DOM).</li>
+<li><code>&lt;img&gt;</code>, fonts, etc. → downloaded in parallel at various priorities.</li>
+</ul>
+<p>The <strong>preload scanner</strong> is a secondary parser that looks ahead in the HTML to start downloading resources early, even when the main parser is blocked. Resources hidden from it (injected by JS, CSS background images, lazy-loaded via JS) are discovered late.</p>
+<h2 id="step-3-css-cssom">Step 3: CSS → CSSOM</h2>
+<p>CSS is parsed into the <strong>CSSOM</strong> (CSS Object Model). The browser needs the complete CSSOM before rendering because later rules can override earlier ones.</p>
+<h2 id="step-4-render-tree-style-layout-paint-composite">Step 4: Render tree, style, layout, paint, composite</h2>
+<div class="highlight"><pre><span></span><code> DOM ─┐
+      ├─► Style (compute final styles for each element)
+ CSSOM┘        │
+               ▼
+            Layout (a.k.a. reflow): compute size and position of every box
+               │
+               ▼
+            Paint: record drawing commands (text, colors, borders, images) into layers
+               │
+               ▼
+            Composite: GPU combines layers into the final image on screen
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Triggered by changing</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Style</strong></td>
+<td>classes, selectors matching</td>
+<td>Moderate (scales with DOM size and selector complexity)</td>
+</tr>
+<tr>
+<td><strong>Layout</strong></td>
+<td><code>width</code>, <code>height</code>, <code>margin</code>, <code>top</code>, font size, adding/removing elements, text changes</td>
+<td><strong>Expensive</strong>: can affect the whole page</td>
+</tr>
+<tr>
+<td><strong>Paint</strong></td>
+<td><code>color</code>, <code>background</code>, <code>box-shadow</code>, <code>border-radius</code></td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td><strong>Composite</strong></td>
+<td><code>transform</code>, <code>opacity</code> (on promoted layers)</td>
+<td><strong>Cheap</strong>: GPU only, can run off the main thread</td>
+</tr>
+</tbody>
+</table>
+<p>This table is why the rule "<strong>animate only transform and opacity</strong>" exists.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: record a page load</p>
+<p>Open DevTools → Performance, enable 4× CPU throttling and "Fast 4G", and record a reload of a news site. Find: the HTML download, the first CSS file, the first long task, and the first paint. You are ready to continue if you can say which of them delayed first paint the most and why.</p>
+</div>
+<h2 id="the-critical-rendering-path">The critical rendering path</h2>
+<p>The <strong>critical rendering path</strong> is the minimum work needed for the first paint: HTML + render-blocking CSS + parser-blocking JS. Optimizing it means:</p>
+<ol>
+<li><strong>Fewer critical resources</strong> (inline critical CSS, defer non-critical JS).</li>
+<li><strong>Fewer critical bytes</strong> (minify, compress, remove unused CSS).</li>
+<li><strong>Fewer round trips</strong> (avoid chains: HTML → CSS → <code>@import</code> another CSS → font).</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="cm">&lt;!-- Good: one small CSS file, deferred scripts, early hints for key resources --&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preconnect"</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://cdn.example.com"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preload"</span> <span class="na">as</span><span class="o">=</span><span class="s">"image"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/hero-800.avif"</span> <span class="na">fetchpriority</span><span class="o">=</span><span class="s">"high"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span><span class="c">/* small critical CSS for above-the-fold content */</span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/app.css"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"/app.js"</span> <span class="na">defer</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<h2 id="the-main-thread-the-single-biggest-bottleneck">The main thread: the single biggest bottleneck</h2>
+<p>The browser's <strong>main thread</strong> does: HTML parsing, style, layout, paint recording, <strong>running all your JavaScript</strong>, and handling user input. If JavaScript runs for 300 ms, nothing else happens for 300 ms: no rendering, no response to taps.</p>
+<p>A <strong>long task</strong> is any task taking more than <strong>50 ms</strong> on the main thread. Long tasks cause:</p>
+<ul>
+<li>Slow loading (hydration and app startup are big long tasks).</li>
+<li>Slow interaction response (INP).</li>
+<li>Janky scrolling and animations.</li>
+</ul>
+<div class="admonition simple">
+<p class="admonition-title">In simple words</p>
+<p>The main thread is a single cashier at a shop. Your JavaScript, layout, painting and every user tap all wait in the same queue. If one customer (a long task) takes forever, everyone waits. Performance work is mostly about keeping each customer quick.</p>
+</div>
+<h2 id="frames-and-60-fps">Frames and 60 fps</h2>
+<p>Screens refresh 60 times per second (some 90–120). That gives about <strong>16.7 ms per frame</strong> (8 ms at 120 Hz) — and the browser needs part of that for its own work, so your code gets roughly 10 ms. Scrolling and animations feel smooth only if each frame finishes in time. Compositor-only animations (transform/opacity) and scrolling can run on the <strong>compositor thread</strong>, staying smooth even when the main thread is busy.</p>
+<h2 id="device-reality">Device reality</h2>
+<p>Developers test on fast laptops. Real users often have:</p>
+<ul>
+<li>Mid-range or low-end Android phones whose CPUs are <strong>4–10× slower</strong> than a MacBook for JavaScript.</li>
+<li>Mobile networks with high latency (50–300 ms RTT) and variable bandwidth.</li>
+<li>Limited memory (the OS kills background tabs).</li>
+</ul>
+<p>JavaScript is the most expensive resource byte-for-byte: 100 KB of JS costs far more than 100 KB of images, because it must be downloaded, <strong>parsed, compiled and executed</strong> on the main thread. Always test with <strong>CPU throttling (4×–6×)</strong> and <strong>network throttling</strong> in DevTools, and on a real mid-range phone.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>You now know what the browser does to draw a page. To improve it you must measure it in a way that reflects what users actually experience, on their devices and networks. Chapter 2 covers Core Web Vitals, lab versus field data and performance budgets.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Network (DNS, TCP, TLS, TTFB) → HTML parse (DOM) → CSS (CSSOM) → style → layout → paint → composite.</li>
+<li>CSS blocks rendering; classic scripts block parsing; use <code>defer</code>, critical CSS and preloading.</li>
+<li>Layout is expensive; composite-only changes (transform, opacity) are cheap.</li>
+<li>The main thread runs JS, rendering and input; long tasks (&gt;50 ms) hurt everything.</li>
+<li>Frame budget ≈ 16.7 ms at 60 Hz. Test on slow CPUs and networks.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Record a page load in DevTools Performance with 4× CPU throttling. Identify the longest task and what it was doing.</li>
+<li>Change an animation from <code>left</code> to <code>transform</code> and compare the Performance recordings (look for "Layout" events).</li>
+<li>In the Network panel, find a resource discovered late (started after JS ran). How could it be discovered earlier?</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A page has 3 render-blocking CSS files loaded one after another because each <code>@import</code>s the next, each 1 round trip away at 150 ms RTT. How much does this delay first paint at minimum, and how do you fix it?</li>
+<li>Which properties can be animated without causing layout or paint, and why?</li>
+<li>A frame budget is 16.7 ms at 60 Hz. What is it at 120 Hz, and what does that mean for JavaScript work during scrolling?</li>
+<li>Why does a 1 MB JavaScript bundle hurt a mid-range Android phone much more than a laptop, even on the same network?</li>
+<li>Why does placing a <code>&lt;script&gt;</code> without <code>defer</code> at the top of <code>&lt;body&gt;</code> delay the rendering of everything below it?</li>
+</ol>
+</div>
+<h1 id="core-web-vitals-and-measuring-performance">Core Web Vitals and Measuring Performance</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 explained the rendering pipeline. This chapter decides what to measure: three Core Web Vitals that capture loading (LCP), responsiveness (INP) and visual stability (CLS) as users experience them, measured at the 75th percentile of real visits. It also explains the difference between lab tests and field data, and how to set budgets.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Percentile</strong>: p75 is the value that 75% of measurements are at or below; it shows typical worse-than-median experiences without being dominated by extreme outliers.</li>
+<li><strong>Main thread</strong>: the single thread that runs JavaScript, style, layout and paint (Chapter 1).</li>
+<li><strong>Layout shift</strong>: visible content moving after it was drawn (Book 01, Chapter 1 showed images without dimensions as one cause).</li>
+</ul>
+<h2 id="the-problem_1">The problem</h2>
+<p>"Fast" is vague. To improve performance, compare options and keep it from regressing, you need <strong>numbers that reflect user experience</strong>, measured on <strong>real users</strong>. Google's <strong>Core Web Vitals</strong> are the industry standard (and affect search ranking).</p>
+<h2 id="first-principle-measure-user-centric-outcomes-at-the-75th-percentile">First principle: measure user-centric outcomes at the 75th percentile</h2>
+<ul>
+<li><strong>User-centric</strong>: measure what users perceive (when content appears, when the page responds), not internal events like "DOMContentLoaded".</li>
+<li><strong>Percentiles, not averages</strong>: averages hide the slow experiences. Use the <strong>75th percentile (p75)</strong> — 75% of visits are at least this good — and look at p95 for the tail.</li>
+<li><strong>Field over lab</strong>: real user data shows real devices and networks; lab tests are for debugging.</li>
+</ul>
+<h2 id="the-three-core-web-vitals">The three Core Web Vitals</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Measures</th>
+<th>Good</th>
+<th>Needs improvement</th>
+<th>Poor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LCP</strong> — Largest Contentful Paint</td>
+<td>Loading: when the largest visible content element (hero image, headline block) is rendered</td>
+<td>≤ 2.5 s</td>
+<td>≤ 4.0 s</td>
+<td>&gt; 4.0 s</td>
+</tr>
+<tr>
+<td><strong>INP</strong> — Interaction to Next Paint</td>
+<td>Responsiveness: delay from a user interaction (tap, click, key) until the next frame is painted; the worst (roughly) interaction during the visit</td>
+<td>≤ 200 ms</td>
+<td>≤ 500 ms</td>
+<td>&gt; 500 ms</td>
+</tr>
+<tr>
+<td><strong>CLS</strong> — Cumulative Layout Shift</td>
+<td>Visual stability: how much visible content unexpectedly moves</td>
+<td>≤ 0.1</td>
+<td>≤ 0.25</td>
+<td>&gt; 0.25</td>
+</tr>
+</tbody>
+</table>
+<p>(INP replaced First Input Delay, FID, in March 2024.)</p>
+<h3 id="supporting-metrics">Supporting metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TTFB</strong> — Time to First Byte</td>
+<td>Time until the first byte of the HTML response arrives</td>
+<td>Diagnoses server, CDN, redirects, network</td>
+</tr>
+<tr>
+<td><strong>FCP</strong> — First Contentful Paint</td>
+<td>First text/image painted</td>
+<td>"Is it happening?"</td>
+</tr>
+<tr>
+<td><strong>TBT</strong> — Total Blocking Time (lab only)</td>
+<td>Sum of the parts of long tasks beyond 50 ms, between FCP and interactive</td>
+<td>Lab proxy for INP</td>
+</tr>
+<tr>
+<td><strong>Speed Index</strong> (lab)</td>
+<td>How quickly the visible area fills in</td>
+<td>Visual progress</td>
+</tr>
+</tbody>
+</table>
+<h2 id="understanding-lcp">Understanding LCP</h2>
+<p>LCP breaks down into four parts — optimize the largest one:</p>
+<div class="highlight"><pre><span></span><code>|── TTFB ──|── resource load delay ──|── resource load time ──|── element render delay ──|
+ server &amp;      time until the LCP       downloading the          time from downloaded
+ network       image request starts     image itself             to painted (blocked by
+                                                                  CSS/JS/hydration)
+</code></pre></div>
+
+<p>Common LCP problems:</p>
+<ul>
+<li>Slow TTFB (no CDN, slow server rendering, redirects).</li>
+<li>LCP image discovered late (set by JS, CSS background, or lazy-loaded by mistake).</li>
+<li>Huge, unoptimized images.</li>
+<li>Render-blocking CSS/JS, or client-side rendering that waits for JS before showing content.</li>
+</ul>
+<h2 id="understanding-inp">Understanding INP</h2>
+<p>An interaction's latency has three parts:</p>
+<div class="highlight"><pre><span></span><code> user taps ─► |── input delay ──|── processing time ──|── presentation delay ──| ─► next frame painted
+               main thread busy    your event handlers    style/layout/paint of
+               with other work      run                   the update
+</code></pre></div>
+
+<ul>
+<li><strong>Input delay</strong>: something else (a long task, hydration, third-party script) was running when the user tapped.</li>
+<li><strong>Processing time</strong>: your handlers do too much synchronously.</li>
+<li><strong>Presentation delay</strong>: the update causes a huge re-render or layout.</li>
+</ul>
+<h2 id="understanding-cls">Understanding CLS</h2>
+<p>Layout shifts happen when visible elements move without user action. Common causes:</p>
+<ul>
+<li>Images/videos/iframes/ads without reserved dimensions.</li>
+<li>Content injected above existing content (banners, cookie notices, "new posts").</li>
+<li>Web fonts swapping with different metrics (text reflows).</li>
+<li>Animations of layout properties (<code>top</code>, <code>height</code>) instead of <code>transform</code>.</li>
+</ul>
+<p>Shifts within 500 ms after a user interaction (e.g., expanding an accordion on click) do not count.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: read real-user data</p>
+<p>Run PageSpeed Insights on two sites you use. For each, compare the field data (CrUX) with the lab score. You are ready to continue if you can explain any disagreement between them (for example, lab LCP good but field LCP poor) with a concrete reason.</p>
+</div>
+<h2 id="lab-vs-field-data">Lab vs field data</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lab (synthetic)</th>
+<th>Field (RUM — real user monitoring)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tools</td>
+<td>Lighthouse, WebPageTest, DevTools Performance panel</td>
+<td><code>web-vitals</code> library, CrUX (Chrome UX Report), PageSpeed Insights field section, Search Console, commercial RUM (Sentry, Datadog, SpeedCurve, Vercel Analytics)</td>
+</tr>
+<tr>
+<td>Conditions</td>
+<td>Fixed device and network</td>
+<td>Real devices, networks, locations, behaviors</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Debugging, CI regression checks, before release</td>
+<td>Truth about users; prioritization; Google ranking</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>Not your real users; no real interactions (INP)</td>
+<td>Harder to debug; needs traffic</td>
+</tr>
+</tbody>
+</table>
+<h3 id="collect-field-data-yourself">Collect field data yourself</h3>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onLCP</span><span class="p">,</span><span class="w"> </span><span class="nx">onINP</span><span class="p">,</span><span class="w"> </span><span class="nx">onCLS</span><span class="p">,</span><span class="w"> </span><span class="nx">onTTFB</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"web-vitals/attribution"</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">send</span><span class="p">(</span><span class="nx">metric</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="nx">metric</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="nx">metric</span><span class="p">.</span><span class="nx">value</span><span class="p">,</span><span class="w"> </span><span class="nx">rating</span><span class="o">:</span><span class="w"> </span><span class="nx">metric</span><span class="p">.</span><span class="nx">rating</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="nx">metric</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">page</span><span class="o">:</span><span class="w"> </span><span class="nx">location</span><span class="p">.</span><span class="nx">pathname</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">attribution</span><span class="o">:</span><span class="w"> </span><span class="nx">metric</span><span class="p">.</span><span class="nx">attribution</span><span class="p">,</span><span class="w">          </span><span class="c1">// e.g., which element was LCP, which interaction was slow</span>
+<span class="w">    </span><span class="nx">release</span><span class="o">:</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">__RELEASE__</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">connection</span><span class="o">:</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">connection</span><span class="o">?</span><span class="p">.</span><span class="nx">effectiveType</span><span class="p">,</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">sendBeacon</span><span class="p">(</span><span class="s2">"/rum"</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="nx">onLCP</span><span class="p">(</span><span class="nx">send</span><span class="p">);</span><span class="w"> </span><span class="nx">onINP</span><span class="p">(</span><span class="nx">send</span><span class="p">);</span><span class="w"> </span><span class="nx">onCLS</span><span class="p">(</span><span class="nx">send</span><span class="p">);</span><span class="w"> </span><span class="nx">onTTFB</span><span class="p">(</span><span class="nx">send</span><span class="p">);</span>
+</code></pre></div>
+
+<p>The <strong>attribution</strong> build tells you <em>why</em>: the LCP element and its sub-parts, the slow interaction's target and phases, the elements that shifted. Segment results by page type, device class, country and release.</p>
+<h2 id="lab-tools-you-must-know">Lab tools you must know</h2>
+<ul>
+<li><strong>Lighthouse</strong> (DevTools → Lighthouse, or CLI / CI): scores and specific recommendations. Run in incognito, mobile preset. Treat the score as a guide, not the goal.</li>
+<li><strong>WebPageTest</strong>: real devices and locations, filmstrips, waterfall charts, connection views, comparison videos.</li>
+<li><strong>DevTools Performance panel</strong>: the flame chart of what the main thread is doing; live Core Web Vitals; "Insights" sidebar explaining LCP phases, INP and layout shifts.</li>
+<li><strong>DevTools Network panel</strong>: waterfall, priorities, initiator chains, cache status, throttling.</li>
+<li><strong>Coverage panel</strong>: how much loaded JS/CSS was actually used.</li>
+</ul>
+<h3 id="reading-a-waterfall">Reading a waterfall</h3>
+<p>Look for: long TTFB; resources that start late (long gaps before them); long <strong>chains</strong> (A must finish before B starts); many small requests to different origins (connection setup each time); large files; low priority on critical resources.</p>
+<h2 id="performance-budgets">Performance budgets</h2>
+<p>A <strong>budget</strong> is a limit the team agrees not to exceed. Examples:</p>
+<ul>
+<li>LCP p75 ≤ 2.5 s, INP p75 ≤ 200 ms, CLS p75 ≤ 0.1 (field).</li>
+<li>Initial JS ≤ 170 KB (compressed) per route; CSS ≤ 50 KB; LCP image ≤ 150 KB.</li>
+<li>No more than N third-party scripts.</li>
+</ul>
+<p>Enforce in CI: Lighthouse CI with assertions, bundle size checks (<code>size-limit</code>, bundlewatch), and fail the build on regressions. Review field dashboards after every release.</p>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>You can now measure loading, responsiveness and stability. The largest single lever for LCP is loading: getting the right bytes, in the right order, with as few round trips as possible. Chapter 3 covers network, resource hints, images and fonts.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Core Web Vitals: LCP (loading ≤ 2.5 s), INP (responsiveness ≤ 200 ms), CLS (stability ≤ 0.1), at p75.</li>
+<li>LCP = TTFB + load delay + load time + render delay. INP = input delay + processing + presentation.</li>
+<li>CLS comes from unreserved space, injected content, font swaps, layout animations.</li>
+<li>Field data (RUM) is the truth; lab tools debug. Use the web-vitals attribution build.</li>
+<li>Set budgets and enforce them in CI.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Run PageSpeed Insights on three websites you use. Compare field vs lab data and explain differences.</li>
+<li>Add <code>web-vitals</code> to a project and log metrics with attribution to the console. Find your LCP element.</li>
+<li>Use WebPageTest on a slow mobile profile and explain the waterfall's three longest gaps.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A page's LCP values for 8 visits (seconds): 1.2, 1.4, 1.5, 1.8, 2.1, 2.6, 3.9, 6.0. What is the p75 (use the nearest-rank method), and does it pass the 2.5 s threshold?</li>
+<li>Why does Google use INP instead of First Input Delay, and what does INP include that FID did not?</li>
+<li>A banner that pushes content down 300 ms after the user clicks "Show more" — does it count towards CLS? Why?</li>
+<li>Lighthouse shows a score of 98 but real users report a slow site. Give three reasons the lab could disagree with the field.</li>
+<li>Write two performance budgets for a product page that could be enforced automatically in CI.</li>
+</ol>
+</div>
+<h1 id="loading-performance-network-resources-images-and-fonts">Loading Performance: Network, Resources, Images and Fonts</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 showed how to measure loading with LCP. This chapter is about improving it: making the server respond quickly, compressing and prioritising resources, loading JavaScript and CSS without blocking, and handling images and fonts, which are usually the largest and latest bytes on a page.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>TTFB (time to first byte)</strong>: the time from starting navigation until the first byte of HTML arrives (Book 00, Chapter 7).</li>
+<li><strong>Compression</strong>: shrinking text with gzip or Brotli before sending (Book 00, Chapter 3).</li>
+<li><strong>Preload scanner</strong>: a browser component that looks ahead in the HTML for resources to download early, even while parsing is blocked.</li>
+</ul>
+<h2 id="first-principle-fewer-bytes-fewer-round-trips-right-priority-right-time">First principle: fewer bytes, fewer round trips, right priority, right time</h2>
+<p>Every loading optimization does one of four things:</p>
+<ol>
+<li><strong>Send fewer bytes</strong> (compress, minify, smaller images, less JS).</li>
+<li><strong>Need fewer round trips</strong> (reuse connections, avoid chains, CDNs near users).</li>
+<li><strong>Load the important things first</strong> (priorities, preload, defer the rest).</li>
+<li><strong>Do not load what is not needed yet</strong> (lazy loading, code splitting).</li>
+</ol>
+<h2 id="server-response-time-ttfb">Server response time (TTFB)</h2>
+<p>The HTML is the first critical resource; nothing starts before it.</p>
+<ul>
+<li><strong>Serve from a CDN</strong> or cache rendered HTML where possible (static/ISR pages).</li>
+<li><strong>Avoid redirects</strong> (<code>http → https → www → /en/</code> can cost several round trips). Link to final URLs.</li>
+<li><strong>Stream HTML</strong>: send the <code>&lt;head&gt;</code> immediately so the browser starts downloading CSS/JS while the server renders the body (streaming SSR).</li>
+<li><strong>103 Early Hints</strong>: the server sends <code>Link: &lt;/app.css&gt;; rel=preload</code> hints before the final response is ready.</li>
+<li><strong>Optimize server rendering</strong>: parallel data fetching, caching, fast database queries (Book 07).</li>
+</ul>
+<h2 id="compression-and-protocols">Compression and protocols</h2>
+<ul>
+<li><strong>Brotli</strong> (<code>br</code>) compresses text 15–25% better than gzip; use it for HTML, CSS, JS, JSON, SVG. Precompress static assets at build time at the highest level. <strong>Zstandard</strong> (<code>zstd</code>) is now supported in major browsers too.</li>
+<li>Do <strong>not</strong> compress already-compressed formats (JPEG, PNG, WebP, AVIF, WOFF2, MP4).</li>
+<li><strong>HTTP/2</strong> multiplexes many requests over one connection; <strong>HTTP/3</strong> (QUIC over UDP) avoids TCP head-of-line blocking and handles lossy mobile networks and network switches better. Enable both at your CDN.</li>
+<li><strong>Minimize origins</strong>: each new domain needs DNS + TCP + TLS. Self-host critical third-party assets (fonts) when possible.</li>
+</ul>
+<h2 id="resource-hints-and-priorities">Resource hints and priorities</h2>
+<div class="highlight"><pre><span></span><code><span class="cm">&lt;!-- Start connecting early to an origin you will definitely use soon --&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preconnect"</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://images.example-cdn.com"</span> <span class="na">crossorigin</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Fetch a critical resource the preload scanner cannot discover early --&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preload"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/fonts/inter-var.woff2"</span> <span class="na">as</span><span class="o">=</span><span class="s">"font"</span> <span class="na">type</span><span class="o">=</span><span class="s">"font/woff2"</span> <span class="na">crossorigin</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"preload"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/hero.avif"</span> <span class="na">as</span><span class="o">=</span><span class="s">"image"</span> <span class="na">fetchpriority</span><span class="o">=</span><span class="s">"high"</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Fetch a resource likely needed for the NEXT navigation, at low priority --&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"prefetch"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/checkout.js"</span><span class="p">&gt;</span>
+
+<span class="cm">&lt;!-- Speculation Rules: prefetch or fully prerender likely next pages (Chromium) --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"speculationrules"</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="w"> </span><span class="s2">"prerender"</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="s2">"where"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"href_matches"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/products/*"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="s2">"eagerness"</span><span class="o">:</span><span class="w"> </span><span class="s2">"moderate"</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Hint</th>
+<th>Use for</th>
+<th>Caution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preconnect</code></td>
+<td>1–3 critical third-party origins</td>
+<td>Too many waste connections</td>
+</tr>
+<tr>
+<td><code>dns-prefetch</code></td>
+<td>Less critical origins</td>
+<td>Cheap</td>
+</tr>
+<tr>
+<td><code>preload</code></td>
+<td>Late-discovered critical resources (LCP image, fonts, critical scripts)</td>
+<td>Preloading too much competes with truly critical resources</td>
+</tr>
+<tr>
+<td><code>modulepreload</code></td>
+<td>ES module dependencies</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>prefetch</code></td>
+<td>Next-page resources</td>
+<td>Wasted bytes if not used</td>
+</tr>
+<tr>
+<td>Speculation rules prerender</td>
+<td>Instant next navigation</td>
+<td>Server load; analytics must handle prerendered pages</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>fetchpriority</code></strong> (<code>high</code>/<code>low</code>/<code>auto</code>) adjusts priority: <code>high</code> on the LCP image; <code>low</code> on below-the-fold carousel images or non-critical fetches.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: fix one resource priority</p>
+<p>On a page you control, find the LCP element in DevTools, then make sure it is discoverable in the HTML and has the right priority (<code>fetchpriority="high"</code>, preload if needed, no <code>loading="lazy"</code> on it). You are ready to continue if the LCP resource starts downloading within the first round trips in the waterfall and LCP improves in a throttled test.</p>
+</div>
+<h2 id="javascript-loading">JavaScript loading</h2>
+<ul>
+<li><code>defer</code> for app scripts (or <code>type="module"</code>); <code>async</code> only for independent scripts.</li>
+<li><strong>Code-split</strong> by route and by feature; lazy-load what is not needed for the first view.</li>
+<li><strong>Do not ship JS for static content</strong> (Server Components, islands).</li>
+<li><strong>Third-party scripts</strong> are the most common cause of slow sites: analytics, tag managers, chat widgets, A/B testing, ads, social embeds. For each: is it needed? Can it load after interaction or idle? Can it run in a web worker (Partytown)? Use <strong>facades</strong> for heavy embeds (show a static YouTube thumbnail; load the real player on click).</li>
+</ul>
+<h2 id="css-loading">CSS loading</h2>
+<ul>
+<li>Keep CSS small; remove unused CSS (Tailwind generates only used classes; check Coverage).</li>
+<li>Inline <strong>critical CSS</strong> for the above-the-fold content on landing pages; load the rest normally.</li>
+<li>Avoid <code>@import</code> in CSS (creates request chains).</li>
+<li>Split CSS per route where your framework supports it.</li>
+</ul>
+<h2 id="images-usually-the-largest-bytes">Images: usually the largest bytes</h2>
+<h3 id="format">Format</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AVIF</strong></td>
+<td>Best compression for photos (often 50% smaller than JPEG); widely supported now</td>
+</tr>
+<tr>
+<td><strong>WebP</strong></td>
+<td>Great fallback; supported everywhere</td>
+</tr>
+<tr>
+<td><strong>JPEG</strong></td>
+<td>Universal fallback for photos</td>
+</tr>
+<tr>
+<td><strong>PNG</strong></td>
+<td>Lossless images with transparency where needed (prefer WebP/AVIF)</td>
+</tr>
+<tr>
+<td><strong>SVG</strong></td>
+<td>Icons, logos, illustrations (vector, tiny, sharp at any size)</td>
+</tr>
+<tr>
+<td><strong>GIF</strong></td>
+<td>Avoid — use video (MP4/WebM) for animations: often 90% smaller</td>
+</tr>
+</tbody>
+</table>
+<h3 id="size-and-responsiveness">Size and responsiveness</h3>
+<p>Never send more pixels than the device displays. Use <code>srcset</code> + <code>sizes</code> (Book 01) and an <strong>image CDN</strong> (Cloudinary, imgix, Cloudflare Images, Next.js Image, or your own with <code>sharp</code>) that resizes, converts format, and caches on the fly:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"https://img.example.com/red-runner.jpg?w=800&amp;format=auto"</span>
+     <span class="na">srcset</span><span class="o">=</span><span class="s">"https://img.example.com/red-runner.jpg?w=400&amp;format=auto 400w,</span>
+<span class="s">             https://img.example.com/red-runner.jpg?w=800&amp;format=auto 800w,</span>
+<span class="s">             https://img.example.com/red-runner.jpg?w=1200&amp;format=auto 1200w"</span>
+     <span class="na">sizes</span><span class="o">=</span><span class="s">"(min-width: 1024px) 600px, 100vw"</span>
+     <span class="na">width</span><span class="o">=</span><span class="s">"1200"</span> <span class="na">height</span><span class="o">=</span><span class="s">"1200"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Red Runner shoe, side view"</span>
+     <span class="na">fetchpriority</span><span class="o">=</span><span class="s">"high"</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<h3 id="loading-behavior">Loading behavior</h3>
+<ul>
+<li>LCP image: <strong>never lazy</strong>, <code>fetchpriority="high"</code>, discoverable in the HTML (not set by JS), optionally preloaded.</li>
+<li>Below-the-fold images: <code>loading="lazy"</code> and <code>decoding="async"</code>.</li>
+<li>Always set <code>width</code>/<code>height</code> (or CSS <code>aspect-ratio</code>) to prevent layout shift.</li>
+<li>Placeholders: dominant color, blurred tiny image (LQIP), or blurhash for perceived speed.</li>
+</ul>
+<h2 id="fonts">Fonts</h2>
+<p>Web fonts can block text rendering (invisible text) or cause layout shifts when they swap.</p>
+<div class="highlight"><pre><span></span><code><span class="p">@</span><span class="k">font-face</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">font-family</span><span class="o">:</span><span class="w"> </span><span class="s2">"Inter"</span><span class="o">;</span>
+<span class="w">  </span><span class="nt">src</span><span class="o">:</span><span class="w"> </span><span class="nt">url</span><span class="o">(</span><span class="s2">"/fonts/inter-latin-var.woff2"</span><span class="o">)</span><span class="w"> </span><span class="nt">format</span><span class="o">(</span><span class="s2">"woff2"</span><span class="o">);</span>
+<span class="w">  </span><span class="nt">font-weight</span><span class="o">:</span><span class="w"> </span><span class="nt">100</span><span class="w"> </span><span class="nt">900</span><span class="o">;</span>
+<span class="w">  </span><span class="nt">font-display</span><span class="o">:</span><span class="w"> </span><span class="nt">swap</span><span class="o">;</span><span class="w">                 </span><span class="c">/* show fallback text immediately */</span>
+<span class="w">  </span><span class="nt">unicode-range</span><span class="o">:</span><span class="w"> </span><span class="nt">U</span><span class="o">+</span><span class="nt">0000-00FF</span><span class="o">,</span><span class="w"> </span><span class="nt">U</span><span class="o">+</span><span class="nt">0131</span><span class="o">,</span><span class="w"> </span><span class="nt">U</span><span class="o">+</span><span class="nt">0152-0153</span><span class="o">;</span><span class="w">   </span><span class="c">/* only download for these characters */</span>
+<span class="p">}</span>
+
+<span class="c">/* Make the fallback font match the web font's metrics to reduce CLS on swap */</span>
+<span class="p">@</span><span class="k">font-face</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">font-family</span><span class="o">:</span><span class="w"> </span><span class="s2">"Inter Fallback"</span><span class="o">;</span>
+<span class="w">  </span><span class="nt">src</span><span class="o">:</span><span class="w"> </span><span class="nt">local</span><span class="o">(</span><span class="s2">"Arial"</span><span class="o">);</span>
+<span class="w">  </span><span class="nt">size-adjust</span><span class="o">:</span><span class="w"> </span><span class="nt">107</span><span class="o">%;</span><span class="w"> </span><span class="nt">ascent-override</span><span class="o">:</span><span class="w"> </span><span class="nt">90</span><span class="o">%;</span><span class="w"> </span><span class="nt">descent-override</span><span class="o">:</span><span class="w"> </span><span class="nt">22</span><span class="o">%;</span><span class="w"> </span><span class="nt">line-gap-override</span><span class="o">:</span><span class="w"> </span><span class="nt">0</span><span class="o">%;</span>
+<span class="p">}</span>
+<span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="s2">"Inter"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Inter Fallback"</span><span class="p">,</span><span class="w"> </span><span class="n">system-ui</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>Checklist: WOFF2 only; <strong>self-host</strong> (no extra origin); <strong>subset</strong> to the scripts you need; use <strong>variable fonts</strong> (one file for all weights); preload only the 1–2 fonts used above the fold; consider the <strong>system font stack</strong> for maximum speed. Frameworks (<code>next/font</code>) automate fallback metric matching.</p>
+<h2 id="video">Video</h2>
+<ul>
+<li><code>preload="none"</code> or <code>"metadata"</code> for videos not immediately played; poster images.</li>
+<li>Adaptive streaming (HLS/DASH) for longer videos, served by a video platform/CDN.</li>
+<li>Autoplaying background videos: muted, <code>playsinline</code>, small, paused when off-screen, and skipped when <code>prefers-reduced-motion</code> or Save-Data is on.</li>
+</ul>
+<h2 id="adapting-to-the-users-conditions">Adapting to the user's conditions</h2>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">conn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">connection</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">lite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conn</span><span class="o">?</span><span class="p">.</span><span class="nx">saveData</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[</span><span class="s2">"slow-2g"</span><span class="p">,</span><span class="w"> </span><span class="s2">"2g"</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">conn</span><span class="o">?</span><span class="p">.</span><span class="nx">effectiveType</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">lite</span><span class="p">)</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s2">"./heavy-carousel.js"</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Respect the <code>Save-Data</code> header on the server too (send lighter images). Provide a good experience on slow networks rather than only fast ones.</p>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>Loading gets bytes to the device. On many sites, the bigger problem is what happens next: too much JavaScript running on the main thread, delaying rendering and responses to input. Chapter 4 covers JavaScript and main-thread performance.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Fast TTFB: CDN, caching, no redirects, streaming, Early Hints.</li>
+<li>Brotli/zstd for text; HTTP/2 and HTTP/3; fewer origins.</li>
+<li>Use preconnect, preload, fetchpriority and speculation rules deliberately.</li>
+<li>Defer and split JS; control third-party scripts with facades and delayed loading.</li>
+<li>Images: AVIF/WebP, responsive sizes via an image CDN, never lazy-load the LCP image, always reserve space.</li>
+<li>Fonts: WOFF2, self-hosted, subset, variable, <code>font-display: swap</code>, metric-matched fallbacks.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Take a page with a large hero image. Measure LCP, then apply AVIF, responsive sizes, <code>fetchpriority="high"</code> and measure again.</li>
+<li>Replace an embedded YouTube iframe with a click-to-load facade and compare total bytes and TBT.</li>
+<li>Configure self-hosted fonts with metric-adjusted fallbacks and compare CLS before and after.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A hero image uses <code>loading="lazy"</code>. Why does that hurt LCP?</li>
+<li>A 120 KB JavaScript file compresses to about 35 KB with Brotli. Which number matters for download time, and which for parse and execution time?</li>
+<li>You use a web font for headings and see invisible text for 2 seconds on slow networks. Which CSS setting causes or fixes this, and what new problem can the fix introduce?</li>
+<li>When is <code>preconnect</code> useful, and why should you not preconnect to ten origins?</li>
+<li>A 2400×1600 photo is displayed at 400×267 CSS pixels on phones. What do you serve instead, and how does the browser choose?</li>
+</ol>
+</div>
+<h1 id="javascript-and-main-thread-performance">JavaScript and Main-Thread Performance</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 got resources onto the device quickly. This chapter is about the cost of JavaScript after it arrives: parsing, compiling, running and hydrating, all on the main thread that must also respond to the user. It builds on the event loop (Book 01, Chapter 6) and React's rendering costs (Book 02, Chapter 10), and focuses on INP.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Long task</strong>: main-thread work longer than 50 ms; input that arrives during it waits.</li>
+<li><strong>Code splitting</strong>: dividing the bundle so routes and features load only when needed (Book 01, Chapter 5).</li>
+<li><strong>Web Worker</strong>: a separate thread that can run JavaScript without blocking the page (Book 01, Chapter 6).</li>
+</ul>
+<h2 id="the-problem_2">The problem</h2>
+<p>JavaScript is the most common reason modern sites feel slow — not because of download size alone, but because every byte must be <strong>parsed, compiled and executed</strong> on the main thread, which also has to respond to the user. A 1 MB bundle can block a mid-range phone for several seconds.</p>
+<h2 id="first-principle-the-cheapest-javascript-is-the-javascript-you-do-not-ship">First principle: the cheapest JavaScript is the JavaScript you do not ship</h2>
+<p>Before optimizing code, remove it:</p>
+<ol>
+<li>Is this feature needed on this page? → Code-split it to where it is needed.</li>
+<li>Is this component interactive? → If not, render it on the server with no JS.</li>
+<li>Is this library needed? → Use the platform (<code>Intl</code>, <code>fetch</code>, <code>&lt;dialog&gt;</code>, CSS) or a smaller library.</li>
+</ol>
+<h2 id="bundle-analysis">Bundle analysis</h2>
+<p>Run an analyzer and look at a treemap of your bundles:</p>
+<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>vite-bundle-visualizer<span class="w">           </span><span class="c1"># Vite</span>
+<span class="nv">ANALYZE</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="w">           </span><span class="c1"># Next.js with @next/bundle-analyzer configured</span>
+npx<span class="w"> </span>source-map-explorer<span class="w"> </span>dist/assets/*.js
+</code></pre></div>
+
+<p>Typical findings:</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A huge date library (moment + all locales)</td>
+<td><code>date-fns</code> (tree-shakeable) or <code>Intl</code> / Temporal</td>
+</tr>
+<tr>
+<td>Whole <code>lodash</code></td>
+<td>Import specific functions or use native methods</td>
+</tr>
+<tr>
+<td>Icon library imported as a whole</td>
+<td>Import icons individually</td>
+</tr>
+<tr>
+<td>Charting/editor/map libraries in the main bundle</td>
+<td>Lazy-load where used</td>
+</tr>
+<tr>
+<td>Duplicate copies of a library (two versions)</td>
+<td>Dedupe dependencies (<code>npm dedupe</code>, align versions)</td>
+</tr>
+<tr>
+<td>Polyfills for features all target browsers support</td>
+<td>Update <code>browserslist</code> targets; differential serving</td>
+</tr>
+<tr>
+<td>Big JSON/data embedded in JS</td>
+<td>Fetch it, or move to the server</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tree-shaking">Tree shaking</h3>
+<p>Bundlers remove unused exports <strong>if</strong> the code uses ES modules and has no side effects on import. Library authors mark <code>"sideEffects": false</code> in package.json. Avoid <code>import * as lib</code> patterns and barrel files that re-export everything (<code>index.ts</code> with hundreds of exports can defeat tree shaking and slow dev servers).</p>
+<h2 id="code-splitting-strategies">Code splitting strategies</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Route-level (automatic in Next.js/React Router; manual otherwise)</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">Settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lazy</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s2">"./routes/Settings"</span><span class="p">));</span>
+
+<span class="c1">// Interaction-level: load on intent</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">openEditor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Editor</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s2">"./Editor"</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// ...</span>
+<span class="p">}</span>
+<span class="p">&lt;</span><span class="nt">button</span><span class="w"> </span><span class="na">onMouseEnter</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s2">"./Editor"</span><span class="p">)}</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">openEditor</span><span class="p">}&gt;</span><span class="nx">Edit</span><span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span><span class="w">  </span><span class="c1">// preload on hover</span>
+
+<span class="c1">// Visibility-level: load when scrolled near</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">Reviews</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lazy</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s2">"./Reviews"</span><span class="p">));</span><span class="w">   </span><span class="c1">// render inside an IntersectionObserver-driven wrapper</span>
+</code></pre></div>
+
+<p>Balance: too many tiny chunks = many requests and waterfalls; too few = unused code downloaded. Let the bundler group shared vendor code; split at route and heavy-feature boundaries.</p>
+<h2 id="hydration-cost">Hydration cost</h2>
+<p>On server-rendered React pages, hydration often is the largest long task during load: React must download all component code and re-run every component. Reduce it by:</p>
+<ul>
+<li><strong>Server Components</strong> for non-interactive parts (no hydration needed).</li>
+<li>Smaller client component trees; <code>"use client"</code> at leaves.</li>
+<li>Suspense boundaries for <strong>selective hydration</strong> (parts hydrate independently; the one the user interacts with gets priority).</li>
+<li>Deferring non-critical islands (hydrate on visible/idle).</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: find your biggest bundle cost</p>
+<p>Run a bundle analyser on a project and list the five largest modules in the initial bundle. For one of them, either lazy-load it, replace it with a smaller alternative, or remove it. You are ready to continue if you measured the before and after size of the initial JavaScript.</p>
+</div>
+<h2 id="breaking-up-long-tasks-improving-inp">Breaking up long tasks (improving INP)</h2>
+<p>When a task must do a lot of work, split it and <strong>yield</strong> to the main thread so the browser can handle input and paint in between:</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">processItems</span><span class="p">(</span><span class="nx">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">process</span><span class="p">(</span><span class="nx">items</span><span class="p">[</span><span class="nx">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mf">50</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">yieldToMain</span><span class="p">();</span><span class="w">      </span><span class="c1">// give the browser a chance every 50 items</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">yieldToMain</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">globalThis</span><span class="p">.</span><span class="nx">scheduler</span><span class="o">?</span><span class="p">.</span><span class="k">yield</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">scheduler</span><span class="p">.</span><span class="k">yield</span><span class="p">();</span><span class="w">   </span><span class="c1">// keeps priority; modern Chromium</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">(</span><span class="nx">resolve</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="make-interactions-respond-first-then-do-the-rest">Make interactions respond first, then do the rest</h3>
+<div class="highlight"><pre><span></span><code><span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">button</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="s2">"is-loading"</span><span class="p">);</span><span class="w">          </span><span class="c1">// 1. immediate visual feedback (cheap)</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">yieldToMain</span><span class="p">();</span><span class="w">                         </span><span class="c1">// 2. let the browser paint that feedback</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">heavyComputation</span><span class="p">();</span><span class="w">           </span><span class="c1">// 3. then the expensive part</span>
+<span class="w">  </span><span class="nx">render</span><span class="p">(</span><span class="nx">result</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">queueMicrotask</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">sendAnalytics</span><span class="p">(</span><span class="s2">"click"</span><span class="p">));</span><span class="w">  </span><span class="c1">// non-urgent work later (or requestIdleCallback)</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>In React: keep state updates for urgent feedback separate, wrap expensive ones in <code>startTransition</code>, and use <code>useDeferredValue</code> (Book 02).</p>
+<h3 id="debounce-and-throttle-input-handlers">Debounce and throttle input handlers</h3>
+<ul>
+<li><strong>Debounce</strong> search inputs (run after typing stops).</li>
+<li><strong>Throttle</strong> scroll/resize/pointermove work, or better, use <code>requestAnimationFrame</code>, IntersectionObserver and ResizeObserver.</li>
+</ul>
+<h2 id="web-workers-for-heavy-computation">Web Workers for heavy computation</h2>
+<p>Move CPU-heavy work off the main thread entirely: parsing large CSV/JSON, image processing, encryption, search indexing (e.g., building a client-side Fuse/FlexSearch index), diffing, syntax highlighting, running WebAssembly or small ML models.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// main.js — with Comlink to call worker functions like normal async functions</span>
+<span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Comlink</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"comlink"</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">worker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Comlink</span><span class="p">.</span><span class="nx">wrap</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">Worker</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="s2">"./search.worker.js"</span><span class="p">,</span><span class="w"> </span><span class="k">import</span><span class="p">.</span><span class="nx">meta</span><span class="p">.</span><span class="nx">url</span><span class="p">),</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"module"</span><span class="w"> </span><span class="p">}));</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">worker</span><span class="p">.</span><span class="nx">search</span><span class="p">(</span><span class="s2">"red shoes"</span><span class="p">);</span>
+
+<span class="c1">// search.worker.js</span>
+<span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Comlink</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"comlink"</span><span class="p">;</span>
+<span class="nx">Comlink</span><span class="p">.</span><span class="nx">expose</span><span class="p">({</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nx">search</span><span class="p">(</span><span class="nx">q</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* heavy work */</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">matches</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<p>Data passed to workers is copied (structured clone); for large binary data, <strong>transfer</strong> <code>ArrayBuffer</code>s instead of copying.</p>
+<h2 id="third-party-script-governance">Third-party script governance</h2>
+<p>Third parties often contribute most of the main-thread time on commercial sites.</p>
+<ol>
+<li><strong>Inventory</strong> every third-party script and its owner and purpose.</li>
+<li><strong>Measure</strong> its cost (DevTools Performance → group by domain; WebPageTest request blocking to compare).</li>
+<li><strong>Load later</strong>: after <code>load</code>, on idle, or on interaction.</li>
+<li><strong>Isolate</strong>: run in a worker (Partytown) or sandboxed iframe where possible.</li>
+<li><strong>Facades</strong> for chat widgets, video embeds, maps.</li>
+<li><strong>Server-side</strong> alternatives: server-side tagging/analytics reduce client work.</li>
+<li><strong>Review regularly</strong>; remove unused tags from tag managers.</li>
+</ol>
+<h2 id="modern-javascript-and-browser-targets">Modern JavaScript and browser targets</h2>
+<p>Ship modern syntax to modern browsers; old transpiled code (ES5 + polyfills) is larger and slower. Set <code>browserslist</code> to realistic targets (e.g., "defaults and supports es6-module" or Baseline Widely Available) based on your analytics.</p>
+<h2 id="memory-and-long-sessions">Memory and long sessions</h2>
+<p>Apps used for hours (dashboards, chats, editors) must not leak memory:</p>
+<ul>
+<li>Clean up listeners, intervals, observers, subscriptions and sockets.</li>
+<li>Bound caches (LRU, max sizes); drop old pages from infinite lists.</li>
+<li>Avoid holding detached DOM nodes in closures or global maps.</li>
+<li>Measure with heap snapshots and the Memory panel's allocation timeline; watch <code>performance.memory</code> trends in RUM where available.</li>
+</ul>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Less JavaScript and shorter tasks make each visit faster. Caching makes repeat visits and repeated data fast, at every layer from the browser to the CDN. Chapter 5 covers caching.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Ship less JS first: analyze bundles, replace heavy libraries, tree-shake, avoid barrel files.</li>
+<li>Split code by route, interaction and visibility; preload on intent.</li>
+<li>Reduce hydration with Server Components and selective hydration.</li>
+<li>Break long tasks with <code>scheduler.yield()</code>; give feedback first, defer non-urgent work.</li>
+<li>Move heavy computation to Web Workers.</li>
+<li>Govern third-party scripts; ship modern code; prevent memory leaks.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Analyze a project's bundle; remove or lazy-load the largest dependency; measure the difference in TBT.</li>
+<li>Write a function that sorts 200,000 items and blocks the UI. Move it into a Web Worker and verify the page stays responsive.</li>
+<li>Find a slow interaction with the DevTools INP insights and split its work with <code>scheduler.yield()</code>.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A click handler runs 300 ms of synchronous work. Rewrite the approach so the user sees feedback within one frame, without reducing total work.</li>
+<li>A chat widget adds 400 KB of JavaScript and runs on page load. What is a "facade", and how does it help?</li>
+<li>You ship modern JavaScript to all browsers instead of transpiling to ES5. Name two benefits.</li>
+<li>A SPA's memory grows from 80 MB to 900 MB after an hour of use. List three likely causes.</li>
+<li>Why can a Web Worker not directly update the DOM, and how does it return results?</li>
+</ol>
+</div>
+<h1 id="caching-at-every-layer">Caching at Every Layer</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapters 3 and 4 made the first visit faster. This chapter makes every repeated request faster or unnecessary by caching: in the browser's HTTP cache, at the CDN, in service workers, in the back/forward cache and in application data caches. It builds on HTTP caching headers from Book 00, Chapter 6, and on server-state caches from Book 02, Chapter 3.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Freshness</strong>: how long a cached copy may be used without asking the server (<code>max-age</code>).</li>
+<li><strong>Validation</strong>: asking the server whether a cached copy is still current, using <code>ETag</code> / <code>If-None-Match</code>, which returns <code>304 Not Modified</code> if unchanged.</li>
+<li><strong>Content hashing</strong>: putting a hash of the file content in its name so that a new version always gets a new URL (Book 01, Chapter 10).</li>
+</ul>
+<h2 id="the-problem_3">The problem</h2>
+<p>The fastest request is one that never reaches your server — or never leaves the user's device. Caching is the single most powerful performance tool, and also a famous source of bugs ("there are only two hard things in computer science: cache invalidation and naming things").</p>
+<h2 id="first-principle-a-cache-trades-freshness-for-speed">First principle: a cache trades freshness for speed</h2>
+<p>Every cache answers two questions:</p>
+<ol>
+<li><strong>How long can a copy be used without asking?</strong> (freshness)</li>
+<li><strong>How do we check or replace a copy that might be outdated?</strong> (validation and invalidation)</li>
+</ol>
+<p>Get these right per resource type and caching becomes safe.</p>
+<h2 id="the-layers">The layers</h2>
+<div class="highlight"><pre><span></span><code> Browser memory cache ─► Browser HTTP (disk) cache ─► Service worker cache
+        │
+        ▼
+ CDN edge cache (near the user) ─► CDN shield / regional cache
+        │
+        ▼
+ Reverse proxy cache (Nginx, Varnish) ─► Application cache (Redis) ─► Database
+</code></pre></div>
+
+<p>Frontend engineers control most of this through <strong>HTTP headers</strong>.</p>
+<h2 id="http-caching-headers">HTTP caching headers</h2>
+<h3 id="cache-control">Cache-Control</h3>
+<div class="highlight"><pre><span></span><code><span class="err">Cache-Control: public, max-age=31536000, immutable</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max-age=N</code></td>
+<td>Fresh for N seconds in any cache</td>
+</tr>
+<tr>
+<td><code>s-maxage=N</code></td>
+<td>Fresh for N seconds in <strong>shared</strong> caches (CDN), overrides max-age there</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Any cache may store it (even if the request had auth)</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>Only the user's browser may store it (personalized content)</td>
+</tr>
+<tr>
+<td><code>no-cache</code></td>
+<td>May store, but <strong>must revalidate</strong> with the server before each use</td>
+</tr>
+<tr>
+<td><code>no-store</code></td>
+<td>Never store anywhere (sensitive data: banking, checkout responses)</td>
+</tr>
+<tr>
+<td><code>immutable</code></td>
+<td>Will never change during its freshness; do not revalidate even on reload</td>
+</tr>
+<tr>
+<td><code>stale-while-revalidate=N</code></td>
+<td>After expiry, serve the stale copy for up to N seconds while fetching a fresh one in the background</td>
+</tr>
+<tr>
+<td><code>stale-if-error=N</code></td>
+<td>Serve stale if the origin is failing</td>
+</tr>
+<tr>
+<td><code>must-revalidate</code></td>
+<td>Once stale, never serve without successful revalidation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="validation-etag-and-last-modified">Validation: ETag and Last-Modified</h3>
+<p>When a cached copy is stale (or <code>no-cache</code>), the browser asks the server "has it changed?":</p>
+<div class="highlight"><pre><span></span><code><span class="err"># First response</span>
+<span class="err">200 OK</span>
+<span class="err">ETag: "a1b2c3"</span>
+<span class="err">Cache-Control: no-cache</span>
+
+<span class="err"># Next request</span>
+<span class="err">GET /api/config</span>
+<span class="err">If-None-Match: "a1b2c3"</span>
+
+<span class="err"># If unchanged</span>
+<span class="err">304 Not Modified          ← no body sent; saves bandwidth (but still one round trip)</span>
+</code></pre></div>
+
+<h3 id="vary">Vary</h3>
+<p><code>Vary: Accept-Encoding</code> (or <code>Accept-Language</code>, <code>Cookie</code>) tells caches the response differs by that request header, so they store separate copies. Be careful: <code>Vary: Cookie</code> effectively disables CDN caching.</p>
+<h2 id="the-standard-recipe-for-web-apps">The standard recipe for web apps</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Header</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hashed static assets</strong> (<code>app.3f9a2c.js</code>, <code>logo.81bd.svg</code>, fonts)</td>
+<td><code>public, max-age=31536000, immutable</code></td>
+<td>Content change → new filename → no invalidation needed ("cache busting")</td>
+</tr>
+<tr>
+<td><strong>HTML documents</strong></td>
+<td><code>no-cache</code> (browser) with CDN <code>s-maxage</code> + <code>stale-while-revalidate</code> for public pages; <code>private, no-cache</code> for personalized</td>
+<td>HTML references the current hashed assets; must stay fresh</td>
+</tr>
+<tr>
+<td><strong>Public API data</strong> (product catalog)</td>
+<td><code>public, max-age=60, stale-while-revalidate=300</code></td>
+<td>Short freshness, instant responses</td>
+</tr>
+<tr>
+<td><strong>Personalized API data</strong></td>
+<td><code>private, no-cache</code> or <code>no-store</code></td>
+<td>Never cached in shared caches</td>
+</tr>
+<tr>
+<td><strong>Sensitive data</strong> (payment, health)</td>
+<td><code>no-store</code></td>
+<td>Never persisted</td>
+</tr>
+<tr>
+<td><strong>Images via image CDN</strong></td>
+<td>Long max-age with versioned URLs</td>
+<td>Large bytes, rarely change</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Never cache personalized pages publicly</p>
+<p>If a CDN caches a page containing one user's name, cart or account details with <code>public</code>, other users will receive it. This has caused real data leaks. Personalized responses must be <code>private</code> (or <code>no-store</code>), and CDN rules must bypass caching when a session cookie is present unless you are sure.</p>
+</div>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: verify your cache headers</p>
+<p>Use <code>curl -I</code> on your site's HTML, a hashed JavaScript file and an API response. Write down each <code>Cache-Control</code> value and decide whether it is correct. You are ready to continue if hashed assets are cached for a long time with <code>immutable</code>, HTML is revalidated, and personalised API responses are <code>private</code> or <code>no-store</code>.</p>
+</div>
+<h2 id="cdn-caching">CDN caching</h2>
+<p>A <strong>CDN</strong> (Content Delivery Network — Cloudflare, Fastly, Akamai, CloudFront, Vercel/Netlify edge) stores copies in hundreds of locations near users.</p>
+<ul>
+<li><strong>Cache key</strong>: what makes two requests "the same" (URL, query string, some headers). Normalize it: ignore tracking params (<code>utm_*</code>), sort query params; otherwise every unique URL is a cache miss.</li>
+<li><strong>Hit ratio</strong>: the percentage served from the edge. Monitor it.</li>
+<li><strong>Purge / invalidation</strong>: by URL, by prefix, or by <strong>cache tag / surrogate key</strong> (tag responses <code>Cache-Tag: product-123</code>, purge the tag when the product changes). Tag-based purging is how ISR/on-demand revalidation works at scale.</li>
+<li><strong>Origin shield</strong>: an intermediate cache layer protecting the origin from many edges missing at the same time.</li>
+<li><strong>Request collapsing</strong>: many simultaneous misses for the same URL send only one request to origin (protects against "thundering herds").</li>
+</ul>
+<h2 id="service-worker-caching-strategies">Service worker caching strategies</h2>
+<p>A service worker can implement custom strategies per request type (usually with <strong>Workbox</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Behavior</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cache first</strong></td>
+<td>Serve from cache; network only if missing</td>
+<td>Hashed static assets, fonts</td>
+</tr>
+<tr>
+<td><strong>Network first</strong></td>
+<td>Try network; fall back to cache when offline/slow (with timeout)</td>
+<td>HTML pages, frequently changing API data</td>
+</tr>
+<tr>
+<td><strong>Stale-while-revalidate</strong></td>
+<td>Serve cache immediately, update cache in background</td>
+<td>Avatars, non-critical API data, CSS/JS without hashes</td>
+</tr>
+<tr>
+<td><strong>Network only</strong></td>
+<td>Never cache</td>
+<td>Payments, analytics, auth</td>
+</tr>
+<tr>
+<td><strong>Cache only</strong></td>
+<td>Only cache (precached at install)</td>
+<td>App shell in offline-first apps</td>
+</tr>
+</tbody>
+</table>
+<p>Precache the <strong>app shell</strong> at install for instant repeat loads. Version caches and delete old ones at activation. Beware of serving outdated app versions forever — implement an update flow ("New version available — Reload").</p>
+<h2 id="backforward-cache-bfcache">Back/forward cache (bfcache)</h2>
+<p>Browsers can keep a complete snapshot of a page in memory when the user navigates away, making Back/Forward <strong>instant</strong>. Pages become ineligible if they use <code>unload</code> handlers, <code>Cache-Control: no-store</code> on the document (in some browsers), open connections that are not closed, and other reasons. Check DevTools → Application → Back/forward cache. Use <code>pagehide</code>/<code>pageshow</code> instead of <code>unload</code>, and refresh stale data on <code>pageshow</code> when <code>event.persisted</code> is true.</p>
+<h2 id="application-level-client-caches">Application-level client caches</h2>
+<ul>
+<li><strong>Query caches</strong> (TanStack Query, SWR, Apollo): in-memory, keyed, with stale times (Book 02).</li>
+<li><strong>Persisted caches</strong> in IndexedDB for instant startup of app-like experiences (restore cache, then revalidate).</li>
+<li><strong>Memoization</strong> of expensive computed results.</li>
+</ul>
+<h2 id="cache-invalidation-strategies">Cache invalidation strategies</h2>
+<ol>
+<li><strong>Content-addressed names</strong> (hashes) — no invalidation needed. Best when possible.</li>
+<li><strong>Short TTL + stale-while-revalidate</strong> — tolerate brief staleness for big speed gains.</li>
+<li><strong>Event-driven purge</strong> — when data changes, purge by tag (CDN) / invalidate keys (client).</li>
+<li><strong>Versioned keys</strong> — bump a version in the key (<code>/api/v2/config?v=17</code>) to switch all clients at once.</li>
+</ol>
+<p>Choose per data type based on how much staleness is acceptable: a product description can be minutes old; a stock count shown at checkout must be verified live.</p>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>Caching, loading and JavaScript work make pages appear and respond quickly. The remaining qualities are smooth rendering and stable layout, and keeping all of this from regressing as a team keeps shipping. Chapter 6 covers rendering performance, CLS and building a performance culture.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Caches trade freshness for speed; define freshness and invalidation per resource.</li>
+<li>Hashed assets: one-year <code>immutable</code>. HTML: revalidate. Personalized: <code>private</code>. Sensitive: <code>no-store</code>.</li>
+<li>ETags make revalidation cheap (304). <code>stale-while-revalidate</code> gives instant responses.</li>
+<li>CDNs: normalize cache keys, use tag-based purging, shields and collapsing; never cache personalized data publicly.</li>
+<li>Service workers implement cache-first, network-first, SWR strategies; plan the update flow.</li>
+<li>Keep pages bfcache-eligible for instant back navigation.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Inspect the response headers of a big website's JS, HTML and API requests. Explain each Cache-Control choice.</li>
+<li>Configure Nginx or your host to serve hashed assets with immutable caching and HTML with <code>no-cache</code>; verify 304s on reload.</li>
+<li>Check a page's bfcache eligibility in DevTools and fix one blocker.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A CDN caches an API response containing user A's account details and serves it to user B. Which header mistake caused it, and what should the header be?</li>
+<li>What does <code>Cache-Control: max-age=60, stale-while-revalidate=600</code> do for a request at 30 s, 300 s and 900 s after caching?</li>
+<li>Why is purging the CDN cache on every deploy usually unnecessary for hashed assets?</li>
+<li>The back button reloads a page instead of restoring it instantly. Name two things that make a page ineligible for the bfcache.</li>
+<li>A product's price is cached in three layers: CDN (5 min), TanStack Query (staleTime 1 min) and a Redis cache on the server (10 min). What is the worst-case staleness, and how would you reduce it?</li>
+</ol>
+</div>
+<h1 id="rendering-performance-layout-stability-and-a-performance-culture">Rendering Performance, Layout Stability and a Performance Culture</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapters 1–5 covered how pages load and how to make loading, JavaScript and caching efficient. This chapter covers what happens after loading: smooth scrolling and animation, layout stability (CLS), server-side rendering performance, and the team practices (budgets, CI checks, ownership) that stop performance from regressing. It ends with an audit playbook and a case study.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Compositor</strong>: the part of the browser that combines layers into the final image, able to animate <code>transform</code> and <code>opacity</code> without the main thread (Chapter 1).</li>
+<li><strong>CLS</strong>: the sum of unexpected layout shifts in the worst burst of shifts (Chapter 2).</li>
+<li><strong>Performance budget</strong>: an agreed limit (for example on JavaScript size or LCP) enforced automatically (Chapter 2).</li>
+</ul>
+<h2 id="part-1-smooth-rendering">Part 1: Smooth rendering</h2>
+<h3 id="avoid-layout-thrashing">Avoid layout thrashing</h3>
+<p>Reading layout (<code>offsetWidth</code>, <code>getBoundingClientRect</code>) after writing styles forces a synchronous layout. Batch reads, then writes (Book 01). Libraries like <code>fastdom</code> enforce this; in React, measure in <code>useLayoutEffect</code> once, not in loops.</p>
+<h3 id="reduce-style-and-layout-cost">Reduce style and layout cost</h3>
+<ul>
+<li><strong>Smaller DOM</strong>: Lighthouse warns above ~1,400 nodes. Large DOMs make every style recalculation and layout slower. Virtualize long lists; remove hidden-but-rendered content.</li>
+<li><strong>Simpler selectors</strong> in very large DOMs (deep descendant and <code>:has()</code> selectors over huge trees can cost).</li>
+<li><strong>CSS containment</strong>: <code>contain: layout paint</code> (or <code>content</code>) tells the browser changes inside an element do not affect outside layout — limits the work.</li>
+<li><strong><code>content-visibility: auto</code></strong> skips rendering of off-screen sections until they approach the viewport; pair with <code>contain-intrinsic-size</code> to reserve space:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">comment-section</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">long-article-section</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">content-visibility</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">  </span><span class="k">contain-intrinsic-size</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="w"> </span><span class="mi">800</span><span class="kt">px</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="animations">Animations</h3>
+<ul>
+<li>Animate <strong>transform</strong> and <strong>opacity</strong> only; they can run on the compositor.</li>
+<li><code>will-change: transform</code> promotes an element to its own layer <strong>before</strong> animation starts — use sparingly (each layer costs GPU memory).</li>
+<li>Prefer CSS transitions/animations or the Web Animations API over JS-driven per-frame style changes. If you must, use <code>requestAnimationFrame</code>.</li>
+<li><strong>View Transitions API</strong> for smooth page/state transitions with browser-optimized snapshots.</li>
+<li>Respect <code>prefers-reduced-motion</code>.</li>
+</ul>
+<h3 id="scrolling">Scrolling</h3>
+<ul>
+<li>Use <code>passive: true</code> for touch/wheel listeners.</li>
+<li>Avoid scroll handlers that do layout work; use IntersectionObserver and <strong>scroll-driven animations</strong> in CSS.</li>
+<li>Sticky elements and large fixed backgrounds can cause repaints; check with DevTools Rendering → "Paint flashing" and "Layer borders".</li>
+</ul>
+<h2 id="part-2-preventing-layout-shift-cls">Part 2: Preventing layout shift (CLS)</h2>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Images/video without dimensions</td>
+<td><code>width</code>/<code>height</code> attributes or <code>aspect-ratio</code></td>
+</tr>
+<tr>
+<td>Ads, embeds, iframes</td>
+<td>Reserve a fixed-size slot; never collapse it when empty without care</td>
+</tr>
+<tr>
+<td>Dynamically injected banners (cookie consent, promos)</td>
+<td>Overlay them (fixed position) instead of pushing content, or reserve space in server HTML</td>
+</tr>
+<tr>
+<td>Content inserted above current reading position</td>
+<td>Insert below, or on user action ("Show 5 new posts")</td>
+</tr>
+<tr>
+<td>Web font swap</td>
+<td>Metric-matched fallback fonts, <code>size-adjust</code>, preload key fonts</td>
+</tr>
+<tr>
+<td>Skeleton sizes differ from final content</td>
+<td>Match skeleton dimensions to real content</td>
+</tr>
+<tr>
+<td>Animations of <code>height</code>/<code>top</code></td>
+<td>Use <code>transform</code></td>
+</tr>
+<tr>
+<td>Late-loading CSS for above-the-fold content</td>
+<td>Inline critical CSS</td>
+</tr>
+</tbody>
+</table>
+<p>Debug with DevTools Performance → "Layout shifts" track, which highlights the shifted elements, and with web-vitals attribution in the field.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: remove a layout shift</p>
+<p>Find a page with a CLS above 0.1 (use the Layout Shift regions in DevTools Rendering). Identify the elements that moved and fix the cause (reserved space, font metrics, or overlay instead of insertion). You are ready to continue if CLS drops below 0.1 in a throttled test.</p>
+</div>
+<h2 id="part-3-performance-on-the-server-side-of-the-frontend">Part 3: Performance on the server side of the frontend</h2>
+<p>For server-rendered apps, the frontend team also owns server render time:</p>
+<ul>
+<li>Fetch data <strong>in parallel</strong>, never sequentially unless dependent.</li>
+<li>Cache expensive data with appropriate freshness.</li>
+<li>Stream: send the shell first, Suspense for slow parts.</li>
+<li>Watch for <strong>N+1 requests</strong> from server components each fetching data separately; batch with DataLoader-style batching or shape queries.</li>
+<li>Keep the render server close to the data (same region as the database/APIs).</li>
+</ul>
+<h2 id="part-4-a-performance-culture">Part 4: A performance culture</h2>
+<p>Performance degrades naturally as teams add features. Keeping a site fast is a <strong>process</strong>, not a one-time project.</p>
+<h3 id="1-make-it-visible">1. Make it visible</h3>
+<ul>
+<li>A dashboard of field Core Web Vitals per key page type, device class and country, updated daily.</li>
+<li>Annotate deployments on the graphs.</li>
+<li>Share wins and regressions in team channels.</li>
+</ul>
+<h3 id="2-tie-it-to-business-outcomes">2. Tie it to business outcomes</h3>
+<p>Connect performance to conversion, bounce, engagement and revenue. Many public case studies (retail, travel, media) show measurable conversion gains from faster LCP and better INP. Run your own A/B test (e.g., artificially delay a small % of traffic — ethically and briefly — or compare before/after) to know your numbers. Business impact gets performance work prioritized.</p>
+<h3 id="3-prevent-regressions-automatically">3. Prevent regressions automatically</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Example: Lighthouse CI assertions in CI</span>
+<span class="nt">assert</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">assertions</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">largest-contentful-paint</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"error"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxNumericValue</span><span class="p">:</span><span class="w"> </span><span class="nv">2500</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">    </span><span class="nt">total-blocking-time</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"error"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxNumericValue</span><span class="p">:</span><span class="w"> </span><span class="nv">200</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">    </span><span class="nt">cumulative-layout-shift</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"error"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxNumericValue</span><span class="p">:</span><span class="w"> </span><span class="nv">0.1</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">    </span><span class="nt">resource-summary:script:size</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"error"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> maxNumericValue</span><span class="p">:</span><span class="w"> </span><span class="nv">170000</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+</code></pre></div>
+
+<ul>
+<li>Bundle size checks on every pull request (comment showing size diff).</li>
+<li>Third-party script additions require review.</li>
+<li>Synthetic monitoring (scheduled Lighthouse/WebPageTest runs) on key pages.</li>
+</ul>
+<h3 id="4-ownership">4. Ownership</h3>
+<p>Each page/feature has an owner responsible for its budget. A performance champion or platform team builds tooling and helps diagnose.</p>
+<h2 id="part-5-a-step-by-step-audit-playbook">Part 5: A step-by-step audit playbook</h2>
+<p>When asked "make this site faster", work in this order:</p>
+<ol>
+<li><strong>Get field data</strong> (CrUX/PageSpeed Insights, your RUM). Which metric is failing, on which pages, which devices?</li>
+<li><strong>Reproduce in the lab</strong> with matching conditions (mobile, throttled).</li>
+<li><strong>If LCP is bad</strong>: check TTFB (server/CDN/redirects) → LCP resource discovery and priority → image size/format → render-blocking CSS/JS → client-side rendering/hydration delays.</li>
+<li><strong>If INP is bad</strong>: find slow interactions (RUM attribution) → long tasks before input (third parties, hydration) → heavy handlers → large re-renders/layout. Yield, defer, split, reduce JS.</li>
+<li><strong>If CLS is bad</strong>: identify shifting elements → reserve space, fix fonts, stop injecting above content.</li>
+<li><strong>Fix the biggest item</strong>, deploy, <strong>verify in field data</strong> (CrUX updates over 28 days; your RUM sooner).</li>
+<li><strong>Add a guardrail</strong> (budget/CI check) so it does not regress.</li>
+</ol>
+<h2 id="case-study-a-slow-product-page">Case study: a slow product page</h2>
+<p><strong>Symptoms:</strong> field LCP p75 = 4.8 s on mobile, INP 380 ms, CLS 0.22.</p>
+<p><strong>Findings and fixes:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Fix</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFB 1.4 s: page rendered per request with sequential API calls</td>
+<td>ISR with tag revalidation; parallel fetches for dynamic parts</td>
+<td>TTFB 0.2 s from CDN</td>
+</tr>
+<tr>
+<td>Hero image 1.1 MB JPEG, lazy-loaded, set via JS carousel</td>
+<td>First slide server-rendered as <code>&lt;img&gt;</code> with AVIF, <code>srcset</code>, <code>fetchpriority="high"</code>; no lazy</td>
+<td>LCP resource 120 KB, starts immediately</td>
+</tr>
+<tr>
+<td>900 KB JS: whole app hydrated; reviews, carousel, chat widget in main bundle</td>
+<td>Server Components for static parts; lazy reviews and chat (facade)</td>
+<td>JS 210 KB; hydration long task 900 ms → 180 ms</td>
+</tr>
+<tr>
+<td>Tag manager with 14 tags running on load</td>
+<td>Removed 6 unused tags; rest delayed until idle</td>
+<td>Input delay drops</td>
+</tr>
+<tr>
+<td>"Add to cart" handler recomputed the whole cart synchronously and re-rendered page</td>
+<td>Optimistic count update first; heavy work in transition</td>
+<td>INP 380 → 140 ms</td>
+</tr>
+<tr>
+<td>Promo banner injected at top after 1 s; font swap</td>
+<td>Banner reserved in server HTML; metric-matched fallback font</td>
+<td>CLS 0.22 → 0.03</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result after rollout:</strong> LCP p75 2.1 s, INP 140 ms, CLS 0.03 — and the team added budgets to CI.</p>
+<p>The next chapter measures the effect of the main techniques used in this case study (yielding, batched layout, DOM size, reserved space and preloading) in a real browser.</p>
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>You now know the techniques and how to sustain them. Chapter 7 measures the effect of the main techniques (yielding, batched layout, DOM size, reserved space and preloading) in a real browser, so you know how large each effect really is.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>An animation of <code>left</code> from 0 to 300px stutters, but <code>transform: translateX(300px)</code> is smooth. Explain why using the pipeline steps.</li>
+<li><code>will-change: transform</code> on 500 elements made a page slower. Why?</li>
+<li>A cookie banner is inserted at the top of the page 1 second after load. How do you avoid CLS while still showing it?</li>
+<li>Your team's LCP regressed by 400 ms over three months with no single bad commit. Which process changes prevent this?</li>
+<li>In the case study, the hydration long task fell from 900 ms to 180 ms. Which change made the biggest difference, and why?</li>
+</ol>
+</div>
+<h1 id="frontend-performance-measured-interactions-layout-shifts-and-loading">Frontend Performance, Measured: Interactions, Layout, Shifts and Loading</h1>
+<h2 id="where-we-are_6">Where we are</h2>
+<p>Chapters 1–6 explained why each technique works. This chapter measures how much each one matters, in real Chrome, using the same browser APIs you use for real-user monitoring. Each measurement corresponds to an earlier chapter: interaction latency (Chapter 4), layout thrashing and DOM size (Chapters 1 and 6), layout shift (Chapter 6) and resource discovery for LCP (Chapter 3).</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Event Timing and long-animation-frame APIs</strong>: browser APIs that report how long interactions took and which scripts blocked frames (Chapter 2).</li>
+<li><strong>Forced synchronous layout</strong>: reading a layout property after changing styles, which makes the browser compute layout immediately (Book 01, Chapter 7).</li>
+<li><strong>Low-entropy image</strong>: an image with very little detail (for example a solid colour), which Chrome does not count as an LCP candidate.</li>
+</ul>
+<h2 id="the-problem_4">The problem</h2>
+<p>The earlier chapters of this book explain what to do: yield to the main thread, batch DOM reads and writes, reserve space for images, preload the LCP resource. Advice is easy to agree with and easy to ignore. This chapter <strong>measures</strong> each technique in a real browser, so that you know how large each effect is and how to verify it in your own application.</p>
+<p>All measurements were taken in Google Chrome (headless, driven by Playwright) on an Apple-silicon laptop. Pages were served from a local Python server that added fixed delays to simulate a network. A mid-range Android phone runs JavaScript about <strong>3–5 times slower</strong> than this laptop. To get closer to what real users experience, multiply the main-thread numbers below by that factor, or use DevTools CPU throttling (4× or 6×).</p>
+<p>The browser APIs used here are the same ones you use for real-user monitoring (Chapter 2):</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// interactions (INP is computed from these)</span>
+<span class="ow">new</span><span class="w"> </span><span class="nx">PerformanceObserver</span><span class="p">(</span><span class="nx">list</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">list</span><span class="p">.</span><span class="nx">getEntries</span><span class="p">())</span><span class="w"> </span><span class="nx">record</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span><span class="w"> </span><span class="p">})</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">observe</span><span class="p">({</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"event"</span><span class="p">,</span><span class="w"> </span><span class="nx">durationThreshold</span><span class="o">:</span><span class="w"> </span><span class="mf">16</span><span class="p">,</span><span class="w"> </span><span class="nx">buffered</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+<span class="c1">// long animation frames, with script attribution</span>
+<span class="ow">new</span><span class="w"> </span><span class="nx">PerformanceObserver</span><span class="p">(</span><span class="nx">list</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}).</span><span class="nx">observe</span><span class="p">({</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"long-animation-frame"</span><span class="p">,</span><span class="w"> </span><span class="nx">buffered</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+<span class="c1">// layout shifts (CLS) and largest contentful paint (LCP)</span>
+<span class="ow">new</span><span class="w"> </span><span class="nx">PerformanceObserver</span><span class="p">(</span><span class="nx">list</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}).</span><span class="nx">observe</span><span class="p">({</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"layout-shift"</span><span class="p">,</span><span class="w"> </span><span class="nx">buffered</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+<span class="ow">new</span><span class="w"> </span><span class="nx">PerformanceObserver</span><span class="p">(</span><span class="nx">list</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}).</span><span class="nx">observe</span><span class="p">({</span><span class="w"> </span><span class="nx">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"largest-contentful-paint"</span><span class="p">,</span><span class="w"> </span><span class="nx">buffered</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<h2 id="first-principle-every-frontend-metric-is-a-timeline-find-what-the-main-thread-or-the-network-was-doing-between-the-users-action-or-navigation-and-the-pixels-appearing-and-remove-or-reorder-that-work">First principle: every frontend metric is a timeline — find what the main thread or the network was doing between the user's action (or navigation) and the pixels appearing, and remove or reorder that work</h2>
+<h2 id="measurement-1-a-blocking-click-handler-versus-a-yielding-one">Measurement 1: a blocking click handler versus a yielding one</h2>
+<p>A button runs 250 ms of JavaScript, such as filtering a large list, in two ways:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// version A: all at once</span>
+<span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">work</span><span class="p">(</span><span class="mf">250</span><span class="p">);</span><span class="w">                                   </span><span class="c1">// 250 ms synchronous</span>
+<span class="w">  </span><span class="nx">output</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"done"</span><span class="p">;</span>
+<span class="p">});</span>
+
+<span class="c1">// version B: same total work, yielding every 25 ms</span>
+<span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">output</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"filtering…"</span><span class="p">;</span><span class="w">           </span><span class="c1">// immediate feedback</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">10</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">scheduler</span><span class="p">.</span><span class="k">yield</span><span class="p">();</span><span class="w">                   </span><span class="c1">// let the browser paint and handle input</span>
+<span class="w">    </span><span class="nx">work</span><span class="p">(</span><span class="mf">25</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">output</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"done"</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>Event Timing entries for one click:</p>
+<div class="highlight"><pre><span></span><code>version  entry        duration  input delay  processing  presentation delay
+A        pointerdown  264 ms    1 ms         0 ms        263 ms
+A        click        264 ms    1 ms         250 ms      13 ms
+B        pointerdown  32 ms     0 ms         0 ms        31 ms
+B        click        32 ms     1 ms         0 ms        31 ms
+</code></pre></div>
+
+<p>The long animation frame observer for version A reported one 261 ms frame with <strong>211 ms of blocking time</strong>, attributed to <code>BUTTON#b.onclick</code> with a script duration of 250 ms. Version B produced no long animation frames.</p>
+<p>What the numbers show:</p>
+<ul>
+<li><strong>INP is measured to the next paint</strong>, not to the end of your handler. In version A the user sees nothing for 264 ms, which is in the "needs improvement" range (200–500 ms). On a phone, at 4× slower, it would be about 1 s, which is "poor".</li>
+<li>Version B does the <strong>same total work</strong>, but the browser paints the "filtering…" feedback within 32 ms. The interaction counts as fast, and the user sees the application respond.</li>
+<li>The <strong>long-animation-frame API tells you which script</strong> caused the delay (<code>invoker</code>, <code>sourceURL</code>, <code>duration</code>). Send it with your RUM data, so that a high INP in production points to a specific handler.</li>
+</ul>
+<p><code>scheduler.yield()</code> is supported in Chromium browsers and Firefox (Chapter 4). Fall back to <code>await new Promise(r =&gt; setTimeout(r, 0))</code> elsewhere.</p>
+<h2 id="measurement-2-layout-thrashing">Measurement 2: layout thrashing</h2>
+<p>A list of 1,000 rows. Each row's width is read and then set to that width plus one pixel, in two ways:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// interleaved: read, write, read, write ... (each read after a write forces a synchronous layout)</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">rows</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">offsetWidth</span><span class="p">;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">w</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"px"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// batched: all reads first, then all writes (one layout)</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">widths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">rows</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">r</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">offsetWidth</span><span class="p">);</span>
+<span class="nx">rows</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">r</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">widths</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">"px"</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>interleaved  131.5 ms   (second run; first run 135.2 ms)
+batched        1.8 ms   (second run; first run 1.9 ms)
+</code></pre></div>
+
+<p>The same work is <strong>73× slower</strong> when reads and writes alternate. Each <code>offsetWidth</code> read after a style write forces the browser to recalculate style and layout immediately (a <strong>forced synchronous layout</strong>), so 1,000 rows cost 1,000 layouts. Properties that force layout include <code>offsetWidth</code>/<code>offsetHeight</code>, <code>getBoundingClientRect()</code>, <code>scrollTop</code>, <code>getComputedStyle()</code> and <code>innerText</code>.</p>
+<p>In DevTools, the Performance panel shows forced layouts as purple "Layout" blocks with a warning triangle and the stack trace of the read that forced them. Fixes:</p>
+<ul>
+<li>batch reads, then writes;</li>
+<li>use <code>requestAnimationFrame</code> for writes;</li>
+<li>read layout from a <code>ResizeObserver</code> callback instead of polling;</li>
+<li>animate <code>transform</code> and <code>opacity</code>, which do not need layout, instead of <code>width</code>, <code>height</code>, <code>top</code> or <code>left</code> (Chapter 6).</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: reproduce one measurement</p>
+<p>Reproduce Measurement 1 or 2 on your machine with the code shown, with and without 4× CPU throttling. You are ready to continue if your numbers show the same ratio (blocking vs yielding, or interleaved vs batched) even though the absolute times differ.</p>
+</div>
+<h2 id="measurement-3-dom-size">Measurement 3: DOM size</h2>
+<p>Rendering a table of N rows with 6 cells each, then forcing layout:</p>
+<div class="highlight"><pre><span></span><code>rows      time to insert + layout
+50        5.5 ms
+1,000     19.3 ms
+10,000    217.9 ms   (70,006 elements in the document)
+restyle after toggling a class on &lt;body&gt; with 10,000 rows: 60 ms
+</code></pre></div>
+
+<p>Cost grows roughly linearly with the number of elements, and it is paid again whenever a style change forces the browser to recalculate many elements. The 60 ms here came from a "dark mode" class toggle. At 10,000 rows, every theme toggle, resize or font load costs hundreds of milliseconds on a phone.</p>
+<p>Fixes:</p>
+<ul>
+<li><strong>Virtualise</strong> long lists, rendering only the rows in view plus a buffer, about 50 rows. Use TanStack Virtual, react-window or a custom <code>IntersectionObserver</code> implementation. The 50-row case cost 5.5 ms.</li>
+<li>Use <code>content-visibility: auto</code> with <code>contain-intrinsic-size</code> for long, mostly off-screen sections. The browser then skips layout and paint for them until they approach the viewport.</li>
+<li>Paginate or load results incrementally.</li>
+</ul>
+<p>Lighthouse warns above about 1,400 elements. Treat that as a signal to check for heavy interactions, not as a hard limit.</p>
+<h2 id="measurement-4-layout-shift-from-images-without-dimensions">Measurement 4: layout shift from images without dimensions</h2>
+<p>A news page with a heading, a 1200×400 image that arrives after 600 ms, and a long paragraph:</p>
+<div class="highlight"><pre><span></span><code>&lt;img src="/hero.png"&gt;                                                      CLS 0.265  (poor: &gt; 0.25)
+&lt;img src="/hero.png" width="1200" height="400" style="width:100%;height:auto"&gt;   CLS 0     (good)
+</code></pre></div>
+
+<p>Without dimensions, the browser lays out the text immediately with a zero-height image. When the image arrives, it inserts 400 pixels and pushes the paragraph down. With <code>width</code> and <code>height</code> attributes, the browser computes the aspect ratio before the image loads (CSS <code>aspect-ratio</code> is derived from the attributes) and reserves the exact space, so nothing moves.</p>
+<p>The same principle applies to every late-arriving element:</p>
+<ul>
+<li>ads and embeds need reserved containers with <code>min-height</code>;</li>
+<li>web fonts need matching fallback metrics (<code>size-adjust</code>, <code>ascent-override</code>, Chapter 3);</li>
+<li>banners and cookie notices should overlay the content, not push it;</li>
+<li>skeletons should have the final dimensions.</li>
+</ul>
+<h2 id="measurement-5-preloading-the-lcp-image">Measurement 5: preloading the LCP image</h2>
+<p>A typical client-rendered page:</p>
+<ul>
+<li>the HTML references a stylesheet and a render-blocking script, each taking 400 ms;</li>
+<li>the hero image (400 ms) is inserted by JavaScript, as in many single-page applications.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/app.css"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"/app.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"root"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span><span class="nx">root</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'&lt;img src="/hero.png" width="1200" height="600"&gt;'</span><span class="p">;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>without preload:                                   LCP 840, 824, 820 ms
+with &lt;link rel=preload as=image href=/hero.png fetchpriority=high&gt;:   LCP 440, 440, 424 ms
+</code></pre></div>
+
+<p>Without the preload, the browser <strong>cannot discover the image</strong> until the CSS and script have loaded and the inline script has run. The request chain is CSS/JS (400 ms) → image (400 ms), about 820 ms. With the preload in the <code>&lt;head&gt;</code>, the image request starts immediately, <strong>in parallel</strong> with the CSS and JS, and LCP falls to about 440 ms, <strong>47% faster</strong>. Over a real mobile network with 100–300 ms round trips, the saving is larger, because each step in the chain costs at least one round trip.</p>
+<p>Better still, put the <code>&lt;img&gt;</code> in the server-rendered HTML, so the preload scanner finds it without a hint (Chapter 3), and use <code>fetchpriority="high"</code> on it.</p>
+<p>A measurement pitfall found while preparing this experiment: the first version used a <strong>solid-colour</strong> image and Chrome reported <strong>no LCP at all</strong>. Since Chrome 112, LCP ignores <strong>low-entropy images</strong> (under 0.05 bits per pixel), such as solid colours and simple placeholders, because they are not meaningful content. If your LCP element is unexpectedly a heading instead of your hero image, check whether the image is a low-entropy placeholder.</p>
+<h2 id="a-diagnosis-workflow-for-a-real-page">A diagnosis workflow for a real page</h2>
+<ol>
+<li><strong>Start from field data</strong>: CrUX or your RUM, at p75 per page type and device class (Chapter 2). Decide which metric is failing, and for whom.</li>
+<li><strong>Reproduce in the lab</strong> with DevTools on a throttled profile: CPU 4–6× and a "Fast 4G" or "Slow 4G" network. Record a Performance trace of the slow navigation or interaction.</li>
+<li><strong>For LCP</strong>, use the LCP breakdown in DevTools (Performance insights) to split the time into four parts. Then shorten the dominant part:
+   - time to first byte;
+   - resource load delay, which is late discovery (Measurement 5);
+   - resource load duration, from size and compression;
+   - element render delay, from blocking CSS or JS.</li>
+<li><strong>For INP</strong>, find the long interaction in the trace. Split it into input delay (other work running), processing (your handlers) and presentation delay (rendering the update). Then:
+   - yield (Measurement 1);
+   - reduce work;
+   - avoid forced layouts (Measurement 2);
+   - shrink the DOM (Measurement 3).</li>
+<li><strong>For CLS</strong>, use the Layout Shift regions in DevTools and the <code>sources</code> of <code>layout-shift</code> entries to find the elements that moved, then reserve their space (Measurement 4).</li>
+<li><strong>Verify with the same measurement</strong> you started with, then watch the field data over the next 28 days. CrUX is a rolling 28-day window.</li>
+</ol>
+<h2 id="what-comes-next_6">What comes next</h2>
+<p>Book 04 is complete. You can measure and improve frontend performance with evidence. The library now turns to the other side of the network: servers. Book 05 starts backend development with APIs, databases and authentication.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>A 250 ms synchronous click handler produced a 264 ms interaction (≈1 s on a phone); yielding every 25 ms with immediate feedback produced 32 ms for the same work; long-animation-frame entries identify the responsible script.</li>
+<li>Interleaving layout reads and writes over 1,000 elements took 131 ms versus 1.8 ms batched (73×): avoid forced synchronous layouts.</li>
+<li>DOM cost grows with size (10,000 rows: 218 ms to render, 60 ms per restyle); virtualise lists and use <code>content-visibility</code>.</li>
+<li>An image without dimensions caused CLS 0.265; adding width and height made it 0. Reserve space for everything that arrives late.</li>
+<li>Preloading a late-discovered hero image cut LCP from ~820 ms to ~440 ms; server-render the image where possible; low-entropy images are not LCP candidates.</li>
+<li>Diagnose from field data, reproduce with throttled lab traces, break each metric into its parts, fix the dominant part, and verify with the same measurement.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 04 summary</p>
+<p>You understand the browser pipeline and the main thread; you can measure Core Web Vitals in the lab and the field; you can optimize loading (network, hints, images, fonts), JavaScript and interactivity (splitting, yielding, workers, third-party control), caching at every layer, rendering and layout stability; you can build a culture with budgets and guardrails that keeps a site fast; and you have measured the effect of each technique — yielding, batched layout, DOM size, reserved space and preloading — in a real browser. Next: <strong>Book 05 — Backend Foundations.</strong></p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Add the event-timing and long-animation-frame observers above to your application, send the worst interaction per page view to your analytics, and find the slowest handler.</li>
+<li>Reproduce Measurement 1 with DevTools CPU throttling at 4× and 6×, and record INP for both versions.</li>
+<li>Search your codebase for loops that read layout properties after writing styles; measure one before and after batching.</li>
+<li>Measure CLS on your three most important pages with images, ads and fonts loading slowly (DevTools network throttling), and fix every shift above 0.05.</li>
+<li>Find your LCP element on mobile, record its LCP breakdown, and apply the fix for the largest part; report the before and after p75 from field data a month later.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In Measurement 1, the total work was the same (250 ms) in both versions, but INP went from 264 ms to 32 ms. Explain exactly what INP measures that makes this possible.</li>
+<li>Interleaved reads and writes on 1,000 rows took 131 ms; batched took 1.8 ms. Estimate the cost of one forced layout from these numbers, and say what it depends on.</li>
+<li>Rendering 10,000 rows took 218 ms on a laptop. Estimate the time on a phone 4× slower, and name the fix that makes it roughly constant.</li>
+<li>Why did the first version of the LCP experiment (with a solid-colour image) report no LCP at all, and how would that mislead a team?</li>
+<li>Preloading the hero cut LCP from ~820 to ~440 ms with 400 ms resources. Write the request timelines for both cases and explain the saving.</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="how-browsers-turn-bytes-into-pixels_1">How Browsers Turn Bytes Into Pixels</h2>
+<p><strong>Checkpoint.</strong> On slow devices, long JavaScript tasks before first paint are usually the biggest factor after the network.</p>
+<ol>
+<li>At least 3 × 150 = 450 ms of sequential round trips before the CSSOM is complete. Remove <code>@import</code> chains: list stylesheets directly in HTML (or bundle them) so they download in parallel.</li>
+<li><code>transform</code> and <code>opacity</code>: the compositor can apply them to an existing layer on the GPU without recalculating layout or repainting.</li>
+<li>About 8.3 ms. Any JavaScript running during scrolling must finish within a few milliseconds, or frames are dropped.</li>
+<li>Parsing, compiling and running JavaScript is CPU work, and mid-range phones are about 3–5× slower than laptops; the download time is the same, but the main-thread cost is several times larger.</li>
+<li>Parsing stops at the script, which must be downloaded and executed before parsing continues, because the script could modify the document.</li>
+</ol>
+<h2 id="core-web-vitals-and-measuring-performance_1">Core Web Vitals and Measuring Performance</h2>
+<p><strong>Checkpoint.</strong> Field data reflects real devices, networks, cache states and user behaviour; the lab uses one simulated profile.</p>
+<ol>
+<li>Nearest rank: ceil(0.75 × 8) = 6th value = 2.6 s. It fails the 2.5 s "good" threshold.</li>
+<li>FID measured only the input delay of the first interaction. INP considers all interactions on the page and measures to the next paint: input delay plus processing time plus presentation delay.</li>
+<li>No. Shifts within 500 ms after a user input are excluded (<code>hadRecentInput</code>), because the user expects a change after acting.</li>
+<li>Real users have slower devices and networks than the lab profile, they have third-party scripts or logged-in content the lab does not see, they interact with the page (INP), and cache states differ.</li>
+<li>For example: total JavaScript on the route ≤ 170 KB compressed (bundle size check), and Lighthouse CI LCP ≤ 2.5 s with 4× CPU throttling; also CLS ≤ 0.1 in a Playwright test.</li>
+</ol>
+<h2 id="loading-performance-network-resources-images-and-fonts_1">Loading Performance: Network, Resources, Images and Fonts</h2>
+<p><strong>Checkpoint.</strong> The LCP resource should not wait for JavaScript or CSS to discover it.</p>
+<ol>
+<li>Lazy images are deferred until layout shows they are near the viewport, so the request starts late, after layout, instead of immediately.</li>
+<li>The compressed size (35 KB) affects download time; the uncompressed size (120 KB) affects parsing, compiling and execution.</li>
+<li><code>font-display: block</code> (or the default) hides text while the font loads. <code>font-display: swap</code> shows a fallback font immediately but can cause a layout shift when the web font arrives; fix that with metric-matched fallback fonts (<code>size-adjust</code>).</li>
+<li>When you will certainly fetch from another origin soon (for example an image CDN): it opens DNS, TCP and TLS early. Each preconnect uses CPU and network; unused ones waste them and compete with critical requests.</li>
+<li>Responsive images: <code>srcset</code> with several widths (for example 400w, 800w, 1200w) and <code>sizes</code> describing the display width. The browser picks the smallest candidate that fits the display size and pixel density, in a modern format such as AVIF or WebP.</li>
+</ol>
+<h2 id="javascript-and-main-thread-performance_1">JavaScript and Main-Thread Performance</h2>
+<p><strong>Checkpoint.</strong> Recording the size before and after proves the change mattered.</p>
+<ol>
+<li>Update the UI immediately (show "working…"), then split the work into chunks and <code>await scheduler.yield()</code> (or <code>setTimeout(0)</code>) between chunks so the browser can paint and handle input; or move it to a worker.</li>
+<li>A facade is a lightweight placeholder (a button that looks like the widget) that loads the real widget only when the user interacts. It removes the 400 KB from the initial load.</li>
+<li>Smaller bundles (no polyfills and down-compiled code) and faster execution (native features run faster than transpiled versions).</li>
+<li>Event listeners or subscriptions not removed on unmount, caches that grow without limits, detached DOM nodes still referenced, and timers or intervals left running.</li>
+<li>The DOM is not thread-safe and belongs to the main thread. Workers send results with <code>postMessage</code>, and the main thread updates the DOM.</li>
+</ol>
+<h2 id="caching-at-every-layer_1">Caching at Every Layer</h2>
+<p><strong>Checkpoint.</strong> Personalised data must never be stored by shared caches.</p>
+<ol>
+<li>The response was marked cacheable by shared caches (for example <code>public, max-age=...</code> or no directive with CDN defaults). Personalised responses need <code>Cache-Control: private, no-store</code> (or at least <code>private</code>), and the CDN must not cache responses with cookies or authorization.</li>
+<li>At 30 s: served fresh from cache. At 300 s: stale but within the revalidate window, so the cached copy is served immediately and a background refresh fetches a new one. At 900 s: beyond the window, so the request waits for the server.</li>
+<li>A new version has a new file name, so the old cached file is never requested for the new release; only HTML (which references the new names) must be fresh.</li>
+<li>An <code>unload</code> event handler, <code>Cache-Control: no-store</code> on the document, open connections such as WebSockets not closed on <code>pagehide</code> (in some browsers), or use of certain APIs while the page is hidden.</li>
+<li>Up to about 5 + 1 + 10 = 16 minutes if each layer refreshed just before the source changed. Reduce it by invalidating on change (purge or tag-based revalidation at the CDN, delete the Redis key on update, invalidate the query on mutation) or by shortening layers for price data.</li>
+</ol>
+<h2 id="rendering-performance-layout-stability-and-a-performance-culture_1">Rendering Performance, Layout Stability and a Performance Culture</h2>
+<p><strong>Checkpoint.</strong> Reserve space, match fallback font metrics, or overlay late content instead of inserting it into the flow.</p>
+<ol>
+<li>Changing <code>left</code> changes layout, so every frame needs layout, paint and composite on the main thread. <code>transform</code> only changes how an existing layer is composited, done by the compositor without layout or paint.</li>
+<li>Each promoted element becomes its own compositor layer, using GPU memory and increasing compositing work; too many layers cost more than they save.</li>
+<li>Overlay it (fixed position at the bottom or top over content) instead of inserting it into the document flow, or reserve its space in the server-rendered HTML.</li>
+<li>Performance budgets checked in CI (bundle size, Lighthouse CI), field monitoring with alerts on p75 regressions, and ownership (someone accountable who reviews trends regularly).</li>
+<li>Moving static parts to Server Components and lazy-loading reviews and chat: less JavaScript to hydrate means less main-thread work at load.</li>
+</ol>
+<h2 id="frontend-performance-measured-interactions-layout-shifts-and-loading_1">Frontend Performance, Measured: Interactions, Layout, Shifts and Loading</h2>
+<p><strong>Checkpoint.</strong> Ratios are what transfer between machines; absolute numbers do not.</p>
+<ol>
+<li>INP is the time from the input until the next frame is painted. Yielding lets the browser paint feedback after the first short chunk, so the interaction's next paint happens within about 32 ms; the remaining work happens in later tasks.</li>
+<li>About (131 − 1.8) / 1,000 ≈ 0.13 ms per forced layout. It depends on how much of the document must be laid out (DOM size and complexity of the affected styles).</li>
+<li>About 4 × 218 ≈ 870 ms, nearly a second. Virtualisation (render only visible rows, about 50) makes the cost roughly independent of list length.</li>
+<li>Chrome ignores low-entropy images (like solid colours) as LCP candidates. A team testing with placeholder images could see a different LCP element (or none) than real users with real photos, and optimise the wrong element.</li>
+<li>Without preload: CSS and JS (in parallel) 0–400 ms → script inserts the image → image 400–800 ms → paint ≈ 820 ms. With preload: CSS, JS and image all start at 0 and finish around 400 ms → paint ≈ 440 ms. The image request no longer waits for discovery.</li>
+</ol></main></body></html>

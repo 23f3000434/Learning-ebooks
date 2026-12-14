@@ -1,0 +1,1606 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Big Data and Data Engineering</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 28</div>
+      <h1 class="cover-title">Big Data and Data Engineering</h1>
+      <div class="cover-subtitle">OLTP versus OLAP, columnar storage and Parquet internals, dimensional modelling, distributed batch processing with Spark, warehouses and lakehouses with Iceberg and Delta, stream processing with Flink and Kafka, pipelines with dbt and Airflow, data quality, change data capture, and running a data platform with governance and cost control.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#analytical-data-olap-columnar-storage-parquet-and-data-modelling">Analytical Data: OLAP, Columnar Storage, Parquet and Data Modelling</a><ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-analytical-queries-read-a-few-columns-of-very-many-rows-and-aggregate-them-so-analytical-systems-store-data-by-column-compress-it-heavily-skip-irrelevant-data-using-metadata-and-process-it-in-vectorized-batches-across-many-cores-and-machines">First principle: analytical queries read a few columns of very many rows and aggregate them, so analytical systems store data by column, compress it heavily, skip irrelevant data using metadata, and process it in vectorized batches across many cores and machines</a></li>
+<li><a href="#oltp-versus-olap">OLTP versus OLAP</a></li>
+<li><a href="#column-oriented-storage">Column-oriented storage</a></li>
+<li><a href="#parquet-in-detail">Parquet in detail</a></li>
+<li><a href="#dimensional-modelling">Dimensional modelling</a></li>
+</ul>
+</li>
+<li><a href="#distributed-batch-processing-mapreduce-and-apache-spark">Distributed Batch Processing: MapReduce and Apache Spark</a><ul>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-distributed-batch-engines-split-data-into-partitions-processed-in-parallel-and-move-data-between-machines-only-when-an-operation-needs-records-with-the-same-key-together-a-shuffle-minimizing-and-balancing-shuffles-is-the-core-of-batch-performance">First principle: distributed batch engines split data into partitions processed in parallel and move data between machines only when an operation needs records with the same key together (a shuffle); minimizing and balancing shuffles is the core of batch performance</a></li>
+<li><a href="#before-you-distribute-single-node-engines">Before you distribute: single-node engines</a></li>
+<li><a href="#mapreduce-the-model">MapReduce: the model</a></li>
+<li><a href="#apache-spark">Apache Spark</a></li>
+<li><a href="#execution-engines-beyond-spark">Execution engines beyond Spark</a></li>
+<li><a href="#fault-tolerance-and-idempotent-jobs">Fault tolerance and idempotent jobs</a></li>
+</ul>
+</li>
+<li><a href="#warehouses-lakes-and-lakehouses-snowflake-bigquery-iceberg-and-delta">Warehouses, Lakes and Lakehouses: Snowflake, BigQuery, Iceberg and Delta</a><ul>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-a-table-is-more-than-files-it-needs-atomic-commits-a-consistent-snapshot-for-readers-schema-and-partition-metadata-and-efficient-row-level-changes-warehouses-provide-these-inside-a-managed-service-and-table-formats-provide-them-as-open-metadata-over-files-in-object-storage">First principle: a table is more than files — it needs atomic commits, a consistent snapshot for readers, schema and partition metadata, and efficient row-level changes; warehouses provide these inside a managed service, and table formats provide them as open metadata over files in object storage</a></li>
+<li><a href="#cloud-data-warehouses">Cloud data warehouses</a></li>
+<li><a href="#data-lakes-and-their-problems">Data lakes and their problems</a></li>
+<li><a href="#open-table-formats-iceberg-delta-lake-hudi">Open table formats: Iceberg, Delta Lake, Hudi</a></li>
+<li><a href="#the-lakehouse">The lakehouse</a></li>
+<li><a href="#catalogs-and-access-control">Catalogs and access control</a></li>
+<li><a href="#real-time-analytics-stores">Real-time analytics stores</a></li>
+</ul>
+</li>
+<li><a href="#stream-processing-event-time-windows-state-and-exactly-once">Stream Processing: Event Time, Windows, State and Exactly-Once</a><ul>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-a-stream-processor-maintains-state-that-is-updated-by-each-event-and-produces-results-continuously-correct-results-require-reasoning-in-event-time-with-watermarks-for-lateness-and-fault-tolerance-requires-checkpointing-state-consistently-with-input-positions-and-output-commits">First principle: a stream processor maintains state that is updated by each event and produces results continuously; correct results require reasoning in event time with watermarks for lateness, and fault tolerance requires checkpointing state consistently with input positions and output commits</a></li>
+<li><a href="#streams-and-the-log">Streams and the log</a></li>
+<li><a href="#time">Time</a></li>
+<li><a href="#windows">Windows</a></li>
+<li><a href="#apache-flink">Apache Flink</a></li>
+<li><a href="#kafka-streams-and-other-options">Kafka Streams and other options</a></li>
+<li><a href="#streaming-joins">Streaming joins</a></li>
+<li><a href="#operating-streaming-jobs">Operating streaming jobs</a></li>
+</ul>
+</li>
+<li><a href="#data-pipelines-ingestion-cdc-dbt-orchestration-and-data-quality">Data Pipelines: Ingestion, CDC, dbt, Orchestration and Data Quality</a><ul>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-treat-data-pipelines-as-software-versioned-tested-idempotent-and-observable-and-treat-datasets-as-products-with-owners-contracts-and-quality-checks">First principle: treat data pipelines as software — versioned, tested, idempotent and observable — and treat datasets as products with owners, contracts and quality checks</a></li>
+<li><a href="#etl-versus-elt">ETL versus ELT</a></li>
+<li><a href="#ingestion">Ingestion</a></li>
+<li><a href="#transformations-with-dbt">Transformations with dbt</a></li>
+<li><a href="#orchestration">Orchestration</a></li>
+<li><a href="#data-quality-and-observability">Data quality and observability</a></li>
+<li><a href="#data-contracts">Data contracts</a></li>
+<li><a href="#reverse-etl-and-operational-analytics">Reverse ETL and operational analytics</a></li>
+</ul>
+</li>
+<li><a href="#running-a-data-platform-architecture-governance-privacy-cost-and-ml-data">Running a Data Platform: Architecture, Governance, Privacy, Cost and ML Data</a><ul>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-a-data-platform-must-make-data-discoverable-trustworthy-secure-and-affordable-by-default-through-catalogs-and-lineage-ownership-access-control-and-privacy-built-into-storage-and-pipelines-and-cost-attributed-to-the-teams-that-cause-it">First principle: a data platform must make data discoverable, trustworthy, secure and affordable by default — through catalogs and lineage, ownership, access control and privacy built into storage and pipelines, and cost attributed to the teams that cause it</a></li>
+<li><a href="#reference-architecture">Reference architecture</a></li>
+<li><a href="#discovery-metadata-and-lineage">Discovery, metadata and lineage</a></li>
+<li><a href="#access-control-and-security">Access control and security</a></li>
+<li><a href="#privacy-engineering">Privacy engineering</a></li>
+<li><a href="#cost-management-finops-for-data">Cost management (FinOps for data)</a></li>
+<li><a href="#data-for-machine-learning">Data for machine learning</a></li>
+<li><a href="#a-maturity-path">A maturity path</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="analytical-data-olap-columnar-storage-parquet-and-data-modelling">Analytical Data: OLAP, Columnar Storage, Parquet and Data Modelling</h1>
+<h2 id="the-problem">The problem</h2>
+<p>The product database answers "show order 81234" in a millisecond. The finance team asks "revenue by country and month for the last two years, excluding refunds". On a production PostgreSQL with 2 billion order rows, that query runs for 40 minutes, saturates the disks and slows down checkout for customers. Analytical workloads differ so much from transactional ones that they need different storage formats, engines and data models. That difference is the basis of the entire data-engineering field.</p>
+<h2 id="first-principle-analytical-queries-read-a-few-columns-of-very-many-rows-and-aggregate-them-so-analytical-systems-store-data-by-column-compress-it-heavily-skip-irrelevant-data-using-metadata-and-process-it-in-vectorized-batches-across-many-cores-and-machines">First principle: analytical queries read a few columns of very many rows and aggregate them, so analytical systems store data by column, compress it heavily, skip irrelevant data using metadata, and process it in vectorized batches across many cores and machines</h2>
+<h2 id="oltp-versus-olap">OLTP versus OLAP</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>OLTP (transactional)</th>
+<th>OLAP (analytical)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typical query</td>
+<td>Read/write one or a few rows by key</td>
+<td>Scan and aggregate millions to billions of rows</td>
+</tr>
+<tr>
+<td>Columns touched</td>
+<td>Most columns of a few rows</td>
+<td>Few columns of many rows</td>
+</tr>
+<tr>
+<td>Latency target</td>
+<td>Milliseconds</td>
+<td>Seconds to minutes</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>Thousands of small transactions</td>
+<td>Tens of large queries</td>
+</tr>
+<tr>
+<td>Data freshness</td>
+<td>Current</td>
+<td>Minutes to a day old (often fine)</td>
+</tr>
+<tr>
+<td>Storage layout</td>
+<td>Row-oriented pages, B-tree indexes (Book 21)</td>
+<td>Column-oriented files, partitions, zone maps</td>
+</tr>
+<tr>
+<td>Systems</td>
+<td>PostgreSQL, MySQL, Oracle, DynamoDB</td>
+<td>BigQuery, Snowflake, Redshift, Databricks, ClickHouse, DuckDB, Trino, Spark</td>
+</tr>
+</tbody>
+</table>
+<p>Running analytics on the production OLTP database is fine at small scale. At larger scale, copy the data into an analytical system through batch extracts, change data capture or streams (Chapter 5). A read replica postpones the problem, because analytical scans still compete for its I/O and cache.</p>
+<p><strong>HTAP</strong> systems try to serve both workloads, for example TiDB with TiFlash, SingleStore, AlloyDB's columnar engine, and PostgreSQL extensions such as pg_duckdb and Hydra. They are useful in some cases, but most organizations still separate the two.</p>
+<h2 id="column-oriented-storage">Column-oriented storage</h2>
+<p>A row store keeps each row's values together. A <strong>column store</strong> keeps each column's values together:</p>
+<div class="highlight"><pre><span></span><code>row store (one page):     [1, 'IN', paid, 1999, 2026-03-01] [2, 'US', paid, 4500, 2026-03-01] ...
+column store:             order_id:     1, 2, 3, 4, ...
+                          country:      IN, US, IN, IN, ...
+                          status:       paid, paid, refunded, paid, ...
+                          amount_cents: 1999, 4500, 1250, 899, ...
+</code></pre></div>
+
+<p>Why it wins for analytics:</p>
+<ol>
+<li><strong>Read only the needed columns.</strong> <code>SUM(amount_cents) GROUP BY country</code> reads 2 of 6 columns.</li>
+<li><strong>Compression is far better.</strong> Values in one column share a type and often repeat (country codes, statuses, sorted timestamps), so specialized encodings shrink them dramatically.</li>
+<li><strong>Vectorized execution.</strong> Operating on arrays of one type at a time uses SIMD and keeps CPU caches full (Book 16, Chapter 6). This is how DuckDB, ClickHouse and Velox process billions of values per second per machine.</li>
+</ol>
+<p>The costs: writing a single row touches every column file, and point lookups and updates are slow. Column stores therefore load data in large batches and handle updates with delete markers or by rewriting files.</p>
+<h3 id="encodings">Encodings</h3>
+<table>
+<thead>
+<tr>
+<th>Encoding</th>
+<th>Idea</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dictionary</strong></td>
+<td>Store distinct values once; replace values with small integer codes</td>
+<td>Low-cardinality strings (country, status, category)</td>
+</tr>
+<tr>
+<td><strong>Run-length (RLE)</strong></td>
+<td>Store (value, count) for repeated runs</td>
+<td>Sorted or clustered columns</td>
+</tr>
+<tr>
+<td><strong>Bit packing</strong></td>
+<td>Use only as many bits as the maximum code needs</td>
+<td>Dictionary codes, small integers</td>
+</tr>
+<tr>
+<td><strong>Delta</strong></td>
+<td>Store differences between consecutive values</td>
+<td>Timestamps, sorted IDs</td>
+</tr>
+<tr>
+<td><strong>Frame of reference</strong></td>
+<td>Store values relative to a block minimum</td>
+<td>Integers in a narrow range</td>
+</tr>
+</tbody>
+</table>
+<p>General-purpose compression (Snappy, LZ4, ZSTD) is applied after encoding. ZSTD typically compresses better than Snappy at similar decompression speed.</p>
+<h2 id="parquet-in-detail">Parquet in detail</h2>
+<p><strong>Apache Parquet</strong> is the standard open columnar file format, read and written by Spark, Trino, DuckDB, BigQuery, Snowflake, pandas, Polars and pretty much every other data tool.</p>
+<div class="highlight"><pre><span></span><code>file
+ ├── row group 1 (e.g. ~1M rows / 128 MB)
+ │     ├── column chunk: order_id      → pages (each ~1 MB): encoded + compressed values
+ │     ├── column chunk: country       → dictionary page + data pages
+ │     └── ...
+ ├── row group 2 ...
+ └── footer: schema, row group locations, per-column-chunk statistics (min, max, null count), encodings
+</code></pre></div>
+
+<p>A measurement on 10 million synthetic order rows with six columns (order ID, customer ID, country, status, amount, timestamp), made with PyArrow 22 on a laptop for this book:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Size</th>
+<th>Time: read <code>country</code>, <code>amount_cents</code> and sum by country</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td>539.0 MB</td>
+<td>1.80 s (pandas, parsing only the two columns)</td>
+</tr>
+<tr>
+<td>Parquet + Snappy</td>
+<td>221.8 MB</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Parquet + ZSTD</td>
+<td>152.6 MB</td>
+<td>0.22 s (PyArrow)</td>
+</tr>
+</tbody>
+</table>
+<p>The ZSTD Parquet file is 3.5× smaller than the CSV, and the query is 8× faster. The file had 10 row groups of 1,048,576 rows. The <code>country</code> column chunk in a row group, with 8 distinct values, used dictionary and RLE encodings and took <strong>395 KB for a million values</strong>, about 3 bits per value. The footer's statistics for that chunk recorded min <code>BR</code> and max <code>US</code>.</p>
+<h3 id="skipping-data">Skipping data</h3>
+<p>Engines avoid reading data at three levels:</p>
+<ol>
+<li><strong>Partition pruning</strong>: data laid out as <code>orders/date=2026-03-01/part-000.parquet</code> lets <code>WHERE date = '2026-03-01'</code> read one directory.</li>
+<li><strong>Row-group skipping</strong> with footer statistics: if a row group's <code>amount_cents</code> max is 500 and the query asks for <code>amount_cents &gt; 10000</code>, the row group is skipped. This works only if the data is <strong>clustered</strong> by the filter column. Sorted or clustered data makes min/max ranges narrow, while randomly ordered data makes every range cover everything.</li>
+<li><strong>Page indexes and Bloom filters</strong> (optional in Parquet) skip pages, or answer equality tests on high-cardinality columns such as <code>customer_id = 123</code>.</li>
+</ol>
+<p>So <strong>sort order and partitioning are the most important physical design decisions</strong> in analytical storage. Partition by a column almost every query filters on, typically date, with partitions of hundreds of MB to a few GB. Within partitions, sort or cluster by the next most common filter. Systems automate this as clustering keys (Snowflake), clustered tables (BigQuery), Z-ordering and liquid clustering (Delta), and sort orders (Iceberg).</p>
+<h3 id="the-small-files-problem">The small-files problem</h3>
+<p>Streaming jobs and frequent small loads produce thousands of tiny files of a few KB to a few MB. Each file costs metadata operations, an object-store request (S3 GET latency is around 10–100 ms) and footer parsing, so queries become slow. Fix it with <strong>compaction</strong>: periodic jobs that rewrite small files into files of ~128 MB–1 GB. Table formats include compaction procedures for this (Chapter 3).</p>
+<h3 id="other-formats">Other formats</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ORC</strong></td>
+<td>Columnar, similar to Parquet; common in the Hive ecosystem</td>
+</tr>
+<tr>
+<td><strong>Avro</strong></td>
+<td>Row-oriented with an embedded schema; good for streaming records and Kafka messages, schema evolution</td>
+</tr>
+<tr>
+<td><strong>Arrow</strong></td>
+<td><strong>In-memory</strong> columnar format; zero-copy exchange between processes and languages (pandas ↔ Spark ↔ DuckDB), Arrow Flight for network transfer</td>
+</tr>
+<tr>
+<td><strong>JSON / CSV</strong></td>
+<td>Interchange and raw landing; slow and ambiguous (types, quoting, encodings) — convert to Parquet early</td>
+</tr>
+<tr>
+<td><strong>Lance, Vortex, Nimble</strong></td>
+<td>Newer columnar formats optimized for ML/random access and modern hardware</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dimensional-modelling">Dimensional modelling</h2>
+<p>Analytical schemas are designed for understandable, fast queries, not for normalization. Ralph Kimball's <strong>dimensional model</strong> (star schema) has two parts:</p>
+<ul>
+<li><strong>Fact tables</strong>: measurements of business events, at a declared <strong>grain</strong> (one row per order line, per page view, per payment). They hold numeric measures and foreign keys to dimensions, and they are very large.</li>
+<li><strong>Dimension tables</strong>: the context used to filter and group (customer, product, date, store). They are wide and descriptive, and relatively small.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>                dim_date
+                   │
+dim_customer ── fact_order_line ── dim_product
+                   │
+                dim_store
+
+fact_order_line(date_key, customer_key, product_key, store_key, order_id, quantity, net_amount, discount_amount, tax_amount)
+dim_product(product_key, sku, name, brand, category, subcategory, launched_on, is_active)
+dim_date(date_key, date, day_of_week, week, month, quarter, year, is_holiday, fiscal_period)
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">year</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">month</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">net_amount</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">fact_order_line</span><span class="w"> </span><span class="n">f</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">dim_date</span><span class="w"> </span><span class="n">d</span><span class="w">    </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">date_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">date_key</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">dim_product</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">product_key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">product_key</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2026</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Design rules:</p>
+<ul>
+<li><strong>Declare the grain first.</strong> Mixing grains in one fact table, such as order-level shipping fees on line-level rows, causes double counting.</li>
+<li><strong>Additive measures</strong> (amounts, quantities) can be summed across any dimension. <strong>Semi-additive</strong> ones (account balances) cannot be summed over time. <strong>Non-additive</strong> ones (ratios, percentages) must be computed from additive components (sum of numerators / sum of denominators), never averaged.</li>
+<li><strong>Conformed dimensions</strong> are shared by several fact tables, for example one <code>dim_customer</code> used by orders, support tickets and marketing. That lets metrics be compared across business processes.</li>
+</ul>
+<h3 id="slowly-changing-dimensions">Slowly changing dimensions</h3>
+<p>A customer moves from Pune to Bengaluru. Should last year's orders count toward Pune or Bengaluru?</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Handling</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SCD 1</td>
+<td>Overwrite the attribute</td>
+<td>History reflects the current value; simple</td>
+</tr>
+<tr>
+<td><strong>SCD 2</strong></td>
+<td>Add a new row with a new surrogate key and validity dates; facts point to the version valid at the time</td>
+<td>Accurate history; most common for important attributes</td>
+</tr>
+<tr>
+<td>SCD 3</td>
+<td>Keep a "previous value" column</td>
+<td>Limited history</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>dim_customer
+customer_key | customer_id | city      | valid_from | valid_to   | is_current
+1001         | C-42        | Pune      | 2023-05-01 | 2026-02-14 | false
+1874         | C-42        | Bengaluru | 2026-02-15 | 9999-12-31 | true
+</code></pre></div>
+
+<p>Tools generate SCD 2 automatically, for example dbt snapshots (Chapter 5).</p>
+<h3 id="other-modelling-approaches">Other modelling approaches</h3>
+<ul>
+<li><strong>One big table (OBT)</strong>: a fully denormalized wide table, cheap to query in columnar engines because unused columns cost nothing. Popular for dashboards. It duplicates dimension data and is hard to keep consistent.</li>
+<li><strong>Data Vault</strong>: hubs, links and satellites, designed for auditable integration of many changing sources. It is used in large enterprises, with marts built on top.</li>
+<li><strong>Medallion layers</strong> (bronze → silver → gold): raw ingested data, then cleaned and conformed data, then business-level aggregates and marts. This is a pipeline organization, not a modelling technique. It combines with star schemas in the gold layer.</li>
+<li><strong>Semantic layer / metrics layer</strong>: metric definitions such as "net revenue" and "active user" defined once in code, using the dbt Semantic Layer, Cube or LookML, so every dashboard computes them the same way. Inconsistent metric definitions are among the most common and most costly data problems in organizations.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>OLTP serves many small keyed transactions; OLAP scans and aggregates few columns of many rows; separate them as scale grows.</li>
+<li>Column stores read only needed columns, compress with dictionary, RLE, bit-packing and delta encodings plus ZSTD/Snappy, and execute vectorized.</li>
+<li>Parquet organizes row groups, column chunks and pages with footer statistics; measured: 539 MB CSV → 153 MB ZSTD Parquet and an 8× faster aggregation.</li>
+<li>Partition pruning, row-group statistics and Bloom filters skip data — so partitioning and sort order are the key physical decisions; compact small files.</li>
+<li>Avro for row-oriented streaming records, Arrow for in-memory exchange, CSV/JSON only for landing.</li>
+<li>Dimensional models: facts at a declared grain, conformed dimensions, additive measures, SCD type 2 for history; OBT, Data Vault, medallion layers and semantic layers serve related needs.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Generate 10 million rows, write CSV and Parquet with Snappy and ZSTD, and reproduce the size and query-time comparison on your machine.</li>
+<li>Write the same Parquet data sorted by date and unsorted; query one week with DuckDB and compare bytes read using <code>EXPLAIN ANALYZE</code>.</li>
+<li>Inspect a Parquet file's metadata with <code>parquet-tools</code> or PyArrow: row groups, encodings and statistics per column.</li>
+<li>Design a star schema for a food-delivery business (orders, deliveries, restaurants, riders) with declared grains and conformed dimensions.</li>
+<li>Implement SCD type 2 for a customer dimension in SQL with <code>MERGE</code> and test it with three successive changes.</li>
+</ol>
+</div>
+<h1 id="distributed-batch-processing-mapreduce-and-apache-spark">Distributed Batch Processing: MapReduce and Apache Spark</h1>
+<h2 id="the-problem_1">The problem</h2>
+<p>A job must join 4 TB of clickstream events with 200 GB of orders every night and compute attribution per marketing channel. One machine reading at 1 GB/s needs over an hour just to read the data once, and the join needs more memory than any single machine has. Distributed batch processing splits data and computation across many machines. Its performance problems — shuffles, skew, spills and small files — follow directly from how data moves between machines.</p>
+<h2 id="first-principle-distributed-batch-engines-split-data-into-partitions-processed-in-parallel-and-move-data-between-machines-only-when-an-operation-needs-records-with-the-same-key-together-a-shuffle-minimizing-and-balancing-shuffles-is-the-core-of-batch-performance">First principle: distributed batch engines split data into partitions processed in parallel and move data between machines only when an operation needs records with the same key together (a shuffle); minimizing and balancing shuffles is the core of batch performance</h2>
+<h2 id="before-you-distribute-single-node-engines">Before you distribute: single-node engines</h2>
+<p>Machines have changed. A cloud VM with 64 cores, 512 GB of RAM and NVMe disks can process hundreds of GB with <strong>DuckDB</strong> or <strong>Polars</strong> in seconds to minutes, faster and more cheaply than a cluster that coordinates many small machines. A practical rule: if the working data after filtering and selecting columns fits on one large machine, which today means up to a few TB, try a single-node engine first.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- DuckDB directly over Parquet in S3: no cluster, no load step</span>
+<span class="n">INSTALL</span><span class="w"> </span><span class="n">httpfs</span><span class="p">;</span><span class="w"> </span><span class="k">LOAD</span><span class="w"> </span><span class="n">httpfs</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">country</span><span class="p">,</span><span class="w"> </span><span class="n">date_trunc</span><span class="p">(</span><span class="s1">'month'</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">month</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount_cents</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">read_parquet</span><span class="p">(</span><span class="s1">'s3://acme-lake/orders/date=2026-*/*.parquet'</span><span class="p">,</span><span class="w"> </span><span class="n">hive_partitioning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">)</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'paid'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">ALL</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">month</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Distributed engines become necessary when data is many TB per job, when jobs need fault tolerance across hours of work, or when many teams share a platform.</p>
+<h2 id="mapreduce-the-model">MapReduce: the model</h2>
+<p>Google's <strong>MapReduce</strong> (2004) and its open-source version, Hadoop, popularized distributed batch processing on commodity machines:</p>
+<div class="highlight"><pre><span></span><code>input splits ─► map(record) → (key, value) pairs
+                 │ partition by hash(key) → sort → write to local disk
+                 ▼ SHUFFLE: each reducer fetches its keys' data from every mapper
+               reduce(key, [values]) → output files on HDFS
+</code></pre></div>
+
+<p>Word count, the canonical example:</p>
+<div class="highlight"><pre><span></span><code>map("the cat sat on the mat")  → (the,1) (cat,1) (sat,1) (on,1) (the,1) (mat,1)
+shuffle                         → the: [1,1,1,...]   cat: [1,...]
+reduce(the, [1,1,1,...])        → (the, 18234)
+</code></pre></div>
+
+<p>Key ideas that survive in every later system:</p>
+<ul>
+<li>Move computation to the data, so that tasks run on the machines that store their input blocks.</li>
+<li><strong>Deterministic tasks</strong> can be re-executed on failure. Task-level retries replace distributed transactions.</li>
+<li><strong>Combiners</strong> pre-aggregate map output locally, which reduces shuffle volume.</li>
+</ul>
+<p>Its weaknesses: every job writes intermediate results to disk, multi-step pipelines become chains of jobs, and iterative algorithms such as machine learning and graph algorithms are slow. HDFS still exists in some places. Most new platforms use object storage (S3, GCS, ADLS) instead.</p>
+<h2 id="apache-spark">Apache Spark</h2>
+<p><strong>Spark</strong> (2010s, Berkeley AMPLab) generalizes MapReduce:</p>
+<ul>
+<li>It builds a <strong>DAG</strong> of transformations over partitioned datasets.</li>
+<li>It keeps data in memory between stages where possible.</li>
+<li>It optimizes queries through a SQL engine (Catalyst optimizer, Tungsten execution).</li>
+<li>It provides APIs in Scala, Java, Python (PySpark) and SQL, and supports batch, streaming and ML.</li>
+</ul>
+<h3 id="architecture">Architecture</h3>
+<div class="highlight"><pre><span></span><code>driver program (SparkSession)
+   │  builds logical plan → optimized physical plan → stages → tasks
+   ▼
+cluster manager (Kubernetes, YARN, Databricks, EMR)
+   ▼
+executors (JVM processes on worker nodes), each with N cores and a heap
+   └─ run tasks: one task processes one partition
+</code></pre></div>
+
+<h3 id="lazy-transformations-and-actions">Lazy transformations and actions</h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">functions</span> <span class="k">as</span> <span class="n">F</span>
+
+<span class="n">spark</span> <span class="o">=</span> <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span><span class="o">.</span><span class="n">appName</span><span class="p">(</span><span class="s2">"attribution"</span><span class="p">)</span><span class="o">.</span><span class="n">getOrCreate</span><span class="p">()</span>
+
+<span class="n">clicks</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="s2">"s3://acme-lake/clicks/date=2026-03-*/"</span><span class="p">)</span>          <span class="c1"># transformation: lazy</span>
+<span class="n">orders</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="s2">"s3://acme-lake/orders/date=2026-03-*/"</span><span class="p">)</span>
+
+<span class="n">paid</span> <span class="o">=</span> <span class="n">orders</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"paid"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"order_id"</span><span class="p">,</span> <span class="s2">"user_id"</span><span class="p">,</span> <span class="s2">"amount_cents"</span><span class="p">,</span> <span class="s2">"created_at"</span><span class="p">)</span>
+<span class="n">last_click</span> <span class="o">=</span> <span class="p">(</span><span class="n">clicks</span>
+    <span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s2">"user_id"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">max_by</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">,</span> <span class="s2">"ts"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"last_channel"</span><span class="p">)))</span>                     <span class="c1"># wide: needs a shuffle by user_id</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="n">paid</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">last_click</span><span class="p">,</span> <span class="s2">"user_id"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">)</span>                              <span class="c1"># wide: shuffle (or broadcast)</span>
+              <span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s2">"last_channel"</span><span class="p">)</span>
+              <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="s2">"amount_cents"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"revenue_cents"</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"orders"</span><span class="p">)))</span>
+
+<span class="n">result</span><span class="o">.</span><span class="n">write</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="s2">"overwrite"</span><span class="p">)</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="s2">"s3://acme-lake/marts/attribution/month=2026-03/"</span><span class="p">)</span>   <span class="c1"># action: runs the job</span>
+</code></pre></div>
+
+<p>Transformations build a plan. <strong>Actions</strong> (<code>write</code>, <code>count</code>, <code>collect</code>, <code>show</code>) trigger execution.</p>
+<ul>
+<li><strong>Narrow transformations</strong> (<code>select</code>, <code>where</code>, <code>withColumn</code>) work on each partition independently and are <strong>pipelined</strong> together within a stage.</li>
+<li><strong>Wide transformations</strong> (<code>groupBy</code>, <code>join</code>, <code>distinct</code>, <code>orderBy</code>, <code>repartition</code>) need a <strong>shuffle</strong>, which ends one stage and starts another.</li>
+</ul>
+<p><code>explain()</code> shows the physical plan:</p>
+<div class="highlight"><pre><span></span><code>== Physical Plan ==
+AdaptiveSparkPlan
++- HashAggregate(keys=[last_channel], functions=[sum(amount_cents), count(1)])
+   +- Exchange hashpartitioning(last_channel, 200)                         ← shuffle
+      +- HashAggregate(keys=[last_channel], functions=[partial_sum(...)])   ← map-side partial aggregation
+         +- SortMergeJoin [user_id], [user_id], LeftOuter
+            :- Sort [user_id]
+            :  +- Exchange hashpartitioning(user_id, 200)                  ← shuffle
+            :     +- Filter (status = paid)
+            :        +- FileScan parquet [order_id,user_id,amount_cents,created_at,status]
+            :              PushedFilters: [EqualTo(status,paid)], PartitionFilters: [...]
+            +- Sort [user_id]
+               +- ObjectHashAggregate(keys=[user_id], functions=[max_by(channel, ts)])
+                  +- Exchange hashpartitioning(user_id, 200)               ← shuffle
+                     +- ...
+</code></pre></div>
+
+<p>How to read it:</p>
+<ul>
+<li><code>PushedFilters</code> and <code>PartitionFilters</code> show filters applied at the Parquet scan (Chapter 1).</li>
+<li>Each <code>Exchange</code> is a shuffle.</li>
+<li><code>partial_sum</code> before the shuffle is the combiner idea from MapReduce.</li>
+</ul>
+<h3 id="the-shuffle">The shuffle</h3>
+<p>In a shuffle, every map task writes its output partitioned by key to local disk, and every reduce task fetches its partition from every map task. For M map tasks and R reduce tasks, that is M × R fetches. The volume crosses the network and disks. Shuffles are typically the most expensive part of a job. To reduce them:</p>
+<ul>
+<li>Filter and project <strong>before</strong> wide operations. The optimizer does much of this automatically, but not across UDFs or cached data.</li>
+<li>Use <strong>broadcast joins</strong> when one side is small, up to roughly hundreds of MB. The small table is sent to every executor and the large table is not shuffled at all. Spark does this automatically below <code>spark.sql.autoBroadcastJoinThreshold</code> (10 MB by default). Raise the threshold, or hint <code>F.broadcast(dim)</code>, for larger dimension tables.</li>
+<li>Pre-partition or <strong>bucket</strong> tables that are repeatedly joined on the same key. Storage-partitioned joins in Iceberg avoid the shuffle when both sides are bucketed identically.</li>
+<li>Aggregate before joining when possible.</li>
+</ul>
+<h3 id="partitions-and-parallelism">Partitions and parallelism</h3>
+<ul>
+<li>Input partitions follow file splits (<code>spark.sql.files.maxPartitionBytes</code>, 128 MB by default).</li>
+<li>Shuffle partitions are set by <code>spark.sql.shuffle.partitions</code> (default 200). <strong>Adaptive Query Execution</strong> (AQE, on by default since Spark 3.2) coalesces small shuffle partitions at run time.</li>
+<li>Aim for tasks that process roughly 100–200 MB and run for at least seconds. Thousands of tiny tasks waste scheduling overhead. A few huge tasks waste parallelism and spill to disk.</li>
+<li>Total task slots = executors × cores per executor. A stage with fewer partitions than slots leaves cores idle.</li>
+</ul>
+<h3 id="data-skew">Data skew</h3>
+<p><strong>Skew</strong> happens when a few keys hold a disproportionate share of the data. Examples are a "null" user ID for anonymous clicks, one giant customer, or a default country. One reduce task then gets 40% of the data and runs for an hour while the others finish in minutes. The Spark UI's stage page shows it: max task duration and shuffle read size far above the median.</p>
+<p>Fixes:</p>
+<ul>
+<li><strong>AQE skew join handling</strong> (<code>spark.sql.adaptive.skewJoin.enabled</code>, on by default) splits oversized partitions automatically for sort-merge joins.</li>
+<li>Handle hot keys separately, for example by filtering out null keys and processing them on their own.</li>
+<li><strong>Salting</strong>: add a random suffix (0..N−1) to the hot key on the large side, and replicate the small side N times with each suffix. The hot key is then spread over N tasks.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">N</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="n">big_salted</span> <span class="o">=</span> <span class="n">big</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"salt"</span><span class="p">,</span> <span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span> <span class="o">*</span> <span class="n">N</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="s2">"int"</span><span class="p">))</span>
+<span class="n">small_salted</span> <span class="o">=</span> <span class="n">small</span><span class="o">.</span><span class="n">crossJoin</span><span class="p">(</span><span class="n">spark</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="n">N</span><span class="p">)</span><span class="o">.</span><span class="n">withColumnRenamed</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"salt"</span><span class="p">))</span>
+<span class="n">joined</span> <span class="o">=</span> <span class="n">big_salted</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">small_salted</span><span class="p">,</span> <span class="p">[</span><span class="s2">"user_id"</span><span class="p">,</span> <span class="s2">"salt"</span><span class="p">])</span>
+</code></pre></div>
+
+<h3 id="memory-spills-and-caching">Memory, spills and caching</h3>
+<p>Executor memory is split into execution memory (shuffles, joins, sorts) and storage memory (cached data), which share a unified region, plus overhead memory outside the JVM heap (<code>spark.executor.memoryOverhead</code>, needed for PySpark workers, Arrow and native libraries). When execution memory runs out, Spark <strong>spills</strong> to disk. That shows up as "Spill (Memory/Disk)" in the UI and slows tasks considerably. Containers killed for exceeding memory, reported as "Container killed by YARN/Kubernetes for exceeding memory limits", usually need more overhead memory, not more heap.</p>
+<p><code>df.cache()</code> keeps a DataFrame in memory for reuse across multiple actions. Cache only data that is reused, and <code>unpersist()</code> it afterwards.</p>
+<h3 id="python-and-udfs">Python and UDFs</h3>
+<p>PySpark DataFrame operations run inside the JVM engine, so they are fast. Python <strong>UDFs</strong> (<code>@udf</code>) ship each row to Python worker processes and serialize it in both directions. They are slow, and the optimizer cannot see inside them. Use built-in functions (<code>F.when</code>, <code>F.regexp_extract</code>, <code>F.transform</code>) whenever possible. Next best are <strong>pandas/Arrow UDFs</strong> (<code>@pandas_udf</code>), which process Arrow batches in vectorized form.</p>
+<h3 id="reading-the-spark-ui">Reading the Spark UI</h3>
+<p>For a slow job, check in order:</p>
+<ol>
+<li><strong>Jobs and stages</strong>: which stage takes the time?</li>
+<li><strong>Stage detail</strong>: task duration distribution (skew), shuffle read/write volume, spills, GC time.</li>
+<li><strong>SQL tab</strong>: the physical plan with row counts per operator. Look for a join that exploded rows, a missing broadcast, or unexpected full scans.</li>
+<li><strong>Executors</strong>: failed tasks, GC time, memory.</li>
+</ol>
+<h2 id="execution-engines-beyond-spark">Execution engines beyond Spark</h2>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trino / Presto</strong></td>
+<td>Distributed SQL query engine over lakes and many sources; interactive analytics, MPP pipelined execution (no disk between stages by default)</td>
+</tr>
+<tr>
+<td><strong>Spark with native engines</strong></td>
+<td>Photon (Databricks), Apache Gluten + Velox, DataFusion Comet: replace JVM execution with vectorized C++/Rust for 2–5× speed-ups</td>
+</tr>
+<tr>
+<td><strong>Apache Flink (batch mode)</strong></td>
+<td>Unified batch/stream engine (Chapter 4)</td>
+</tr>
+<tr>
+<td><strong>Dask, Ray</strong></td>
+<td>Python-native distributed computing; Ray dominant for distributed ML and data preprocessing for AI</td>
+</tr>
+<tr>
+<td><strong>Polars, DuckDB</strong></td>
+<td>Single-node, vectorized, extremely fast; DuckDB also embedded in many tools</td>
+</tr>
+<tr>
+<td><strong>Cloud warehouses</strong></td>
+<td>BigQuery, Snowflake, Redshift — managed distributed SQL (Chapter 3)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fault-tolerance-and-idempotent-jobs">Fault tolerance and idempotent jobs</h2>
+<p>Distributed engines recover from task failures by recomputing lost partitions from their lineage (Spark) or from shuffle files. <strong>Jobs</strong> must also be safe to re-run, because orchestrators retry failures and engineers backfill history:</p>
+<ul>
+<li>Write outputs by <strong>overwriting a deterministic partition</strong> (<code>month=2026-03</code>), not by appending. A re-run then replaces the output instead of duplicating it.</li>
+<li>Use atomic commits: table formats (Chapter 3), or write to a temporary path and then swap. A failed job must never leave half-written output that downstream jobs read.</li>
+<li>Parameterize jobs by <strong>logical date</strong> (the data interval being processed), not by "now". Re-running March then produces March, even when it runs in June.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Try single-node engines (DuckDB, Polars) first: one large machine handles hundreds of GB to a few TB.</li>
+<li>MapReduce established map → shuffle → reduce, data locality, re-executable tasks and combiners.</li>
+<li>Spark builds lazy DAGs of narrow (pipelined) and wide (shuffling) transformations, optimized by Catalyst and AQE; <code>explain()</code> shows pushed filters, exchanges and join strategies.</li>
+<li>Shuffles dominate cost: filter and project early, broadcast small tables, bucket repeated joins, aggregate before joining.</li>
+<li>Size tasks to ~100–200 MB; fix skew with AQE, separate hot-key handling or salting; watch spills and memory overhead; prefer built-in functions or pandas UDFs over Python UDFs.</li>
+<li>Trino, native engines (Photon, Velox, Comet), Ray and warehouses complement Spark; jobs must be idempotent, atomic and parameterized by logical date.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Query 50 GB of Parquet with DuckDB on one machine and with Spark on a small cluster; compare time and cost.</li>
+<li>Run a join with and without a broadcast hint and compare shuffle volumes in the Spark UI.</li>
+<li>Create a dataset where one key holds 30% of rows; observe skew in the stage task-duration distribution, then fix it with salting and with AQE.</li>
+<li>Replace a Python UDF with built-in functions and with a pandas UDF; measure the difference.</li>
+<li>Make a daily job idempotent by overwriting a date partition, then run it twice and prove the output is identical.</li>
+</ol>
+</div>
+<h1 id="warehouses-lakes-and-lakehouses-snowflake-bigquery-iceberg-and-delta">Warehouses, Lakes and Lakehouses: Snowflake, BigQuery, Iceberg and Delta</h1>
+<h2 id="the-problem_2">The problem</h2>
+<p>A company stores raw data as Parquet files in S3 (a "data lake"), because it is cheap and every tool can read it. Soon, two jobs write to the same table at once and corrupt it. A failed job leaves half-written files that dashboards read. Nobody can delete a user's data for GDPR without rewriting terabytes. Schema changes break readers. Meanwhile another team pays a lot for a cloud warehouse that does all of this correctly but locks the data into one vendor. Open <strong>table formats</strong> bring warehouse guarantees to files in object storage. Understanding both warehouses and lakehouses is how teams choose their data platform.</p>
+<h2 id="first-principle-a-table-is-more-than-files-it-needs-atomic-commits-a-consistent-snapshot-for-readers-schema-and-partition-metadata-and-efficient-row-level-changes-warehouses-provide-these-inside-a-managed-service-and-table-formats-provide-them-as-open-metadata-over-files-in-object-storage">First principle: a table is more than files — it needs atomic commits, a consistent snapshot for readers, schema and partition metadata, and efficient row-level changes; warehouses provide these inside a managed service, and table formats provide them as open metadata over files in object storage</h2>
+<h2 id="cloud-data-warehouses">Cloud data warehouses</h2>
+<p>Modern cloud warehouses <strong>separate storage from compute</strong>. Data lives in cheap, durable object storage in a proprietary columnar format, and stateless compute clusters scale independently, often per team or per workload.</p>
+<table>
+<thead>
+<tr>
+<th>Warehouse</th>
+<th>Architecture notes</th>
+<th>Billing model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Snowflake</strong></td>
+<td>Micro-partitions (50–500 MB uncompressed, immutable, with min/max metadata); "virtual warehouses" (compute clusters) sized XS–6XL, auto-suspend/resume; time travel, zero-copy cloning</td>
+<td>Credits per second of warehouse uptime + storage</td>
+</tr>
+<tr>
+<td><strong>BigQuery</strong></td>
+<td>Serverless: Dremel execution tree, Capacitor columnar storage, Colossus storage, shuffle tier in memory</td>
+<td>On-demand bytes scanned (≈ $6.25 per TiB in many regions) or reserved slots (capacity editions)</td>
+</tr>
+<tr>
+<td><strong>Redshift</strong></td>
+<td>MPP cluster with leader and compute nodes; RA3 nodes with managed storage; Redshift Serverless</td>
+<td>Node-hours or RPU-hours</td>
+</tr>
+<tr>
+<td><strong>Databricks SQL</strong></td>
+<td>Lakehouse: SQL warehouses over Delta tables, Photon engine</td>
+<td>DBUs + cloud compute</td>
+</tr>
+<tr>
+<td><strong>ClickHouse</strong></td>
+<td>Open-source columnar database; MergeTree engine with sorted parts; extremely fast for real-time analytics and logs</td>
+<td>Self-hosted or ClickHouse Cloud</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-query-cost-is-controlled">How query cost is controlled</h3>
+<p>Warehouse costs follow from bytes scanned and compute time. The same habits reduce both:</p>
+<ul>
+<li><strong>Select only the needed columns.</strong> <code>SELECT *</code> on a 300-column table scans every column. In BigQuery, that alone can cost hundreds of dollars per query.</li>
+<li><strong>Filter on partitioning and clustering columns.</strong> In BigQuery, set <code>require_partition_filter = true</code> on large tables so that unfiltered queries are rejected.</li>
+<li><strong>Materialize</strong> heavy intermediate results, using incremental models (Chapter 5) and materialized views. Recomputing them for every dashboard refresh is expensive.</li>
+<li>Use <strong>auto-suspend</strong> of idle compute (Snowflake: 60 seconds), separate warehouses per workload (ETL vs BI vs data science), resource monitors and budgets.</li>
+<li>Look at the query profile (Snowflake Query Profile, BigQuery execution details). It shows partitions scanned vs total, spills to remote storage, and exploding joins.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">-- BigQuery: partitioned and clustered table</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">analytics</span><span class="p">.</span><span class="n">orders</span>
+<span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>
+<span class="k">CLUSTER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">country</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+<span class="k">OPTIONS</span><span class="w"> </span><span class="p">(</span><span class="n">require_partition_filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">TRUE</span><span class="p">)</span>
+<span class="k">AS</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">staging</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>
+
+<span class="c1">-- dry run shows bytes to be scanned before running (bq query --dry_run)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">country</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">amount_cents</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">analytics</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2026-03-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2026-03-31'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">country</span><span class="p">;</span>
+</code></pre></div>
+
+<h2 id="data-lakes-and-their-problems">Data lakes and their problems</h2>
+<p>A <strong>data lake</strong> is files in object storage, organized by directory conventions and catalogued in a metastore (Hive Metastore, AWS Glue). It is cheap, open, and holds any kind of data. The Hive-style table, "a table is a directory of files", has serious flaws:</p>
+<ul>
+<li><strong>No atomicity.</strong> A job that writes 500 files and fails after 300 leaves readers seeing a partial table.</li>
+<li><strong>No isolation.</strong> Concurrent writers overwrite each other. Readers listing a directory during a write see an inconsistent set of files.</li>
+<li><strong>Listing cost.</strong> Planning a query lists thousands of prefixes in object storage, which is slow and expensive.</li>
+<li><strong>No row-level changes.</strong> Deleting one user's rows means rewriting whole partitions by hand.</li>
+<li><strong>Fragile schema evolution.</strong> Renaming a column breaks readers that match columns by name or by position.</li>
+</ul>
+<h2 id="open-table-formats-iceberg-delta-lake-hudi">Open table formats: Iceberg, Delta Lake, Hudi</h2>
+<p>Table formats add a <strong>metadata layer</strong> that tracks exactly which data files make up each version of a table.</p>
+<h3 id="apache-iceberg">Apache Iceberg</h3>
+<p>Iceberg was created at Netflix and is now supported by Snowflake, BigQuery, AWS (S3 Tables, Athena, EMR), Databricks, Trino, Spark, Flink and DuckDB.</p>
+<div class="highlight"><pre><span></span><code>catalog (REST catalog, Glue, Nessie, Polaris, Unity) → pointer to current metadata file
+metadata.json (v12)  : schema(s), partition spec(s), sort order, snapshot list, current snapshot
+   └── manifest list (snapshot 8812)  : list of manifests + partition summaries
+         └── manifest files            : list of data files + per-file stats (row count, column min/max, null counts)
+               └── data files (Parquet) and delete files
+</code></pre></div>
+
+<p><strong>Commits are atomic.</strong> A writer creates new data files and metadata, then atomically swaps the catalog's pointer from metadata v12 to v13 with a compare-and-swap. If another writer committed first, the swap fails, and the writer retries after checking for conflicts: <strong>optimistic concurrency</strong> (Book 21, Chapter 5). Readers always use one snapshot, so they see either all of a commit or none of it.</p>
+<p>Other capabilities:</p>
+<ul>
+<li><strong>Time travel</strong>: <code>SELECT * FROM orders FOR TIMESTAMP AS OF '2026-03-01 00:00:00'</code>, or by snapshot ID. Useful for reproducing reports and debugging.</li>
+<li><strong>Schema evolution by column ID</strong>: add, drop, rename or reorder columns safely, because files store field IDs and not only names.</li>
+<li><strong>Hidden partitioning</strong>: the partition spec is <code>days(created_at)</code>, <code>bucket(16, customer_id)</code> or <code>truncate(...)</code>. Users filter on <code>created_at</code> and pruning happens automatically, with no separate <code>date</code> column for users to forget. <strong>Partition evolution</strong> changes the spec for new data without rewriting old data.</li>
+<li><strong>Row-level deletes and updates</strong>: copy-on-write rewrites affected files, which suits read-heavy tables. Merge-on-read writes <strong>delete files</strong> (position deletes, or deletion vectors in format v3) that readers apply, which suits frequent updates. Compaction later merges them in.</li>
+<li><strong>Maintenance</strong>: <code>rewrite_data_files</code> (compaction), <code>expire_snapshots</code> (delete old versions and their unreferenced files), <code>remove_orphan_files</code>, <code>rewrite_manifests</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Spark SQL with Iceberg</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">lake</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">order_id</span><span class="w"> </span><span class="nb">BIGINT</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">BIGINT</span><span class="p">,</span><span class="w"> </span><span class="n">country</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span>
+<span class="w">  </span><span class="n">amount_cents</span><span class="w"> </span><span class="nb">BIGINT</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="p">)</span>
+<span class="k">USING</span><span class="w"> </span><span class="n">iceberg</span>
+<span class="n">PARTITIONED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="p">(</span><span class="n">days</span><span class="p">(</span><span class="n">created_at</span><span class="p">),</span><span class="w"> </span><span class="n">bucket</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="p">));</span>
+
+<span class="n">MERGE</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">lake</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="n">t</span>
+<span class="k">USING</span><span class="w"> </span><span class="n">updates</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">order_id</span>
+<span class="k">WHEN</span><span class="w"> </span><span class="n">MATCHED</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">op</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'delete'</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">DELETE</span>
+<span class="k">WHEN</span><span class="w"> </span><span class="n">MATCHED</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="o">*</span>
+<span class="k">WHEN</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">MATCHED</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+
+<span class="c1">-- GDPR erasure: a row-level delete, then expire snapshots so old files containing the data are removed</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">lake</span><span class="p">.</span><span class="n">sales</span><span class="p">.</span><span class="n">orders</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4242</span><span class="p">;</span>
+<span class="k">CALL</span><span class="w"> </span><span class="n">lake</span><span class="p">.</span><span class="k">system</span><span class="p">.</span><span class="n">expire_snapshots</span><span class="p">(</span><span class="k">table</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'sales.orders'</span><span class="p">,</span><span class="w"> </span><span class="n">older_than</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="s1">'2026-03-08 00:00:00'</span><span class="p">);</span>
+<span class="k">CALL</span><span class="w"> </span><span class="n">lake</span><span class="p">.</span><span class="k">system</span><span class="p">.</span><span class="n">rewrite_data_files</span><span class="p">(</span><span class="k">table</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'sales.orders'</span><span class="p">,</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s1">'created_at &gt;= TIMESTAMP ''2026-03-01'''</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Note that time travel conflicts with deletion requirements. Data deleted from the current snapshot remains in old snapshots until they are expired and the files are removed. Set snapshot retention to fit your legal deletion deadlines.</p>
+<h3 id="delta-lake-and-hudi">Delta Lake and Hudi</h3>
+<ul>
+<li><strong>Delta Lake</strong> (Databricks, open source) keeps a transaction log of JSON commit files with periodic Parquet checkpoints in <code>_delta_log/</code>. It offers similar features: ACID, time travel, MERGE, deletion vectors, liquid clustering, change data feed. <strong>UniForm</strong> writes Iceberg-compatible metadata so that Iceberg readers can read Delta tables.</li>
+<li><strong>Apache Hudi</strong> (Uber) is optimized for upserts and incremental pulls ("give me the records changed since commit X"), with copy-on-write and merge-on-read tables.</li>
+</ul>
+<p>In 2024–2025 the industry converged on Iceberg as the interoperable standard. Databricks acquired Tabular, the company founded by Iceberg's creators, and Snowflake, AWS and Google all support it.</p>
+<h2 id="the-lakehouse">The lakehouse</h2>
+<p>A <strong>lakehouse</strong> combines:</p>
+<ul>
+<li>open formats (Parquet plus a table format) in object storage, as the single copy of data;</li>
+<li>a catalog for governance;</li>
+<li>multiple engines on the same tables: Spark for ETL, Trino or a warehouse for BI, Python and ML tools for data science, Flink for streaming.</li>
+</ul>
+<p>Compared with copying data into a warehouse, it avoids lock-in and duplicate copies, and ML workloads can read the same tables. The costs are more components to operate (catalog, compaction, snapshot expiry, access control across engines) and sometimes lower interactive performance than a tuned warehouse.</p>
+<p>Many organizations run both. They keep the lake or lakehouse as the system of record for large and raw data, and use a warehouse for curated marts and BI, increasingly by having the warehouse query Iceberg tables directly.</p>
+<h2 id="catalogs-and-access-control">Catalogs and access control</h2>
+<p>A catalog maps table names to metadata locations and enforces permissions:</p>
+<ul>
+<li>Hive Metastore (legacy) and AWS Glue;</li>
+<li>Iceberg REST catalog implementations: Apache Polaris, Unity Catalog, Nessie (adds git-like branches for data), Lakekeeper.</li>
+</ul>
+<p>Governance features include table, column and row-level permissions, column masking for PII, lineage and auditing (Chapter 6). Because many engines access the same files, enforce permissions in the catalog using <strong>credential vending</strong>: the catalog hands each engine short-lived, scoped storage credentials. Broad bucket access for every engine bypasses governance.</p>
+<h2 id="real-time-analytics-stores">Real-time analytics stores</h2>
+<p>Dashboards that need second-level freshness and sub-second queries over event streams use specialized engines:</p>
+<ul>
+<li><strong>ClickHouse</strong>: MergeTree tables sorted by a primary key, with materialized views that aggregate on insert. Used for observability (Book 07) and product analytics.</li>
+<li><strong>Apache Pinot</strong>: LinkedIn's "who viewed your profile" and Uber Eats dashboards. Star-tree indexes, upserts, and ingestion directly from Kafka.</li>
+<li><strong>Apache Druid</strong>: time-series rollups.</li>
+<li><strong>StarRocks / Apache Doris</strong>: MPP with materialized views, and queries over lake formats.</li>
+</ul>
+<p>They ingest from Kafka continuously and pre-aggregate on write, which trades storage and flexibility for query speed.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Cloud warehouses separate storage and compute; Snowflake (micro-partitions, virtual warehouses), BigQuery (serverless, bytes scanned), Redshift, Databricks SQL and ClickHouse differ in architecture and billing.</li>
+<li>Control warehouse cost by selecting columns, filtering on partition/cluster keys, materializing, auto-suspending and reading query profiles.</li>
+<li>Hive-style lakes lack atomicity, isolation, cheap planning, row-level changes and safe schema evolution.</li>
+<li>Iceberg's catalog → metadata → manifest list → manifests → data-file tree provides atomic optimistic commits, snapshots and time travel, ID-based schema evolution, hidden and evolvable partitioning, row-level deletes and maintenance procedures; Delta and Hudi offer similar features.</li>
+<li>Lakehouses keep one open copy of data for many engines, governed by catalogs with credential vending; warehouses and lakehouses increasingly coexist over Iceberg.</li>
+<li>ClickHouse, Pinot, Druid and StarRocks serve real-time analytics with pre-aggregation on ingest.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Create an Iceberg table locally (Spark or PyIceberg with a SQLite catalog), insert data in three commits, and query each snapshot with time travel.</li>
+<li>Run two concurrent writers against the same Iceberg table and observe the optimistic-concurrency conflict and retry.</li>
+<li>Delete one customer's rows, then expire snapshots and remove orphan files; verify the old data files are gone.</li>
+<li>Compare BigQuery bytes scanned (with <code>--dry_run</code>) for <code>SELECT *</code>, a column-pruned query, and a query filtered on the partition column.</li>
+<li>Load a Kafka topic of events into ClickHouse with a materialized view that keeps per-minute aggregates, and query them.</li>
+</ol>
+</div>
+<h1 id="stream-processing-event-time-windows-state-and-exactly-once">Stream Processing: Event Time, Windows, State and Exactly-Once</h1>
+<h2 id="the-problem_3">The problem</h2>
+<p>Fraud detection must flag a card used in two countries within ten minutes. A delivery app must show restaurants' live order counts. Ads billing must count clicks per campaign per minute, correctly, even though some phones send events hours late after regaining connectivity. Batch jobs that run nightly cannot do any of this. Stream processing computes continuously over unbounded data. Its difficulties are time, state and correctness under failures.</p>
+<h2 id="first-principle-a-stream-processor-maintains-state-that-is-updated-by-each-event-and-produces-results-continuously-correct-results-require-reasoning-in-event-time-with-watermarks-for-lateness-and-fault-tolerance-requires-checkpointing-state-consistently-with-input-positions-and-output-commits">First principle: a stream processor maintains state that is updated by each event and produces results continuously; correct results require reasoning in event time with watermarks for lateness, and fault tolerance requires checkpointing state consistently with input positions and output commits</h2>
+<h2 id="streams-and-the-log">Streams and the log</h2>
+<p>The foundation is a durable, partitioned, replayable log, usually Kafka (Book 22, Chapter 6), or Pulsar, Kinesis, Redpanda or Pub/Sub. Producers append events. Stream processors consume them, keep state, and emit results to other topics, databases or serving stores. Because the log is replayable, a processor can be restarted from a position, or a new version can <strong>reprocess history</strong>. This is the Kappa architecture: one streaming code path, with replay used instead of a separate batch path. The older <strong>Lambda architecture</strong> ran batch and streaming paths in parallel and merged the results, which meant maintaining two implementations of the same logic.</p>
+<h2 id="time">Time</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Event time</strong></td>
+<td>When the event actually happened (a timestamp in the event, set by the device or service)</td>
+</tr>
+<tr>
+<td><strong>Ingestion time</strong></td>
+<td>When the event reached the log</td>
+</tr>
+<tr>
+<td><strong>Processing time</strong></td>
+<td>When the processor handles it</td>
+</tr>
+</tbody>
+</table>
+<p>They differ because of network delays, offline mobile clients, retries, backlogs and reprocessing. Computing "clicks per minute" by processing time gives wrong answers whenever there is lag, and completely wrong answers when replaying history. Correct analytics use <strong>event time</strong>.</p>
+<h3 id="watermarks">Watermarks</h3>
+<p>Events arrive out of order, so when can a processor finalize the window 10:00–10:01? A <strong>watermark</strong> is the processor's assertion that no more events with timestamps earlier than W are expected. A common strategy is <strong>bounded out-of-orderness</strong>: watermark = maximum event time seen − allowed delay (for example 30 seconds). When the watermark passes 10:01, the window fires.</p>
+<div class="highlight"><pre><span></span><code>events arrive (event time):  10:00:05  10:00:40  10:00:20  10:01:10  10:00:55(late?)  10:01:45
+max seen:                    10:00:05  10:00:40  10:00:40  10:01:10  10:01:10         10:01:45
+watermark (max − 30 s):      09:59:35  10:00:10  10:00:10  10:00:40  10:00:40         10:01:15 → window [10:00, 10:01) fires
+</code></pre></div>
+
+<p>The event at 10:00:55 arrived while the watermark was 10:00:40, so it is still in time. Events arriving after the window has fired are <strong>late</strong>. You can drop them, send them to a side output for correction, or keep the window state for an <strong>allowed lateness</strong> period and emit updated results. Downstream systems must then handle updates, for example by upserting results by window key.</p>
+<p>The trade-off is latency against completeness. A larger delay produces more complete results, emitted later. Idle partitions stall watermarks, because the watermark is the minimum across inputs. Configure idleness detection so that one quiet partition does not hold back every window.</p>
+<h2 id="windows">Windows</h2>
+<table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tumbling</strong></td>
+<td>Fixed size, non-overlapping</td>
+<td>Clicks per campaign per minute</td>
+</tr>
+<tr>
+<td><strong>Sliding (hopping)</strong></td>
+<td>Fixed size, advancing by a smaller step; events belong to several windows</td>
+<td>Average latency over 5 minutes, updated every 30 s</td>
+</tr>
+<tr>
+<td><strong>Session</strong></td>
+<td>Groups events separated by gaps shorter than a timeout; variable length per key</td>
+<td>User sessions with 30-minute inactivity gap</td>
+</tr>
+<tr>
+<td><strong>Global + triggers</strong></td>
+<td>Custom firing logic</td>
+<td>"Emit when 100 events or 1 minute"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="apache-flink">Apache Flink</h2>
+<p><strong>Flink</strong> is the most capable open-source stream processor and is widely used: Alibaba, Uber, Netflix, Stripe, and the managed offerings from Confluent and AWS. It processes events one at a time with low latency, keeps large keyed state, and provides exactly-once state consistency.</p>
+<div class="highlight"><pre><span></span><code><span class="n">DataStream</span><span class="o">&lt;</span><span class="n">Click</span><span class="o">&gt;</span><span class="w"> </span><span class="n">clicks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">.</span><span class="na">fromSource</span><span class="p">(</span><span class="n">kafkaSource</span><span class="p">,</span><span class="w"> </span>
+<span class="w">        </span><span class="n">WatermarkStrategy</span><span class="p">.</span><span class="o">&lt;</span><span class="n">Click</span><span class="o">&gt;</span><span class="n">forBoundedOutOfOrderness</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span>
+<span class="w">                </span><span class="p">.</span><span class="na">withTimestampAssigner</span><span class="p">((</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">eventTimeMillis</span><span class="p">())</span>
+<span class="w">                </span><span class="p">.</span><span class="na">withIdleness</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofMinutes</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span>
+<span class="w">        </span><span class="s">"clicks"</span><span class="p">);</span>
+
+<span class="n">DataStream</span><span class="o">&lt;</span><span class="n">CampaignCount</span><span class="o">&gt;</span><span class="w"> </span><span class="n">perMinute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clicks</span>
+<span class="w">        </span><span class="p">.</span><span class="na">keyBy</span><span class="p">(</span><span class="n">Click</span><span class="p">::</span><span class="n">campaignId</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">window</span><span class="p">(</span><span class="n">TumblingEventTimeWindows</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofMinutes</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">allowedLateness</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofMinutes</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">sideOutputLateData</span><span class="p">(</span><span class="n">lateTag</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">aggregate</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">CountAggregate</span><span class="p">(),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AttachWindowInfo</span><span class="p">());</span>
+
+<span class="n">perMinute</span><span class="p">.</span><span class="na">sinkTo</span><span class="p">(</span><span class="n">jdbcUpsertSink</span><span class="p">);</span><span class="w">      </span><span class="c1">// upsert by (campaign_id, window_start) so late updates overwrite</span>
+</code></pre></div>
+
+<p>Flink SQL expresses the same logic declaratively:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">clicks</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">campaign_id</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="w"> </span><span class="n">STRING</span><span class="p">,</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="w">  </span><span class="n">WATERMARK</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ts</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'30'</span><span class="w"> </span><span class="k">SECOND</span>
+<span class="p">)</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="p">(</span><span class="s1">'connector'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'kafka'</span><span class="p">,</span><span class="w"> </span><span class="s1">'topic'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'clicks'</span><span class="p">,</span><span class="w"> </span><span class="s1">'format'</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'avro-confluent'</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="n">campaign_id</span><span class="p">,</span><span class="w"> </span><span class="n">window_start</span><span class="p">,</span><span class="w"> </span><span class="n">window_end</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">clicks</span>
+<span class="k">FROM</span><span class="w"> </span><span class="k">TABLE</span><span class="p">(</span><span class="n">TUMBLE</span><span class="p">(</span><span class="k">TABLE</span><span class="w"> </span><span class="n">clicks</span><span class="p">,</span><span class="w"> </span><span class="k">DESCRIPTOR</span><span class="p">(</span><span class="n">ts</span><span class="p">),</span><span class="w"> </span><span class="nb">INTERVAL</span><span class="w"> </span><span class="s1">'1'</span><span class="w"> </span><span class="k">MINUTE</span><span class="p">))</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">campaign_id</span><span class="p">,</span><span class="w"> </span><span class="n">window_start</span><span class="p">,</span><span class="w"> </span><span class="n">window_end</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="keyed-state">Keyed state</h3>
+<p>Operators keep state per key: counts, last-seen locations, session data, ML features. Flink stores it in memory (heap state backend) or in <strong>RocksDB</strong> on local disk, with incremental checkpoints. RocksDB supports state far larger than memory, in the terabytes across a cluster. Set <strong>state TTL</strong> on keys that go inactive, or state grows forever.</p>
+<p>The fraud example is keyed state plus timers:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span> <span class="nc">TwoCountriesDetector</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">KeyedProcessFunction</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">CardTxn</span><span class="p">,</span><span class="w"> </span><span class="n">Alert</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">ValueState</span><span class="o">&lt;</span><span class="n">CardTxn</span><span class="o">&gt;</span><span class="w"> </span><span class="n">last</span><span class="p">;</span><span class="w">                       </span><span class="c1">// per card</span>
+
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="n">OpenContext</span><span class="w"> </span><span class="n">ctx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">desc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ValueStateDescriptor</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="s">"last"</span><span class="p">,</span><span class="w"> </span><span class="n">CardTxn</span><span class="p">.</span><span class="na">class</span><span class="p">);</span>
+<span class="w">        </span><span class="n">desc</span><span class="p">.</span><span class="na">enableTimeToLive</span><span class="p">(</span><span class="n">StateTtlConfig</span><span class="p">.</span><span class="na">newBuilder</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofHours</span><span class="p">(</span><span class="mi">1</span><span class="p">)).</span><span class="na">build</span><span class="p">());</span>
+<span class="w">        </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getRuntimeContext</span><span class="p">().</span><span class="na">getState</span><span class="p">(</span><span class="n">desc</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">processElement</span><span class="p">(</span><span class="n">CardTxn</span><span class="w"> </span><span class="n">txn</span><span class="p">,</span><span class="w"> </span><span class="n">Context</span><span class="w"> </span><span class="n">ctx</span><span class="p">,</span><span class="w"> </span><span class="n">Collector</span><span class="o">&lt;</span><span class="n">Alert</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">CardTxn</span><span class="w"> </span><span class="n">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">last</span><span class="p">.</span><span class="na">value</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">prev</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">prev</span><span class="p">.</span><span class="na">country</span><span class="p">().</span><span class="na">equals</span><span class="p">(</span><span class="n">txn</span><span class="p">.</span><span class="na">country</span><span class="p">())</span>
+<span class="w">                </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">abs</span><span class="p">(</span><span class="n">txn</span><span class="p">.</span><span class="na">eventTime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">prev</span><span class="p">.</span><span class="na">eventTime</span><span class="p">())</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">ofMinutes</span><span class="p">(</span><span class="mi">10</span><span class="p">).</span><span class="na">toMillis</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">collect</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Alert</span><span class="p">(</span><span class="n">txn</span><span class="p">.</span><span class="na">cardId</span><span class="p">(),</span><span class="w"> </span><span class="n">prev</span><span class="p">,</span><span class="w"> </span><span class="n">txn</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">last</span><span class="p">.</span><span class="na">update</span><span class="p">(</span><span class="n">txn</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="checkpoints-and-exactly-once">Checkpoints and exactly-once</h3>
+<p>Flink periodically takes <strong>distributed snapshots</strong>, using the Chandy–Lamport-style asynchronous barrier snapshotting algorithm:</p>
+<ol>
+<li>The job manager injects <strong>checkpoint barriers</strong> into all sources. The sources record their positions, such as Kafka offsets.</li>
+<li>Barriers flow through the dataflow with the events. When an operator has received the barrier from all its inputs, it snapshots its state asynchronously to durable storage (S3) and forwards the barrier.</li>
+<li>When every sink acknowledges, the checkpoint is complete. It is a consistent cut: source offsets plus all operator state.</li>
+</ol>
+<p>On failure, Flink restarts from the last completed checkpoint. It rewinds the sources to the stored offsets and restores state. Every event affects the state <strong>exactly once</strong>, even though some events are processed twice.</p>
+<p><strong>End-to-end exactly-once</strong> also needs the sinks to cooperate:</p>
+<ul>
+<li><strong>Transactional sinks</strong> using two-phase commit: Flink's Kafka sink writes inside a Kafka transaction and commits it only when the checkpoint completes. Downstream consumers must use <code>isolation.level=read_committed</code>. Output then becomes visible only at checkpoint intervals, so latency ≈ checkpoint interval.</li>
+<li><strong>Idempotent sinks</strong>: upserts keyed by a deterministic ID (<code>campaign_id, window_start</code>). Replaying produces the same rows, which gives effectively-once results without transactions. This is often simpler and lower-latency.</li>
+</ul>
+<p><strong>Savepoints</strong> are manually triggered snapshots used for upgrades. To deploy a new version of a job, stop it with a savepoint and start the new version from it. That requires stable operator IDs (<code>.uid("dedupe-clicks")</code>) and compatible state schemas.</p>
+<h2 id="kafka-streams-and-other-options">Kafka Streams and other options</h2>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Model</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kafka Streams</strong></td>
+<td>Library inside your Java app; state in local RocksDB backed by changelog topics; exactly-once via Kafka transactions</td>
+<td>Stream processing inside microservices without a separate cluster</td>
+</tr>
+<tr>
+<td><strong>Spark Structured Streaming</strong></td>
+<td>Micro-batches (or continuous mode); same DataFrame API as batch</td>
+<td>Teams already on Spark/Databricks; latency of seconds acceptable</td>
+</tr>
+<tr>
+<td><strong>ksqlDB, RisingWave, Materialize</strong></td>
+<td>Streaming SQL databases maintaining incrementally updated materialized views</td>
+<td>Real-time views queried with SQL</td>
+</tr>
+<tr>
+<td><strong>Apache Beam</strong></td>
+<td>Unified programming model; runs on Dataflow, Flink, Spark</td>
+<td>Portability; Google Cloud Dataflow</td>
+</tr>
+<tr>
+<td><strong>Cloud services</strong></td>
+<td>Kinesis Data Analytics (Managed Flink), Dataflow, Confluent Flink</td>
+<td>Managed operations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="streaming-joins">Streaming joins</h2>
+<ul>
+<li><strong>Stream–table (enrichment) join</strong>: enrich each order event with the customer's current tier, using a table that a changelog stream keeps up to date (a compacted topic of customer changes). It must be <strong>temporal</strong>: join with the version valid at the event's time, not the current version, so that reprocessing gives the same results.</li>
+<li><strong>Stream–stream window join</strong>: match <code>PaymentAuthorized</code> with <code>OrderPlaced</code> events for the same order ID within 15 minutes. Both sides are buffered in state for the window.</li>
+<li><strong>Lookup join</strong> against an external database: simple, but it adds latency and load, and results are not reproducible. Use asynchronous I/O and caching.</li>
+</ul>
+<h2 id="operating-streaming-jobs">Operating streaming jobs</h2>
+<p>Monitor these signals:</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consumer lag</strong> (records and time)</td>
+<td>Processing is falling behind input; the key SLO for streaming</td>
+</tr>
+<tr>
+<td><strong>Backpressure</strong></td>
+<td>A slow operator or sink is throttling upstream operators (Flink UI shows busy/backpressured ratios)</td>
+</tr>
+<tr>
+<td><strong>Checkpoint duration and size</strong></td>
+<td>Growing checkpoints → state growth; failing checkpoints → no recovery point</td>
+</tr>
+<tr>
+<td><strong>Watermark lag</strong></td>
+<td>Event-time progress stalled (idle sources, skewed partitions)</td>
+</tr>
+<tr>
+<td><strong>Late-event rate</strong></td>
+<td>Allowed delay too small, or upstream clocks wrong</td>
+</tr>
+</tbody>
+</table>
+<p>Scaling is bounded by Kafka partition counts. You cannot have more parallel consumers than partitions, so choose partition counts with growth in mind (Book 22). Hot keys cause skew, exactly as in batch processing. Mitigate with pre-aggregation or key salting followed by a second aggregation stage.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Stream processors maintain state over replayable logs; Kappa (replay one streaming path) replaced Lambda (separate batch and stream paths) in many designs.</li>
+<li>Use event time; watermarks (max seen − allowed delay) decide when windows fire; handle late data with side outputs or allowed lateness plus upserts; configure idleness.</li>
+<li>Tumbling, sliding, session and custom-triggered windows cover most aggregations.</li>
+<li>Flink provides keyed state (heap or RocksDB, with TTL), timers, SQL, and exactly-once state via barrier checkpoints; end-to-end exactly-once needs transactional or idempotent sinks; savepoints enable upgrades.</li>
+<li>Kafka Streams, Spark Structured Streaming, streaming databases and Beam are alternatives; joins must be temporal for reproducible results.</li>
+<li>Operate with consumer lag, backpressure, checkpoint, watermark and late-event metrics; scale with partitions and handle hot keys.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write a Flink SQL job that counts events per key per minute in event time with a 30-second watermark; send out-of-order and late events and observe results.</li>
+<li>Implement the two-countries fraud detector with keyed state and TTL, and test it with Flink's test harness.</li>
+<li>Configure a transactional Kafka sink, kill the job mid-stream, and verify with a <code>read_committed</code> consumer that no duplicates appear.</li>
+<li>Upgrade a stateful job through a savepoint after adding a new field to its state.</li>
+<li>Create a skewed key distribution, observe backpressure in the Flink UI, and fix it with two-stage aggregation.</li>
+</ol>
+</div>
+<h1 id="data-pipelines-ingestion-cdc-dbt-orchestration-and-data-quality">Data Pipelines: Ingestion, CDC, dbt, Orchestration and Data Quality</h1>
+<h2 id="the-problem_4">The problem</h2>
+<p>The revenue dashboard shows ₹4.2 crore for yesterday. Finance's spreadsheet says ₹3.9 crore. An investigation finds three causes:</p>
+<ul>
+<li>An upstream service renamed a column and the pipeline silently filled it with nulls.</li>
+<li>A retried job loaded one hour of data twice.</li>
+<li>The dashboard and the spreadsheet define "revenue" differently.</li>
+</ul>
+<p>Data engineering is mostly about preventing exactly these failures. Data has to move reliably, transformations have to be versioned and tested, jobs have to be orchestrated and idempotent, and quality has to be measured before anyone makes a decision with the numbers.</p>
+<h2 id="first-principle-treat-data-pipelines-as-software-versioned-tested-idempotent-and-observable-and-treat-datasets-as-products-with-owners-contracts-and-quality-checks">First principle: treat data pipelines as software — versioned, tested, idempotent and observable — and treat datasets as products with owners, contracts and quality checks</h2>
+<h2 id="etl-versus-elt">ETL versus ELT</h2>
+<ul>
+<li><strong>ETL</strong> (extract, transform, load): transform data before loading it into the warehouse. This was traditional when warehouse compute was expensive and fixed.</li>
+<li><strong>ELT</strong> (extract, load, transform): load raw data first, then transform it inside the warehouse or lakehouse with SQL. This is the modern default. Raw data is preserved for reprocessing, transformations are SQL that analysts can read and review, and warehouse compute scales.</li>
+</ul>
+<p>Typical layers (medallion naming in parentheses):</p>
+<div class="highlight"><pre><span></span><code>sources ─► raw / staging (bronze): exact copies, append-only, with load metadata
+        ─► cleaned / conformed (silver): typed, deduplicated, standardized, joined keys
+        ─► marts (gold): facts, dimensions, aggregates for specific business uses
+        ─► semantic layer / BI / ML features / reverse ETL to operational tools
+</code></pre></div>
+
+<h2 id="ingestion">Ingestion</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Method</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SaaS APIs (Salesforce, Stripe, HubSpot)</td>
+<td>Managed connectors with incremental sync by cursor (updated_at)</td>
+<td>Fivetran, Airbyte, dlt, Meltano</td>
+</tr>
+<tr>
+<td>Operational databases</td>
+<td><strong>Change data capture</strong> from the transaction log</td>
+<td>Debezium, AWS DMS, Fivetran HVR, Datastream</td>
+</tr>
+<tr>
+<td>Application events</td>
+<td>SDKs → collector → Kafka → lake</td>
+<td>Segment/RudderStack, Snowplow, custom producers</td>
+</tr>
+<tr>
+<td>Files from partners</td>
+<td>SFTP/S3 drops, validated on arrival</td>
+<td>Custom jobs, cloud functions</td>
+</tr>
+<tr>
+<td>Logs and metrics</td>
+<td>Agents → pipelines</td>
+<td>Vector, Fluent Bit, OpenTelemetry Collector</td>
+</tr>
+</tbody>
+</table>
+<h3 id="change-data-capture">Change data capture</h3>
+<p>Polling with <code>SELECT * FROM orders WHERE updated_at &gt; :last_run</code> misses deletes. It also misses rows whose <code>updated_at</code> was not set correctly, and it loads the database with repeated queries. <strong>Log-based CDC</strong> reads the database's replication log instead (PostgreSQL logical decoding, MySQL binlog) and emits every insert, update and delete in commit order. This happens with low latency and almost no query load (Book 22, Chapter 6).</p>
+<p>A Debezium change event (simplified):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"u"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ts_ms"</span><span class="p">:</span><span class="w"> </span><span class="mi">1772359512345</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"db"</span><span class="p">:</span><span class="w"> </span><span class="s2">"shop"</span><span class="p">,</span><span class="w"> </span><span class="nt">"table"</span><span class="p">:</span><span class="w"> </span><span class="s2">"orders"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lsn"</span><span class="p">:</span><span class="w"> </span><span class="mi">2843349208</span><span class="p">,</span><span class="w"> </span><span class="nt">"txId"</span><span class="p">:</span><span class="w"> </span><span class="mi">99812</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"before"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">81234</span><span class="p">,</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"created"</span><span class="p">,</span><span class="w"> </span><span class="nt">"amount_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">249900</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"after"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">81234</span><span class="p">,</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"paid"</span><span class="p">,</span><span class="w">    </span><span class="nt">"amount_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">249900</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>CDC events land in Kafka and are then applied to lake tables with <code>MERGE</code>, ordered by log position (LSN). An Iceberg or Delta table then mirrors the source table with minutes of delay. Practical requirements:</p>
+<ul>
+<li><strong>Initial snapshot</strong>: Debezium snapshots existing rows, then streams changes from a consistent position.</li>
+<li><strong>Replication slots</strong> in PostgreSQL retain WAL until the consumer confirms it. A stopped consumer makes WAL grow until the database disk fills. Monitor slot lag and set <code>max_slot_wal_keep_size</code>.</li>
+<li><strong>Schema changes</strong> in the source flow through. Pair CDC with schema registry rules and data contracts (below).</li>
+<li><strong>The outbox pattern</strong> gives cleaner integration events than raw table CDC (Book 22, Chapter 4). Raw CDC exposes internal table structure to every consumer.</li>
+</ul>
+<h2 id="transformations-with-dbt">Transformations with dbt</h2>
+<p><strong>dbt</strong> (data build tool) is the standard way to manage SQL transformations. Each model is a <code>SELECT</code> statement in a file. dbt compiles references between models into a dependency graph and materializes each model as a view, a table or an incremental table. It also runs tests and generates documentation and lineage.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- models/staging/stg_orders.sql</span>
+<span class="k">with</span><span class="w"> </span><span class="k">source</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">source</span><span class="p">(</span><span class="s1">'shop'</span><span class="p">,</span><span class="w"> </span><span class="s1">'orders'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+<span class="p">),</span>
+<span class="n">renamed</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span>
+<span class="w">        </span><span class="n">id</span><span class="w">                                   </span><span class="k">as</span><span class="w"> </span><span class="n">order_id</span><span class="p">,</span>
+<span class="w">        </span><span class="n">customer_id</span><span class="p">,</span>
+<span class="w">        </span><span class="k">lower</span><span class="p">(</span><span class="n">status</span><span class="p">)</span><span class="w">                        </span><span class="k">as</span><span class="w"> </span><span class="n">status</span><span class="p">,</span>
+<span class="w">        </span><span class="n">amount_cents</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="w">                 </span><span class="k">as</span><span class="w"> </span><span class="n">amount</span><span class="p">,</span>
+<span class="w">        </span><span class="n">currency</span><span class="p">,</span>
+<span class="w">        </span><span class="n">created_at</span><span class="w"> </span><span class="k">at</span><span class="w"> </span><span class="k">time</span><span class="w"> </span><span class="k">zone</span><span class="w"> </span><span class="s1">'UTC'</span><span class="w">        </span><span class="k">as</span><span class="w"> </span><span class="n">created_at_utc</span><span class="p">,</span>
+<span class="w">        </span><span class="n">_loaded_at</span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="k">source</span>
+<span class="w">    </span><span class="k">where</span><span class="w"> </span><span class="n">_deleted</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">true</span>
+<span class="p">)</span>
+<span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">renamed</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1">-- models/marts/fct_daily_revenue.sql</span>
+<span class="err">{{</span><span class="w"> </span><span class="n">config</span><span class="p">(</span><span class="n">materialized</span><span class="o">=</span><span class="s1">'incremental'</span><span class="p">,</span><span class="w"> </span><span class="n">unique_key</span><span class="o">=</span><span class="p">[</span><span class="s1">'order_date'</span><span class="p">,</span><span class="w"> </span><span class="s1">'country'</span><span class="p">],</span><span class="w"> </span><span class="n">on_schema_change</span><span class="o">=</span><span class="s1">'fail'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span>
+
+<span class="k">select</span>
+<span class="w">    </span><span class="nb">date</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">created_at_utc</span><span class="p">)</span><span class="w">              </span><span class="k">as</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span>
+<span class="w">    </span><span class="k">c</span><span class="p">.</span><span class="n">country</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="n">filter</span><span class="w"> </span><span class="p">(</span><span class="k">where</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'paid'</span><span class="p">)</span><span class="w">     </span><span class="k">as</span><span class="w"> </span><span class="n">gross_revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">amount</span><span class="p">)</span><span class="w">                                      </span><span class="k">as</span><span class="w"> </span><span class="n">refunds</span><span class="p">,</span>
+<span class="w">    </span><span class="k">count</span><span class="p">(</span><span class="k">distinct</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">order_id</span><span class="p">)</span><span class="w">                         </span><span class="k">as</span><span class="w"> </span><span class="n">orders</span>
+<span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">ref</span><span class="p">(</span><span class="s1">'stg_orders'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="n">o</span>
+<span class="k">join</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">ref</span><span class="p">(</span><span class="s1">'dim_customers'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="p">)</span>
+<span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="k">ref</span><span class="p">(</span><span class="s1">'stg_refunds'</span><span class="p">)</span><span class="w"> </span><span class="err">}}</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="k">using</span><span class="w"> </span><span class="p">(</span><span class="n">order_id</span><span class="p">)</span>
+<span class="err">{</span><span class="o">%</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">is_incremental</span><span class="p">()</span><span class="w"> </span><span class="o">%</span><span class="err">}</span>
+<span class="k">where</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">created_at_utc</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="p">(</span><span class="k">select</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'3 days'</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="err">{{</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="err">}}</span><span class="p">)</span><span class="w">   </span><span class="c1">-- reprocess a lookback window for late data</span>
+<span class="err">{</span><span class="o">%</span><span class="w"> </span><span class="n">endif</span><span class="w"> </span><span class="o">%</span><span class="err">}</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1"># models/marts/schema.yml</span>
+<span class="nt">models</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fct_daily_revenue</span>
+<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">"Paid</span><span class="nv"> </span><span class="s">revenue</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">refunds</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">day</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">customer</span><span class="nv"> </span><span class="s">country,</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">INR."</span>
+<span class="w">    </span><span class="nt">columns</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">order_date</span>
+<span class="w">        </span><span class="nt">tests</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">not_null</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gross_revenue</span>
+<span class="w">        </span><span class="nt">tests</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">not_null</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dbt_utils.accepted_range</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> min_value</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">tests</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dbt_utils.unique_combination_of_columns</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">combination_of_columns</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">order_date</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">country</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>dbt<span class="w"> </span>build<span class="w"> </span>--select<span class="w"> </span>+fct_daily_revenue<span class="w">      </span><span class="c1"># run upstream models and tests in dependency order</span>
+dbt<span class="w"> </span>build<span class="w"> </span>--select<span class="w"> </span>state:modified+<span class="w"> </span>--defer<span class="w"> </span>--state<span class="w"> </span>prod-manifest/<span class="w">   </span><span class="c1"># CI: build only changed models and their dependents</span>
+dbt<span class="w"> </span>docs<span class="w"> </span>generate<span class="w">                          </span><span class="c1"># documentation site with lineage graph</span>
+</code></pre></div>
+
+<p>Practices:</p>
+<ul>
+<li>Version control everything, review changes in pull requests, run CI on every PR against a development schema or with <strong>Slim CI</strong> (changed models only, deferring the rest to production).</li>
+<li><strong>Incremental models</strong> must handle late-arriving data with a lookback window, and must be idempotent through <code>unique_key</code> merges.</li>
+<li><code>dbt snapshot</code> implements SCD type 2 (Chapter 1).</li>
+<li>Define metrics once in the semantic layer, so that every dashboard uses the same definition of "revenue". That fixes the third cause in the problem statement.</li>
+</ul>
+<h2 id="orchestration">Orchestration</h2>
+<p>An orchestrator schedules jobs, runs them in dependency order, retries failures, backfills history, and shows status.</p>
+<table>
+<thead>
+<tr>
+<th>Orchestrator</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apache Airflow</strong></td>
+<td>DAGs of tasks in Python; schedules by data interval; huge ecosystem of operators; Airflow 3 (2025) added DAG versioning and asset-driven scheduling</td>
+</tr>
+<tr>
+<td><strong>Dagster</strong></td>
+<td>Software-defined <strong>assets</strong> (tables, files, models) with dependencies, partitions and checks; strong local development and lineage</td>
+</tr>
+<tr>
+<td><strong>Prefect</strong></td>
+<td>Python-native flows and tasks, dynamic workflows</td>
+</tr>
+<tr>
+<td><strong>Cloud and others</strong></td>
+<td>AWS Step Functions, Google Cloud Composer (managed Airflow), Argo Workflows on Kubernetes, Temporal for application workflows</td>
+</tr>
+</tbody>
+</table>
+<p>An Airflow DAG:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">airflow.sdk</span><span class="w"> </span><span class="kn">import</span> <span class="n">dag</span><span class="p">,</span> <span class="n">task</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pendulum</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="nd">@dag</span><span class="p">(</span><span class="n">schedule</span><span class="o">=</span><span class="s2">"@daily"</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"UTC"</span><span class="p">),</span> <span class="n">catchup</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_active_runs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+     <span class="n">default_args</span><span class="o">=</span><span class="p">{</span><span class="s2">"retries"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"retry_delay"</span><span class="p">:</span> <span class="mi">300</span><span class="p">})</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">daily_revenue</span><span class="p">():</span>
+
+    <span class="nd">@task</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">extract_orders</span><span class="p">(</span><span class="n">data_interval_start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">data_interval_end</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># load exactly the logical interval [start, end) — never "now" — so reruns and backfills are deterministic</span>
+        <span class="k">return</span> <span class="n">load_orders</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">data_interval_start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">data_interval_end</span><span class="p">,</span>
+                           <span class="n">target</span><span class="o">=</span><span class="sa">f</span><span class="s2">"raw.orders/date=</span><span class="si">{</span><span class="n">data_interval_start</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>    <span class="c1"># overwrite partition</span>
+
+    <span class="nd">@task</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_dbt</span><span class="p">(</span><span class="n">_</span><span class="p">):</span>
+        <span class="n">run</span><span class="p">(</span><span class="s2">"dbt build --select +fct_daily_revenue"</span><span class="p">)</span>
+
+    <span class="nd">@task</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_freshness_and_publish</span><span class="p">(</span><span class="n">_</span><span class="p">):</span>
+        <span class="n">assert_row_count_within</span><span class="p">(</span><span class="s2">"marts.fct_daily_revenue"</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+    <span class="n">check_freshness_and_publish</span><span class="p">(</span><span class="n">run_dbt</span><span class="p">(</span><span class="n">extract_orders</span><span class="p">()))</span>
+
+<span class="n">daily_revenue</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Rules that prevent most orchestration incidents:</p>
+<ul>
+<li><strong>Idempotent tasks</strong> that overwrite deterministic partitions (Chapter 2). This fixes the second cause in the problem statement, the hour loaded twice.</li>
+<li><strong>Logical dates</strong>, not wall-clock time, so that backfills reproduce history.</li>
+<li><strong>Orchestrators orchestrate.</strong> Heavy computation runs in Spark, the warehouse or containers, not inside Airflow workers.</li>
+<li>Use <strong>sensors and asset-based triggers</strong> for cross-DAG dependencies instead of guessing a delay ("run at 3 a.m. because upstream usually finishes by 2").</li>
+<li>Alert on failures and on <strong>SLA misses</strong>. A job that has not run is as bad as one that failed.</li>
+</ul>
+<h2 id="data-quality-and-observability">Data quality and observability</h2>
+<p>Data fails in ways code does not: values change meaning, sources send nulls, volumes drop silently. Test the data in several layers:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema</td>
+<td>Expected columns and types present; fail on unexpected changes</td>
+</tr>
+<tr>
+<td>Freshness</td>
+<td><code>max(_loaded_at)</code> within 2 hours</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>Today's row count within ±30% of the trailing 7-day median for that weekday</td>
+</tr>
+<tr>
+<td>Uniqueness / keys</td>
+<td><code>order_id</code> unique; foreign keys resolve</td>
+</tr>
+<tr>
+<td>Validity</td>
+<td><code>amount &gt;= 0</code>; <code>status in (...)</code>; currency codes valid</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Null rate of <code>country</code> &lt; 1%; mean amount within historical bounds</td>
+</tr>
+<tr>
+<td>Reconciliation</td>
+<td>Warehouse revenue for yesterday matches the payment provider's settlement report within 0.1%</td>
+</tr>
+</tbody>
+</table>
+<p>Tools: dbt tests, Great Expectations, Soda, Dagster asset checks, and data observability platforms such as Monte Carlo, Elementary and Bigeye. These learn normal volumes and distributions and alert on anomalies.</p>
+<p>Where to stop bad data:</p>
+<ul>
+<li><strong>Circuit breakers</strong>: failing critical checks blocks publication of downstream tables, so dashboards show yesterday's correct data rather than today's wrong data.</li>
+<li><strong>Write–audit–publish</strong>: write to a staging branch or table, audit it, then atomically publish. Iceberg branches and Nessie make this a metadata operation.</li>
+<li><strong>Quarantine</strong> invalid records with the reason, instead of dropping them silently.</li>
+</ul>
+<h2 id="data-contracts">Data contracts</h2>
+<p>The first failure in the problem statement, the renamed column, happened because producers did not know who depended on their data. A <strong>data contract</strong> is an agreement, stored as code, between a data producer and its consumers. It specifies:</p>
+<ul>
+<li>the schema;</li>
+<li>semantics (what each field means and its units);</li>
+<li>quality expectations;</li>
+<li>freshness SLA;</li>
+<li>ownership;</li>
+<li>the change process.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># contracts/orders.v2.yaml</span>
+<span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shop.orders</span>
+<span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">team-checkout</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.1.0</span>
+<span class="nt">schema</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">order_id</span><span class="p p-Indicator">,</span><span class="nt">     type</span><span class="p">:</span><span class="w"> </span><span class="nv">bigint</span><span class="p p-Indicator">,</span><span class="nt">    required</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> unique</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">amount_cents</span><span class="p p-Indicator">,</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">bigint</span><span class="p p-Indicator">,</span><span class="nt">    required</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> description</span><span class="p">:</span><span class="w"> </span><span class="s">"Total</span><span class="nv"> </span><span class="s">charged,</span><span class="nv"> </span><span class="s">minor</span><span class="nv"> </span><span class="s">units,</span><span class="nv"> </span><span class="s">incl.</span><span class="nv"> </span><span class="s">tax"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">currency</span><span class="p p-Indicator">,</span><span class="nt">     type</span><span class="p">:</span><span class="w"> </span><span class="nv">string</span><span class="p p-Indicator">,</span><span class="nt">    required</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> pattern</span><span class="p">:</span><span class="w"> </span><span class="s">"^[A-Z]{3}$"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">status</span><span class="p p-Indicator">,</span><span class="nt">       type</span><span class="p">:</span><span class="w"> </span><span class="nv">string</span><span class="p p-Indicator">,</span><span class="nt">    enum</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">created</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">paid</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">refunded</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cancelled</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">created_at</span><span class="p p-Indicator">,</span><span class="nt">   type</span><span class="p">:</span><span class="w"> </span><span class="nv">timestamp</span><span class="p p-Indicator">,</span><span class="nt"> required</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="p p-Indicator">,</span><span class="nt"> description</span><span class="p">:</span><span class="w"> </span><span class="s">"UTC"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">quality</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">freshness</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> max_delay</span><span class="p">:</span><span class="w"> </span><span class="nv">15m</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">volume</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> min_rows_per_hour</span><span class="p">:</span><span class="w"> </span><span class="nv">100</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">change_policy</span><span class="p">:</span><span class="w"> </span><span class="s">"Breaking</span><span class="nv"> </span><span class="s">changes</span><span class="nv"> </span><span class="s">require</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">major</span><span class="nv"> </span><span class="s">version</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">30</span><span class="nv"> </span><span class="s">days</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">parallel</span><span class="nv"> </span><span class="s">publication."</span>
+</code></pre></div>
+
+<p>Contracts are enforced in the producer's CI (schema checks against the registry and the contract) and at ingestion. Backward-compatibility rules for evolving them are in Book 27, Chapter 5. The Open Data Contract Standard (ODCS) provides a common format.</p>
+<h2 id="reverse-etl-and-operational-analytics">Reverse ETL and operational analytics</h2>
+<p>Warehouse data increasingly flows back into operational tools. Customer scores go to the CRM, audience segments to ad platforms, and usage data to billing. Reverse ETL tools (Hightouch, Census) do this by syncing warehouse tables to SaaS APIs. Treat these syncs as production integrations, with monitoring and contracts, because a broken sync can email the wrong customers.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>ELT loads raw data then transforms in the warehouse through staging, conformed and mart layers.</li>
+<li>Ingest SaaS with incremental connectors, databases with log-based CDC (Debezium; watch replication slots and schema changes), and events through collectors into Kafka.</li>
+<li>dbt manages SQL models as a tested, documented dependency graph; incremental models need lookback windows and unique keys; Slim CI builds changed models; snapshots implement SCD 2; metrics live in a semantic layer.</li>
+<li>Orchestrators (Airflow, Dagster, Prefect) run idempotent, logical-date tasks with retries, backfills, asset triggers and SLA alerts, delegating heavy compute.</li>
+<li>Test schema, freshness, volume, keys, validity, distributions and reconciliations; stop bad data with circuit breakers, write–audit–publish and quarantine.</li>
+<li>Data contracts define schema, semantics, quality, freshness, ownership and change policy between producers and consumers.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Set up Debezium with PostgreSQL and Kafka locally, update and delete rows, and apply the change events to an Iceberg or DuckDB table with MERGE.</li>
+<li>Build a dbt project with staging, intermediate and mart models for orders and refunds, with tests and a generated lineage graph.</li>
+<li>Make an incremental dbt model correct under late-arriving data and prove it by loading events out of order.</li>
+<li>Write an Airflow or Dagster pipeline that backfills 30 days idempotently; run the backfill twice and compare results.</li>
+<li>Write a data contract for one of your datasets and add a CI check that fails when a producer's schema change would break it.</li>
+</ol>
+</div>
+<h1 id="running-a-data-platform-architecture-governance-privacy-cost-and-ml-data">Running a Data Platform: Architecture, Governance, Privacy, Cost and ML Data</h1>
+<h2 id="the-problem_5">The problem</h2>
+<p>A data platform starts as a few pipelines and grows into hundreds of tables, dozens of teams and a cloud bill that rivals production infrastructure. Then the questions arrive:</p>
+<ul>
+<li>Who can see customer phone numbers?</li>
+<li>Where did this number in the board deck come from?</li>
+<li>Can we delete a user everywhere within 30 days, as the law requires?</li>
+<li>Why did the warehouse bill double this month?</li>
+<li>Which features did the ML model train on?</li>
+</ul>
+<p>A platform that cannot answer these is a liability, however good its pipelines are.</p>
+<h2 id="first-principle-a-data-platform-must-make-data-discoverable-trustworthy-secure-and-affordable-by-default-through-catalogs-and-lineage-ownership-access-control-and-privacy-built-into-storage-and-pipelines-and-cost-attributed-to-the-teams-that-cause-it">First principle: a data platform must make data discoverable, trustworthy, secure and affordable by default — through catalogs and lineage, ownership, access control and privacy built into storage and pipelines, and cost attributed to the teams that cause it</h2>
+<h2 id="reference-architecture">Reference architecture</h2>
+<div class="highlight"><pre><span></span><code>sources                  ingestion              storage &amp; compute               consumption
+─────────                ─────────              ─────────────────               ───────────
+OLTP databases ──CDC──►  Kafka / connectors ─►  object storage + Iceberg/Delta  ─► BI (Looker, Superset, Power BI)
+SaaS APIs ─────────────► (Fivetran/Airbyte) ─►  warehouse / lakehouse engines   ─► notebooks, data science
+app events ─────────────► collectors ─────────►  Spark / Flink / dbt              ─► ML training &amp; feature store
+files ──────────────────►                        catalog + governance             ─► reverse ETL, APIs, data products
+                          orchestration (Airflow/Dagster) · quality &amp; observability · lineage · access control · cost
+</code></pre></div>
+
+<h3 id="centralized-platform-or-data-mesh">Centralized platform or data mesh</h3>
+<ul>
+<li><strong>Centralized data team</strong>: one team builds and owns pipelines for everyone. This works at small scale, but becomes a bottleneck, and the central team lacks domain knowledge.</li>
+<li><strong>Data mesh</strong> (Zhamak Dehghani) rests on four principles:
+  1. Domain teams own their data as <strong>data products</strong>.
+  2. Each product has an owner, a contract, SLAs and documentation.
+  3. A <strong>self-serve platform</strong> provides the tooling.
+  4. <strong>Federated computational governance</strong> sets global rules, such as security, interoperability and naming, enforced automatically.</li>
+</ul>
+<p>Mesh is an organizational model. It requires mature platform tooling and domain teams willing to own data quality. Many organizations adopt the data-product and ownership ideas without a full reorganization.</p>
+<h2 id="discovery-metadata-and-lineage">Discovery, metadata and lineage</h2>
+<p>A <strong>data catalog</strong> answers "what data exists, what does it mean, who owns it, can I trust it?"</p>
+<ul>
+<li>Tools: DataHub, OpenMetadata, Atlan, Unity Catalog, Collibra.</li>
+<li>They hold descriptions, owners, tags, usage statistics and quality status.</li>
+<li>They link to the dbt documentation and data contracts (Chapter 5).</li>
+</ul>
+<p><strong>Lineage</strong> traces each dataset and column back to its sources through every transformation, so you can answer "if this source column changes, which dashboards break?" and "where did this number come from?". It is captured automatically from dbt manifests, SQL parsing, Spark listeners, and the <strong>OpenLineage</strong> standard (supported by Airflow, Spark, dbt and Flink, with Marquez as a reference backend). Column-level lineage is especially valuable for impact analysis and for tracing personal data.</p>
+<h2 id="access-control-and-security">Access control and security</h2>
+<ul>
+<li><strong>Least privilege by role</strong>: analysts read marts, engineers read and write staging for their domain, and service accounts read only what each job needs. Grant to groups, never to individuals.</li>
+<li><strong>Fine-grained controls</strong>:</li>
+<li>column masking, for example showing <code>XXXXXX4321</code> for phone numbers unless the user holds a PII role;</li>
+<li>row-level security, for example regional managers see only their region;</li>
+<li>tag-based policies, where tagging a column <code>pii.email</code> automatically applies the masking policy everywhere it appears.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Snowflake: tag-based masking policy</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="n">MASKING</span><span class="w"> </span><span class="n">POLICY</span><span class="w"> </span><span class="n">pii_mask</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="w"> </span><span class="n">STRING</span><span class="p">)</span><span class="w"> </span><span class="k">RETURNS</span><span class="w"> </span><span class="n">STRING</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">  </span><span class="k">CASE</span><span class="w"> </span><span class="k">WHEN</span><span class="w"> </span><span class="n">IS_ROLE_IN_SESSION</span><span class="p">(</span><span class="s1">'PII_READER'</span><span class="p">)</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="k">ELSE</span><span class="w"> </span><span class="n">regexp_replace</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="s1">'.(?=.{4})'</span><span class="p">,</span><span class="w"> </span><span class="s1">'*'</span><span class="p">)</span><span class="w"> </span><span class="k">END</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="n">TAG</span><span class="w"> </span><span class="n">governance</span><span class="p">.</span><span class="n">pii</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">MASKING</span><span class="w"> </span><span class="n">POLICY</span><span class="w"> </span><span class="n">pii_mask</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">crm</span><span class="p">.</span><span class="n">customers</span><span class="w"> </span><span class="k">MODIFY</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">phone</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">TAG</span><span class="w"> </span><span class="n">governance</span><span class="p">.</span><span class="n">pii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'phone'</span><span class="p">;</span>
+</code></pre></div>
+
+<ul>
+<li><strong>Encryption</strong> at rest (KMS-managed keys) and in transit; customer-managed keys where contracts require them.</li>
+<li><strong>Auditing</strong>: query history and access logs reviewed for unusual access, for example someone exporting a whole customer table.</li>
+<li><strong>Notebooks and exports</strong> are a common leak path. Restrict downloads of raw PII, and scan for credentials in notebooks.</li>
+<li><strong>Credential vending</strong> through the catalog, as described in Chapter 3, so that no engine has blanket bucket access.</li>
+</ul>
+<h2 id="privacy-engineering">Privacy engineering</h2>
+<p>Regulations such as the EU GDPR, India's Digital Personal Data Protection Act 2023 (DPDP) and its 2025 Rules, and California's CCPA/CPRA impose requirements. Each one needs engineering work:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Engineering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data minimization and purpose limitation</td>
+<td>Collect only needed fields; tag data with purposes; drop or aggregate what is not needed</td>
+</tr>
+<tr>
+<td>Retention limits</td>
+<td>Partition by date and automatically expire partitions (lifecycle rules, Iceberg snapshot expiry)</td>
+</tr>
+<tr>
+<td>Right to erasure</td>
+<td>Find a person's data everywhere (lineage + identifiers), delete with row-level deletes, expire snapshots and backups within the deadline</td>
+</tr>
+<tr>
+<td>Consent</td>
+<td>Store consent state; filter processing by it (marketing pipelines exclude non-consenting users)</td>
+</tr>
+<tr>
+<td>Cross-border transfer and localization</td>
+<td>Region-specific storage and processing; keep data in required jurisdictions</td>
+</tr>
+<tr>
+<td>Breach notification</td>
+<td>Know what data is where, to assess scope quickly</td>
+</tr>
+</tbody>
+</table>
+<p>Techniques:</p>
+<ul>
+<li><strong>Pseudonymization</strong>: replace direct identifiers with tokens or keyed hashes (HMAC with a secret key, not plain SHA-256 of an email, which can be reversed by hashing candidate emails). Keep the mapping in a separate, tightly controlled service.</li>
+<li><strong>Crypto-shredding</strong>: encrypt each user's PII with a per-user key and destroy the key to "delete" the data everywhere, including in immutable logs and backups.</li>
+<li><strong>Aggregation and k-anonymity thresholds</strong> for published statistics, for example suppressing groups smaller than 10. <strong>Differential privacy</strong> adds calibrated noise for strong guarantees, as used by the US Census and in Apple and Google telemetry.</li>
+<li><strong>Synthetic or masked data</strong> for development and testing. Never copy production PII to laptops or development environments.</li>
+</ul>
+<h2 id="cost-management-finops-for-data">Cost management (FinOps for data)</h2>
+<p>Data platforms easily waste money. The largest costs are usually:</p>
+<ul>
+<li>warehouse compute left running or oversized;</li>
+<li>repeated full-table scans by dashboards;</li>
+<li>full refreshes of large models that could be incremental;</li>
+<li>Spark clusters with idle executors;</li>
+<li>duplicate copies of data;</li>
+<li>unlimited retention of raw data.</li>
+</ul>
+<p>Practices:</p>
+<ul>
+<li><strong>Attribute cost</strong>: tag clusters and warehouses by team or project, and label BigQuery jobs. Publish a monthly cost per team and per pipeline. Behaviour changes once costs are visible.</li>
+<li><strong>Guardrails</strong>: auto-suspend, query timeouts, maximum bytes billed per query (BigQuery <code>maximum_bytes_billed</code>), resource monitors with alerts at 80% of budget.</li>
+<li><strong>Find the top queries</strong>: usually 5% of queries cause most of the cost. Optimize them with partition filters, incremental models, materialized aggregates or caching in BI tools.</li>
+<li><strong>Storage tiers</strong>: move old raw data to infrequent-access or archive classes through lifecycle rules, and compact small files.</li>
+<li><strong>Right-size compute</strong>: autoscaling Spark with dynamic allocation, spot or preemptible instances for fault-tolerant batch work (often 60–90% cheaper), and single-node engines for medium data (Chapter 2).</li>
+<li><strong>Unit economics</strong>: track cost per pipeline run, per dashboard and per TB processed, and watch the trends.</li>
+</ul>
+<h2 id="data-for-machine-learning">Data for machine learning</h2>
+<p>ML has specific needs (Books 10 and 31):</p>
+<ul>
+<li><strong>Point-in-time correctness.</strong> Training features must use only information available at prediction time. Joining labels with the <strong>current</strong> customer profile leaks future information. For example, "has churned" is reflected in "account closed" fields. Use as-of joins on event timestamps.</li>
+<li><strong>Feature stores</strong> (Feast, Tecton, Databricks and Vertex feature stores) define features once and serve them consistently in two places: from the offline store (lake tables) for training, with point-in-time joins, and from the online store (Redis, DynamoDB) for low-latency inference. This avoids <strong>training–serving skew</strong>, where features are computed differently in Python notebooks and in the production service.</li>
+<li><strong>Dataset versioning and reproducibility</strong>: Iceberg snapshots, Delta versions, lakeFS or DVC record exactly which data trained a model.</li>
+<li><strong>Unstructured data and AI pipelines</strong>: documents, images and audio flow through parsing, chunking, embedding and indexing into vector stores (Book 10). These pipelines need the same orchestration, idempotency, lineage and access control as tabular pipelines. A chunk's permissions must follow its source document's permissions.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1">-- point-in-time correct training set: each label joined with the latest features *before* its timestamp</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">label_time</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">churned</span><span class="p">,</span>
+<span class="w">       </span><span class="n">f</span><span class="p">.</span><span class="n">orders_90d</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">avg_order_value_90d</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">support_tickets_30d</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">labels</span><span class="w"> </span><span class="n">l</span>
+<span class="n">ASOF</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">customer_features</span><span class="w"> </span><span class="n">f</span>
+<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">label_time</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">feature_time</span><span class="p">;</span><span class="w">    </span><span class="c1">-- DuckDB / Snowflake-style ASOF join</span>
+</code></pre></div>
+
+<h2 id="a-maturity-path">A maturity path</h2>
+<ol>
+<li><strong>Start simple</strong>: one warehouse or DuckDB over Parquet, managed ingestion connectors, dbt, one orchestrator, basic tests, and a few well-defined metrics.</li>
+<li><strong>Make it reliable</strong>: CDC for core databases, idempotent pipelines, freshness and volume monitoring, ownership of every table, and CI for dbt.</li>
+<li><strong>Make it governed</strong>: catalog, lineage, PII tagging with masking, retention automation, erasure workflows, cost attribution.</li>
+<li><strong>Scale it</strong>: lakehouse with open table formats for large data and multiple engines, streaming where freshness matters, data products and contracts per domain, feature stores for ML.</li>
+</ol>
+<p>Adopt each layer when its problem is real. A team of five does not need data mesh, three engines and a feature store.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>A data platform flows from sources through ingestion, open storage and engines to BI, data science, ML and operational uses, with orchestration, quality, lineage, governance and cost cutting across.</li>
+<li>Centralized teams bottleneck at scale; data mesh distributes ownership of data products on a self-serve platform with federated governance.</li>
+<li>Catalogs and OpenLineage-based lineage make data discoverable and changes analysable.</li>
+<li>Least-privilege roles, column masking, row-level security, tag-based policies, encryption, auditing and credential vending secure data.</li>
+<li>Privacy laws (GDPR, DPDP, CCPA) require minimization, retention, erasure, consent and localization, implemented with pseudonymization, crypto-shredding, aggregation thresholds, differential privacy and synthetic data.</li>
+<li>Control cost with attribution, guardrails, top-query optimization, storage tiers, right-sized and spot compute; ML needs point-in-time correctness, feature stores and dataset versioning.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 28 summary</p>
+<p>You can now explain why analytics needs columnar storage and how Parquet's encodings, statistics and partitioning make queries fast; design star schemas with correct grains and slowly changing dimensions; run and tune distributed batch jobs in Spark (shuffles, broadcast joins, skew, spills) and know when a single-node engine suffices; choose between warehouses and lakehouses and use Iceberg's snapshots, MERGE and maintenance; build event-time stream processing with watermarks, windows, keyed state and exactly-once checkpoints; build tested, idempotent ELT pipelines with CDC, dbt and orchestrators backed by data quality checks and contracts; and run a governed, privacy-respecting, cost-controlled data platform that also serves ML. Next: <strong>Book 29 — UI/UX Design for Engineers</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Draw your organization's data architecture as it is today and mark gaps in ownership, quality checks, lineage and access control.</li>
+<li>Set up OpenLineage with Airflow and dbt (Marquez backend) and trace a dashboard metric back to its source columns.</li>
+<li>Implement tag-based column masking for PII in a warehouse or with views in PostgreSQL, and test it with two roles.</li>
+<li>Design an erasure workflow that removes one user's data from raw, curated and mart tables, snapshots and backups within 30 days; implement crypto-shredding for one table.</li>
+<li>Build a point-in-time-correct training dataset with an ASOF join and show how a naive join leaks future information.</li>
+</ol>
+</div></main></body></html>

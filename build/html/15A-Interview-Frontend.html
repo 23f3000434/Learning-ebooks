@@ -1,0 +1,914 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Interview Question Bank: Frontend</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 15A</div>
+      <h1 class="cover-title">Interview Question Bank: Frontend</h1>
+      <div class="cover-subtitle">Frequently asked frontend interview questions with clear model answers: HTML, CSS and accessibility; JavaScript and TypeScript; React and Next.js; browsers, performance and security; plus hands-on coding exercises with solutions and frontend system design prompts with answer outlines.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#html-css-and-accessibility">HTML, CSS and Accessibility</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#how-to-use-these-question-banks">How to use these question banks</a></li>
+<li><a href="#html">HTML</a></li>
+<li><a href="#css">CSS</a></li>
+<li><a href="#accessibility">Accessibility</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#javascript-and-typescript">JavaScript and TypeScript</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#language-fundamentals">Language fundamentals</a></li>
+<li><a href="#typescript">TypeScript</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#react-and-nextjs">React and Next.js</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#react-fundamentals">React fundamentals</a></li>
+<li><a href="#nextjs-and-rendering">Next.js and rendering</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#browsers-performance-and-frontend-security">Browsers, Performance and Frontend Security</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#how-browsers-work">How browsers work</a></li>
+<li><a href="#performance">Performance</a></li>
+<li><a href="#security">Security</a></li>
+<li><a href="#real-time-data">Real-time data</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#frontend-coding-exercises-and-system-design-prompts">Frontend Coding Exercises and System Design Prompts</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#how-ui-coding-rounds-work">How UI coding rounds work</a></li>
+<li><a href="#utility-functions">Utility functions</a></li>
+<li><a href="#component-exercises">Component exercises</a></li>
+<li><a href="#frontend-system-design-prompts">Frontend system design prompts</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#html-css-and-accessibility_1">HTML, CSS and Accessibility</a></li>
+<li><a href="#javascript-and-typescript_1">JavaScript and TypeScript</a></li>
+<li><a href="#react-and-nextjs_1">React and Next.js</a></li>
+<li><a href="#browsers-performance-and-frontend-security_1">Browsers, Performance and Frontend Security</a></li>
+<li><a href="#frontend-coding-exercises-and-system-design-prompts_1">Frontend Coding Exercises and System Design Prompts</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="html-css-and-accessibility">HTML, CSS and Accessibility</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Books 00–14 taught the material. Books 15A, 15B and 15C turn it into interview readiness: questions with model answers, tagged by level, each pointing back to the chapter that teaches it. Book 15A covers frontend. Use it to find gaps: if an answer surprises you, reread the source chapter rather than memorising the answer.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: HTML, CSS and accessibility (Book 01, Chapters 1–3; Book 02, Chapter 8).</li>
+<li>Chapter 2: JavaScript and TypeScript (Book 01, Chapters 4–9).</li>
+<li>Chapter 3: React and Next.js (Book 02).</li>
+<li>Chapter 4: browsers, performance and frontend security (Books 04 and 09).</li>
+<li>Chapter 5: UI coding exercises and frontend system design (Book 03).</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Level tags [J], [M], [S]</strong>: junior, mid-level and senior; a senior answer adds trade-offs, failure cases and measurements.</li>
+<li><strong>Model answer</strong>: a clear, structured answer (definition, how it works, example, trade-off), not a script to memorise.</li>
+</ul>
+<h2 id="how-to-use-these-question-banks">How to use these question banks</h2>
+<p>Each question has a <strong>model answer</strong>: the core points an interviewer hopes to hear, in plain words. Do not memorize answers word for word. For each question:</p>
+<ol>
+<li>Answer out loud in your own words first, then compare.</li>
+<li>Add an example from your own projects ("In my events app, I...").</li>
+<li>Know the <strong>why</strong> and the <strong>trade-offs</strong>; follow-up questions go there.</li>
+<li>Revisit the matching book chapter when an answer feels shaky.</li>
+</ol>
+<p>Tags show typical level: <strong>[J]</strong> junior, <strong>[M]</strong> mid-level, <strong>[S]</strong> senior.</p>
+<p>A typical frontend interview loop has: a JavaScript/fundamentals round, a UI coding round (build a component), a frontend system design round (mid/senior), and a behavioral round (Book 15C).</p>
+<h2 id="html">HTML</h2>
+<h3 id="q1-what-is-semantic-html-and-why-does-it-matter-j">Q1. What is semantic HTML and why does it matter? [J]</h3>
+<p>Semantic HTML uses elements that describe meaning — <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;label&gt;</code> — instead of generic <code>&lt;div&gt;</code>s. It matters because: assistive technologies (screen readers) use semantics to navigate and announce content; browsers give built-in behavior (a <code>&lt;button&gt;</code> is focusable and works with Enter/Space); search engines understand structure better; and code is easier to read. Use the right element first; add ARIA only when no native element fits.</p>
+<h3 id="q2-what-is-the-difference-between-div-span-section-and-article-j">Q2. What is the difference between <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;section&gt;</code> and <code>&lt;article&gt;</code>? [J]</h3>
+<p><code>&lt;div&gt;</code> is a generic block container and <code>&lt;span&gt;</code> a generic inline container, both without meaning. <code>&lt;section&gt;</code> groups thematically related content, usually with a heading. <code>&lt;article&gt;</code> is self-contained content that makes sense on its own (a blog post, a comment, a product card) and could be syndicated.</p>
+<h3 id="q3-explain-async-vs-defer-on-script-tags-j">Q3. Explain <code>async</code> vs <code>defer</code> on script tags. [J]</h3>
+<p>Both download the script without blocking HTML parsing. <code>async</code> executes as soon as it downloads, in any order, possibly before parsing finishes — good for independent scripts like analytics. <code>defer</code> executes after the document is parsed, in document order, before <code>DOMContentLoaded</code> — good for application scripts that depend on the DOM or each other. Module scripts (<code>type="module"</code>) are deferred by default.</p>
+<h3 id="q4-what-happens-when-a-form-is-submitted-and-how-do-you-validate-it-j">Q4. What happens when a form is submitted, and how do you validate it? [J]</h3>
+<p>The browser collects named fields and sends them to the <code>action</code> URL with the <code>method</code> (GET puts them in the query string; POST in the body), then navigates to the response. In JavaScript apps you usually handle the <code>submit</code> event, call <code>preventDefault()</code>, and send data with <code>fetch</code> — or use framework form actions that keep progressive enhancement. Validate in the browser for user experience (HTML attributes like <code>required</code>, <code>type="email"</code>, <code>pattern</code>, plus custom messages) and <strong>always validate again on the server</strong> for security.</p>
+<h3 id="q5-what-are-data-attributes-used-for-j">Q5. What are <code>data-*</code> attributes used for? [J]</h3>
+<p>They store custom data on elements, readable via <code>element.dataset</code> in JavaScript and selectable in CSS (<code>[data-state="open"]</code>). Common uses: IDs for event delegation, state for styling, test selectors.</p>
+<h2 id="css">CSS</h2>
+<h3 id="q6-explain-the-box-model-and-box-sizing-j">Q6. Explain the box model and <code>box-sizing</code>. [J]</h3>
+<p>Every element is a box: content, padding, border, margin. With the default <code>box-sizing: content-box</code>, <code>width</code> sets only the content width, so padding and border add to the rendered size. With <code>border-box</code>, <code>width</code> includes padding and border, which makes layouts predictable — most projects set <code>*, *::before, *::after { box-sizing: border-box; }</code>.</p>
+<h3 id="q7-how-does-css-specificity-work-j">Q7. How does CSS specificity work? [J]</h3>
+<p>When rules conflict, the browser picks by: importance (<code>!important</code>), then origin and cascade layers, then <strong>specificity</strong>, then source order. Specificity is counted as (IDs, classes/attributes/pseudo-classes, elements/pseudo-elements): <code>#nav .item a</code> = (1,1,1). Inline styles beat selectors. <code>:where()</code> has zero specificity; <code>:is()</code> and <code>:not()</code> take their most specific argument. Keep specificity low and flat (single classes) to avoid wars; cascade layers (<code>@layer</code>) help organize resets, libraries and components.</p>
+<h3 id="q8-flexbox-vs-grid-when-do-you-use-each-j">Q8. Flexbox vs Grid — when do you use each? [J]</h3>
+<p>Flexbox is one-dimensional: it lays out items in a row or a column and is ideal for toolbars, nav bars, centering and distributing space among items. Grid is two-dimensional: rows and columns together, ideal for page layouts, card grids and anything that must align in both directions. They combine well: Grid for the page structure, Flexbox inside components.</p>
+<h3 id="q9-how-do-you-center-an-element-horizontally-and-vertically-j">Q9. How do you center an element horizontally and vertically? [J]</h3>
+<p>Modern answer: on the parent, <code>display: grid; place-items: center;</code> or <code>display: flex; justify-content: center; align-items: center;</code>. For a single block with known width, <code>margin-inline: auto</code> centers horizontally. For absolutely positioned elements: <code>inset: 0; margin: auto;</code> with a set size, or <code>top: 50%; left: 50%; transform: translate(-50%, -50%)</code>.</p>
+<h3 id="q10-explain-position-values-j">Q10. Explain <code>position</code> values. [J]</h3>
+<p><code>static</code> (default, normal flow); <code>relative</code> (normal flow, offset visually, and becomes the containing block for absolute children); <code>absolute</code> (removed from flow, positioned relative to the nearest positioned ancestor); <code>fixed</code> (relative to the viewport, stays on scroll — unless an ancestor has a transform); <code>sticky</code> (acts relative until a scroll threshold, then sticks within its scroll container).</p>
+<h3 id="q11-what-creates-a-stacking-context-and-why-does-my-z-index-not-work-m">Q11. What creates a stacking context, and why does my <code>z-index</code> not work? [M]</h3>
+<p><code>z-index</code> only compares elements within the same <strong>stacking context</strong>. New contexts are created by positioned elements with a <code>z-index</code>, and by <code>opacity &lt; 1</code>, <code>transform</code>, <code>filter</code>, <code>isolation: isolate</code>, <code>position: fixed/sticky</code>, and others. A child with <code>z-index: 9999</code> cannot escape a parent context that is below another element. Fix by restructuring, raising the parent's context, or rendering overlays in a portal near the root.</p>
+<h3 id="q12-how-do-you-build-responsive-layouts-today-jm">Q12. How do you build responsive layouts today? [J/M]</h3>
+<p>Mobile-first CSS with <code>min-width</code> media queries; fluid units (<code>%</code>, <code>rem</code>, <code>vw</code>, <code>clamp()</code> for fluid type and spacing); Flexbox and Grid with intrinsic sizing (<code>repeat(auto-fill, minmax(16rem, 1fr))</code>); responsive images (<code>srcset</code>, <code>sizes</code>, <code>&lt;picture&gt;</code>); and <strong>container queries</strong> (<code>@container</code>) so components adapt to the space they are given rather than the viewport.</p>
+<h3 id="q13-rem-vs-em-vs-px-j">Q13. <code>rem</code> vs <code>em</code> vs <code>px</code>? [J]</h3>
+<p><code>px</code> is a fixed CSS pixel. <code>em</code> is relative to the element's own font size (compounds when nested). <code>rem</code> is relative to the root font size, so it respects the user's browser font setting and does not compound — the usual choice for font sizes and spacing.</p>
+<h3 id="q14-how-do-you-approach-css-architecture-in-a-large-app-ms">Q14. How do you approach CSS architecture in a large app? [M/S]</h3>
+<p>Options: utility-first (Tailwind) with design tokens in config; CSS Modules for locally scoped component styles; component libraries built on design tokens (CSS custom properties) for color, spacing and typography; cascade layers to order resets, base, components and utilities. Principles: tokens as the single source of truth, low specificity, co-located component styles, no global leakage, and a documented component library (Storybook). Runtime CSS-in-JS has fallen out of favor for server components and performance; zero-runtime options remain.</p>
+<h3 id="q15-how-do-css-custom-properties-differ-from-sass-variables-m">Q15. How do CSS custom properties differ from Sass variables? [M]</h3>
+<p>Sass variables are compiled away at build time and are static. CSS custom properties live in the browser: they cascade and inherit, can be changed at runtime (themes, dark mode via a class or media query), can be scoped to components, and can be read or set from JavaScript.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: answer aloud</p>
+<p>Pick five HTML and CSS questions from this chapter and answer each aloud in under 90 seconds before reading the model answer, recording yourself. You are ready to continue if at least four of your answers covered the main point of the model answer and included a concrete example.</p>
+</div>
+<h2 id="accessibility">Accessibility</h2>
+<h3 id="q16-how-do-you-make-a-web-app-accessible-jm">Q16. How do you make a web app accessible? [J/M]</h3>
+<p>Use semantic HTML; ensure everything works with a keyboard and has visible focus; label every form control; provide text alternatives (alt text, captions); meet color contrast (WCAG AA 4.5:1 for normal text) and do not rely on color alone; manage focus for dynamic UI (dialogs, route changes); announce dynamic updates with live regions; respect user preferences (<code>prefers-reduced-motion</code>, zoom to 200%). Test with axe, keyboard-only navigation and a screen reader.</p>
+<h3 id="q17-when-should-you-use-aria-m">Q17. When should you use ARIA? [M]</h3>
+<p>"No ARIA is better than bad ARIA." Use native elements first. Use ARIA to add semantics native HTML cannot express: roles for custom widgets (tabs, combobox), states (<code>aria-expanded</code>, <code>aria-selected</code>), relationships (<code>aria-controls</code>, <code>aria-describedby</code>), and live regions. If you add a role, you must also implement the expected keyboard behavior — ARIA changes what is announced, not how it behaves.</p>
+<h3 id="q18-how-do-you-build-an-accessible-modal-dialog-m">Q18. How do you build an accessible modal dialog? [M]</h3>
+<p>Use the native <code>&lt;dialog&gt;</code> element with <code>showModal()</code> where possible: it handles the top layer, <code>Escape</code> to close, and making background content inert. Otherwise: <code>role="dialog"</code>, <code>aria-modal="true"</code>, a labelled title (<code>aria-labelledby</code>); move focus into the dialog on open; trap focus inside; close on <code>Escape</code>; make the background inert; and <strong>return focus</strong> to the element that opened it on close.</p>
+<h3 id="q19-what-is-the-difference-between-display-none-visibility-hidden-and-a-visually-hidden-class-m">Q19. What is the difference between <code>display: none</code>, <code>visibility: hidden</code> and a visually-hidden class? [M]</h3>
+<p><code>display: none</code> removes the element from layout and from the accessibility tree. <code>visibility: hidden</code> keeps its layout space but hides it from users and assistive technologies. A "visually hidden" (sr-only) class clips the element to 1 px off-screen so it is invisible but still read by screen readers — used for extra context like "(opens in new tab)" or skip links. <code>aria-hidden="true"</code> hides content from assistive technologies only.</p>
+<h3 id="q20-how-do-you-test-accessibility-m">Q20. How do you test accessibility? [M]</h3>
+<p>Automated tools (axe in browser extensions and CI, Lighthouse) catch around a third of issues. Then manual checks: tab through everything (order, focus visibility, traps), zoom to 200%, check contrast, use a screen reader (VoiceOver, NVDA) on key flows, and review with real users with disabilities when possible.</p>
+<h3 id="q21-what-is-wcag-and-what-does-wcag-22-aa-require-in-practice-m">Q21. What is WCAG, and what does "WCAG 2.2 AA" require in practice? [M]</h3>
+<p>The Web Content Accessibility Guidelines, organized under four principles (Perceivable, Operable, Understandable, Robust) with levels A, AA and AAA; AA is the usual legal target. In practice: text contrast 4.5:1 (3:1 for large text and UI components), everything keyboard-operable with a visible focus indicator that is not hidden by sticky elements, content that reflows at 320 px wide, labels and helpful error messages, captions and text alternatives, and status messages exposed to assistive technology. WCAG 2.2 added target size (at least 24 × 24 px), alternatives to dragging, focus not obscured, accessible authentication (no memory tests; allow paste and password managers), consistent help and no redundant entry.</p>
+<h3 id="q22-how-do-you-handle-accessibility-in-a-single-page-react-app-ms">Q22. How do you handle accessibility in a single-page React app? [M/S]</h3>
+<p>Route changes: give each page a unique title, and announce navigation (Next.js has a route announcer) or move focus to the new page's <code>&lt;h1&gt;</code>. Dynamic updates: one polite live region for messages like "Saved" or "3 results". Focus management: into modals and back to the opener, to a sensible element after deletions, to the first error after a failed submit. Composite widgets use roving tabindex and follow the WAI-ARIA Authoring Practices — in production, build on headless libraries such as Radix or React Aria. Enforce it with <code>eslint-plugin-jsx-a11y</code>, role-based Testing Library queries, and axe in component and Playwright tests.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Chapter 2 moves from markup and styling to the language that drives the page: JavaScript and TypeScript questions on the event loop, closures, <code>this</code>, promises and types.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>An interviewer asks why <code>&lt;div onclick&gt;</code> is worse than <code>&lt;button&gt;</code>. Give three specific reasons.</li>
+<li>Explain why <code>z-index: 9999</code> on a child does not appear above a sibling of its parent.</li>
+<li>A modal dialog must be accessible. List five requirements.</li>
+<li>What is the difference between <code>rem</code>, <code>em</code> and <code>px</code> in responsive design, and which would you use for font sizes?</li>
+<li>When would you choose Grid over Flexbox for a layout? Give an example of each.</li>
+</ol>
+</div>
+<h1 id="javascript-and-typescript">JavaScript and TypeScript</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 covered markup, styling and accessibility. This chapter covers the language: JavaScript fundamentals (types, scope, closures, <code>this</code>, prototypes, the event loop, promises) and TypeScript (types, generics, narrowing, utility types). The source chapters are Book 01, Chapters 4–9.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Event loop</strong>: the mechanism that runs callbacks from task and microtask queues when the call stack is empty (Book 01, Chapter 6).</li>
+<li><strong>Closure</strong>: a function plus the variables of the scope it was created in (Book 01, Chapter 5).</li>
+<li><strong>Type narrowing</strong>: TypeScript refining a union type after a check such as <code>typeof</code> or a discriminant (Book 01, Chapter 9).</li>
+</ul>
+<h2 id="language-fundamentals">Language fundamentals</h2>
+<h3 id="q1-what-are-the-primitive-types-in-javascript-j">Q1. What are the primitive types in JavaScript? [J]</h3>
+<p><code>string</code>, <code>number</code>, <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>symbol</code>. Everything else is an object (including arrays and functions). Primitives are immutable and compared by value; objects are compared by reference. <code>typeof null</code> is <code>"object"</code> — a historical bug.</p>
+<h3 id="q2-vs-j">Q2. <code>==</code> vs <code>===</code>? [J]</h3>
+<p><code>===</code> compares without type conversion; <code>==</code> converts types first with surprising rules (<code>"" == 0</code> is true, <code>null == undefined</code> is true). Use <code>===</code> always, except the idiom <code>x == null</code> to check for both <code>null</code> and <code>undefined</code>, if your team allows it.</p>
+<h3 id="q3-var-let-and-const-j">Q3. <code>var</code>, <code>let</code> and <code>const</code>? [J]</h3>
+<p><code>var</code> is function-scoped, hoisted and initialized to <code>undefined</code>, and can be redeclared. <code>let</code> and <code>const</code> are block-scoped and hoisted but in a "temporal dead zone" until their declaration runs (accessing them earlier throws). <code>const</code> prevents reassignment of the binding, not mutation of the object it points to. Default to <code>const</code>, use <code>let</code> when reassigning, avoid <code>var</code>.</p>
+<h3 id="q4-what-is-a-closure-give-a-practical-example-jm">Q4. What is a closure? Give a practical example. [J/M]</h3>
+<p>A closure is a function together with the variables from the scope where it was created; it keeps access to them even after that scope has finished. Uses: data privacy, function factories, memoization, event handlers and callbacks that remember context.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">createCounter</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w">                     </span><span class="c1">// private</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">increment</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="o">++</span><span class="nx">count</span><span class="p">,</span><span class="w"> </span><span class="nx">get</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>A classic bug: <code>for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log(i))</code> prints 3,3,3 because all callbacks share one <code>var i</code>; <code>let</code> creates a new binding per iteration and prints 0,1,2.</p>
+<h3 id="q5-how-does-this-work-m">Q5. How does <code>this</code> work? [M]</h3>
+<p><code>this</code> is determined by <strong>how a function is called</strong>: as a method (<code>obj.fn()</code>) → <code>obj</code>; plain call → <code>undefined</code> in strict mode (global object in sloppy mode); with <code>new</code> → the new object; with <code>call</code>/<code>apply</code>/<code>bind</code> → the given value. Arrow functions do not have their own <code>this</code>; they use <code>this</code> from the surrounding scope — which is why they are handy for callbacks inside methods.</p>
+<h3 id="q6-explain-prototypal-inheritance-m">Q6. Explain prototypal inheritance. [M]</h3>
+<p>Every object has an internal link to a prototype object. Property lookups that fail on the object continue up the prototype chain. <code>class</code> syntax is mostly syntax over this: methods live on <code>ClassName.prototype</code>, and <code>extends</code> links prototypes. <code>Object.create(proto)</code> creates an object with a given prototype.</p>
+<h3 id="q7-explain-the-event-loop-m">Q7. Explain the event loop. [M]</h3>
+<p>JavaScript runs on a single thread with a call stack. Asynchronous work (timers, network, I/O) is handled by the browser or Node, which queue callbacks when ready. The event loop: run the current task to completion; then run <strong>all microtasks</strong> (promise callbacks, <code>queueMicrotask</code>, <code>MutationObserver</code>); then, in browsers, possibly render; then take the next <strong>task</strong> (macrotask: timers, I/O, user events).</p>
+<div class="highlight"><pre><span></span><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">1</span><span class="p">);</span>
+<span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">2</span><span class="p">));</span>
+<span class="nb">Promise</span><span class="p">.</span><span class="nx">resolve</span><span class="p">().</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">3</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="mf">4</span><span class="p">);</span>
+<span class="c1">// 1, 4, 3, 2</span>
+</code></pre></div>
+
+<p>Long synchronous work blocks rendering and input — break it up or move it to a Web Worker.</p>
+<h3 id="q8-promises-vs-asyncawait-how-do-you-handle-errors-jm">Q8. Promises vs async/await; how do you handle errors? [J/M]</h3>
+<p>A promise represents a future value with states pending, fulfilled or rejected. <code>async/await</code> is syntax over promises that reads like synchronous code. Handle errors with <code>try/catch</code> around <code>await</code> (or <code>.catch()</code>); unhandled rejections crash Node processes and log errors in browsers. Run independent operations concurrently with <code>Promise.all</code> (fails fast), <code>Promise.allSettled</code> (all results), <code>Promise.race</code> / <code>Promise.any</code>. A common mistake is <code>await</code> inside a loop for independent requests, which serializes them.</p>
+<h3 id="q9-what-is-the-difference-between-shallow-and-deep-copies-jm">Q9. What is the difference between shallow and deep copies? [J/M]</h3>
+<p>A shallow copy (<code>{...obj}</code>, <code>Object.assign</code>, <code>arr.slice()</code>) copies top-level properties; nested objects are shared. A deep copy duplicates everything; use <code>structuredClone(obj)</code> (handles dates, maps, sets, cycles; not functions or class prototypes). <code>JSON.parse(JSON.stringify())</code> loses dates, <code>undefined</code>, functions and fails on cycles.</p>
+<h3 id="q10-what-are-map-filter-and-reduce-implement-map-j">Q10. What are <code>map</code>, <code>filter</code> and <code>reduce</code>? Implement <code>map</code>. [J]</h3>
+<p>Array methods that return new values without mutating: <code>map</code> transforms each item, <code>filter</code> keeps items passing a test, <code>reduce</code> accumulates into one value.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Array</span><span class="p">.</span><span class="nx">prototype</span><span class="p">.</span><span class="nx">myMap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">fn</span><span class="p">,</span><span class="w"> </span><span class="nx">thisArg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Array</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="nx">out</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fn</span><span class="p">.</span><span class="nx">call</span><span class="p">(</span><span class="nx">thisArg</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span><span class="w"> </span><span class="nx">i</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">out</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<h3 id="q11-explain-debounce-vs-throttle-jm">Q11. Explain debounce vs throttle. [J/M]</h3>
+<p>Debounce delays running a function until calls have stopped for N ms (search-as-you-type, resize end). Throttle runs it at most once every N ms during continuous calls (scroll handlers, mouse move). Implementations are in Chapter 5.</p>
+<h3 id="q12-what-are-es-modules-and-how-do-they-differ-from-commonjs-m">Q12. What are ES modules, and how do they differ from CommonJS? [M]</h3>
+<p>ES modules (<code>import</code>/<code>export</code>) are static — imports are known at parse time, enabling tree shaking — asynchronous, strict by default, and use live bindings. CommonJS (<code>require</code>/<code>module.exports</code>) is dynamic and synchronous, used historically in Node. Modern Node supports both; new code should use ESM. Dynamic <code>import()</code> loads modules on demand (code splitting).</p>
+<h3 id="q13-what-are-map-set-weakmap-and-when-to-use-them-m">Q13. What are <code>Map</code>, <code>Set</code>, <code>WeakMap</code> and when to use them? [M]</h3>
+<p><code>Map</code> is a key-value collection with any key type, insertion order and a size; better than objects for dynamic keys. <code>Set</code> stores unique values. <code>WeakMap</code>/<code>WeakSet</code> hold keys weakly (objects only), so entries do not prevent garbage collection — useful for caching data associated with DOM nodes or objects without leaks.</p>
+<h3 id="q14-what-causes-memory-leaks-in-frontend-apps-m">Q14. What causes memory leaks in frontend apps? [M]</h3>
+<p>Event listeners, intervals and subscriptions not removed when components unmount; references kept in global caches or closures; detached DOM nodes still referenced; growing arrays or maps that are never cleared. Find them with the DevTools Memory panel (heap snapshots, compare before and after) and fix with cleanup functions (<code>removeEventListener</code>, <code>AbortController</code>, effect cleanups).</p>
+<h3 id="q15-what-is-event-delegation-and-event-propagation-j">Q15. What is event delegation and event propagation? [J]</h3>
+<p>Events go through capture (window down to target), target, and bubble (back up). <strong>Delegation</strong> attaches one listener to a common ancestor and uses <code>event.target.closest(selector)</code> to handle events from many children, including ones added later — fewer listeners, simpler dynamic lists. <code>stopPropagation()</code> stops further propagation; <code>preventDefault()</code> cancels the default action (following a link, submitting a form).</p>
+<h3 id="q16-how-do-you-cancel-a-fetch-request-m">Q16. How do you cancel a fetch request? [M]</h3>
+<p>Create an <code>AbortController</code>, pass <code>signal</code> to <code>fetch</code>, and call <code>controller.abort()</code>; the promise rejects with an <code>AbortError</code>. Use it for search-as-you-type (cancel stale requests), component unmounts and timeouts (<code>AbortSignal.timeout(5000)</code>).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: predict the output</p>
+<p>Write five small snippets mixing <code>setTimeout</code>, <code>Promise.resolve().then</code> and <code>async</code>/<code>await</code> with <code>console.log</code>, predict the order on paper, then run them. You are ready to continue if all five predictions are correct and you can explain each with tasks and microtasks.</p>
+</div>
+<h2 id="typescript">TypeScript</h2>
+<h3 id="q17-why-use-typescript-j">Q17. Why use TypeScript? [J]</h3>
+<p>It catches type errors before runtime, documents code through types, enables reliable refactoring and editor autocomplete, and scales large codebases and teams. It compiles to JavaScript; types are erased at runtime — so external data still needs runtime validation (Zod).</p>
+<h3 id="q18-interface-vs-type-jm">Q18. <code>interface</code> vs <code>type</code>? [J/M]</h3>
+<p>Both describe object shapes. <code>interface</code> can be extended and <strong>merged</strong> by redeclaration (useful for augmenting library types); <code>type</code> aliases can express unions, intersections, mapped and conditional types, and tuples. Many teams use <code>type</code> by default and <code>interface</code> for public, extendable object contracts. Consistency matters more than the choice.</p>
+<h3 id="q19-any-vs-unknown-vs-never-m">Q19. <code>any</code> vs <code>unknown</code> vs <code>never</code>? [M]</h3>
+<p><code>any</code> turns off type checking (avoid). <code>unknown</code> accepts any value but forces you to narrow before use — the safe choice for external data. <code>never</code> is the type with no values: functions that never return, and the result of exhaustive narrowing — useful for exhaustiveness checks:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">Shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"circle"</span><span class="p">;</span><span class="w"> </span><span class="nx">r</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"square"</span><span class="p">;</span><span class="w"> </span><span class="nx">size</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">area</span><span class="p">(</span><span class="nx">s</span><span class="o">:</span><span class="w"> </span><span class="kt">Shape</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">kind</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"circle"</span><span class="o">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">r</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"square"</span><span class="o">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">size</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">_exhaustive</span><span class="o">:</span><span class="w"> </span><span class="kt">never</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">s</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">_exhaustive</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// compile error if a case is missing</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="q20-what-are-generics-m">Q20. What are generics? [M]</h3>
+<p>Type parameters that let functions and types work with many types while preserving relationships: <code>function first&lt;T&gt;(arr: T[]): T | undefined</code>. Constraints restrict them: <code>&lt;T extends { id: string }&gt;</code>. They power typed collections, API clients (<code>get&lt;User&gt;("/me")</code>) and hooks.</p>
+<h3 id="q21-explain-utility-types-like-partial-pick-omit-record-returntype-m">Q21. Explain utility types like <code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>Record</code>, <code>ReturnType</code>. [M]</h3>
+<p><code>Partial&lt;T&gt;</code> makes all properties optional; <code>Required&lt;T&gt;</code> the opposite; <code>Pick&lt;T, K&gt;</code> selects properties; <code>Omit&lt;T, K&gt;</code> removes them; <code>Record&lt;K, V&gt;</code> builds an object type with keys K; <code>ReturnType&lt;typeof fn&gt;</code> and <code>Parameters&lt;typeof fn&gt;</code> extract function types; <code>Awaited&lt;T&gt;</code> unwraps promises. Example: <code>type UserUpdate = Partial&lt;Omit&lt;User, "id" | "createdAt"&gt;&gt;</code>.</p>
+<h3 id="q22-what-is-a-discriminated-union-and-why-is-it-useful-m">Q22. What is a discriminated union and why is it useful? [M]</h3>
+<p>A union of object types sharing a literal "tag" property (<code>status: "loading" | "success" | "error"</code>). Checking the tag narrows the type, so you can only access <code>data</code> when <code>status === "success"</code>. It models UI states and API results precisely and makes illegal states unrepresentable.</p>
+<h3 id="q23-how-do-you-type-api-responses-safely-ms">Q23. How do you type API responses safely? [M/S]</h3>
+<p>Types do not exist at runtime, so define a schema (Zod/Valibot) and infer the type from it: <code>const User = z.object({...}); type User = z.infer&lt;typeof User&gt;;</code> then parse responses at the boundary. Or generate types and clients from an OpenAPI schema or use end-to-end typed RPC (tRPC, server functions). Never cast unknown JSON with <code>as User</code>.</p>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>Chapter 3 covers the frameworks built on this language: React (rendering, state, effects, hooks) and Next.js (Server Components, rendering modes and caching).</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>What does this print, and why? <code>for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log(i));</code> How do you fix it?</li>
+<li>Order these: <code>console.log('a'); setTimeout(() =&gt; console.log('b')); Promise.resolve().then(() =&gt; console.log('c')); console.log('d');</code></li>
+<li>What is the difference between <code>==</code> and <code>===</code>? Give one surprising <code>==</code> result.</li>
+<li>Write a TypeScript type for a function that takes an object and a key of that object and returns the value at that key.</li>
+<li>Explain <code>unknown</code> versus <code>any</code>, and when to use each.</li>
+</ol>
+</div>
+<h1 id="react-and-nextjs">React and Next.js</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 covered the language. This chapter covers React (rendering and reconciliation, state, effects, hooks, performance) and Next.js (Server Components, rendering modes, caching and Server Actions). The source chapters are Book 02, Chapters 1–7.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Re-render</strong>: React calling a component function again after its state, props or context change (Book 02, Chapter 2).</li>
+<li><strong>Effect</strong>: code that synchronises a component with an external system after rendering (Book 02, Chapter 3).</li>
+<li><strong>Server Component</strong>: a component that runs only on the server and sends rendered output, not its JavaScript, to the browser (Book 02, Chapter 6).</li>
+</ul>
+<h2 id="react-fundamentals">React fundamentals</h2>
+<h3 id="q1-what-problem-does-react-solve-j">Q1. What problem does React solve? [J]</h3>
+<p>Keeping the UI in sync with changing state. Instead of manually updating the DOM after every change, you describe what the UI should look like for a given state (<code>UI = f(state)</code>), and React works out the minimal DOM updates. Components make UIs composable and reusable.</p>
+<h3 id="q2-what-happens-when-state-changes-in-react-jm">Q2. What happens when state changes in React? [J/M]</h3>
+<p>Calling a state setter schedules a re-render of that component (React batches multiple updates). React calls the component function again to get a new element tree, <strong>reconciles</strong> it with the previous tree to find differences, and commits the minimal changes to the DOM. Children re-render by default when a parent re-renders. Effects run after the commit.</p>
+<h3 id="q3-why-do-lists-need-keys-and-why-is-the-array-index-a-bad-key-j">Q3. Why do lists need <code>key</code>s, and why is the array index a bad key? [J]</h3>
+<p>Keys tell React which item is which between renders, so it can preserve component state and DOM nodes when items are added, removed or reordered. Using the index breaks when the order changes: React reuses the wrong component instance, so input values or state appear on the wrong row. Use stable unique IDs from the data.</p>
+<h3 id="q4-controlled-vs-uncontrolled-inputs-j">Q4. Controlled vs uncontrolled inputs? [J]</h3>
+<p>A controlled input's value comes from React state and updates via <code>onChange</code> — React is the source of truth, useful for instant validation and dependent fields. An uncontrolled input keeps its value in the DOM; you read it on submit (<code>FormData</code>, refs). Uncontrolled forms with form actions and libraries like React Hook Form reduce re-renders for large forms.</p>
+<h3 id="q5-explain-useeffect-its-dependency-array-and-cleanup-jm">Q5. Explain <code>useEffect</code>, its dependency array and cleanup. [J/M]</h3>
+<p><code>useEffect</code> synchronizes a component with something outside React (subscriptions, timers, DOM APIs, non-React widgets). It runs after render when its dependencies change; the returned cleanup runs before the next effect run and on unmount. In development Strict Mode, effects run twice on mount to reveal missing cleanups. Common mistakes: fetching data in effects without handling races or caching (use a data library or server components), and using effects to compute derived state (just compute it during render).</p>
+<h3 id="q6-what-are-the-rules-of-hooks-and-why-do-they-exist-j">Q6. What are the rules of hooks, and why do they exist? [J]</h3>
+<p>Call hooks only at the top level of components or custom hooks — not in conditions, loops or nested functions. React identifies each hook's state by its call order on every render; conditional calls would shift the order and mix up state.</p>
+<h3 id="q7-when-do-you-use-usememo-usecallback-and-reactmemo-does-the-react-compiler-change-this-m">Q7. When do you use <code>useMemo</code>, <code>useCallback</code> and <code>React.memo</code>? Does the React Compiler change this? [M]</h3>
+<p><code>useMemo</code> caches an expensive computed value; <code>useCallback</code> caches a function identity; <code>React.memo</code> skips re-rendering a component when its props are shallowly equal. Use them when profiling shows a real cost or when stable identities are needed (dependencies of effects, memoized children). The <strong>React Compiler</strong> automatically memoizes components and values at build time, removing most manual memoization in projects that enable it; you still need to write pure components that follow the rules of React.</p>
+<h3 id="q8-how-do-you-share-state-between-components-jm">Q8. How do you share state between components? [J/M]</h3>
+<p>Lift state to the nearest common parent and pass props; use context for values many components need (theme, current user) — remembering every consumer re-renders when the value changes; use a store (Zustand, Redux Toolkit, Jotai) for complex client state; use a server-state library (TanStack Query) or server components for data from APIs; and keep shareable UI state in the URL (filters, tabs, pagination).</p>
+<h3 id="q9-server-state-vs-client-state-m">Q9. Server state vs client state? [M]</h3>
+<p>Server state lives on the server and is cached on the client: it can be stale, shared by users, and needs fetching, caching, deduplication, background refresh and invalidation — tools like TanStack Query handle this. Client state is owned by the browser session: form input, open menus, selected tab. Mixing them in one global store causes stale data and complexity.</p>
+<h3 id="q10-what-are-error-boundaries-m">Q10. What are error boundaries? [M]</h3>
+<p>Components that catch rendering errors in their subtree and show a fallback UI instead of crashing the whole app. They do not catch errors in event handlers or async code (handle those with try/catch and state). In Next.js, <code>error.tsx</code> files create route-level error boundaries.</p>
+<h3 id="q11-what-are-suspense-and-transitions-ms">Q11. What are Suspense and transitions? [M/S]</h3>
+<p><code>&lt;Suspense&gt;</code> shows a fallback while children are waiting (lazy-loaded code, data in frameworks that support it, server components streaming). <code>startTransition</code> / <code>useTransition</code> mark state updates as non-urgent so urgent updates (typing) stay responsive while React prepares the new UI in the background; <code>useDeferredValue</code> defers re-rendering expensive parts with a lagging value.</p>
+<h3 id="q12-what-changed-in-react-19-m">Q12. What changed in React 19? [M]</h3>
+<p>Actions (async functions in transitions, with pending state handled for you) and form integration (<code>&lt;form action={fn}&gt;</code>), <code>useActionState</code>, <code>useFormStatus</code>, <code>useOptimistic</code> for optimistic UI, the <code>use</code> API to read promises and context, refs as regular props (no <code>forwardRef</code> needed), document metadata tags rendered from components, stable Server Components and Server Actions (Server Functions), and better hydration error messages. The React Compiler is a separate, opt-in build tool.</p>
+<h3 id="q13-how-would-you-optimize-a-slow-react-page-ms">Q13. How would you optimize a slow React page? [M/S]</h3>
+<p>Measure first with the React Profiler and the Performance panel. Then: avoid unnecessary re-renders (state colocated close to where it is used, split contexts, memoization or the compiler); virtualize long lists (TanStack Virtual); lazy-load heavy components and routes; move work to the server (server components) to ship less JavaScript; defer non-urgent updates with transitions; debounce expensive handlers; and optimize images and fonts. Confirm improvements with metrics (INP, LCP).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: explain a re-render</p>
+<p>Build a small component tree where typing in an input re-renders an expensive sibling list. Use the React DevTools Profiler to show the re-render, then fix it in two ways (move state down, and <code>memo</code>). You are ready to continue if you can explain why each fix works and which you would prefer.</p>
+</div>
+<h2 id="nextjs-and-rendering">Next.js and rendering</h2>
+<h3 id="q14-compare-csr-ssr-ssg-and-isr-m">Q14. Compare CSR, SSR, SSG and ISR. [M]</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>How</th>
+<th>Good for</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSR</strong></td>
+<td>Browser downloads JS and renders</td>
+<td>Highly interactive apps behind login</td>
+<td>Slow first load, weak SEO</td>
+</tr>
+<tr>
+<td><strong>SSR</strong></td>
+<td>Server renders HTML per request</td>
+<td>Personalized or fresh pages with SEO</td>
+<td>Server work per request, TTFB</td>
+</tr>
+<tr>
+<td><strong>SSG</strong></td>
+<td>HTML generated at build</td>
+<td>Docs, marketing, blogs</td>
+<td>Rebuild to update</td>
+</tr>
+<tr>
+<td><strong>ISR</strong></td>
+<td>Static pages regenerated after a time or on demand</td>
+<td>Catalogs, content that changes sometimes</td>
+<td>Slight staleness</td>
+</tr>
+</tbody>
+</table>
+<p>Modern frameworks mix them per route, and streaming SSR sends HTML progressively.</p>
+<h3 id="q15-what-are-react-server-components-ms">Q15. What are React Server Components? [M/S]</h3>
+<p>Components that run only on the server (at build or request time). They can read databases and secrets directly, and send rendered output to the client without their code — reducing JavaScript shipped. Client Components (<code>"use client"</code>) are needed for state, effects, event handlers and browser APIs. Server components can render client components and pass serializable props; client components cannot import server components, but can receive them as <code>children</code>.</p>
+<h3 id="q16-what-are-server-actions-server-functions-m">Q16. What are Server Actions (Server Functions)? [M]</h3>
+<p>Async functions marked <code>"use server"</code> that run on the server but can be called from client code or used directly as form actions. They simplify mutations (no hand-written API route), work with progressive enhancement, and integrate with revalidation. They are public HTTP endpoints under the hood, so <strong>authenticate, authorize and validate input in every action</strong>.</p>
+<h3 id="q17-what-is-hydration-and-what-causes-hydration-errors-m">Q17. What is hydration, and what causes hydration errors? [M]</h3>
+<p>Hydration attaches React's event handlers and state to server-rendered HTML so it becomes interactive. Errors happen when the client's first render differs from the server HTML: using <code>Date.now()</code>, <code>Math.random()</code>, <code>window</code> or locale-dependent formatting during render, invalid HTML nesting, or browser extensions modifying the DOM. Fix by rendering deterministic content and moving browser-only logic into effects or client-only components.</p>
+<h3 id="q18-explain-caching-in-the-nextjs-app-router-at-a-high-level-s">Q18. Explain caching in the Next.js App Router at a high level. [S]</h3>
+<p>Next.js can cache at several levels: fetched data and computed results on the server, rendered route output (static vs dynamic rendering), and the client-side router cache of visited segments. Recent versions make caching explicit and opt-in (for example the <code>"use cache"</code> directive with cache lifetimes and tags) and dynamic rendering the default for request-specific data. You invalidate with tag- or path-based revalidation after mutations. Interviewers want to hear that you know what is cached where, how long, and how it is invalidated — and that caching rules have changed between major versions, so you check the docs for the version you use.</p>
+<h3 id="q19-how-do-you-handle-authentication-in-a-nextjs-app-m">Q19. How do you handle authentication in a Next.js app? [M]</h3>
+<p>Use a proven library or provider (Auth.js, Clerk, Better Auth, or your backend's sessions). Store sessions in HttpOnly, Secure, SameSite cookies. Check authentication in middleware/proxy for redirects, <strong>and</strong> check authorization again in server components, route handlers and server actions close to the data — middleware alone is not sufficient protection.</p>
+<h3 id="q20-how-do-you-test-react-applications-m">Q20. How do you test React applications? [M]</h3>
+<p>Unit and integration tests with Vitest/Jest and Testing Library, querying by role and label like a user (<code>getByRole("button", { name: "Save" })</code>) and asserting visible results; mock the network with MSW rather than mocking internals; Playwright for end-to-end flows; Storybook for visual states; and accessibility checks with axe. Avoid testing implementation details such as internal state or component structure.</p>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>Chapter 4 covers what happens under the framework: how browsers render, how to measure and improve performance, frontend security and real-time data.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why should list items not use the array index as <code>key</code> when the list can be reordered?</li>
+<li>A <code>useEffect</code> fetches data with <code>[]</code> dependencies and an object prop is used inside. What bug appears, and how do you fix it?</li>
+<li>Explain when to use <code>useMemo</code> and when it is wasted effort.</li>
+<li>A Next.js page shows stale data after a mutation. Name two ways to make it fresh.</li>
+<li>What cannot be done in a Server Component, and how do you add interactivity?</li>
+</ol>
+</div>
+<h1 id="browsers-performance-and-frontend-security">Browsers, Performance and Frontend Security</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3 covered frameworks. This chapter covers the platform underneath and the concerns senior interviews focus on: how browsers render (Book 00, Chapter 7), measuring and improving performance (Book 04), frontend security (Book 09, Chapter 4) and real-time data (polling, SSE and WebSockets from Book 05, Chapter 8).</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Critical rendering path</strong>: the steps from HTML to pixels: parse, style, layout, paint, composite (Book 00, Chapter 7).</li>
+<li><strong>Core Web Vitals</strong>: LCP, INP and CLS, measured at the 75th percentile of real users (Book 04, Chapter 1).</li>
+<li><strong>Same-origin policy</strong>: the browser rule that isolates sites from each other (Book 09, Chapter 4).</li>
+</ul>
+<h2 id="how-browsers-work">How browsers work</h2>
+<h3 id="q1-what-happens-when-you-type-a-url-and-press-enter-jm">Q1. What happens when you type a URL and press Enter? [J/M]</h3>
+<p>The browser parses the URL; checks caches; resolves the domain through DNS; opens a TCP connection (or QUIC for HTTP/3) and performs the TLS handshake; sends the HTTP request; the server (often through a CDN and load balancer) returns a response; the browser parses HTML into the DOM, fetches CSS, JS, images and fonts (CSS blocks rendering, synchronous scripts block parsing), builds the CSSOM, runs JavaScript, computes styles, layout, paint and compositing, and shows the page. Mention caching, redirects, HTTP/2 multiplexing and the critical rendering path for depth (Book 00, Chapter 7).</p>
+<h3 id="q2-explain-the-critical-rendering-path-m">Q2. Explain the critical rendering path. [M]</h3>
+<p>HTML → DOM; CSS → CSSOM; DOM + CSSOM → render tree; layout (geometry); paint (pixels); composite (layers on the GPU). Optimizing it means delivering critical HTML and CSS quickly, deferring non-critical JS, avoiding render-blocking resources, and prioritizing the LCP resource.</p>
+<h3 id="q3-what-are-reflow-layout-and-repaint-how-do-you-avoid-layout-thrashing-m">Q3. What are reflow (layout) and repaint? How do you avoid layout thrashing? [M]</h3>
+<p>Layout recalculates element geometry; paint redraws pixels. Changing geometry (width, top, fonts) triggers layout and paint; changing colors triggers paint; <code>transform</code> and <code>opacity</code> can often be handled by the compositor alone. <strong>Layout thrashing</strong> happens when code alternates reading layout (<code>offsetHeight</code>) and writing styles in a loop, forcing synchronous layouts. Batch reads, then writes; use <code>requestAnimationFrame</code>; animate <code>transform</code>/<code>opacity</code>.</p>
+<h3 id="q4-explain-browser-storage-options-jm">Q4. Explain browser storage options. [J/M]</h3>
+<p>Cookies (small, sent with every request to their domain; use for sessions with HttpOnly); localStorage (synchronous, ~5 MB, strings, persists, readable by any script on the origin — never store tokens there); sessionStorage (per tab); IndexedDB (asynchronous, large, structured data, offline apps); Cache Storage (request/response pairs for service workers).</p>
+<h3 id="q5-what-is-a-service-worker-m">Q5. What is a service worker? [M]</h3>
+<p>A script that runs in the background, separate from pages, acting as a programmable network proxy for its scope. It enables offline support and caching strategies (cache first, network first, stale-while-revalidate), background sync and push notifications. It requires HTTPS. Caching mistakes can serve stale apps indefinitely, so version caches and handle updates.</p>
+<h2 id="performance">Performance</h2>
+<h3 id="q6-what-are-the-core-web-vitals-jm">Q6. What are the Core Web Vitals? [J/M]</h3>
+<p><strong>LCP</strong> (Largest Contentful Paint) — loading: good ≤ 2.5 s. <strong>INP</strong> (Interaction to Next Paint) — responsiveness: good ≤ 200 ms. <strong>CLS</strong> (Cumulative Layout Shift) — visual stability: good ≤ 0.1. Measured at the 75th percentile of real users. INP replaced FID in 2024.</p>
+<h3 id="q7-how-do-you-improve-lcp-m">Q7. How do you improve LCP? [M]</h3>
+<p>Find the LCP element first. Reduce server response time (caching, CDN, edge); make the LCP resource discoverable early in the HTML (no lazy-loading it, <code>fetchpriority="high"</code>, preload if needed); optimize images (modern formats, correct sizes, <code>srcset</code>); remove render-blocking CSS and JS; preconnect to critical origins; use SSR/SSG so content is in the initial HTML.</p>
+<h3 id="q8-how-do-you-improve-inp-m">Q8. How do you improve INP? [M]</h3>
+<p>Keep the main thread free: break up long tasks (yield with <code>scheduler.yield()</code> or <code>setTimeout</code>), reduce JavaScript (code splitting, removing unused libraries, server components), avoid expensive re-renders, debounce costly handlers, move heavy computation to Web Workers, and give immediate visual feedback before slow work. Use the Performance panel and real-user INP attribution to find the slow interactions.</p>
+<h3 id="q9-how-do-you-fix-cls-jm">Q9. How do you fix CLS? [J/M]</h3>
+<p>Always set <code>width</code>/<code>height</code> or <code>aspect-ratio</code> for images, videos and embeds; reserve space for ads and dynamic content; avoid inserting content above existing content; use <code>font-display</code> strategies with fallback font metrics adjustments (<code>size-adjust</code>); animate with transforms rather than layout properties.</p>
+<h3 id="q10-what-is-code-splitting-and-tree-shaking-m">Q10. What is code splitting and tree shaking? [M]</h3>
+<p>Code splitting breaks the bundle into chunks loaded on demand (per route, or via dynamic <code>import()</code> for heavy components), so users download only what they need. Tree shaking removes unused exports during bundling; it relies on ES modules and side-effect-free code (<code>"sideEffects": false</code>).</p>
+<h3 id="q11-explain-http-caching-headers-for-frontend-assets-m">Q11. Explain HTTP caching headers for frontend assets. [M]</h3>
+<p>Fingerprinted assets (<code>app.3f9a1c.js</code>) get <code>Cache-Control: public, max-age=31536000, immutable</code> — a new deploy produces new file names. HTML gets <code>no-cache</code> (revalidate every time using <code>ETag</code>/<code>Last-Modified</code>) or a short <code>s-maxage</code> at the CDN with <code>stale-while-revalidate</code>. Personal data gets <code>private</code> or <code>no-store</code>.</p>
+<h3 id="q12-how-do-you-optimize-images-and-fonts-m">Q12. How do you optimize images and fonts? [M]</h3>
+<p>Images: AVIF/WebP, responsive <code>srcset</code>/<code>sizes</code>, correct dimensions, lazy-load below the fold, priority for the LCP image, an image CDN. Fonts: fewer families and weights, WOFF2, subsetting, <code>font-display: swap</code> or <code>optional</code>, preload the critical font, and metric-adjusted fallbacks to avoid layout shift. Prefer system fonts where acceptable.</p>
+<h3 id="q13-how-do-you-set-and-enforce-a-performance-budget-s">Q13. How do you set and enforce a performance budget? [S]</h3>
+<p>Define budgets on user metrics (LCP, INP, CLS at p75) and on resources (JavaScript KB per route, image weight, request count). Enforce in CI with Lighthouse CI and bundle-size checks that fail pull requests; monitor real-user metrics in production with alerts; review third-party scripts regularly; make performance an explicit part of design reviews.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: diagnose a slow page</p>
+<p>Take a real page and produce a short diagnosis: LCP element and its timing breakdown, the longest task affecting INP, and any layout shifts, using DevTools Performance and Lighthouse. You are ready to continue if your diagnosis names one specific fix for each metric with the expected improvement.</p>
+</div>
+<h2 id="security">Security</h2>
+<h3 id="q14-what-is-xss-and-how-do-you-prevent-it-m">Q14. What is XSS and how do you prevent it? [M]</h3>
+<p>Cross-site scripting: attacker-controlled content runs as script in your origin, able to act as the user. Prevent with framework escaping (avoid <code>innerHTML</code>/<code>dangerouslySetInnerHTML</code> with user data), sanitizing rich HTML with DOMPurify, validating URL schemes (no <code>javascript:</code>), a strict Content Security Policy with nonces, Trusted Types, HttpOnly cookies, and serving user uploads from a separate domain.</p>
+<h3 id="q15-what-is-csrf-and-how-do-you-prevent-it-m">Q15. What is CSRF and how do you prevent it? [M]</h3>
+<p>Cross-site request forgery: another site makes the user's browser send a state-changing request to your site with the user's cookies. Prevent with <code>SameSite=Lax</code> or <code>Strict</code> cookies, checking the <code>Origin</code> header on state-changing requests, CSRF tokens for defense in depth, and never changing state on GET.</p>
+<h3 id="q16-what-is-cors-m">Q16. What is CORS? [M]</h3>
+<p>The same-origin policy stops scripts from reading responses from other origins. CORS lets a server allow specific origins to read its responses with headers like <code>Access-Control-Allow-Origin</code>; non-simple requests trigger a preflight <code>OPTIONS</code> request. Use exact origin allow-lists; never reflect any origin with credentials allowed. CORS protects browser users' data; it does not protect your API from non-browser clients — authentication and authorization do.</p>
+<h3 id="q17-where-should-you-store-authentication-tokens-in-a-browser-app-ms">Q17. Where should you store authentication tokens in a browser app? [M/S]</h3>
+<p>Prefer server-managed sessions in <strong>HttpOnly, Secure, SameSite</strong> cookies — JavaScript cannot read them, so XSS cannot steal them (though it can still make requests). Avoid storing long-lived tokens in localStorage. For SPAs talking to third-party APIs, use a backend-for-frontend that keeps tokens server-side, or short-lived access tokens in memory with refresh via an HttpOnly cookie.</p>
+<h3 id="q18-what-is-content-security-policy-ms">Q18. What is Content Security Policy? [M/S]</h3>
+<p>An HTTP header that tells the browser which sources of scripts, styles, images, frames and connections are allowed. A strict policy (<code>script-src 'nonce-…' 'strict-dynamic'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'</code>) blocks injected scripts even if XSS occurs, and <code>frame-ancestors</code> prevents clickjacking. Roll out with report-only mode first.</p>
+<h2 id="real-time-data">Real-time data</h2>
+<h3 id="q19-how-would-you-keep-data-live-in-a-frontend-app-compare-polling-sse-and-websockets-ms">Q19. How would you keep data live in a frontend app? Compare polling, SSE and WebSockets. [M/S]</h3>
+<p><strong>Polling</strong> (refetch every N seconds) is the simplest and most robust; with TanStack Query use <code>refetchInterval</code>, stop when the data is final, pause in hidden tabs, and back off. <strong>Server-Sent Events</strong> (<code>EventSource</code>) stream one-way events over a normal HTTP response, reconnect automatically and resume with <code>Last-Event-ID</code> — ideal for notifications, progress and AI streaming. <strong>WebSockets</strong> give a two-way, low-latency channel for chat, collaboration and games, but you must handle reconnection, heartbeats and message protocols yourself. Whichever you choose: one connection per tab, push events into the server-state cache (<code>setQueryData</code> or <code>invalidateQueries</code>) rather than separate component state, resync after reconnect, deduplicate by ID, and show connection status.</p>
+<h3 id="q20-what-happens-to-live-updates-when-the-users-connection-drops-ms">Q20. What happens to live updates when the user's connection drops? [M/S]</h3>
+<p>Events sent while offline are lost unless you resync. Reconnect with exponential backoff and jitter, then catch up: SSE resumes from the last event ID; for WebSockets, fetch "everything after sequence N" over HTTP or simply invalidate the visible queries. Deduplicate events that arrive both live and in the catch-up, order by sequence number, and show "Reconnecting…" so users know data may be stale. For writes, queue them with idempotency keys and replay when online.</p>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Chapter 5 turns knowledge into the two practical frontend rounds: coding exercises (utilities and components) and frontend system design.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>LCP is 4.2 s; the LCP image starts downloading at 2.8 s. What is the likely cause and two fixes?</li>
+<li>Why does reading <code>offsetHeight</code> inside a loop that also changes styles cause poor performance?</li>
+<li>Explain how a strict CSP with nonces limits XSS damage.</li>
+<li>When would you choose SSE over WebSockets for live updates?</li>
+<li>A page scores 100 in Lighthouse but real users report a slow site. How can both be true?</li>
+</ol>
+</div>
+<h1 id="frontend-coding-exercises-and-system-design-prompts">Frontend Coding Exercises and System Design Prompts</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapters 1–4 covered knowledge questions. This chapter covers the practical rounds: UI coding (utility functions such as debounce and deep clone, and components such as autocomplete and modal) and frontend system design (for example a news feed or a collaborative editor), using the architecture of Book 03.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Debounce and throttle</strong>: limiting how often a function runs during rapid events (Book 01, Chapter 6).</li>
+<li><strong>Frontend system design</strong>: requirements, component architecture, data model, API, performance, accessibility and failure handling (Book 03, Chapter 1).</li>
+<li><strong>Race condition in UI</strong>: an older response overwriting a newer one (Book 01, Chapter 6).</li>
+</ul>
+<h2 id="how-ui-coding-rounds-work">How UI coding rounds work</h2>
+<p>You get 45–60 minutes to implement a utility function or a small component, usually in plain JavaScript/TypeScript or React. Interviewers watch how you clarify requirements, structure code, handle edge cases, test as you go, and talk through decisions. Start simple and working, then improve.</p>
+<h2 id="utility-functions">Utility functions</h2>
+<h3 id="e1-implement-debounce">E1. Implement <code>debounce</code></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">debounce</span><span class="o">&lt;</span><span class="nx">A</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">unknown</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">A</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">,</span><span class="w"> </span><span class="nx">wait</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">timer</span><span class="o">:</span><span class="w"> </span><span class="kt">ReturnType</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">setTimeout</span><span class="o">&gt;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">debounced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">A</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">timer</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">fn</span><span class="p">(...</span><span class="nx">args</span><span class="p">),</span><span class="w"> </span><span class="nx">wait</span><span class="p">);</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="w">  </span><span class="nx">debounced</span><span class="p">.</span><span class="nx">cancel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">timer</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">debounced</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Follow-ups: <code>leading</code> option (fire on the first call), <code>flush()</code>, preserving <code>this</code> (use a regular function and <code>fn.apply(this, args)</code>).</p>
+<h3 id="e2-implement-throttle">E2. Implement <code>throttle</code></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">throttle</span><span class="o">&lt;</span><span class="nx">A</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">unknown</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">A</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">,</span><span class="w"> </span><span class="nx">wait</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">timer</span><span class="o">:</span><span class="w"> </span><span class="kt">ReturnType</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">setTimeout</span><span class="o">&gt;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">pendingArgs</span><span class="o">:</span><span class="w"> </span><span class="kt">A</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">A</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">remaining</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">wait</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nx">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">last</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">remaining</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">now</span><span class="p">;</span>
+<span class="w">      </span><span class="nx">fn</span><span class="p">(...</span><span class="nx">args</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">pendingArgs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">args</span><span class="p">;</span><span class="w">                       </span><span class="c1">// remember the latest call</span>
+<span class="w">      </span><span class="nx">timer</span><span class="w"> </span><span class="o">??=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="c1">// trailing call</span>
+<span class="w">        </span><span class="nx">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="w">        </span><span class="nx">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">fn</span><span class="p">(...</span><span class="nx">pendingArgs</span><span class="o">!</span><span class="p">);</span>
+<span class="w">      </span><span class="p">},</span><span class="w"> </span><span class="nx">remaining</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="e3-implement-promiseall">E3. Implement <code>Promise.all</code></h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">promiseAll</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="kt">Iterable</span><span class="o">&lt;</span><span class="nx">T</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nx">PromiseLike</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Awaited</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">[]</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">reject</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">(</span><span class="nx">items</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Array</span><span class="p">(</span><span class="nx">list</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">list</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">resolve</span><span class="p">([]);</span>
+<span class="w">    </span><span class="nx">list</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">item</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">resolve</span><span class="p">(</span><span class="nx">item</span><span class="p">).</span><span class="nx">then</span><span class="p">((</span><span class="nx">value</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">results</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">value</span><span class="p">;</span><span class="w">                      </span><span class="c1">// keep input order</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">++</span><span class="nx">done</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">list</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span><span class="w"> </span><span class="nx">resolve</span><span class="p">(</span><span class="nx">results</span><span class="p">);</span>
+<span class="w">      </span><span class="p">},</span><span class="w"> </span><span class="nx">reject</span><span class="p">);</span><span class="w">                                </span><span class="c1">// first rejection wins</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Discuss: order preservation, empty input, non-promise values, fail-fast. Follow-up: <code>allSettled</code>, or a version with a concurrency limit.</p>
+<h3 id="e4-run-async-tasks-with-a-concurrency-limit">E4. Run async tasks with a concurrency limit</h3>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">mapWithLimit</span><span class="o">&lt;</span><span class="nx">T</span><span class="p">,</span><span class="w"> </span><span class="nx">R</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="kt">T</span><span class="p">[],</span><span class="w"> </span><span class="nx">limit</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="o">:</span><span class="w"> </span><span class="kt">T</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">R</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">R</span><span class="p">[]</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="o">:</span><span class="w"> </span><span class="kt">R</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Array</span><span class="p">(</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">worker</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">next</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">next</span><span class="o">++</span><span class="p">;</span><span class="w">                          </span><span class="c1">// safe: JS is single-threaded between awaits</span>
+<span class="w">      </span><span class="nx">results</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fn</span><span class="p">(</span><span class="nx">items</span><span class="p">[</span><span class="nx">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">({</span><span class="w"> </span><span class="nx">length</span><span class="o">:</span><span class="w"> </span><span class="kt">Math.min</span><span class="p">(</span><span class="nx">limit</span><span class="p">,</span><span class="w"> </span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">worker</span><span class="p">));</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">results</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="e5-implement-an-event-emitter">E5. Implement an event emitter</h3>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">Handler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">any</span><span class="p">[])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="kd">class</span><span class="w"> </span><span class="nx">Emitter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="nx">handlers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nb">Set</span><span class="o">&lt;</span><span class="nx">Handler</span><span class="o">&gt;&gt;</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">on</span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="kt">Handler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="p">.</span><span class="nx">handlers</span><span class="p">.</span><span class="nx">has</span><span class="p">(</span><span class="nx">event</span><span class="p">))</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">handlers</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">event</span><span class="p">,</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Set</span><span class="p">());</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">handlers</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="o">!</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="nx">fn</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">off</span><span class="p">(</span><span class="nx">event</span><span class="p">,</span><span class="w"> </span><span class="nx">fn</span><span class="p">);</span><span class="w">           </span><span class="c1">// unsubscribe function</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">once</span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="kt">Handler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">off</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="nx">event</span><span class="p">,</span><span class="w"> </span><span class="p">(...</span><span class="nx">args</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">off</span><span class="p">();</span><span class="w"> </span><span class="nx">fn</span><span class="p">(...</span><span class="nx">args</span><span class="p">);</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">off</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">off</span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="kt">Handler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">handlers</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">fn</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">emit</span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">fn</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[...(</span><span class="k">this</span><span class="p">.</span><span class="nx">handlers</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[])])</span><span class="w"> </span><span class="nx">fn</span><span class="p">(...</span><span class="nx">args</span><span class="p">);</span><span class="w">   </span><span class="c1">// copy: handlers may unsubscribe</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="e6-flatten-a-nested-array-to-a-given-depth">E6. Flatten a nested array to a given depth</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">flatten</span><span class="p">(</span><span class="nx">arr</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">[],</span><span class="w"> </span><span class="nx">depth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">Infinity</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">unknown</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">out</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">item</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">arr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">item</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">depth</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="nx">out</span><span class="p">.</span><span class="nx">push</span><span class="p">(...</span><span class="nx">flatten</span><span class="p">(</span><span class="nx">item</span><span class="p">,</span><span class="w"> </span><span class="nx">depth</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">));</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="nx">out</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">item</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">out</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>For very deep nesting, use an explicit stack to avoid recursion limits.</p>
+<h3 id="e7-deep-equality">E7. Deep equality</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">deepEqual</span><span class="p">(</span><span class="nx">a</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">Object</span><span class="p">.</span><span class="nx">is</span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"object"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"object"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">a</span><span class="p">)</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">b</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">ka</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">a</span><span class="p">),</span><span class="w"> </span><span class="nx">kb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">b</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ka</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">kb</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">ka</span><span class="p">.</span><span class="nx">every</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">prototype</span><span class="p">.</span><span class="nx">hasOwnProperty</span><span class="p">.</span><span class="nx">call</span><span class="p">(</span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">                         </span><span class="nx">deepEqual</span><span class="p">((</span><span class="nx">a</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">any</span><span class="p">)[</span><span class="nx">k</span><span class="p">],</span><span class="w"> </span><span class="p">(</span><span class="nx">b</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">any</span><span class="p">)[</span><span class="nx">k</span><span class="p">]));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Mention what is out of scope unless asked: dates, maps, sets, cycles, prototypes.</p>
+<h3 id="e8-memoize-a-function">E8. Memoize a function</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">memoize</span><span class="o">&lt;</span><span class="nx">A</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">unknown</span><span class="p">[],</span><span class="w"> </span><span class="nx">R</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">A</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">R</span><span class="p">,</span><span class="w"> </span><span class="nx">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">A</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">args</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">cache</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Map</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">R</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="nx">...args</span><span class="o">:</span><span class="w"> </span><span class="kt">A</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">R</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">key</span><span class="p">(...</span><span class="nx">args</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">cache</span><span class="p">.</span><span class="nx">has</span><span class="p">(</span><span class="nx">k</span><span class="p">))</span><span class="w"> </span><span class="nx">cache</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="nx">k</span><span class="p">,</span><span class="w"> </span><span class="nx">fn</span><span class="p">(...</span><span class="nx">args</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">cache</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">k</span><span class="p">)</span><span class="o">!</span><span class="p">;</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Discuss cache growth (LRU limit), key collisions and memoizing async functions (cache the promise; remove it on rejection).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: timed utilities</p>
+<p>In 45 minutes, implement <code>debounce</code>, <code>throttle</code> and <code>deepClone</code> from memory with tests, including edge cases (leading call, <code>this</code> binding, cycles, Dates). You are ready to continue if all tests pass and you can explain the time and space complexity.</p>
+</div>
+<h2 id="component-exercises">Component exercises</h2>
+<h3 id="c1-autocomplete-typeahead-react">C1. Autocomplete / typeahead (React)</h3>
+<p>Requirements to clarify: data source, minimum query length, debounce time, keyboard navigation, highlighting, empty and error states.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">Autocomplete</span><span class="p">({</span><span class="w"> </span><span class="nx">search</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">search</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">q</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">signal</span><span class="o">:</span><span class="w"> </span><span class="kt">AbortSignal</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="p">&lt;</span><span class="nt">string</span><span class="err">[]</span><span class="p">&gt;</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">query</span><span class="p">,</span><span class="w"> </span><span class="nx">setQuery</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="s2">""</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">items</span><span class="p">,</span><span class="w"> </span><span class="nx">setItems</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">&lt;</span><span class="nt">string</span><span class="err">[]</span><span class="p">&gt;([]);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">active</span><span class="p">,</span><span class="w"> </span><span class="nx">setActive</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">setStatus</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">useState</span><span class="o">&lt;</span><span class="s2">"idle"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"loading"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"error"</span><span class="o">&gt;</span><span class="p">(</span><span class="s2">"idle"</span><span class="p">);</span>
+
+<span class="w">  </span><span class="nx">useEffect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">query</span><span class="p">.</span><span class="nx">trim</span><span class="p">().</span><span class="nx">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">setItems</span><span class="p">([]);</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">AbortController</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">setStatus</span><span class="p">(</span><span class="s2">"loading"</span><span class="p">);</span>
+<span class="w">      </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">setItems</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">search</span><span class="p">(</span><span class="nx">query</span><span class="p">,</span><span class="w"> </span><span class="nx">controller</span><span class="p">.</span><span class="nx">signal</span><span class="p">));</span>
+<span class="w">        </span><span class="nx">setStatus</span><span class="p">(</span><span class="s2">"idle"</span><span class="p">);</span><span class="w"> </span><span class="nx">setActive</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="nx">e</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="ne">Error</span><span class="p">).</span><span class="nx">name</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"AbortError"</span><span class="p">)</span><span class="w"> </span><span class="nx">setStatus</span><span class="p">(</span><span class="s2">"error"</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span><span class="w"> </span><span class="mf">250</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">t</span><span class="p">);</span><span class="w"> </span><span class="nx">controller</span><span class="p">.</span><span class="nx">abort</span><span class="p">();</span><span class="w"> </span><span class="p">};</span><span class="w">      </span><span class="c1">// debounce + cancel stale requests</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="p">[</span><span class="nx">query</span><span class="p">,</span><span class="w"> </span><span class="nx">search</span><span class="p">]);</span>
+
+<span class="w">  </span><span class="kd">function</span><span class="w"> </span><span class="nx">onKeyDown</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">React.KeyboardEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"ArrowDown"</span><span class="p">)</span><span class="w"> </span><span class="nx">setActive</span><span class="p">((</span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">));</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"ArrowUp"</span><span class="p">)</span><span class="w"> </span><span class="nx">setActive</span><span class="p">((</span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">));</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"Enter"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">active</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="nx">setQuery</span><span class="p">(</span><span class="nx">items</span><span class="p">[</span><span class="nx">active</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"Escape"</span><span class="p">)</span><span class="w"> </span><span class="nx">setItems</span><span class="p">([]);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">input</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"combobox"</span><span class="w"> </span><span class="na">aria-expanded</span><span class="o">=</span><span class="p">{</span><span class="nx">items</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span><span class="w"> </span><span class="na">aria-controls</span><span class="o">=</span><span class="s">"ac-list"</span>
+<span class="w">             </span><span class="na">aria-activedescendant</span><span class="o">=</span><span class="p">{</span><span class="nx">active</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`ac-</span><span class="si">${</span><span class="nx">active</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">undefined</span><span class="p">}</span>
+<span class="w">             </span><span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">query</span><span class="p">}</span><span class="w"> </span><span class="na">onChange</span><span class="o">=</span><span class="p">{(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setQuery</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">value</span><span class="p">)}</span><span class="w"> </span><span class="na">onKeyDown</span><span class="o">=</span><span class="p">{</span><span class="nx">onKeyDown</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"error"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">&lt;</span><span class="nt">p</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;</span><span class="nx">Search</span><span class="w"> </span><span class="nx">failed</span><span class="p">.</span><span class="w"> </span><span class="nx">Try</span><span class="w"> </span><span class="nx">again</span><span class="p">.&lt;/</span><span class="nt">p</span><span class="p">&gt;}</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">ul</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s">"ac-list"</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"listbox"</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="p">{</span><span class="nx">items</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">item</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span>
+<span class="w">          </span><span class="p">&lt;</span><span class="nt">li</span><span class="w"> </span><span class="na">key</span><span class="o">=</span><span class="p">{</span><span class="nx">item</span><span class="p">}</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="p">{</span><span class="sb">`ac-</span><span class="si">${</span><span class="nx">i</span><span class="si">}</span><span class="sb">`</span><span class="p">}</span><span class="w"> </span><span class="na">role</span><span class="o">=</span><span class="s">"option"</span><span class="w"> </span><span class="na">aria-selected</span><span class="o">=</span><span class="p">{</span><span class="nx">i</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">active</span><span class="p">}</span>
+<span class="w">              </span><span class="na">onMouseDown</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setQuery</span><span class="p">(</span><span class="nx">item</span><span class="p">)}&gt;{</span><span class="nx">item</span><span class="p">}&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="p">))}</span>
+<span class="w">      </span><span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Points to mention: debouncing, cancellation of stale responses, caching results per query, accessibility (combobox pattern), <code>onMouseDown</code> to beat input blur, and virtualization for very long lists.</p>
+<h3 id="c2-other-common-component-prompts">C2. Other common component prompts</h3>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>Key points interviewers look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modal dialog</td>
+<td>Native <code>&lt;dialog&gt;</code> or focus trap, Escape, inert background, return focus, portal</td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td>Roving tabindex, arrow keys, <code>role="tablist"</code>/<code>tab</code>/<code>tabpanel</code>, URL sync</td>
+</tr>
+<tr>
+<td>Infinite scroll feed</td>
+<td>IntersectionObserver sentinel, cursor pagination, loading/error/end states, virtualization, scroll restoration</td>
+</tr>
+<tr>
+<td>Star rating</td>
+<td>Radio group semantics, keyboard, hover preview, half stars</td>
+</tr>
+<tr>
+<td>Data table with sort/filter/pagination</td>
+<td>Derived data with memoization, URL state, server vs client processing, accessible headers</td>
+</tr>
+<tr>
+<td>Image carousel</td>
+<td>Buttons with labels, autoplay pause on hover/focus, reduced motion, lazy loading</td>
+</tr>
+<tr>
+<td>Progress bar / countdown timer</td>
+<td>Timer cleanup, drift correction using timestamps, <code>role="progressbar"</code></td>
+</tr>
+<tr>
+<td>File uploader</td>
+<td>Drag and drop plus input, type/size validation, progress, cancel, retries, presigned uploads</td>
+</tr>
+</tbody>
+</table>
+<h2 id="frontend-system-design-prompts">Frontend system design prompts</h2>
+<p>Use the <strong>RADIO</strong> structure (Book 03): <strong>R</strong>equirements, <strong>A</strong>rchitecture, <strong>D</strong>ata model, <strong>I</strong>nterface (API), <strong>O</strong>ptimizations. Spend the first 5–10 minutes clarifying requirements.</p>
+<h3 id="d1-design-a-news-feed-like-a-social-network-home-feed">D1. Design a news feed (like a social network home feed)</h3>
+<ul>
+<li><strong>Requirements</strong>: infinite feed of posts with text and images; like and comment; new posts indicator; works on slow mobile networks.</li>
+<li><strong>Architecture</strong>: SSR first page for fast LCP and SEO where relevant; client-side pagination; server-state cache (TanStack Query) keyed by feed; components: Feed, Post, Composer, MediaViewer.</li>
+<li><strong>Data model</strong>: normalized posts and users in the cache; cursor for pagination.</li>
+<li><strong>API</strong>: <code>GET /feed?cursor=…&amp;limit=20</code> returns posts plus <code>nextCursor</code>; <code>POST /posts/:id/like</code>; real-time new-post count via SSE or polling.</li>
+<li><strong>Optimizations</strong>: virtualized list; image <code>srcset</code> and lazy loading with aspect ratios (no CLS); optimistic likes with rollback; prefetch next page near the end; skeletons; offline cache of the last feed; accessibility (feed semantics, focus management when new posts load).</li>
+</ul>
+<h3 id="d2-design-an-autocomplete-search-component-used-across-a-large-site">D2. Design an autocomplete search component used across a large site</h3>
+<ul>
+<li>Requirements: debounced queries, keyboard and screen reader support, recent searches, highlighting, configurable data source.</li>
+<li>API of the component: <code>fetchSuggestions(query, signal)</code>, <code>renderItem</code>, <code>onSelect</code>, <code>minChars</code>, <code>debounceMs</code>.</li>
+<li>Optimizations: client cache (LRU per query), request cancellation, prefix reuse, server-side caching at the CDN for popular prefixes, error and empty states, internationalization (IME composition events).</li>
+</ul>
+<h3 id="d3-design-a-collaborative-document-editor-high-level">D3. Design a collaborative document editor (high level)</h3>
+<ul>
+<li>Requirements: rich text, multiple users editing simultaneously, presence cursors, offline edits, version history.</li>
+<li>Architecture: editor framework (ProseMirror/Lexical/Tiptap) + CRDT (Yjs) for conflict-free merges; WebSocket sync service; persistence of document updates and snapshots.</li>
+<li>Key discussions: CRDT vs operational transformation; awareness (presence) channel; offline queue and merge; permissions per document; performance for large documents; autosave and history.</li>
+</ul>
+<h3 id="d4-other-prompts-to-practise">D4. Other prompts to practise</h3>
+<p>Image-sharing app grid with upload; e-commerce product listing and checkout; chat application UI; video streaming player page; dashboard with real-time charts; design system for a company; travel booking flow with complex forms; Google-Docs-like comments panel; spreadsheet with formulas (virtualized grid, dependency graph for recalculation).</p>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>Book 15A is complete. Book 15B covers backend and system design interviews: HTTP and APIs, databases, Node.js, caching and queues, distributed systems, and DevOps, cloud and security.</p>
+<div class="admonition summary">
+<p class="admonition-title">Book 15A summary</p>
+<p>You have model answers for HTML, CSS and accessibility; JavaScript and TypeScript fundamentals; React and Next.js; browser internals, performance and frontend security; plus implementations of the most common utility functions, component exercise checklists, and system design outlines using the RADIO framework. Practise each answer aloud and connect it to your own projects. Next: <strong>Book 15B — Backend and System Design</strong>.</p>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In an autocomplete component, what four problems must you handle beyond showing results?</li>
+<li>Implement the core of <code>debounce</code> in a few lines and explain how it handles repeated calls.</li>
+<li>In a news-feed design, how do you handle new posts arriving while the user is scrolling?</li>
+<li>What are the key accessibility requirements for an autocomplete (combobox)?</li>
+<li>In a frontend design interview, what should you cover in the first five minutes?</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="html-css-and-accessibility_1">HTML, CSS and Accessibility</h2>
+<p><strong>Checkpoint.</strong> Speaking answers reveals gaps that reading hides.</p>
+<ol>
+<li>A button is focusable by keyboard, activates with Enter and Space, and has the button role announced by screen readers; a div needs <code>tabindex</code>, key handlers and <code>role</code> added manually.</li>
+<li>The parent creates a stacking context (for example with <code>transform</code>, <code>opacity</code> below 1 or <code>z-index</code> with positioning), so the child's z-index is compared only within it; the whole parent is ordered as one layer against its siblings.</li>
+<li>Focus moves into the dialog when it opens, focus is trapped inside while open, Escape closes it, focus returns to the trigger on close, and it has <code>role="dialog"</code> with <code>aria-modal</code> and a label; background content is inert. The native <code>&lt;dialog&gt;</code> with <code>showModal()</code> provides most of this.</li>
+<li><code>px</code> is fixed; <code>em</code> is relative to the parent's font size (compounds); <code>rem</code> is relative to the root font size. Use <code>rem</code> for font sizes so user font preferences scale everything consistently.</li>
+<li>Grid for two-dimensional layouts (page layout with header, sidebar, content, a card gallery); Flexbox for one-dimensional alignment (a navbar, buttons in a row).</li>
+</ol>
+<h2 id="javascript-and-typescript_1">JavaScript and TypeScript</h2>
+<p><strong>Checkpoint.</strong> Synchronous code first, then all microtasks, then the next task.</p>
+<ol>
+<li><code>3 3 3</code>: <code>var</code> is function-scoped, so all callbacks share one <code>i</code>, which is 3 when they run. Use <code>let</code> (a new binding per iteration).</li>
+<li><code>a d c b</code>: synchronous logs first, then the microtask (promise), then the timer task.</li>
+<li><code>===</code> compares without type conversion; <code>==</code> converts types first. Examples: <code>0 == ''</code> is true, <code>null == undefined</code> is true, <code>'0' == false</code> is true.</li>
+<li><code>function get&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K]</code>.</li>
+<li><code>any</code> disables type checking; <code>unknown</code> accepts any value but requires narrowing before use. Use <code>unknown</code> for untrusted input (parsed JSON) and validate it; avoid <code>any</code>.</li>
+</ol>
+<h2 id="react-and-nextjs_1">React and Next.js</h2>
+<p><strong>Checkpoint.</strong> Moving state closer to where it is used is usually better than memoising, because it removes the cause of the re-render.</p>
+<ol>
+<li>React matches items by key; with indices, reordering makes React reuse the wrong component instances, so state (input text, focus) appears on the wrong item.</li>
+<li>The effect uses a stale value when the prop changes, because it never re-runs. Include the dependency (and handle the object identity, for example by depending on its ID) and cancel or ignore outdated requests.</li>
+<li>Use it for expensive calculations or to keep a stable reference that a memoised child or effect depends on; it is wasted for cheap calculations, since it adds memory and comparison cost.</li>
+<li>Call <code>revalidatePath</code> or <code>revalidateTag</code> in the Server Action after the mutation, or mark the data as dynamic (no caching) where freshness matters; <code>router.refresh()</code> on the client.</li>
+<li>Use state, effects, event handlers or browser APIs. Put interactive parts in a Client Component (<code>'use client'</code>) and pass server data to it as props.</li>
+</ol>
+<h2 id="browsers-performance-and-frontend-security_1">Browsers, Performance and Frontend Security</h2>
+<p><strong>Checkpoint.</strong> A diagnosis names the cause and a fix for each metric; a list of generic tips is not a diagnosis.</p>
+<ol>
+<li>The image is discovered late (loaded by JavaScript, CSS background or lazy-loaded). Put it in the HTML with <code>fetchpriority="high"</code> (and no <code>loading="lazy"</code>), or preload it; reduce render-blocking resources before it.</li>
+<li>Each read forces the browser to recalculate layout synchronously after the previous write (layout thrashing). Batch reads, then writes.</li>
+<li>Only scripts with the server-generated nonce (or trusted sources) run, so injected <code>&lt;script&gt;</code> tags and inline handlers are blocked even if markup injection exists.</li>
+<li>When updates flow only from server to client (notifications, dashboards), over plain HTTP with automatic reconnection; WebSockets are for frequent two-way messages.</li>
+<li>Lighthouse is one lab run on a simulated device and network; real users have slower devices, networks, caches and interactions (INP) that the lab does not capture. Check field data (CrUX or RUM).</li>
+</ol>
+<h2 id="frontend-coding-exercises-and-system-design-prompts_1">Frontend Coding Exercises and System Design Prompts</h2>
+<p><strong>Checkpoint.</strong> Edge cases are what distinguish a passing answer from a strong one.</p>
+<ol>
+<li>Debouncing input, cancelling or ignoring outdated responses (race conditions), caching results, and keyboard navigation and accessibility; also loading, empty and error states.</li>
+<li><code>function debounce(fn, ms) { let t; return function (...args) { clearTimeout(t); t = setTimeout(() =&gt; fn.apply(this, args), ms); }; }</code> Each call cancels the pending timer and starts a new one, so <code>fn</code> runs only after <code>ms</code> of quiet.</li>
+<li>Do not insert them above the user's position (that shifts content). Show a "New posts" button that loads them at the top when clicked, and use cursor-based pagination for older posts.</li>
+<li><code>role="combobox"</code> on the input with <code>aria-expanded</code> and <code>aria-controls</code>, a <code>listbox</code> of <code>option</code>s, <code>aria-activedescendant</code> for the highlighted option, arrow-key navigation, Enter to select, Escape to close, and announced result counts.</li>
+<li>Clarify requirements (features, users, devices, scale), agree on scope, and state the non-functional goals (performance, accessibility, offline) before drawing components.</li>
+</ol></main></body></html>

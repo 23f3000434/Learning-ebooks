@@ -1,0 +1,253 @@
+# Progress (ticked automatically by apply.py)
+
+- [x] 00-start-here/01-how-to-use.md
+- [x] 00-start-here/02-computers.md
+- [x] 00-start-here/03-data.md
+- [x] 00-start-here/04-networks.md
+- [x] 00-start-here/05-dns.md
+- [x] 00-start-here/06-http.md
+- [x] 00-start-here/07-url-journey.md
+- [x] 00-start-here/08-architecture-roles.md
+- [x] 00-start-here/09-terminal-linux.md
+- [x] 00-start-here/10-git.md
+- [x] 00-start-here/11-setup-debugging.md
+- [x] 00-start-here/12-dsa-basics.md
+- [x] 00-start-here/13-roadmap.md
+- [x] 01-frontend-foundations/01-html.md
+- [x] 01-frontend-foundations/02-css-fundamentals.md
+- [x] 01-frontend-foundations/03-layout.md
+- [x] 01-frontend-foundations/04-js-basics.md
+- [x] 01-frontend-foundations/05-js-deeper.md
+- [x] 01-frontend-foundations/06-async.md
+- [x] 01-frontend-foundations/07-dom-events.md
+- [x] 01-frontend-foundations/08-browser-apis.md
+- [x] 01-frontend-foundations/09-typescript.md
+- [x] 01-frontend-foundations/10-tooling.md
+- [x] 01-frontend-foundations/11-project.md
+- [x] 02-modern-frontend/01-react-mental-model.md
+- [x] 02-modern-frontend/02-state-hooks.md
+- [x] 02-modern-frontend/03-data-fetching.md
+- [x] 02-modern-frontend/04-forms.md
+- [x] 02-modern-frontend/05-state-architecture.md
+- [x] 02-modern-frontend/06-nextjs.md
+- [x] 02-modern-frontend/07-styling-design-systems.md
+- [x] 02-modern-frontend/08-accessibility.md
+- [x] 02-modern-frontend/09-testing.md
+- [x] 02-modern-frontend/10-react-performance.md
+- [x] 02-modern-frontend/11-landscape.md
+- [x] 03-frontend-system-design/01-framework.md
+- [x] 03-frontend-system-design/02-rendering-architecture.md
+- [x] 03-frontend-system-design/03-data-apis.md
+- [x] 03-frontend-system-design/04-cross-cutting.md
+- [x] 03-frontend-system-design/05-micro-frontends.md
+- [x] 03-frontend-system-design/06-case-autocomplete.md
+- [x] 03-frontend-system-design/07-case-news-feed.md
+- [x] 03-frontend-system-design/08-case-chat-docs.md
+- [x] 03-frontend-system-design/09-case-ecommerce-more.md
+- [x] 04-frontend-performance/01-how-browsers-render.md
+- [x] 04-frontend-performance/02-web-vitals.md
+- [x] 04-frontend-performance/03-loading.md
+- [x] 04-frontend-performance/04-javascript-main-thread.md
+- [x] 04-frontend-performance/05-caching.md
+- [x] 04-frontend-performance/06-rendering-culture.md
+- [x] 04-frontend-performance/07-measured-diagnosis.md
+- [x] 05-backend-foundations/01-what-backend-does.md
+- [x] 05-backend-foundations/02-building-apis.md
+- [x] 05-backend-foundations/03-api-design.md
+- [x] 05-backend-foundations/04-databases-sql.md
+- [x] 05-backend-foundations/05-modeling-indexes-transactions.md
+- [x] 05-backend-foundations/06-auth.md
+- [x] 05-backend-foundations/07-caching-jobs-files.md
+- [x] 05-backend-foundations/08-realtime.md
+- [x] 05-backend-foundations/09-testing-project.md
+- [x] 06-backend-system-design/01-framework-estimation.md
+- [x] 06-backend-system-design/02-scaling-building-blocks.md
+- [x] 06-backend-system-design/03-data-at-scale.md
+- [x] 06-backend-system-design/04-async-events-microservices.md
+- [x] 06-backend-system-design/05-reliability.md
+- [x] 06-backend-system-design/06-case-url-notifications.md
+- [x] 06-backend-system-design/07-case-chat-feed.md
+- [x] 06-backend-system-design/08-case-more.md
+- [x] 07-backend-performance/01-fundamentals.md
+- [x] 07-backend-performance/02-profiling-node.md
+- [x] 07-backend-performance/03-database-performance.md
+- [x] 07-backend-performance/04-io-caching-concurrency.md
+- [x] 07-backend-performance/05-observability.md
+- [x] 07-backend-performance/06-load-testing-capacity.md
+- [x] 07-backend-performance/07-tail-latency-overload.md
+- [x] 08-deployment-devops/01-linux-servers.md
+- [x] 08-deployment-devops/02-nginx-https.md
+- [x] 08-deployment-devops/03-docker.md
+- [x] 08-deployment-devops/04-cicd.md
+- [x] 08-deployment-devops/05-cloud-aws-terraform.md
+- [x] 08-deployment-devops/06-kubernetes.md
+- [x] 08-deployment-devops/07-operations.md
+- [x] 08-deployment-devops/08-troubleshooting-playbook.md
+- [x] 09-security/01-security-mindset.md
+- [x] 09-security/02-cryptography.md
+- [x] 09-security/03-owasp-top10.md
+- [x] 09-security/04-browser-security.md
+- [x] 09-security/05-api-security.md
+- [x] 09-security/06-supply-chain-cloud.md
+- [x] 09-security/07-ai-security-sdlc.md
+- [x] 10-ai-engineering/01-how-llms-work.md
+- [x] 10-ai-engineering/02-calling-llm-apis.md
+- [x] 10-ai-engineering/03-prompt-context-engineering.md
+- [x] 10-ai-engineering/04-tool-use.md
+- [x] 10-ai-engineering/05-embeddings-rag.md
+- [x] 10-ai-engineering/06-evals.md
+- [x] 10-ai-engineering/07-production.md
+- [x] 11-agentic-workflows/01-agents-fundamentals.md
+- [x] 11-agentic-workflows/02-building-an-agent.md
+- [x] 11-agentic-workflows/03-mcp-skills.md
+- [x] 11-agentic-workflows/04-context-memory-multiagent.md
+- [x] 11-agentic-workflows/05-coding-agents.md
+- [x] 11-agentic-workflows/06-platforms-safety-evals.md
+- [x] 12-best-practices/01-idea-to-plan.md
+- [x] 12-best-practices/02-code-quality.md
+- [x] 12-best-practices/03-git-collaboration.md
+- [x] 12-best-practices/04-testing-strategy.md
+- [x] 12-best-practices/05-shipping-operating.md
+- [x] 12-best-practices/06-habits-checklists.md
+- [x] 13-projects/01-how-to-build-projects.md
+- [x] 13-projects/02-beginner-projects.md
+- [x] 13-projects/03-intermediate-projects.md
+- [x] 13-projects/04-production-projects-a.md
+- [x] 13-projects/05-production-projects-b.md
+- [x] 13-projects/06-ai-projects.md
+- [x] 14-forward-deployed-engineering/01-what-is-fde.md
+- [x] 14-forward-deployed-engineering/02-discovery-scoping.md
+- [x] 14-forward-deployed-engineering/03-integrations-data.md
+- [x] 14-forward-deployed-engineering/04-deploying-ai.md
+- [x] 14-forward-deployed-engineering/05-communication.md
+- [x] 14-forward-deployed-engineering/06-toolkit-interviews.md
+- [x] 15a-interview-frontend/01-html-css-a11y.md
+- [x] 15a-interview-frontend/02-javascript-typescript.md
+- [x] 15a-interview-frontend/03-react-nextjs.md
+- [x] 15a-interview-frontend/04-browser-performance-security.md
+- [x] 15a-interview-frontend/05-coding-and-design.md
+- [x] 15b-interview-backend/01-http-apis.md
+- [x] 15b-interview-backend/02-databases.md
+- [x] 15b-interview-backend/03-node-caching-queues.md
+- [x] 15b-interview-backend/04-distributed-systems-design.md
+- [x] 15b-interview-backend/05-devops-cloud-security.md
+- [x] 15c-interview-ai-fde-behavioral/01-ai-engineering-agents.md
+- [x] 15c-interview-ai-fde-behavioral/02-fde-scenarios.md
+- [x] 15c-interview-ai-fde-behavioral/03-dsa-patterns.md
+- [x] 15c-interview-ai-fde-behavioral/04-behavioral.md
+- [x] 16-computer-architecture/01-data-representation.md
+- [x] 16-computer-architecture/02-isa-assembly.md
+- [x] 16-computer-architecture/03-pipelines-branches.md
+- [x] 16-computer-architecture/04-memory-hierarchy.md
+- [x] 16-computer-architecture/05-multicore.md
+- [x] 16-computer-architecture/06-simd-gpu.md
+- [x] 16-computer-architecture/07-storage-io.md
+- [x] 16-computer-architecture/08-measuring-hardware.md
+- [x] 17-operating-systems/01-kernel-syscalls.md
+- [x] 17-operating-systems/02-processes-threads.md
+- [x] 17-operating-systems/03-scheduling-sync.md
+- [x] 17-operating-systems/04-virtual-memory.md
+- [x] 17-operating-systems/05-file-systems.md
+- [x] 17-operating-systems/06-io-models.md
+- [x] 17-operating-systems/07-signals-ipc.md
+- [x] 17-operating-systems/08-containers-virtualization.md
+- [x] 18-linux-command-line/01-shell-internals.md
+- [x] 18-linux-command-line/02-text-processing.md
+- [x] 18-linux-command-line/03-bash-scripting.md
+- [x] 18-linux-command-line/04-system-administration.md
+- [x] 18-linux-command-line/05-networking-commands.md
+- [x] 18-linux-command-line/06-storage-admin.md
+- [x] 18-linux-command-line/07-performance-troubleshooting.md
+- [x] 19-computer-networks/01-link-and-ip.md
+- [x] 19-computer-networks/02-routing-bgp.md
+- [x] 19-computer-networks/03-tcp-udp.md
+- [x] 19-computer-networks/04-dns-tls.md
+- [x] 19-computer-networks/05-http-versions-quic.md
+- [x] 19-computer-networks/06-load-balancing-cdn-vpn.md
+- [x] 19-computer-networks/07-linux-network-stack.md
+- [x] 20-dsa/01-complexity.md
+- [x] 20-dsa/02-arrays-strings-hashing.md
+- [x] 20-dsa/03-lists-stacks-queues-heaps.md
+- [x] 20-dsa/04-trees.md
+- [x] 20-dsa/05-graphs.md
+- [x] 20-dsa/06-sorting-searching-recursion.md
+- [x] 20-dsa/07-dp-greedy.md
+- [x] 20-dsa/08-probabilistic-systems-structures.md
+- [x] 21-database-internals/01-storage-pages-buffer-pool.md
+- [x] 21-database-internals/02-indexes.md
+- [x] 21-database-internals/03-query-processing.md
+- [x] 21-database-internals/04-wal-recovery.md
+- [x] 21-database-internals/05-concurrency-mvcc.md
+- [x] 21-database-internals/06-replication-backup-partitioning.md
+- [x] 21-database-internals/07-operating-postgresql.md
+- [x] 21-database-internals/08-beyond-relational.md
+- [x] 22-distributed-systems/01-failures-time.md
+- [x] 22-distributed-systems/02-replication-consistency.md
+- [x] 22-distributed-systems/03-consensus.md
+- [x] 22-distributed-systems/04-distributed-transactions.md
+- [x] 22-distributed-systems/05-partitioning-membership.md
+- [x] 22-distributed-systems/06-logs-kafka-streams.md
+- [x] 22-distributed-systems/07-crdts-geo.md
+- [x] 22-distributed-systems/08-testing-verification.md
+- [x] 23-concurrency/01-races-memory-models.md
+- [x] 23-concurrency/02-locks-conditions-deadlocks.md
+- [x] 23-concurrency/03-atomics-lock-free.md
+- [x] 23-concurrency/04-async-event-loops.md
+- [x] 23-concurrency/05-threads-goroutines-actors.md
+- [x] 23-concurrency/06-parallelism.md
+- [x] 23-concurrency/07-testing-debugging-concurrency.md
+- [x] 24-systems-programming/01-c-memory-pointers-ub.md
+- [x] 24-systems-programming/02-memory-management-sanitizers.md
+- [x] 24-systems-programming/03-toolchain-linking-elf.md
+- [x] 24-systems-programming/04-rust-ownership.md
+- [x] 24-systems-programming/05-rust-traits-errors-unsafe-ffi.md
+- [x] 24-systems-programming/06-building-systems-software.md
+- [x] 25-compilers/01-overview-lexing.md
+- [x] 25-compilers/02-parsing.md
+- [x] 25-compilers/03-semantic-analysis-types.md
+- [x] 25-compilers/04-interpreters-vms.md
+- [x] 25-compilers/05-ir-ssa-optimization.md
+- [x] 25-compilers/06-codegen-jit.md
+- [x] 25-compilers/07-garbage-collection-tooling.md
+- [x] 26-java-jvm/01-modern-java.md
+- [x] 26-java-jvm/02-jvm-classloading-bytecode.md
+- [x] 26-java-jvm/03-concurrency-virtual-threads.md
+- [x] 26-java-jvm/04-jit-gc-memory.md
+- [x] 26-java-jvm/05-profiling-benchmarking.md
+- [x] 26-java-jvm/06-spring-production-java.md
+- [ ] 27-software-design/01-design-principles.md
+- [ ] 27-software-design/02-design-patterns.md
+- [ ] 27-software-design/03-domain-modelling-ddd.md
+- [ ] 27-software-design/04-architecture-styles.md
+- [ ] 27-software-design/05-evolution-refactoring.md
+- [ ] 27-software-design/06-engineering-at-scale.md
+- [ ] 28-big-data/01-analytics-storage-formats.md
+- [ ] 28-big-data/02-distributed-batch-spark.md
+- [ ] 28-big-data/03-warehouses-lakehouses.md
+- [ ] 28-big-data/04-stream-processing.md
+- [ ] 28-big-data/05-pipelines-orchestration-quality.md
+- [ ] 28-big-data/06-data-platform-governance.md
+- [ ] 29-ui-ux/01-how-people-use-interfaces.md
+- [ ] 29-ui-ux/02-research-ia-interaction.md
+- [ ] 29-ui-ux/03-visual-design.md
+- [ ] 29-ui-ux/04-forms-errors-writing.md
+- [ ] 29-ui-ux/05-design-systems-figma.md
+- [ ] 29-ui-ux/06-measuring-ux.md
+- [ ] 30-math-cs/01-logic-proofs-sets.md
+- [ ] 30-math-cs/02-counting-probability.md
+- [ ] 30-math-cs/03-statistics-performance.md
+- [ ] 30-math-cs/04-linear-algebra.md
+- [ ] 30-math-cs/05-calculus-optimization.md
+- [ ] 30-math-cs/06-number-theory-crypto-information.md
+- [ ] 31-ml-dl/01-ml-foundations.md
+- [ ] 31-ml-dl/02-trees-features-unsupervised.md
+- [ ] 31-ml-dl/03-evaluation.md
+- [ ] 31-ml-dl/04-deep-learning.md
+- [ ] 31-ml-dl/05-transformers-llms.md
+- [ ] 31-ml-dl/06-mlops-production.md
+- [ ] 32-kubernetes-sre/01-kubernetes-internals.md
+- [ ] 32-kubernetes-sre/02-networking-storage.md
+- [ ] 32-kubernetes-sre/03-kubernetes-operations.md
+- [ ] 32-kubernetes-sre/04-cloud-architecture.md
+- [ ] 32-kubernetes-sre/05-sre-slos.md
+- [ ] 32-kubernetes-sre/06-incidents-chaos-platform.md

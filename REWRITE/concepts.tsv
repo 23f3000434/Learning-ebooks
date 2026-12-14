@@ -1,0 +1,5683 @@
+forward deployed engineer	00	01
+the problem	00	01
+the first principle	00	01
+how it works	00	01
+example	00	01
+common mistakes	00	01
+summary and exercises	00	01
+first principle	00	01
+read	00	01
+type	00	01
+break	00	01
+explain	00	01
+build	00	01
+review	00	01
+good use	00	01
+bad use	00	01
+stores numbers	00	02
+moves numbers from one place to another	00	02
+executes instructions	00	02
+core	00	02
+clock speed	00	02
+registers	00	02
+cache	00	02
+working memory	00	02
+volatile	00	02
+permanently	00	02
+ssd	00	02
+hdd	00	02
+much	00	02
+doing fewer slow things	00	02
+moving data closer	00	02
+operating system	00	02
+process management	00	02
+memory management	00	02
+file system	00	02
+device and network access	00	02
+system calls	00	02
+kernel	00	02
+user space	00	02
+kernel space	00	02
+process	00	02
+pid	00	02
+file descriptor	00	02
+thread	00	02
+share	00	02
+advantage	00	02
+danger	00	02
+race conditions	00	02
+lock	00	02
+concurrency	00	02
+parallelism	00	02
+cpu-bound	00	02
+i/o-bound	00	02
+async	00	02
+machine code	00	02
+compiled ahead of time	00	02
+compiler	00	02
+interpreted	00	02
+interpreter	00	02
+just-in-time (jit) compiled	00	02
+stack	00	02
+stack overflow	00	02
+heap	00	02
+garbage collector (gc)	00	02
+memory leak	00	02
+bit	00	03
+byte	00	03
+bits vs bytes in networking	00	03
+bits	00	03
+= bits, uppercase	00	03
+decimal	00	03
+binary	00	03
+hexadecimal	00	03
+integers	00	03
+floating-point	00	03
+never store money as floats	00	03
+strings	00	03
+character encoding	00	03
+unicode	00	03
+code point	00	03
+utf-8	00	03
+mojibake	00	03
+grapheme clusters	00	03
+serialization	00	03
+deserialization	00	03
+no dates	00	03
+no comments	00	03
+yaml	00	03
+toml	00	03
+xml	00	03
+csv	00	03
+protocol buffers (protobuf)	00	03
+messagepack / avro	00	03
+parquet	00	03
+image	00	03
+jpeg	00	03
+webp	00	03
+avif	00	03
+png	00	03
+svg	00	03
+audio	00	03
+video	00	03
+compression	00	03
+lossless	00	03
+lossy	00	03
+gzip	00	03
+brotli	00	03
+hash function	00	03
+one-way	00	03
+encryption	00	03
+protocol	00	04
+layers	00	04
+application	00	04
+transport	00	04
+network	00	04
+link/physical	00	04
+internet (network)	00	04
+link	00	04
+osi model	00	04
+packets	00	04
+header	00	04
+payload	00	04
+ip address	00	04
+ipv4	00	04
+ipv6	00	04
+private	00	04
+public	00	04
+nat	00	04
+port forwarding	00	04
+machine	00	04
+port	00	04
+program	00	04
+socket	00	04
+network of networks	00	04
+autonomous system (as)	00	04
+routers	00	04
+next hop	00	04
+bgp	00	04
+unreliable	00	04
+tcp	00	04
+one full round trip	00	04
+sequence numbers	00	04
+acknowledgements (acks)	00	04
+retransmits	00	04
+flow control	00	04
+congestion control	00	04
+slow start	00	04
+connection close	00	04
+udp	00	04
+quic	00	04
+head-of-line blocking	00	04
+bandwidth	00	04
+latency	00	04
+firewall	00	04
+security groups	00	04
+domain name system (dns)	00	05
+hierarchical	00	05
+distributed	00	05
+cached	00	05
+ttl	00	05
+right to left	00	05
+buy	00	05
+registrar	00	05
+stub resolver	00	05
+recursive resolver	00	05
+root name servers	00	05
+tld name servers	00	05
+authoritative name servers	00	05
+record	00	05
+aaaa	00	05
+cname	00	05
+txt	00	05
+caa	00	05
+srv	00	05
+alias	00	05
+aname	00	05
+load distribution	00	05
+geo-routing	00	05
+failover	00	05
+cdns	00	05
+dns over https (doh)	00	05
+dns over tls (dot)	00	05
+dnssec	00	05
+email security records	00	05
+spf	00	05
+dkim	00	05
+dmarc	00	05
+application protocol	00	06
+http	00	06
+client	00	06
+request	00	06
+server	00	06
+response	00	06
+stateless	00	06
+request line	00	06
+headers	00	06
+body	00	06
+status line	00	06
+method	00	06
+get	00	06
+post	00	06
+put	00	06
+patch	00	06
+delete	00	06
+head	00	06
+options	00	06
+safe	00	06
+idempotent	00	06
+two	00	06
+status code	00	06
+cookies	00	06
+multiplexing	00	06
+unencrypted	00	06
+https	00	06
+tls	00	06
+integrity	00	06
+authentication	00	06
+one round trip	00	06
+symmetric encryption	00	06
+asymmetric encryption	00	06
+public key	00	06
+private key	00	06
+certificate	00	06
+signed	00	06
+certificate authority (ca)	00	06
+let's encrypt	00	06
+origin	00	06
+different	00	06
+same-origin policy	00	06
+preflight	00	06
+not	00	06
+devtools → network tab	00	06
+scheme	00	07
+host	00	07
+path	00	07
+query string	00	07
+fragment	00	07
+never sent to the server	00	07
+url-encoded	00	07
+hsts	00	07
+service worker	00	07
+http cache	00	07
+bfcache	00	07
+cdn	00	07
+tcp three-way handshake	00	07
+tls handshake	00	07
+alpn	00	07
+parse html → dom	00	07
+dom	00	07
+discover resources	00	07
+preload scanner	00	07
+parse css → cssom	00	07
+render-blocking	00	07
+run javascript	00	07
+blocks	00	07
+render tree	00	07
+layout (reflow)	00	07
+paint	00	07
+composite	00	07
+hydration	00	07
+core web vitals	00	07
+lcp	00	07
+inp	00	07
+cls	00	07
+total	00	07
+~1.5 s+	00	07
+timing	00	07
+client–server	00	08
+trust	00	08
+shared data	00	08
+power and secrets	00	08
+never trust the client	00	08
+relational	00	08
+non-relational/nosql	00	08
+monolith	00	08
+modular monolith	00	08
+microservices	00	08
+serverless	00	08
+event-driven	00	08
+organizational	00	08
+frontend system design	00	08
+backend system design	00	08
+directly with customers	00	08
+local / development	00	08
+staging / preview	00	08
+production (prod)	00	08
+linux	00	09
+terminal	00	09
+shell	00	09
+bash	00	09
+zsh	00	09
+fish	00	09
+wsl	00	09
+root	00	09
+absolute path	00	09
+relative path	00	09
+owner	00	09
+group	00	09
+permissions	00	09
+ead,	00	09
+rite, e	00	09
+systemd	00	09
+environment variables	00	09
+ssh	00	09
+nano	00	09
+vim	00	09
+shell script	00	09
+git	00	10
+snapshots	00	10
+commit	00	10
+parent	00	10
+hash	00	10
+branch	00	10
+why	00	10
+conventional commits	00	10
+merge	00	10
+rebase	00	10
+conflict	00	10
+remote	00	10
+github	00	10
+github flow	00	10
+pull request	00	10
+never	00	10
+secrets	00	10
+rotate the secret immediately	00	10
+github flow / trunk-based development	00	10
+feature flags	00	10
+git flow	00	10
+semantic versioning	00	10
+a code editor	00	11
+node.js (lts)	00	11
+a js package manager	00	11
+python 3.12+	00	11
+docker	00	11
+a modern browser	00	11
+an api client	00	11
+a terminal	00	11
+go to definition	00	11
+find all references	00	11
+rename symbol	00	11
+multi-cursor	00	11
+command palette	00	11
+integrated terminal	00	11
+debugger	00	11
+format on save	00	11
+official documentation	00	11
+"getting started"	00	11
+api reference	00	11
+"concepts"/"guides"	00	11
+reproduce it	00	11
+read the error message. fully	00	11
+form a hypothesis	00	11
+test the hypothesis	00	11
+narrow down	00	11
+binary search	00	11
+fix the cause, not the symptom	00	11
+add a test	00	11
+ask: where else might this bug exist?	00	11
+first line that is your code	00	11
+console.log / print	00	11
+debugger with breakpoints	00	11
+network tab	00	11
+logs	00	11
+git bisect	00	11
+minimal reproducible example	00	11
+big-o notation	00	12
+four times	00	12
+o(1)	00	12
+o(n)	00	12
+binary search tree (bst)	00	12
+b-tree / b+ tree	00	12
+this is how database indexes work	00	12
+trie (prefix tree)	00	12
+autocomplete	00	12
+bfs	00	12
+dfs	00	12
+dijkstra	00	12
+sorted	00	12
+rate limiters	00	12
+base case	00	12
+memoization	00	12
+projects	00	13
+project	00	13
+frontend	00	13
+backend	00	13
+full-stack	00	13
+ai engineer	00	13
+machine track	00	13
+data and distribution track	00	13
+theory and design track	00	13
+ship real things	00	13
+real users or real data	00	13
+depth	00	13
+writing	00	13
+open-source contributions	00	13
+book 01 — frontend foundations	00	13
+describes the structure and meaning	01	01
+html	01	01
+css	01	01
+javascript	01	01
+screen readers	01	01
+search engines	01	01
+browser features	01	01
+opening tag	01	01
+closing tag	01	01
+attributes	01	01
+content	01	01
+element	01	01
+void elements	01	01
+tree	01	01
+semantic	01	01
+only one per page	01	01
+a link `<a href>` navigates	01	01
+a button `<button>` performs an action	01	01
+before	01	01
+do not	01	01
+every input needs a label	01	01
+`name` is what gets sent	01	01
+use the right `type`	01	01
+`autocomplete`	01	01
+built-in validation	01	01
+but always validate again on the server	01	01
+`<fieldset>` + `<legend>`	01	01
+accessibility	01	01
+wcag	01	01
+use semantic html first	01	01
+everything must work with a keyboard	01	01
+text alternatives	01	01
+color contrast	01	01
+do not use color alone	01	01
+labels	01	01
+respect user settings	01	01
+aria	01	01
+no aria is better than bad aria	01	01
+seo	01	01
+rules	01	02
+selector	01	02
+declarations	01	02
+one final value	01	02
+the cascade	01	02
+origin and importance	01	02
+cascade layers	01	02
+specificity	01	02
+order of appearance	01	02
+last	01	02
+inherited	01	02
+every element is a rectangular box	01	02
+combine	01	02
+current element's	01	02
+design tokens	01	02
+positioned	01	02
+within the same stacking context	01	02
+popover	01	02
+top layer	01	02
+layout	01	02
+flexbox	01	03
+grid	01	03
+one dimension	01	03
+two dimensions	01	03
+flex container	01	03
+flex items	01	03
+main axis	01	03
+cross axis	01	03
+flex-basis	01	03
+flex-grow	01	03
+extra	01	03
+flex-shrink	01	03
+perfect centering	01	03
+navbar with logo left, links right	01	03
+sidebar + flexible content	01	03
+cards that wrap	01	03
+responsive design	01	03
+viewport	01	03
+container queries	01	03
+its container	01	03
+nesting	01	03
+`:has()`	01	03
+`@layer`	01	03
+logical properties	01	03
+`aspect-ratio`	01	03
+view transitions	01	03
+scroll-driven animations	01	03
+popover api + anchor positioning	01	03
+`@scope`	01	03
+`text-wrap: balance / pretty`	01	03
+bem naming	01	03
+css modules	01	03
+utility-first	01	03
+css-in-js	01	03
+component libraries with tokens	01	03
+tailwind css	01	03
+browser console	01	04
+node.js	01	04
+primitives	01	04
+reference	01	04
+by value	01	04
+by reference	01	04
+immutable updates	01	04
+falsy	01	04
+everything else is truthy	01	04
+immutable	01	04
+function	01	04
+values	01	04
+first-class functions	01	04
+pure function	01	04
+side effects	01	04
+mutate	01	04
+same	01	04
+utc	01	04
+only when displaying	01	04
+temporal	01	04
+new	01	04
+scope	01	05
+global scope	01	05
+function scope	01	05
+block scope	01	05
+lexical scope	01	05
+where it is written	01	05
+scope chain	01	05
+hoisting	01	05
+function declarations	01	05
+not initialized	01	05
+temporal dead zone (tdz)	01	05
+private state	01	05
+callbacks and event handlers	01	05
+function factories and configuration	01	05
+debounce	01	05
+react hooks	01	05
+how a function is called	01	05
+arrow function	01	05
+inherit	01	05
+prototype	01	05
+prototype chain	01	05
+classes	01	05
+composition	01	05
+inheritance	01	05
+module	01	05
+exports	01	05
+imports	01	05
+named exports	01	05
+default export	01	05
+dynamic import	01	05
+code splitting	01	05
+esm	01	05
+immer	01	05
+iterable	01	05
+generators	01	05
+streaming	01	05
+one main thread	01	06
+start	01	06
+keep going	01	06
+handle the result later	01	06
+asynchronous	01	06
+the event loop	01	06
+all	01	06
+render	01	06
+next task	01	06
+web worker	01	06
+callback	01	06
+"callback hell"	01	06
+promise	01	06
+in the future	01	06
+pending	01	06
+fulfilled	01	06
+rejected	01	06
+settled	01	06
+new promise	01	06
+always returns a promise	01	06
+only that function	01	06
+depends	01	06
+any	01	06
+fulfill	01	06
+fulfills	01	06
+after	01	06
+race condition	01	06
+safe/idempotent	01	06
+jitter	01	06
+loading	01	06
+empty	01	06
+error (with retry)	01	06
+success	01	06
+every	01	06
+xss	01	07
+event	01	07
+pointer events	01	07
+bubble	01	07
+one	01	07
+wai-aria authoring practices	01	07
+right now	01	07
+layout thrashing	01	07
+state → render	01	07
+frameworks exist to solve exactly this	01	07
+only what changed	01	07
+yes, on every request	01	08
+localstorage	01	08
+sessionstorage	01	08
+indexeddb	01	08
+cache api	01	08
+opfs	01	08
+httponly, secure, samesite	01	08
+navigation api	01	08
+user permission	01	08
+secure context	01	08
+polling	01	08
+long polling	01	08
+server-sent events (sse)	01	08
+websocket	01	08
+webrtc	01	08
+webtransport	01	08
+intercept every network request	01	08
+offline support	01	08
+faster repeat visits	01	08
+push notifications	01	08
+background sync	01	08
+web app manifest	01	08
+pwa	01	08
+workbox	01	08
+custom elements	01	08
+shadow dom	01	08
+canvas 2d	01	08
+webgl / webgpu	01	08
+typescript (ts)	01	09
+static types	01	09
+type checker	01	09
+erased	01	09
+zero runtime cost	01	09
+type inference	01	09
+function parameters	01	09
+public apis	01	09
+data from outside	01	09
+union	01	09
+narrowing	01	09
+impossible states impossible	01	09
+generic	01	09
+avoid it	01	09
+use this for outside data	01	09
+must be	01	09
+zod	01	09
+tooling	01	10
+npm	01	10
+dependencies	01	10
+devdependencies	01	10
+scripts	01	10
+exact	01	10
+always commit it	01	10
+never commit it	01	10
+pnpm	01	10
+yarn	01	10
+bun	01	10
+typosquatting	01	10
+typescript and jsx	01	10
+bare imports	01	10
+performance	01	10
+minification	01	10
+tree shaking	01	10
+asset handling	01	10
+bundler	01	10
+dependency graph	01	10
+vite	01	10
+rolldown	01	10
+webpack	01	10
+turbopack	01	10
+rspack	01	10
+esbuild	01	10
+swc / babel	01	10
+cache busting	01	10
+never put secrets	01	10
+linter	01	10
+biome	01	10
+oxlint	01	10
+formatter	01	10
+husky	01	10
+lint-staged	01	10
+lefthook	01	10
+vitest	01	10
+testing library	01	10
+playwright	01	10
+msw	01	10
+storybook	01	10
+monorepo	01	10
+pnpm workspaces	01	10
+turborepo	01	10
+elements	01	10
+console	01	10
+sources	01	10
+memory	01	10
+lighthouse	01	10
+source maps	01	10
+open-meteo	01	11
+data fetching	01	11
+state	01	11
+rendering	01	11
+user- or api-provided text	01	11
+static site	01	11
+keyboard only	01	11
+network offline	01	11
+real phone	01	11
+book 02 — modern frontend engineering	01	11
+keeping the dom in sync with state	02	01
+code organization	02	01
+the ui is a function of the state	02	01
+declarative	02	01
+imperative	02	01
+react 19	02	01
+component	02	01
+jsx	02	01
+react elements	02	01
+one root element	02	01
+props	02	01
+one way	02	01
+never modify its props	02	01
+callback props	02	01
+key	02	01
+trigger	02	01
+state update	02	01
+render phase	02	01
+calls your component function	02	01
+reconciliation (diffing)	02	01
+commit phase	02	01
+for lists,	02	01
+pure	02	01
+fast	02	01
+that component and all its children	02	01
+react compiler	02	01
+event handlers	02	01
+effects	02	01
+strict mode	02	01
+client-side	02	01
+server-side	02	01
+server components	02	01
+native	02	01
+renderer	02	01
+next.js	02	01
+react router v7 (framework mode)	02	01
+tanstack start	02	01
+vite + react	02	01
+expo	02	01
+remember a value between renders	02	02
+re-render when it changes	02	02
+hooks	02	02
+call hooks only at the top level	02	02
+call hooks only from react functions	02	02
+by call order	02	02
+constant	02	02
+batches	02	02
+comparing references	02	02
+rule	02	02
+closest common parent	02	02
+computed during render	02	02
+do not put it in state	02	02
+controlled	02	02
+uncontrolled	02	02
+reducer	02	02
+referencing dom nodes	02	02
+effect	02	02
+synchronize	02	02
+external system	02	02
+first	02	02
+external systems	02	02
+event handler	02	02
+close over	02	02
+computed value	02	02
+function identity	02	02
+context	02	02
+custom hook	02	02
+logic	02	02
+stale	02	03
+server-state library	02	03
+fetch on the server	02	03
+query keys	02	03
+caching	02	03
+deduplication	02	03
+stale-while-revalidate	02	03
+refetch on window focus / reconnect	02	03
+retries	02	03
+cancellation	02	03
+garbage collection	02	03
+race safety	02	03
+staletime	02	03
+fresh	02	03
+gctime	02	03
+unused	02	03
+swr	02	03
+rtk query	02	03
+apollo client	02	03
+urql	02	03
+relay	02	03
+suspense	02	03
+fallback	02	03
+where	02	03
+skeleton	02	03
+sequentially	02	03
+error boundary	02	03
+independent sections	02	03
+server-sent events	02	03
+what changed	02	03
+one connection per tab	02	03
+the server response is the truth	02	03
+resync after reconnect	02	03
+ignore duplicates and stale events	02	03
+show connection status	02	03
+route loaders	02	03
+react server components	02	03
+client-side server-state libraries	02	03
+browser (html) validation	02	04
+client validation (js)	02	04
+user experience	02	04
+server validation	02	04
+correctness and security	02	04
+one schema	02	04
+react hook form	02	04
+action	02	04
+on the server	02	04
+before javascript loads	02	04
+double submit	02	04
+preserve input on error	02	04
+show errors when?	02	04
+server errors per field	02	04
+unsaved changes	02	04
+multi-step forms (wizards)	02	04
+file uploads	02	04
+pre-signed urls	02	04
+dependent fields	02	04
+numbers and money	02	04
+server/remote state	02	05
+url state	02	05
+form state	02	05
+local ui state	02	05
+shared ui/client state	02	05
+persisted client state	02	05
+session/auth state	02	05
+derived	02	05
+from the server	02	05
+shareable by link	02	05
+one component	02	05
+a few nearby components	02	05
+widely but changes rarely	02	05
+widely and changes often	02	05
+nuqs	02	05
+redux toolkit	02	05
+zustand	02	05
+jotai	02	05
+xstate / store	02	05
+mobx / signals libraries	02	05
+impossible states	02	05
+finite state machine	02	05
+presentational	02	05
+container	02	05
+headless	02	05
+without styles	02	05
+feature	02	05
+not from other features' internals	02	05
+single-page application (spa)	02	06
+server rendering	02	06
+app router	02	06
+csr	02	06
+ssr	02	06
+ssg	02	06
+isr	02	06
+streaming ssr	02	06
+partial prerendering (ppr)	02	06
+hydrates	02	06
+idea	02	06
+only on the server	02	06
+none of their code goes to the browser	02	06
+client components	02	06
+and	02	06
+can	02	06
+cannot import	02	06
+can receive them as `children` or props	02	06
+serializable	02	06
+down	02	06
+layouts	02	06
+persist	02	06
+`loading.tsx`	02	06
+`error.tsx`	02	06
+`route.ts`	02	06
+middleware/proxy	02	06
+cache components	02	06
+static	02	06
+dynamic	02	06
+revalidate by time	02	06
+on demand	02	06
+in the same response	02	06
+astro	02	06
+vercel	02	06
+self-hosting	02	06
+static export	02	06
+design system	02	07
+zero-runtime css-in-ts	02	07
+runtime css-in-js	02	07
+plain global css	02	07
+tailwind	02	07
+css custom properties	02	07
+cva	02	07
+tailwind-variants	02	07
+tokens	02	07
+only semantic tokens	02	07
+style dictionary	02	07
+radix ui	02	07
+react aria	02	07
+base ui	02	07
+ark ui	02	07
+shadcn/ui	02	07
+extend native props	02	07
+variants as unions	02	07
+controlled and uncontrolled	02	07
+accessible by default	02	07
+no margins on components	02	07
+accessibility checks	02	07
+visual regression	02	07
+icons	02	07
+motion	02	07
+view transitions api	02	07
+responsive components	02	07
+core team	02	07
+contribute	02	07
+versioning	02	07
+codemods	02	07
+lint rules	02	07
+adoption metrics	02	07
+accessibility tree	02	08
+role	02	08
+name	02	08
+state / value	02	08
+description	02	08
+web content accessibility guidelines	02	08
+pour	02	08
+perceivable	02	08
+operable	02	08
+understandable	02	08
+robust	02	08
+(minimum),	02	08
+aaa	02	08
+wcag 2.2 aa	02	08
+tab / shift+tab	02	08
+enter	02	08
+space	02	08
+escape	02	08
+arrow keys	02	08
+never use positive values	02	08
+one tab stop	02	08
+roving tabindex	02	08
+live region	02	08
+contrast	02	08
+do not rely on color alone	02	08
+respect user preferences	02	08
+zoom and reflow	02	08
+target size	02	08
+motion and time	02	08
+media	02	08
+voiceover	02	08
+nvda	02	08
+talkback	02	08
+design	02	08
+definition of done	02	08
+code review	02	08
+users	02	08
+fix the system, not only the instance	02	08
+change code without fear	02	09
+what the user (or caller) observes	02	09
+integration tests	02	09
+react testing library	02	09
+user-event	02	09
+axe-core	02	09
+arrange → act → assert	02	09
+accessibility bug	02	09
+real app	02	09
+real browser	02	09
+critical journeys	02	09
+auto-waits	02	09
+accessibility tests	02	09
+contract tests	02	09
+performance budgets	02	09
+flaky tests	02	09
+over-mocking	02	09
+snapshot tests of big components	02	09
+testing implementation	02	09
+slow suite	02	09
+untested areas	02	09
+from the requirements	02	09
+measure	02	10
+find the biggest cost	02	10
+fix that one thing	02	10
+measure again	02	10
+too much javascript	02	10
+unnecessary re-renders	02	10
+expensive renders	02	10
+data waterfalls	02	10
+layout thrashing / heavy dom	02	10
+react devtools profiler	02	10
+chrome devtools performance panel	02	10
+bundle analyzers	02	10
+react scan	02	10
+code-split	02	10
+audit dependencies	02	10
+slice	02	10
+only where profiling shows a problem	02	10
+all props are stable	02	10
+transition	02	10
+interruptibly	02	10
+virtualization	02	10
+re-render and diff (virtual dom)	02	11
+fine-grained reactivity (signals)	02	11
+compile-time	02	11
+signals	02	11
+react	02	11
+vue	02	11
+angular	02	11
+svelte	02	11
+solid	02	11
+qwik	02	11
+htmx / hotwire	02	11
+spa	02	11
+ssr + hydration	02	11
+islands	02	11
+resumability	02	11
+hypermedia	02	11
+react native	02	11
+flutter	02	11
+swift/kotlin	02	11
+capacitor/ionic	02	11
+electron	02	11
+tauri	02	11
+what does the team already know well?	02	11
+is it mostly content?	02	11
+do we need mobile apps too?	02	11
+what is the hiring market?	02	11
+hosting constraints?	02	11
+one stack deeply	02	11
+book 03 — frontend system design	02	11
+one client application	03	01
+many engineers	03	01
+radio	03	01
+scale	03	01
+availability / offline	03	01
+internationalization	03	01
+security / privacy	03	01
+real-time	03	01
+team	03	01
+rendering strategy	03	01
+component hierarchy	03	01
+where data is fetched	03	01
+real-time channel	03	01
+bff	03	01
+entities	03	01
+where each piece of state lives	03	01
+normalization	03	01
+client–server contract	03	01
+component interfaces	03	01
+this	03	01
+reliability	03	01
+security	03	01
+observability	03	01
+clarifying ambiguity	03	01
+breadth	03	01
+trade-offs	03	01
+user focus	03	01
+communication	03	01
+at build time	03	02
+on the server per request	03	02
+in the browser	03	02
+isr / cached ssr	03	02
+ssr shell + streaming	03	02
+mix	03	02
+lazy/progressive hydration	03	02
+selective hydration	03	02
+edge runtimes	03	02
+slower	03	02
+internal modularity	03	02
+this should be your default	03	02
+independently developed and deployed	03	02
+url is the source of truth	03	02
+nested routes and layouts	03	02
+route-level code splitting	03	02
+data loading at the route level	03	02
+prefetch	03	02
+guarding	03	02
+copy	03	03
+rest	03	03
+graphql	03	03
+trpc / typed rpc	03	03
+server functions (rsc)	03	03
+grpc-web / connect	03	03
+over-fetching	03	03
+under-fetching	03	03
+offset	03	03
+cursor	03	03
+keyset	03	03
+cursor pagination	03	03
+what is the freshness requirement	03	03
+invalidation	03	03
+memory limits	03	03
+optimistic updates	03	03
+pessimistic (wait for server)	03	03
+idempotency keys	03	03
+disable or debounce	03	03
+conflict handling	03	03
+reconnection	03	03
+ordering and duplicates	03	03
+merging into the cache	03	03
+fan-out cost	03	03
+backpressure	03	03
+graceful degradation	03	03
+offline reading	03	03
+offline writing	03	03
+outbox	03	03
+local-first	03	03
+crdts	03	03
+logged, handled error	03	03
+initial load	03	04
+images & media	03	04
+runtime	03	04
+perceived	03	04
+budgets	03	04
+semantic structure	03	04
+keyboard model	03	04
+focus management	03	04
+live regions	03	04
+infinite scroll	03	04
+motion and media	03	04
+color and zoom	03	04
+i18n	03	04
+l10n	03	04
+message catalogs	03	04
+loading translations	03	04
+locale detection	03	04
+formatting	03	04
+right-to-left	03	04
+text expansion	03	04
+never concatenate	03	04
+fonts and scripts	03	04
+content security policy	03	04
+token theft	03	04
+csrf	03	04
+clickjacking	03	04
+third-party scripts	03	04
+open redirects	03	04
+sensitive data exposure	03	04
+supply chain	03	04
+real user monitoring (rum)	03	04
+error tracking	03	04
+product analytics	03	04
+logging from the client	03	04
+session replay	03	04
+release correlation	03	04
+error boundaries	03	04
+timeouts	03	04
+circuit breaker	03	04
+version skew	03	04
+micro-frontends	03	05
+people and process	03	05
+worse	03	05
+vertically by business domain	03	05
+route-level	03	05
+separate apps + links	03	05
+server-side composition	03	05
+build-time composition	03	05
+iframes	03	05
+web components	03	05
+inconsistent ui	03	05
+duplicate dependencies	03	05
+communication between micro-frontends	03	05
+url	03	05
+custom events	03	05
+shared state (user, cart count)	03	05
+routing	03	05
+css conflicts	03	05
+failure isolation	03	05
+testing	03	05
+monorepo + modular monolith	03	05
+affected-only	03	05
+trunk-based development + feature flags	03	05
+multiple apps by audience	03	05
+reusable component	03	06
+functional	03	06
+non-functional	03	06
+headless hook	03	06
+default ui	03	06
+trie	03	06
+minimum length	03	06
+prefix filtering locally	03	06
+http caching / cdn	03	06
+abort	03	06
+ignore stale responses	03	06
+stays in the input	03	06
+functional (core)	03	07
+first page	03	07
+trigger loading	03	07
+virtualize	03	07
+variable heights	03	07
+preserve scroll position	03	07
+blurhash/lqip	03	07
+lazy-load	03	07
+"5 new posts" pill	03	07
+final intended state	03	07
+composer	03	07
+drafts	03	07
+image upload	03	07
+idempotency key	03	07
+why websocket	03	08
+sending reliably (outbox pattern)	03	08
+ordering and gaps	03	08
+message list ux	03	08
+anchoring	03	08
+typing indicators and presence	03	08
+read receipts	03	08
+multiple tabs/devices	03	08
+attachments	03	08
+notifications	03	08
+simultaneously	03	08
+converge	03	08
+operational transformation (ot)	03	08
+transforms	03	08
+crdt	03	08
+crdt library (yjs or automerge)	03	08
+local-first editing	03	08
+offline	03	08
+state vectors	03	08
+presence (awareness)	03	08
+large documents	03	08
+version history	03	08
+comments	03	08
+relative positions	03	08
+undo/redo	03	08
+static content, dynamic commerce data	03	09
+integer minor units	03	09
+server re-validates	03	09
+payments	03	09
+idempotency key per checkout attempt	03	09
+server via provider webhooks	03	09
+image carousel / gallery component	03	09
+data table / spreadsheet grid	03	09
+video streaming player (like youtube)	03	09
+photo sharing app (like instagram) web	03	09
+email client (like gmail)	03	09
+travel booking (flights/hotels search)	03	09
+kanban board (like trello/jira)	03	09
+food delivery live order tracking	03	09
+analytics dashboard	03	09
+notification system / toasts	03	09
+ai chat assistant ui	03	09
+book 04 — web performance engineering	03	09
+is it happening?	04	01
+is it useful?	04	01
+is it usable?	04	01
+reducing round trips	04	01
+incrementally	04	01
+css is render-blocking	04	01
+parser-blocking	04	01
+cssom	04	01
+style	04	01
+expensive	04	01
+cheap	04	01
+animate only transform and opacity	04	01
+critical rendering path	04	01
+fewer critical resources	04	01
+fewer critical bytes	04	01
+fewer round trips	04	01
+main thread	04	01
+running all your javascript	04	01
+long task	04	01
+compositor thread	04	01
+parsed, compiled and executed	04	01
+cpu throttling (4×–6×)	04	01
+network throttling	04	01
+numbers that reflect user experience	04	02
+real users	04	02
+user-centric	04	02
+percentiles, not averages	04	02
+field over lab	04	02
+ttfb	04	02
+fcp	04	02
+tbt	04	02
+speed index	04	02
+input delay	04	02
+processing time	04	02
+presentation delay	04	02
+attribution	04	02
+webpagetest	04	02
+devtools performance panel	04	02
+devtools network panel	04	02
+coverage panel	04	02
+chains	04	02
+budget	04	02
+send fewer bytes	04	03
+need fewer round trips	04	03
+load the important things first	04	03
+do not load what is not needed yet	04	03
+serve from a cdn	04	03
+avoid redirects	04	03
+stream html	04	03
+optimize server rendering	04	03
+zstandard	04	03
+http/2	04	03
+http/3	04	03
+minimize origins	04	03
+`fetchpriority`	04	03
+do not ship js for static content	04	03
+facades	04	03
+critical css	04	03
+gif	04	03
+image cdn	04	03
+never lazy	04	03
+self-host	04	03
+subset	04	03
+variable fonts	04	03
+system font stack	04	03
+yield	04	04
+throttle	04	04
+transfer	04	04
+inventory	04	04
+load later	04	04
+isolate	04	04
+review regularly	04	04
+http headers	04	05
+shared	04	05
+must revalidate	04	05
+hashed static assets	04	05
+html documents	04	05
+public api data	04	05
+personalized api data	04	05
+sensitive data	04	05
+images via image cdn	04	05
+cache key	04	05
+hit ratio	04	05
+purge / invalidation	04	05
+cache tag / surrogate key	04	05
+origin shield	04	05
+request collapsing	04	05
+cache first	04	05
+network first	04	05
+network only	04	05
+cache only	04	05
+app shell	04	05
+instant	04	05
+query caches	04	05
+persisted caches	04	05
+content-addressed names	04	05
+short ttl + stale-while-revalidate	04	05
+event-driven purge	04	05
+versioned keys	04	05
+smaller dom	04	06
+simpler selectors	04	06
+css containment	04	06
+`content-visibility: auto`	04	06
+transform	04	06
+opacity	04	06
+in parallel	04	06
+n+1 requests	04	06
+get field data	04	06
+reproduce in the lab	04	06
+if lcp is bad	04	06
+if inp is bad	04	06
+if cls is bad	04	06
+fix the biggest item	04	06
+verify in field data	04	06
+add a guardrail	04	06
+symptoms	04	06
+findings and fixes	04	06
+result after rollout	04	06
+measures	04	07
+inp is measured to the next paint	04	07
+same total work	04	07
+forced synchronous layout	04	07
+virtualise	04	07
+cannot discover the image	04	07
+solid-colour	04	07
+no lcp at all	04	07
+low-entropy images	04	07
+start from field data	04	07
+for lcp	04	07
+for inp	04	07
+for cls	04	07
+verify with the same measurement	04	07
+book 05 — backend foundations	04	07
+owns the data	05	01
+enforces rules	05	01
+integrates	05	01
+does work clients should not	05	01
+one thread	05	01
+event loop	05	01
+every other request	05	01
+multiple node processes	05	01
+typescript/node.js	05	01
+python	05	01
+java/kotlin	05	01
+rust	05	01
+ruby / php / elixir	05	01
+typescript on node.js	05	01
+application servers should be stateless	05	01
+twelve-factor app	05	01
+config in environment variables	05	01
+backing services as attached resources	05	01
+stateless processes	05	01
+logs as event streams	05	01
+dev/prod parity	05	01
+disposability	05	01
+rotate it immediately	05	01
+express	05	02
+fastify	05	02
+hono	05	02
+nestjs	05	02
+why layers?	05	02
+rfc 9457 problem details	05	02
+structured logging	05	02
+pino	05	02
+request id	05	02
+cors	05	02
+options preflight	05	02
+contract	05	03
+consistent	05	03
+explicit	05	03
+evolvable	05	03
+resources	05	03
+idempotency-key	05	03
+additive changes are safe	05	03
+breaking changes	05	03
+ignore unknown fields	05	03
+deprecate	05	03
+openapi	05	03
+schema	05	03
+n+1 problem	05	03
+grpc	05	03
+service-to-service	05	03
+connect	05	03
+trpc	05	03
+webhook	05	03
+your	05	03
+verify the signature	05	03
+respond fast	05	03
+be idempotent	05	03
+do not trust order	05	03
+at the same time	05	04
+database	05	04
+relational database	05	04
+tables	05	04
+keys	05	04
+transactions	05	04
+sql	05	04
+what	05	04
+how	05	04
+postgresql	05	04
+primary key	05	04
+uuidv7	05	04
+foreign key	05	04
+referential integrity	05	04
+constraints	05	04
+data types	05	04
+parameter placeholder	05	04
+data	05	04
+connection pool	05	04
+pgbouncer	05	04
+document	05	04
+key-value	05	04
+wide-column	05	04
+search	05	04
+graph	05	04
+time series	05	04
+vector	05	04
+analytical (olap)	05	04
+relationships	05	05
+queries	05	05
+join table	05	05
+once	05	05
+at purchase time	05	05
+soft delete	05	05
+audit columns	05	05
+status fields	05	05
+events/history table	05	05
+multi-tenancy	05	05
+row-level security	05	05
+jsonb	05	05
+polymorphic associations	05	05
+every row	05	05
+sequential scan	05	05
+b-tree	05	05
+equality	05	05
+gin	05	05
+gist	05	05
+brin	05	05
+hnsw / ivfflat	05	05
+slow down writes	05	05
+acid	05	05
+atomicity	05	05
+consistency	05	05
+isolation	05	05
+durability	05	05
+dirty read	05	05
+non-repeatable read	05	05
+phantom read	05	05
+lost update	05	05
+write skew	05	05
+read committed	05	05
+repeatable read	05	05
+atomic statements	05	05
+row locks	05	05
+optimistic locking	05	05
+serializable isolation	05	05
+advisory locks	05	05
+raw sql	05	05
+query builders	05	05
+drizzle orm	05	05
+prisma	05	05
+typeorm / mikroorm / sequelize	05	05
+know the sql they generate	05	05
+migration files	05	05
+safe migrations in production	05	05
+expand–contract	05	05
+authentication (authn)	05	06
+authorization (authz)	05	06
+slow, salted hash	05	06
+salt	05	06
+slow	05	06
+argon2id	05	06
+bcrypt	05	06
+scrypt	05	06
+mfa	05	06
+session fixation	05	06
+jwt	05	06
+without a database lookup	05	06
+cannot be revoked easily	05	06
+short-lived	05	06
+refresh tokens	05	06
+readable by anyone	05	06
+mobile apps and third-party api clients	05	06
+cookie sessions are simpler and safer	05	06
+oauth 2.0	05	06
+delegated authorization	05	06
+access token	05	06
+openid connect (oidc)	05	06
+id token	05	06
+authorization code flow with pkce	05	06
+auth.js	05	06
+better auth	05	06
+lucia-style	05	06
+passport	05	06
+saml/oidc single sign-on (sso)	05	06
+scim	05	06
+passkeys	05	06
+phishing-resistant	05	06
+email verification	05	06
+password reset	05	06
+magic links / otp codes	05	06
+api keys	05	06
+who	05	06
+rbac	05	06
+abac	05	06
+rebac	05	06
+ownership	05	06
+deny by default	05	06
+centralize policy	05	06
+scope queries by tenant/owner	05	06
+check field-level permissions	05	06
+mass assignment	05	06
+test authorization	05	06
+log	05	06
+redis	05	07
+valkey	05	07
+write-through	05	07
+write-behind	05	07
+read-through	05	07
+stale data	05	07
+cache stampede	05	07
+synchronized expiry	05	07
+cache penetration	05	07
+memory full	05	07
+hot key	05	07
+job	05	07
+queue	05	07
+workers	05	07
+bullmq	05	07
+pg-boss	05	07
+graphile worker	05	07
+aws sqs	05	07
+rabbitmq	05	07
+google pub/sub	05	07
+inngest	05	07
+trigger.dev	05	07
+idempotent jobs	05	07
+small payloads	05	07
+retries with exponential backoff	05	07
+dead-letter queue	05	07
+visibility	05	07
+graceful shutdown	05	07
+transactional outbox	05	07
+in the same database transaction	05	07
+object storage	05	07
+directly	05	07
+spf, dkim and dmarc	05	07
+transactional	05	07
+marketing	05	07
+now	05	08
+built into `eventsource`	05	08
+short polling	05	08
+sse	05	08
+stop	05	08
+pause	05	08
+back off	05	08
+holds the request	05	08
+`last-event-id`	05	08
+frames	05	08
+authorize every subscription and action	05	08
+validate and size-limit every message	05	08
+persist first, then broadcast	05	08
+heartbeats	05	08
+short-lived, single-use ticket	05	08
+long-lived state	05	08
+fan-out across servers	05	08
+connection limits	05	08
+load balancers and proxies	05	08
+deploys	05	08
+autoscaling	05	08
+presence	05	08
+managed options	05	08
+reconnect tests	05	08
+load tests	05	08
+metrics	05	08
+unit	05	09
+integration	05	09
+real	05	09
+api (http)	05	09
+end-to-end	05	09
+load	05	09
+interface	05	09
+sandboxes	05	09
+structured logs	05	09
+red	05	09
+traces	05	09
+health endpoints	05	09
+alerts	05	09
+accounts	05	09
+catalog	05	09
+cart and orders	05	09
+jobs	05	09
+uploads	05	09
+docs	05	09
+ops	05	09
+book 06 — backend system design	05	09
+requirements	06	01
+estimation	06	01
+api design	06	01
+data model	06	01
+high-level design	06	01
+deep dives	06	01
+wrap-up	06	01
+read/write ratio	06	01
+availability	06	01
+geography	06	01
+security/compliance	06	01
+scaling reads	06	01
+scaling writes	06	01
+hot spots	06	01
+failure modes	06	01
+data growth	06	01
+vertical scaling	06	02
+horizontal scaling	06	02
+next	06	02
+load balancer	06	02
+lightly	06	02
+start fast	06	02
+shut down gracefully	06	02
+downstream limits	06	02
+eventually consistent	06	02
+invalidate on write	06	02
+change data capture (cdc)	06	02
+read from the primary database	06	02
+edge locations	06	02
+pull cdn	06	02
+push cdn	06	02
+fixed window	06	02
+sliding window log	06	02
+sliding window counter	06	02
+token bucket	06	02
+leaky bucket	06	02
+distributed accuracy	06	02
+fail-open vs fail-closed	06	02
+api gateway	06	02
+replication	06	03
+partitioning/sharding	06	03
+read scaling	06	03
+backups and analytics	06	03
+primary	06	03
+synchronous	06	03
+lose	06	03
+read-your-own-writes	06	03
+monotonic reads	06	03
+consistent prefix	06	03
+promoted	06	03
+split brain	06	03
+fencing	06	03
+retry	06	03
+multi-leader	06	03
+leaderless	06	03
+quorums	06	03
+w + r > n	06	03
+partition	06	03
+range	06	03
+consistent hashing	06	03
+directory / lookup	06	03
+geographic / tenant	06	03
+partition key	06	03
+queried together	06	03
+scatter-gather	06	03
+delay sharding	06	03
+partition tables	06	03
+strong (linearizable)	06	03
+sequential / causal	06	03
+read-your-writes	06	03
+eventual	06	03
+where correctness requires it	06	03
+network partition	06	03
+consistency (c)	06	03
+availability (a)	06	03
+c or a during a partition	06	03
+pacelc	06	03
+artition, choose	06	03
+lse (normal operation), choose	06	03
+atency or	06	03
+two-phase commit (2pc)	06	03
+sagas	06	03
+compensating action	06	03
+avoid the need	06	03
+consensus	06	03
+raft	06	03
+paxos	06	03
+uuidv4	06	03
+uuidv7 / ulid	06	03
+snowflake ids	06	03
+database sequences with ranges	06	03
+data lakes / warehouses	06	03
+tiered storage and retention	06	03
+asynchronous messaging	06	04
+decoupling	06	04
+buffering	06	04
+resilience	06	04
+fan-out	06	04
+apache kafka	06	04
+many consumer groups	06	04
+within a partition	06	04
+at least once	06	04
+effectively once	06	04
+dead-letter queue (dlq)	06	04
+consumer lag	06	04
+inbox	06	04
+debezium	06	04
+orchestrator	06	04
+and its own data	06	04
+domain-driven design (ddd)	06	04
+bounded contexts	06	04
+no shared database	06	04
+service discovery	06	04
+service mesh	06	04
+distributed tracing	06	04
+contract testing	06	04
+keep working when parts fail	06	05
+assume	06	05
+contain	06	05
+recover	06	05
+degrade gracefully	06	05
+sli	06	05
+slo	06	05
+sla	06	05
+error budget	06	05
+availability "nines"	06	05
+serial dependencies multiply	06	05
+cascading failure	06	05
+deadline propagation	06	05
+remaining	06	05
+amplify	06	05
+transient	06	05
+exponential backoff with jitter	06	05
+limit attempts	06	05
+one layer	06	05
+retry budgets	06	05
+partial	06	05
+critical paths	06	05
+nice-to-have	06	05
+cell-based architecture	06	05
+no one	06	05
+load shedding	06	05
+admission control and concurrency limits	06	05
+queue-based load leveling	06	05
+recovery objectives	06	05
+rpo	06	05
+rto	06	05
+restores are tested	06	05
+changes	06	05
+progressive delivery	06	05
+blue-green	06	05
+backward-compatible	06	05
+config changes	06	05
+thundering herd	06	05
+retry storm	06	05
+metastable failure	06	05
+cold start	06	05
+hot key/partition	06	05
+mitigate first	06	05
+blameless postmortem	06	05
+hash the long url	06	06
+counter + base62 encoding	06	06
+guessable	06	06
+random codes	06	06
+pre-allocated id ranges	06	06
+read path speed	06	06
+analytics without slowing redirects	06	06
+hyperloglog	06	06
+abuse	06	06
+expiry	06	06
+push	06	06
+email	06	06
+sms	06	06
+in-app	06	06
+prioritized over marketing	06	06
+priorities	06	06
+idempotency and deduplication	06	06
+retries and failover	06	06
+user preferences	06	06
+at send time	06	06
+rate limiting and fatigue	06	06
+scheduling and time zones	06	06
+templates	06	06
+in-app notifications	06	06
+clients	06	07
+backends	06	07
+message flow and delivery guarantees	06	07
+ordering	06	07
+group chats	06	07
+connection gateways	06	07
+multi-device	06	07
+end-to-end encryption (e2ee)	06	07
+fan-out on write (push)	06	07
+fan-out on read (pull)	06	07
+hybrid (what large systems do)	06	07
+active	06	07
+social graph storage	06	07
+counts (likes, followers)	06	07
+ranking	06	07
+pagination	06	07
+deletes and privacy	06	07
+hot posts	06	07
+cache memory	06	07
+geospatial indexing	06	08
+partitioning by city/region	06	08
+live tracking to riders	06	08
+correctness above all	06	08
+idempotency everywhere	06	08
+double-entry ledger	06	08
+append-only	06	08
+state machine	06	08
+asynchronous truth	06	08
+reconciliation	06	08
+minimize pci scope	06	08
+parallel transcoding	06	08
+cdn egress is the main cost	06	08
+abr	06	08
+eventually consistent counts	06	08
+indexing pipeline	06	08
+inverted index	06	08
+hybrid search	06	08
+typeahead	06	08
+sharding	06	08
+distributed rate limiter	06	08
+key-value store (like dynamo)	06	08
+distributed cache	06	08
+web crawler	06	08
+ticket booking (like bookmyshow)	06	08
+hotel / flight booking	06	08
+food delivery (like swiggy/zomato)	06	08
+google docs backend	06	08
+leaderboard / gaming	06	08
+metrics/monitoring system	06	08
+online code judge (like leetcode)	06	08
+stock exchange / order matching	06	08
+digital wallet	06	08
+llm chat service (like chatgpt)	06	08
+work	07	01
+waiting	07	01
+waiting explodes	07	01
+throughput	07	01
+utilization	07	01
+saturation	07	01
+error rate	07	01
+p50	07	01
+p95 / p99	07	01
+p99.9 / max	07	01
+tail amplification	07	01
+lesson	07	01
+find the bottleneck first	07	01
+most constrained resource	07	01
+that	07	01
+which resource	07	01
+define the goal	07	01
+find the bottleneck	07	01
+one thing	07	01
+keep or revert	07	01
+which line of code	07	02
+event loop delay	07	02
+blocking work	07	02
+flame graph	07	02
+wide boxes at the top	07	02
+clinic.js	07	02
+`clinic bubbleprof`	07	02
+piscina	07	02
+heap snapshots	07	02
+comparison	07	02
+retainers	07	02
+findable and fixable	07	03
+rows examined	07	03
+data transferred	07	03
+round trips	07	03
+contention	07	03
+total time	07	03
+dataloader	07	03
+keyset pagination	07	03
+short	07	03
+vacuum and autovacuum	07	03
+table bloat	07	03
+memory settings	07	03
+partitioning	07	03
+read replicas	07	03
+materialized views	07	03
+olap	07	03
+symptom	07	03
+keep-alive	07	04
+batch	07	04
+pipeline	07	04
+co-locate	07	04
+avoid chatty service graphs	07	04
+protocol buffers	07	04
+stream	07	04
+hedged requests	07	04
+since when	07	05
+for whom	07	05
+monitoring	07	05
+trace id	07	05
+events with context	07	05
+counter	07	05
+gauge	07	05
+histogram	07	05
+route template	07	05
+use	07	05
+business metrics	07	05
+prometheus	07	05
+grafana	07	05
+trace	07	05
+spans	07	05
+opentelemetry (otel)	07	05
+w3c trace context	07	05
+opentelemetry collector	07	05
+head sampling	07	05
+tail sampling	07	05
+exemplars	07	05
+alert on symptoms	07	05
+slo burn-rate alerts	07	05
+actionable	07	05
+continuous profiling	07	05
+smoke	07	06
+stress	07	06
+spike	07	06
+soak (endurance)	07	06
+breakpoint	07	06
+artillery	07	06
+gatling	07	06
+locust	07	06
+autocannon / wrk / oha	07	06
+traffic mix	07	06
+open vs closed models	07	06
+realistic data	07	06
+environment	07	06
+load generator capacity	07	06
+latency percentiles vs throughput	07	06
+errors	07	06
+saturation signals	07	06
+first bottleneck	07	06
+recovery	07	06
+autoscaling behavior	07	06
+forecast demand	07	06
+measure per-unit capacity	07	06
+compute	07	06
+n+1/n+2 redundancy	07	06
+check shared dependencies	07	06
+plan lead times	07	06
+revisit	07	06
+cost per request	07	06
+cost per active user	07	06
+microbenchmarks	07	06
+smoke load tests	07	06
+scheduled full load tests	07	06
+goal	07	06
+tail latency	07	07
+overload	07	07
+ratios and shapes	07	07
+fixed rate	07	07
+scheduled	07	07
+other	07	07
+remove the synchronous work	07	07
+move it to a worker thread	07	07
+isolate it	07	07
+alert on event-loop delay	07	07
+closed-loop	07	07
+stalled along with the server	07	07
+coordinated omission	07	07
+open-loop, constant-arrival-rate	07	07
+intended	07	07
+as early as possible	07	07
+adjust the limit automatically	07	07
+minor gc (scavenge)	07	07
+major gc (mark-compact)	07	07
+large in-process caches have a gc cost	07	07
+measure gc in production	07	07
+set `--max-old-space-size`	07	07
+reduce allocation in hot paths	07	07
+timeout budgeting	07	07
+shorter	07	07
+second copy	07	07
+hedged request	07	07
+book 08 — deployment and devops	07	07
+vps	08	01
+ubuntu lts	08	01
+key-based authentication	08	01
+unprivileged users	08	01
+managed databases	08	01
+reverse proxy	08	02
+nginx	08	02
+caddy	08	02
+traefik	08	02
+haproxy	08	02
+envoy	08	02
+only from your proxy	08	02
+certbot	08	02
+two instances behind nginx	08	02
+socket activation / pm2 reload	08	02
+blue-green on one host	08	02
+into an	08	03
+, and runs it	08	03
+namespaces	08	03
+cgroups	08	03
+dockerfile	08	03
+layer	08	03
+registry	08	03
+tag	08	03
+volume	08	03
+multi-stage builds	08	03
+layer caching order	08	03
+small base images	08	03
+distroless	08	03
+pin versions	08	03
+run as non-root	08	03
+`cmd ["node", ...]` in exec form	08	03
+no secrets in images	08	03
+scan images	08	03
+service name	08	03
+port publishing	08	03
+docker bypasses ufw rules	08	03
+volumes	08	03
+bind mounts	08	03
+orchestrators	08	03
+kubernetes	08	03
+aws ecs/fargate	08	03
+google cloud run	08	03
+azure container apps	08	03
+fly.io	08	03
+railway	08	03
+small changes many times per day	08	04
+continuous integration (ci)	08	04
+continuous delivery (cd)	08	04
+deployable	08	04
+continuous deployment	08	04
+deployment frequency	08	04
+lead time for changes	08	04
+change failure rate	08	04
+time to restore service	08	04
+fast feedback	08	04
+build once, deploy many	08	04
+immutable, traceable artifacts	08	04
+oidc federation	08	04
+protected main branch	08	04
+migrations as a pipeline step	08	04
+flaky tests are bugs	08	04
+trunk-based development	08	04
+local	08	04
+preview	08	04
+staging	08	04
+production	08	04
+anonymized	08	04
+recreate	08	04
+rolling update	08	04
+canary	08	04
+automated canary analysis	08	04
+both	08	04
+roll-forward	08	04
+gitops	08	04
+argo cd	08	04
+flux	08	04
+cloud providers	08	05
+shared responsibility model	08	05
+you	08	05
+aws	08	05
+microsoft azure	08	05
+google cloud (gcp)	08	05
+region	08	05
+availability zone (az)	08	05
+at least two azs	08	05
+roles	08	05
+policies	08	05
+least privilege	08	05
+iam identity center (sso)	08	05
+cloudtrail	08	05
+vpc	08	05
+public subnets	08	05
+private subnets	08	05
+nat gateway	08	05
+ec2	08	05
+ecs	08	05
+fargate	08	05
+eks	08	05
+lambda	08	05
+alb	08	05
+nlb	08	05
+rds	08	05
+aurora	08	05
+dynamodb	08	05
+elasticache	08	05
+cloudfront	08	05
+route 53	08	05
+acm	08	05
+sqs	08	05
+sns	08	05
+eventbridge	08	05
+kinesis	08	05
+msk	08	05
+step functions	08	05
+secrets manager	08	05
+ssm parameter store	08	05
+kms	08	05
+cloudwatch	08	05
+x-ray	08	05
+ecr	08	05
+ses	08	05
+bedrock	08	05
+code	08	05
+terraform/opentofu	08	05
+aws cdk	08	05
+pulumi	08	05
+cloudformation	08	05
+providers	08	05
+data sources	08	05
+variables/outputs	08	05
+modules	08	05
+budgets and alerts	08	05
+right-size	08	05
+commitments	08	05
+spot	08	05
+kubernetes (k8s)	08	06
+declare	08	06
+controllers	08	06
+reconciliation loop	08	06
+pod	08	06
+deployment	08	06
+service	08	06
+ingress / gateway api	08	06
+configmap	08	06
+secret	08	06
+statefulset	08	06
+daemonset	08	06
+job / cronjob	08	06
+horizontalpodautoscaler	08	06
+persistentvolumeclaim	08	06
+namespace	08	06
+readiness	08	06
+liveness	08	06
+startup	08	06
+requests	08	06
+limits	08	06
+at roughly the same time	08	06
+helm	08	06
+kustomize	08	06
+karpenter	08	06
+keda	08	06
+automated backups	08	07
+point-in-time recovery (pitr)	08	07
+immutability	08	07
+restore drills	08	07
+beyond the database	08	07
+backup and restore	08	07
+pilot light	08	07
+warm standby	08	07
+active-active multi-region	08	07
+acknowledge	08	07
+incident commander	08	07
+assess impact	08	07
+communicate	08	07
+status page	08	07
+resolve and monitor	08	07
+action items with owners and dates	08	07
+runbook	08	07
+representative examples	08	08
+what changed?	08	08
+how big is it?	08	08
+get a host-level overview	08	08
+exit code	08	08
+oom killer	08	08
+oomkilled	08	08
+a memory leak	08	08
+a genuine need	08	08
+crash loop	08	08
+liveness probe	08	08
+limit	08	08
+deleted file is still held open	08	08
+dns	08	08
+tcp connection	08	08
+ephemeral port or conntrack exhaustion	08	08
+connection reuse	08	08
+"too many open files"	08	08
+packet loss or mtu	08	08
+alert at 14 and 7 days before expiry	08	08
+roll back first	08	08
+environment differences	08	08
+write runbooks from real incidents	08	08
+practise on purpose	08	08
+make the information easy to reach	08	08
+book 09 — security	08	08
+made	09	01
+assets	09	01
+threats	09	01
+trust boundaries	09	01
+every trust boundary needs a check	09	01
+confidentiality	09	01
+authenticity	09	01
+non-repudiation	09	01
+never trust input	09	01
+defense in depth	09	01
+secure by default / fail closed	09	01
+minimize attack surface	09	01
+keep it simple	09	01
+assume breach	09	01
+security is a process	09	01
+complete mediation	09	01
+separation of duties	09	01
+no security through obscurity	09	01
+fix root causes correctly	09	01
+owasp secure design principles	09	01
+threat modeling	09	01
+what are we building?	09	01
+what can go wrong?	09	01
+what are we going to do about it?	09	01
+did we do a good job?	09	01
+likelihood × impact	09	01
+cvss	09	01
+owasp risk rating	09	01
+nist cybersecurity framework	09	01
+iso 27001	09	01
+soc 2	09	01
+gdpr	09	01
+india's dpdp act 2023	09	01
+ccpa/cpra	09	01
+hipaa	09	01
+pci dss	09	01
+will	09	02
+cryptographic hash	09	02
+password hashing / kdf	09	02
+mac	09	02
+hmac-sha256	09	02
+symmetric encryption (aead)	09	02
+aes-256-gcm	09	02
+chacha20-poly1305	09	02
+asymmetric encryption / key exchange	09	02
+digital signatures	09	02
+ed25519	09	02
+random numbers	09	02
+csprng	09	02
+encoding	09	02
+not security	09	02
+hashing	09	02
+key exchange	09	02
+forward secrecy	09	02
+certificates	09	02
+aead encryption	09	02
+disk/volume/database encryption	09	02
+envelope encryption	09	02
+data key	09	02
+master key	09	02
+hashes	09	02
+owasp top 10	09	03
+the #1 risk	09	03
+idor	09	03
+internal	09	03
+sql injection	09	03
+nosql injection	09	03
+os command injection	09	03
+ldap / xpath / template injection (ssti)	09	03
+header / log injection	09	03
+prompt injection	09	03
+without secrets or sensitive data	09	03
+failing open	09	03
+leaking details	09	03
+inconsistent state after partial failure	09	03
+resource exhaustion from errors	09	03
+awareness	09	03
+owasp top 10 proactive controls (2024)	09	03
+asvs	09	03
+cheat sheet series	09	03
+api security top 10	09	03
+top 10 for llm applications	09	03
+samm	09	03
+juice shop	09	03
+different origins	09	04
+same-origin policy (sop)	09	04
+send	09	04
+site	09	04
+same-site	09	04
+stored xss	09	04
+reflected xss	09	04
+dom-based xss	09	04
+output encoding by context	09	04
+sanitize html	09	04
+dompurify	09	04
+validate urls	09	04
+trusted types	09	04
+httponly cookies	09	04
+separate origin/domain	09	04
+nonces	09	04
+`content-security-policy-report-only`	09	04
+side effect	09	04
+samesite cookies	09	04
+csrf tokens	09	04
+never change state on get	09	04
+re-authentication	09	04
+relaxes	09	04
+reflecting any `origin`	09	04
+browser reads	09	04
+subresource integrity	09	04
+owasp api security top 10	09	05
+api1 broken object level authorization	09	05
+api2 broken authentication	09	05
+api4 unrestricted resource consumption	09	05
+api5 broken function level authorization	09	05
+api7 server-side request forgery	09	05
+api8 security misconfiguration	09	05
+api9 improper inventory management	09	05
+api10 unsafe consumption of apis	09	05
+type, format, length, range	09	05
+business rules	09	05
+automated tests	09	05
+sast	09	05
+dast	09	05
+fuzzing	09	05
+penetration tests	09	05
+bug bounty	09	05
+within minutes	09	06
+never commit secrets	09	06
+scan for secrets	09	06
+prefer no secrets at all	09	06
+short-lived and scoped	09	06
+rotate	09	06
+if a secret leaks	09	06
+malicious packages	09	06
+compromised maintainers	09	06
+dependency confusion	09	06
+compromised ci actions	09	06
+protestware/abandonment	09	06
+choosing dependencies	09	06
+installing	09	06
+updating	09	06
+minimum release age	09	06
+scanning	09	06
+ci/cd	09	06
+artifacts	09	06
+sbom	09	06
+cosign	09	06
+slsa	09	06
+minimal base images	09	06
+rebuild regularly	09	06
+no secrets in images or build args	09	06
+never mount the docker socket	09	06
+resource limits	09	06
+network policies	09	06
+pod security admission	09	06
+keep clusters updated	09	06
+misconfigurations	09	06
+stolen credentials	09	06
+identity	09	06
+storage	09	06
+instance metadata	09	06
+logging & detection	09	06
+posture management	09	06
+cost as a security signal	09	06
+zero trust	09	06
+through	09	07
+around	09	07
+sensitive information disclosure	09	07
+data and model poisoning	09	07
+improper output handling	09	07
+excessive agency	09	07
+system prompt leakage	09	07
+vector and embedding weaknesses	09	07
+misinformation	09	07
+unbounded consumption	09	07
+data exfiltration channels	09	07
+sandbox code execution	09	07
+separate contexts	09	07
+red-team	09	07
+mcp servers and plugins	09	07
+implementation	09	07
+verification	09	07
+release	09	07
+operations	09	07
+intake	09	07
+triage	09	07
+fix within slas	09	07
+verify	09	07
+learn	09	07
+portswigger web security academy	09	07
+owasp cheat sheet series, asvs, top 10s	09	07
+owasp juice shop	09	07
+hackthebox / tryhackme	09	07
+cwe top 25, cisa kev catalog	09	07
+explicit written permission	09	07
+book 10 — ai engineering	09	07
+ai engineering	10	01
+in its weights	10	01
+in its context	10	01
+hallucination	10	01
+pricing	10	01
+context window	10	01
+embedding	10	01
+transformer	10	01
+attention	10	01
+context is the model's working memory	10	01
+cost of long context	10	01
+prompt caching	10	01
+position and clarity matter	10	01
+pre-training	10	01
+instruction tuning	10	01
+preference training / rl	10	01
+reasoning training	10	01
+reasoning models	10	01
+knowledge cutoff	10	01
+sampling	10	01
+thinking	10	01
+adaptive	10	01
+effort	10	01
+non-deterministic	10	01
+frontier proprietary models via api	10	01
+open-weight models	10	01
+small / on-device models	10	01
+specialized models	10	01
+tiers	10	01
+context engineering	10	01
+tool design	10	01
+validation	10	01
+evaluation	10	01
+compaction	10	02
+format	10	02
+reason	10	03
+diverse	10	03
+prompt chaining	10	03
+prefilling	10	03
+retrieve, don't dump	10	03
+summarize old turns	10	03
+trim tool results	10	03
+structured memory	10	03
+provider features	10	03
+tool use	10	04
+your code is the security boundary	10	04
+description is a prompt	10	04
+several tools in parallel	10	04
+clear, specific names and descriptions	10	04
+inputs the model can produce reliably	10	04
+return what the model needs, compactly	10	04
+helpful errors	10	04
+idempotent and safe by default	10	04
+scoped to the user	10	04
+web search	10	04
+web fetch	10	04
+code execution	10	04
+structured outputs	10	04
+mcp	10	04
+servers	10	04
+retrieval-augmented generation (rag)	10	05
+retrieval	10	05
+embedding model	10	05
+cosine similarity	10	05
+structure-aware	10	05
+postgresql with the pgvector extension	10	05
+reciprocal rank fusion (rrf)	10	05
+permissions are filters in the query	10	05
+reranker	10	05
+citations	10	05
+query rewriting	10	05
+generation	10	05
+evals	10	06
+real production inputs	10	06
+failure cases	10	06
+hand-written edge cases	10	06
+synthetic cases	10	06
+held-out test set	10	06
+exact / code-based	10	06
+model-based (llm-as-judge)	10	06
+human	10	06
+specific rubric	10	06
+binary or small scales	10	06
+validate the judge	10	06
+batch apis	10	06
+regression testing	10	06
+model upgrades	10	06
+error analysis	10	06
+variance	10	06
+a/b tests	10	06
+route by task	10	07
+time to first token	10	07
+lower effort / faster tier	10	07
+shorter outputs	10	07
+parallelize	10	07
+do work before the user asks	10	07
+background jobs for long tasks	10	07
+batch api	10	07
+right-size effort and model	10	07
+trim context	10	07
+limit output	10	07
+cache final answers	10	07
+per-user quotas and cost alerts	10	07
+exact prefixes	10	07
+tracing	10	07
+pii redaction	10	07
+input	10	07
+model	10	07
+tools	10	07
+output	10	07
+legal and policy requirements	10	07
+stream and show progress	10	07
+show sources	10	07
+drafts, not final actions	10	07
+confirm side effects	10	07
+undo	10	07
+set expectations	10	07
+easy escalation	10	07
+feedback controls	10	07
+graceful failures	10	07
+book 11 — agentic workflows	10	07
+agentic systems	11	01
+workflow	11	01
+predefined code paths	11	01
+agent	11	01
+complexity	11	01
+value	11	01
+viability	11	01
+cost of error	11	01
+gates	11	01
+sectioning	11	01
+voting	11	01
+dynamically	11	01
+clear goal and stopping conditions	11	01
+good tools	11	01
+checkpoints for humans	11	01
+repository assistant	11	02
+exact-replacement	11	02
+no secrets	11	02
+filesystem	11	02
+disposable	11	02
+plan	11	02
+risky	11	02
+final diff	11	02
+procedural knowledge	11	03
+skills	11	03
+prompts	11	03
+transports	11	03
+stdio	11	03
+streamable http	11	03
+authorization	11	03
+mcp inspector	11	03
+untrusted input	11	03
+skill	11	03
+progressive disclosure	11	03
+system prompt	11	03
+tools / mcp	11	03
+rag / search	11	03
+curate	11	04
+context editing	11	04
+server-side compaction	11	04
+make progress durable	11	04
+start each session by orienting	11	04
+work in verifiable increments	11	04
+durable execution	11	04
+sub-agent	11	04
+orchestrator–workers	11	04
+peer review / debate	11	04
+parallelizable	11	04
+more context than one window	11	04
+different tools or instructions	11	04
+complete brief	11	04
+without editing	11	05
+test-driven	11	05
+least permissions	11	05
+issue to pull request	11	05
+automated code review	11	05
+maintenance	11	05
+headless/sdk mode	11	05
+learn faster	11	05
+your own loop on a model api	11	06
+sdk tool runners	11	06
+agent sdks	11	06
+frameworks	11	06
+hosted agent platforms	11	06
+session	11	06
+streams events	11	06
+vaults	11	06
+multi-agent	11	06
+outcomes	11	06
+access to private data	11	06
+exposure to untrusted content	11	06
+sandboxing	11	06
+approval gates	11	06
+policy in code	11	06
+untrusted content handling	11	06
+budgets and limits	11	06
+audit	11	06
+kill switch	11	06
+task success rate	11	06
+outcome quality	11	06
+efficiency	11	06
+safety	11	06
+robustness	11	06
+human interventions	11	06
+grade outcomes, not exact trajectories	11	06
+run each task several times	11	06
+read transcripts	11	06
+include adversarial tasks	11	06
+re-run on every change	11	06
+what problem	12	01
+what does success look like?	12	01
+what is out of scope?	12	01
+moscow	12	01
+minimum viable product	12	01
+architecture decision records (adrs)	12	01
+boring technology	12	01
+fit the problem and team	12	01
+managed services early	12	01
+avoid lock-in where it is cheap to avoid	12	01
+consider operations	12	01
+half a day to two days	12	01
+walking skeleton	12	01
+do one thing	12	02
+keep them short	12	02
+few parameters	12	02
+return early	12	02
+by feature	12	02
+separation of concerns	12	02
+dependencies point inward	12	02
+high cohesion, low coupling	12	02
+avoid premature abstraction	12	02
+fail fast and loudly	12	02
+handle expected failures explicitly	12	02
+never swallow errors	12	02
+add context	12	02
+parse, don't validate	12	02
+pre-commit hooks	12	02
+editorconfig	12	02
+boy scout rule	12	02
+atomic commits	12	03
+messages explain why	12	03
+small, focused and well described	12	03
+stacked prs	12	03
+readme.md	12	03
+contributing.md	12	03
+docs/adr/	12	03
+docs/runbooks/	12	03
+claude.md / agents.md	12	03
+changelog.md	12	03
+api docs	12	03
+"testing trophy"	12	04
+test more	12	04
+test less (or not directly)	12	04
+arrange–act–assert	12	04
+independent	12	04
+deterministic	12	04
+assert outcomes	12	04
+synthetic monitoring	12	04
+canary deployments	12	04
+configuration lives in the environment	12	05
+validate configuration at startup	12	05
+continuous delivery	12	05
+small releases	12	05
+rollback plan	12	05
+uptime checks	12	05
+dashboards	12	05
+detect	12	05
+resolve and verify	12	05
+runbooks	12	05
+test restores regularly	12	05
+billing alerts and budgets	12	05
+visible and managed	12	06
+write things down	12	06
+communicate early	12	06
+make work visible	12	06
+ask good questions	12	06
+estimate honestly	12	06
+own outcomes	12	06
+share knowledge	12	06
+you will learn	13	01
+architecture and data model	13	01
+the hard parts	13	01
+milestones	13	01
+extensions	13	01
+talking points	13	01
+set up the repository	13	01
+build feature by feature	13	01
+harden	13	01
+document and present	13	01
+get real users	13	01
+keep it running	13	01
+problem and users	13	01
+what you built	13	01
+the hardest technical problem	13	01
+results	13	01
+what you would do differently	13	01
+layout without fighting css	13	02
+images	13	02
+no framework	13	02
+render from a single source of truth	13	02
+event delegation	13	02
+safe rendering	13	02
+dates	13	02
+debounced search with cancellation	13	02
+all the states	13	02
+accessible autocomplete	13	02
+authorization on every query	13	03
+sessions done right	13	03
+optimistic concurrency for autosave	13	03
+capacity under concurrency	13	03
+unforgeable qr codes that work offline	13	03
+authorization by role	13	03
+emails as background jobs	13	03
+never trust the client for prices	13	03
+payment flow with webhooks	13	03
+send path with idempotency and ordering	13	04
+catch-up after reconnect	13	04
+scaling	13	04
+code generation	13	04
+redirect path in a few milliseconds	13	04
+never block on analytics	13	04
+analytics pipeline	13	04
+prove it	13	04
+tenant isolation everywhere	13	05
+rbac as data plus one policy function	13	05
+invitations	13	05
+jobs and schedules	13	05
+audit log	13	05
+terraform structure	13	05
+zero-downtime deploys	13	05
+security hardening	13	05
+slos	13	05
+disaster recovery drill	13	05
+cost	13	05
+ingestion quality	13	06
+retrieval quality first	13	06
+grounded answers and refusals	13	06
+cost and latency	13	06
+a. pull-request reviewer	13	06
+b. support agent	13	06
+c. research analyst	13	06
+d. data-cleanup agent	13	06
+tools that make success easy	13	06
+safety in code, not prompts	13	06
+book 14 — forward deployed engineering	13	06
+forward deployed engineer (fde)	14	01
+outcomes for specific customers	14	01
+software engineer (product)	14	01
+solutions engineer / sales engineer	14	01
+solutions architect	14	01
+technical consultant	14	01
+support engineer	14	01
+engineering breadth	14	01
+data skills	14	01
+enterprise awareness	14	01
+problem framing	14	01
+ownership and judgment	14	01
+speed with quality	14	01
+valuable, feasible and measurable	14	02
+executive sponsor	14	02
+end users	14	02
+it / platform team	14	02
+security and compliance	14	02
+data owners	14	02
+watch users do the work	14	02
+feasibility	14	02
+measurability	14	02
+time to value	14	02
+risk	14	02
+sponsorship	14	02
+spike with real data	14	02
+project brief	14	02
+under-promise, over-deliver	14	02
+make trade-offs explicit	14	02
+show progress weekly	14	02
+bad news early	14	02
+sso with saml 2.0 or oidc	14	03
+service accounts / api keys	14	03
+cloud iam roles	14	03
+rest/graphql apis	14	03
+webhooks / events	14	03
+database access (read replica, views)	14	03
+data warehouse	14	03
+ipaas / connectors	14	03
+rpa / ui automation	14	03
+idempotent writes	14	03
+checkpointing	14	03
+quarantine	14	03
+multi-tenant saas	14	03
+single-tenant / dedicated	14	03
+customer cloud (byoc / vpc deployment)	14	03
+on-premises / air-gapped	14	03
+architecture and data-flow diagram	14	03
+certifications and reports	14	03
+data handling	14	03
+access controls	14	03
+ai-specific	14	03
+the user's permissions	14	04
+assist	14	04
+exception handling	14	04
+autonomous with audit	14	04
+data residency and compliance	14	04
+data retention and training	14	04
+quality vs cost vs latency	14	04
+existing agreements	14	04
+operational fit	14	04
+customer it / security	14	05
+your product team	14	05
+your sales / account team	14	05
+design docs	14	05
+runbooks and handover docs	14	05
+field reports	14	05
+start with the user's problem	14	05
+use their real data	14	05
+show the workflow end to end	14	05
+rehearse; have a backup	14	05
+end with a clear next step	14	05
+tell the right people quickly	14	05
+state facts	14	05
+take ownership	14	05
+give a plan and the next update time	14	05
+follow up	14	05
+python and typescript scripting	14	06
+http and apis	14	06
+linux, shell, networking basics	14	06
+docker, terraform, one cloud deeply	14	06
+quick internal uis	14	06
+debugging unknown systems	14	06
+inside	14	06
+coding	14	06
+decomposition / case interview	14	06
+system design	14	06
+customer scenario / role-play	14	06
+behavioral	14	06
+take-home or practical	14	06
+books 15a–c — interview question banks	14	06
+model answer	15a	01
+[j]	15a	01
+[m]	15a	01
+[s]	15a	01
+always validate again on the server	15a	01
+stacking context	15a	01
+return focus	15a	01
+all microtasks	15a	02
+task	15a	02
+delegation	15a	02
+merged	15a	02
+reconciles	15a	03
+websockets	15a	04
+equirements,	15a	05
+rchitecture,	15a	05
+ata model,	15a	05
+nterface (api),	15a	05
+architecture	15a	05
+api	15a	05
+optimizations	15a	05
+book 15b — backend and system design	15a	05
+pkce	15b	01
+object-level	15b	01
+check the `origin` header	15b	01
+covering	15b	02
+primary–replica	15b	02
+expand	15b	02
+backfill	15b	02
+vacuum	15b	02
+cache-aside	15b	03
+refresh-ahead	15b	03
+idempotent consumers	15b	03
+saga	15b	04
+configmap / secret	15b	05
+rolling	15b	05
+blue/green	15b	05
+think	15c	01
+clarify	15c	02
+frame	15c	02
+risks	15c	02
+hash map / set	15c	03
+two pointers	15c	03
+sliding window	15c	03
+prefix sums	15c	03
+stack / monotonic stack	15c	03
+sorting + intervals	15c	03
+heap (priority queue)	15c	03
+bfs / dfs on graphs and grids	15c	03
+topological sort	15c	03
+trees (recursion)	15c	03
+backtracking	15c	03
+dynamic programming	15c	03
+union–find	15c	03
+situation	15c	04
+result	15c	04
+applications	15c	04
+recruiter screen	15c	04
+technical screen	15c	04
+onsite / final loop	15c	04
+follow-up	15c	04
+little-endian	16	01
+modulo 2ⁿ	16	01
+carry flag	16	01
+two's complement	16	01
+−2ⁿ⁻¹	16	01
+asymmetric	16	01
+the same circuit	16	01
+undefined behavior	16	01
+sign extension	16	01
+zero extension	16	01
+big-endian	16	01
+rounds	16	01
+never compare floats with `==`	16	01
+never store money in floats	16	01
+order of operations changes results	16	01
+send 64-bit ids to browsers as strings	16	01
+subnormals can be 10–100× slower	16	01
+round to nearest, ties to even	16	01
+truncates	16	01
+utf-8 length ≠ character count	16	01
+bytes	16	01
+comparisons and sorting	16	01
+natural alignment	16	01
+padding	16	01
+jol	16	01
+instruction set architecture (isa)	16	02
+instructions	16	02
+addressed	16	02
+memory ordering	16	02
+microarchitecture	16	02
+x86-64	16	02
+arm64	16	02
+risc-v	16	02
+micro-operations (µops)	16	02
+zeroes the upper 32 bits	16	02
+abi (application binary interface)	16	02
+link register	16	02
+compiler explorer	16	02
+moving pointer	16	02
+without	16	02
+downward	16	02
+stack frame	16	02
+inlines	16	02
+unoptimized code is not representative	16	02
+inlining	16	02
+stack frame layout	16	02
+red zone	16	02
+branch misprediction	16	02
+jump table	16	02
+system call	16	02
+object files	16	02
+relocations	16	02
+symbols	16	02
+linker	16	02
+static linking	16	02
+dynamic linking	16	02
+plt/got	16	02
+loader	16	02
+pipelining	16	03
+superscalar execution	16	03
+speculation	16	03
+predicts	16	03
+completes	16	03
+hazards	16	03
+forwarding	16	03
+control	16	03
+branch prediction	16	03
+structural	16	03
+correct prediction	16	03
+misprediction	16	03
+check what the compiler did	16	03
+indirect branches	16	03
+out of order	16	03
+register renaming	16	03
+reorder buffer (rob)	16	03
+scheduler	16	03
+load/store queues	16	03
+past a cache miss	16	03
+retire	16	03
+instruction-level parallelism (ilp)	16	03
+before it knows they should run	16	03
+site isolation	16	03
+cross-origin isolation	16	03
+hardware threads	16	03
+turbo	16	03
+top-down microarchitecture analysis	16	03
+cache lines	16	04
+spatial locality	16	04
+sets	16	04
+ways	16	04
+same set	16	04
+conflict miss	16	04
+compulsory	16	04
+capacity	16	04
+write-back	16	04
+dirty	16	04
+reads	16	04
+non-temporal (streaming) stores	16	04
+pointer chasing	16	04
+row by row	16	04
+memory latency checker	16	04
+virtual addresses	16	04
+page tables	16	04
+translation lookaside buffer (tlb)	16	04
+page walk	16	04
+huge pages	16	04
+transparent huge pages (thp)	16	04
+references	16	04
+entity-component systems	16	04
+memory-bound	16	04
+roofline model	16	04
+arithmetic intensity	16	04
+faster	16	04
+cache coherence	16	05
+order	16	05
+mesi	16	05
+invalidate	16	05
+lower	16	05
+scale by not sharing	16	05
+each single location	16	05
+store buffers	16	05
+compilers	16	05
+yes	16	05
+tso	16	05
+weak / relaxed	16	05
+fences	16	05
+memory models	16	05
+atomics	16	05
+relaxed	16	05
+acquire	16	05
+sequentially consistent	16	05
+a data race	16	05
+compare-and-swap	16	05
+aba problem	16	05
+fast path	16	05
+spin briefly	16	05
+sleep	16	05
+first touches	16	05
+amdahl's law	16	05
+universal scalability law	16	05
+crosstalk	16	05
+decreases	16	05
+one instruction on a vector of elements	16	06
+simd	16	06
+prevent	16	06
+vector api	16	06
+simdjson	16	06
+hyperscan	16	06
+databases	16	06
+cryptography	16	06
+video and image codecs	16	06
+many arithmetic units	16	06
+shared memory	16	06
+warps of 32	16	06
+simt	16	06
+have enough parallelism	16	06
+coalesce memory access	16	06
+avoid warp divergence	16	06
+minimize host ↔ device transfers	16	06
+use tensor cores for matrix math	16	06
+matrix multiplications	16	06
+llm inference token generation	16	06
+memory-bandwidth-bound	16	06
+batching	16	06
+quantization	16	06
+tpu	16	06
+other ai chips	16	06
+npus	16	06
+smartnics / dpus	16	06
+fpgas	16	06
+fixed-function units	16	06
+specialization	16	06
+refreshed	16	07
+channels → dimms → ranks → banks → rows	16	07
+row	16	07
+bandwidth scales with channels	16	07
+ecc memory	16	07
+rowhammer	16	07
+cxl	16	07
+pages	16	07
+erase blocks	16	07
+written only once	16	07
+erasing works only on whole blocks	16	07
+flash translation layer	16	07
+wear leveling	16	07
+write amplification	16	07
+performance cliff	16	07
+endurance limits	16	07
+power-loss behaviour	16	07
+log-structured	16	07
+many requests in flight	16	07
+queue depth	16	07
+nvme	16	07
+pcie	16	07
+dma	16	07
+interrupt	16	07
+seek	16	07
+rotational latency	16	07
+page cache	16	07
+`fsync(fd)`	16	07
+volatile write cache	16	07
+directory	16	07
+group commit	16	07
+receive and transmit queues	16	07
+receive-side scaling (rss)	16	07
+`--direct=1`	16	07
+latency percentiles	16	07
+profile	16	08
+classify	16	08
+change one thing	16	08
+re-measure	16	08
+performance monitoring unit (pmu)	16	08
+ipc	16	08
+retiring	16	08
+bad speculation	16	08
+front-end bound	16	08
+back-end bound	16	08
+sampling profiler	16	08
+off-cpu	16	08
+peak compute	16	08
+peak memory bandwidth	16	08
+attainable performance = min(p, b × i)	16	08
+dead-code elimination	16	08
+constant folding	16	08
+no warm-up	16	08
+measuring cached data	16	08
+timer resolution	16	08
+frequency scaling and turbo	16	08
+noisy neighbours	16	08
+single run	16	08
+different builds	16	08
+jmh	16	08
+inspect	16	08
+change	16	08
+book 17 — operating systems	16	08
+kernel mode	17	01
+user mode	17	01
+abstraction	17	01
+resource management	17	01
+monolithic	17	01
+microkernel	17	01
+hybrid	17	01
+loadable kernel modules	17	01
+ebpf	17	01
+vdso	17	01
+hardware interrupt	17	01
+exception / fault	17	01
+timer interrupt	17	01
+file descriptors	17	01
+three layers	17	01
+`fork()`	17	01
+elf	17	01
+segments	17	01
+dynamic loader	17	01
+auxiliary vector	17	01
+`main(argc, argv, envp)`	17	01
+`exit_group`	17	01
+zombie	17	01
+interpreter or dynamic loader	17	01
+often the oom killer	17	01
+tasks	17	02
+uninterruptible sleep	17	02
+load average	17	02
+copy-on-write (cow)	17	02
+python multiprocessing	17	02
+zombies	17	02
+re-parented	17	02
+your application is often pid 1	17	02
+c10k problem	17	02
+n:1	17	02
+m:n	17	02
+go goroutines	17	02
+java virtual threads	17	02
+context switch	17	02
+process groups	17	02
+sessions	17	02
+daemon	17	02
+latency/responsiveness	17	03
+fairness	17	03
+completely fair scheduler (cfs)	17	03
+eevdf	17	03
+virtual runtime	17	03
+nice values	17	03
+virtual deadline	17	03
+per cpu	17	03
+static cpu manager policy	17	03
+scheduler latency	17	03
+cpu bandwidth controller	17	03
+quota	17	03
+period	17	03
+summed across all its threads	17	03
+throttled	17	03
+critical section	17	03
+mutual exclusion	17	03
+progress	17	03
+bounded waiting	17	03
+mutex	17	03
+read-write lock	17	03
+spinlock	17	03
+condition variable	17	03
+semaphore	17	03
+barrier	17	03
+atomic variables	17	03
+channels / message passing	17	03
+futex	17	03
+no system call	17	03
+priority inheritance	17	03
+all four	17	03
+hold and wait	17	03
+no preemption	17	03
+circular wait	17	03
+global lock order	17	03
+livelock	17	03
+starvation	17	03
+virtual address	17	04
+memory management unit (mmu)	17	04
+simplicity	17	04
+overcommitment and laziness	17	04
+sharing	17	04
+tricks	17	04
+page table entry (pte)	17	04
+aslr	17	04
+virtual memory area (vma)	17	04
+page fault	17	04
+minor	17	04
+major	17	04
+invalid	17	04
+vsz / virt	17	04
+rss / res	17	04
+pss	17	04
+uss	17	04
+page cache charged to the cgroup	17	04
+"available" is 20 gb	17	04
+reclaims	17	04
+swap	17	04
+multi-generational lru	17	04
+thrashing	17	04
+zram	17	04
+cgroup	17	04
+speed	17	04
+fragmentation	17	04
+returning memory	17	04
+glibc malloc (ptmalloc2)	17	04
+arenas	17	04
+jemalloc	17	04
+tcmalloc	17	04
+mimalloc	17	04
+do not return	17	04
+inodes	17	05
+no name	17	05
+directories	17	05
+names to inode numbers	17	05
+data blocks	17	05
+allocation structures	17	05
+superblock	17	05
+hard links	17	05
+running out of inodes	17	05
+rename is atomic	17	05
+extents	17	05
+journaling	17	05
+journal	17	05
+copy-on-write file systems	17	05
+reads ahead	17	05
+writes	17	05
+writeback	17	05
+writing processes are throttled	17	05
+`o_direct`	17	05
+`sendfile()`	17	05
+`splice()`	17	05
+`close()` does not imply `fsync`	17	05
+append-only logs	17	05
+network file systems	17	05
+umask	17	05
+acls	17	05
+capabilities	17	05
+vfs	17	05
+dentry cache	17	05
+fuse	17	05
+mount namespaces	17	05
+waiting for data	17	06
+copying data	17	06
+many	17	06
+on every call	17	06
+interest set inside the kernel	17	06
+ready	17	06
+kqueue	17	06
+iocp	17	06
+whenever	17	06
+`so_reuseport`	17	06
+a callback must never block	17	06
+regular files are always "ready"	17	06
+thread pools	17	06
+zero	17	06
+cannot be caught or ignored	17	07
+async-signal-safe	17	07
+`sigpipe`	17	07
+pipe	17	07
+named pipe (fifo)	17	07
+unix domain socket	17	07
+tcp/udp socket	17	07
+message queues	17	07
+eventfd	17	07
+files and locks	17	07
+d-bus, binder	17	07
+permission control	17	07
+peer credentials	17	07
+passing file descriptors	17	07
+advisory	17	07
+mount	17	08
+uts	17	08
+user	17	08
+time	17	08
+veth pair	17	08
+control groups	17	08
+seccomp	17	08
+linux security modules	17	08
+user namespaces	17	08
+read-only layers	17	08
+overlayfs	17	08
+one ordinary host process	17	08
+virtual machine	17	08
+hypervisor	17	08
+cpu virtualization	17	08
+memory virtualization	17	08
+i/o virtualization	17	08
+paravirtualized	17	08
+sr-iov/passthrough	17	08
+nitro	17	08
+verifier	17	08
+firmware	17	08
+boot loader	17	08
+kernel image	17	08
+initramfs	17	08
+target	17	08
+cloud-init	17	08
+book 18 — linux and the command line	17	08
+argument vector	18	01
+tokenizing	18	01
+brace expansion	18	01
+tilde expansion	18	01
+parameter and variable expansion	18	01
+command substitution	18	01
+arithmetic expansion	18	01
+word splitting	18	01
+unquoted	18	01
+pathname expansion (globbing)	18	01
+quote removal	18	01
+redirections	18	01
+left to right	18	01
+wherever fd 1 points now	18	01
+concurrently	18	01
+subshell	18	01
+shell variable	18	01
+environment variable	18	01
+built-in	18	01
+ripgrep (`rg`)	18	02
+pcre only	18	02
+"top n by count"	18	02
+duckdb	18	02
+usage documentation	18	03
+argument parsing	18	03
+dependency checks	18	03
+temporary directory	18	03
+`trap ... exit`	18	03
+err trap	18	03
+logging to stderr	18	03
+sanity checks	18	03
+dry-run mode	18	03
+`main "$@"`	18	03
+shellcheck	18	03
+shfmt	18	03
+bats-core	18	03
+unprivileged system user	18	04
+`docker` group is equivalent to root	18	04
+old	18	04
+image build time	18	04
+units	18	04
+socket activation	18	04
+logrotate	18	04
+systemd timers	18	04
+monitor that jobs succeed	18	04
+ssh certificates	18	04
+ntp	18	04
+continues to the destination	18	05
+listening	18	05
+full	18	05
+connection refused	18	05
+timed out	18	05
+missing intermediate certificate	18	05
+wireshark	18	05
+security groups and network acls	18	05
+uuid	18	06
+logical volume manager	18	06
+raid is not a backup	18	06
+immutable/versioned	18	06
+application-consistent	18	06
+restic	18	06
+borg	18	06
+use method	18	07
+services	18	07
+red method	18	07
+including queueing	18	07
+book 19 — computer networks in depth	18	07
+encapsulates	19	01
+ethernet frame	19	01
+mac addresses	19	01
+switch	19	01
+broadcast domain	19	01
+mac table	19	01
+vlans	19	01
+arp	19	01
+default gateway	19	01
+neighbor discovery	19	01
+maximum transmission unit	19	01
+path mtu discovery	19	01
+pmtu black hole	19	01
+clamp tcp mss	19	01
+prefix	19	01
+network address	19	01
+broadcast address	19	01
+cloud instance metadata	19	01
+never overlap	19	01
+/64	19	01
+network address translation	19	01
+source nat (snat / masquerading)	19	01
+inbound connections are impossible	19	01
+port exhaustion	19	01
+idle timeouts	19	01
+nat traversal	19	01
+destination nat (dnat)	19	01
+conntrack	19	01
+dhcp	19	01
+routing table	19	02
+most specific	19	02
+policy routing	19	02
+static routes	19	02
+dynamic routing protocols	19	02
+between	19	02
+as number	19	02
+transit	19	02
+peering	19	02
+internet exchange points (ixps)	19	02
+tier 1	19	02
+announcements	19	02
+local preference	19	02
+as path	19	02
+med	19	02
+paths are asymmetric	19	02
+convergence takes time	19	02
+trust is weak by default	19	02
+route leaks	19	02
+hijacks	19	02
+rpki	19	02
+withdraw their bgp anycast announcements	19	02
+anycast	19	02
+calico	19	02
+cilium	19	02
+leaf–spine (clos) topology	19	02
+ecmp	19	02
+route tables	19	02
+transit gateway	19	02
+non-transitive	19	02
+best effort	19	03
+connection setup	19	03
+sequence number	19	03
+acknowledges	19	03
+retransmitted	19	03
+syn queue	19	03
+accept queue	19	03
+syn floods	19	03
+syn cookies	19	03
+tcp fast open	19	03
+connect timeout	19	03
+time_wait	19	03
+reuse connections	19	03
+bug	19	03
+cumulative acks	19	03
+selective acks (sack)	19	03
+retransmission timeout (rto)	19	03
+fast retransmit	19	03
+rack-tlp	19	03
+window	19	03
+window scaling	19	03
+bandwidth × round-trip time	19	03
+zero window	19	03
+congestion window (cwnd)	19	03
+doubles it every round trip	19	03
+html and critical resources small	19	03
+reusing warm connections	19	03
+cubic	19	03
+linux, windows, macos default	19	03
+bbr	19	03
+bufferbloat	19	03
+ecn	19	03
+nagle's algorithm	19	03
+delayed ack	19	03
+`tcp_nodelay`	19	03
+tcp keepalive	19	03
+pool maximum idle time / max lifetime	19	03
+quic / http/3	19	03
+their own congestion control	19	03
+amplification ddos attacks	19	03
+delegated	19	04
+authoritative server	19	04
+glue	19	04
+negative-caching ttl	19	04
+caches expire	19	04
+lower the ttl	19	04
+negative caching	19	04
+private zones	19	04
+cache poisoning	19	04
+encrypted dns	19	04
+email authentication	19	04
+subdomain takeover	19	04
+ecdhe	19	04
+post-quantum key exchange	19	04
+resume	19	04
+replayed	19	04
+names	19	04
+chain	19	04
+intermediate	19	04
+certificate lifetimes are shrinking	19	04
+acme	19	04
+certificate transparency (ct)	19	04
+caa records	19	04
+which workload	19	04
+sni	19	04
+ech	19	04
+session tickets / keys rotation	19	04
+ktls	19	04
+quic over udp	19	05
+persistent connections (keep-alive)	19	05
+body framing	19	05
+no multiplexing	19	05
+up to 6 connections per host	19	05
+request smuggling	19	05
+streams	19	05
+hpack	19	05
+per-stream flow control	19	05
+one packet is lost	19	05
+combined transport + tls handshake	19	05
+independent streams	19	05
+connection ids	19	05
+connection migration	19	05
+qpack	19	05
+`alt-svc: h3=":443"; ma=86400`	19	05
+https record	19	05
+high-latency or lossy	19	05
+http/2 with trailers	19	05
+grpc-web	19	05
+deadlines	19	05
+connections	19	05
+one backend	19	05
+l7 load balancing	19	05
+client-side load balancing	19	05
+maximum connection age	19	05
+mask	19	05
+longer	19	05
+connection	19	06
+nat mode	19	06
+direct server return (dsr)	19	06
+proxy's	19	06
+your own	19	06
+proxy protocol	19	06
+least outstanding requests	19	06
+power of two choices	19	06
+active health checks	19	06
+content delivery network	19	06
+terminates tcp/tls/quic near the user	19	06
+caches responses	19	06
+tiered caching / origin shield	19	06
+absorbs attacks	19	06
+runs code at the edge	19	06
+cache hit ratio	19	06
+purge/invalidation	19	06
+stale-if-error	19	06
+cache key design	19	06
+mtls	19	06
+traffic shifting	19	06
+uniform telemetry	19	06
+authorization policies	19	06
+cni plugin	19	06
+kube-proxy	19	06
+nodeport	19	06
+loadbalancer	19	06
+ingress	19	06
+gateway api	19	06
+networkpolicies	19	06
+ipsec	19	06
+wireguard	19	06
+openvpn	19	06
+mesh/overlay vpns	19	06
+zero-trust access proxies	19	06
+multiple receive and transmit queues	19	07
+rss (receive side scaling)	19	07
+rps/rfs	19	07
+instance type	19	07
+tso / gso	19	07
+gro / lro	19	07
+udp drops	19	07
+tcp accept queue overflow	19	07
+netfilter	19	07
+iptables scaling	19	07
+ipvs mode	19	07
+nftables mode	19	07
+ebpf datapaths	19	07
+xdp	19	07
+katran	19	07
+tc ebpf	19	07
+socket-level ebpf	19	07
+hubble	19	07
+dpdk	19	07
+af_xdp	19	07
+rdma	19	07
+io_uring	19	07
+different machine	19	07
+asymptotic notation	20	01
+at most	20	01
+at least	20	01
+recurrence	20	01
+library calls	20	01
+master theorem	20	01
+sequence	20	01
+n appends cost less than 3n operations	20	01
+arrays beat linked lists	20	01
+binary search on a sorted array	20	01
+linear search	20	01
+open-addressing hash tables	20	01
+sorting with fewer comparisons	20	01
+plot time against n	20	01
+comparison sorting	20	01
+searching an unsorted array	20	01
+np-hard	20	01
+contiguously	20	02
+row-major	20	02
+column-major	20	02
+columnar databases	20	02
+difference arrays	20	02
+binary search on the answer	20	02
+code units	20	02
+grapheme cluster	20	02
+normalize	20	02
+kmp	20	02
+boyer–moore	20	02
+rabin–karp	20	02
+aho–corasick	20	02
+content-defined chunking	20	02
+buckets	20	02
+load factor	20	02
+o(1) expected	20	02
+separate chaining	20	02
+open addressing	20	02
+swiss tables	20	02
+rehashes	20	02
+hash flooding dos	20	02
+randomized, keyed hash functions	20	02
+never mutate a key	20	02
+hash sets	20	02
+bitsets	20	02
+roaring bitmaps	20	02
+already hold a pointer	20	03
+lru caches	20	03
+intrusive lists	20	03
+dummy (sentinel) head	20	03
+ring (circular) buffer	20	03
+bounded queues	20	03
+monotonic deque	20	03
+w-tinylfu	20	03
+binary heap	20	03
+sift up	20	03
+sift down	20	03
+top-k of a stream	20	03
+merge k sorted sequences	20	03
+running median	20	03
+scheduling and timers	20	03
+hierarchical timing wheels	20	03
+height	20	04
+bst	20	04
+balancing	20	04
+avl	20	04
+red-black	20	04
+skip list	20	04
+rotations	20	04
+ordered operations	20	04
+b+ tree	20	04
+leaves	20	04
+range scans	20	04
+one or two disk reads	20	04
+insert	20	04
+split	20	04
+sequential keys	20	04
+random keys	20	04
+covering indexes	20	04
+log-structured merge trees	20	04
+at each node	20	04
+longest-prefix-match tries	20	04
+fenwick tree (binary indexed tree)	20	04
+segment tree	20	04
+lazy propagation	20	04
+interval trees	20	04
+r-tree	20	04
+hnsw	20	04
+directed	20	05
+weighted	20	05
+shortest paths in unweighted graphs	20	05
+multi-source bfs	20	05
+topological order	20	05
+iff	20	05
+kahn's algorithm	20	05
+critical path	20	05
+contraction hierarchies	20	05
+kruskal	20	05
+prim	20	05
+strongly connected components	20	05
+maximum flow	20	05
+min cut	20	05
+bipartite matching	20	05
+assignment problem	20	05
+pagerank	20	05
+timsort	20	06
+introsort / pdqsort	20	06
+introsort	20	06
+three-way partitioning	20	06
+pdqsort	20	06
+runs	20	06
+powersort	20	06
+stable	20	06
+lsd radix sort	20	06
+key functions	20	06
+locale-aware collation	20	06
+partial sorting	20	06
+quickselect	20	06
+run generation	20	06
+k-way merge	20	06
+exponential (galloping) search	20	06
+choose → explore → unchoose	20	06
+catastrophic backtracking	20	06
+optimal substructure	20	07
+overlapping subproblems	20	07
+define the state	20	07
+write the transition	20	07
+base cases	20	07
+order of computation	20	07
+answer location	20	07
+reconstruct	20	07
+greedy fails	20	07
+pseudo-polynomial	20	07
+lines	20	07
+query join ordering	20	07
+kadane's algorithm	20	07
+proved	20	07
+exchange argument	20	07
+end time	20	07
+minimum number of rooms	20	07
+huffman coding	20	07
+approximation algorithms	20	07
+heuristics and metaheuristics	20	07
+solvers	20	07
+bloom filter	20	08
+definitely never added	20	08
+probably	20	08
+counting bloom filter	20	08
+cuckoo filter	20	08
+unique	20	08
+count-min sketch	20	08
+minimum	20	08
+heavy hitters / top-k	20	08
+space-saving	20	08
+misra–gries	20	08
+t-digest	20	08
+ddsketch	20	08
+you cannot average percentiles	20	08
+minhash	20	08
+jaccard similarity	20	08
+lsh banding	20	08
+simhash	20	08
+approximate nearest neighbour (ann)	20	08
+ivf	20	08
+recall@k	20	08
+virtual nodes	20	08
+jump consistent hash	20	08
+maglev hashing	20	08
+merkle tree	20	08
+rope	20	08
+persistent data structures	20	08
+token bucket / sliding window counters	20	08
+succinct structures	20	08
+mergeable	20	08
+book 21 — database internals	20	08
+mysql/innodb	21	01
+tid (ctid)	21	01
+alignment padding	21	01
+compressed	21	01
+out of line	21	01
+inside the primary key b+ tree leaves	21	01
+primary key value	21	01
+critical	21	01
+same page	21	01
+hot (heap-only tuple) update	21	01
+buffer pool	21	01
+hit	21	01
+miss	21	01
+clock sweep	21	01
+ring buffer	21	01
+os page cache	21	01
+working set	21	01
+in memory	21	01
+checkpoints	21	01
+write-ahead log	21	01
+free space map	21	01
+not returned to the os	21	01
+pg_repack	21	01
+pg_squeeze	21	01
+torn page	21	01
+full-page writes	21	01
+doublewrite buffer	21	01
+leftmost prefix	21	02
+no sort needed	21	02
+skip scan	21	02
+index only scan	21	02
+`create index concurrently`	21	02
+sstable	21	02
+tombstones	21	02
+leveled	21	02
+size-tiered	21	02
+rum conjecture	21	02
+b+ trees	21	02
+lsm	21	02
+compaction debt	21	02
+adaptive hash index	21	02
+sp-gist	21	02
+bloom	21	02
+pgvector hnsw / ivfflat	21	02
+posting list	21	02
+ranks	21	02
+prepared statements	21	03
+generic plan	21	03
+pulled	21	03
+blocking	21	03
+vectors/batches	21	03
+most common values (mcv)	21	03
+correlation	21	03
+nested loop	21	03
+hash join	21	03
+merge join	21	03
+read inside out	21	03
+estimated vs actual rows	21	03
+per loop	21	03
+where time goes	21	03
+fix	21	03
+wal record	21	04
+log sequence number (lsn)	21	04
+full-page write (fpw)	21	04
+never corrupts	21	04
+corruption after os crash or power loss	21	04
+storage must honour flushes	21	04
+"fsyncgate"	21	04
+panics	21	04
+checkpoint	21	04
+redo-only	21	04
+aries	21	04
+analysis	21	04
+redo	21	04
+compensation log records	21	04
+redo log	21	04
+undo logs	21	04
+physical replication	21	04
+logical decoding / change data capture	21	04
+binary log	21	04
+two-phase commit	21	04
+default	21	05
+snapshot isolation	21	05
+ssi	21	05
+row-level locks	21	05
+no row locks	21	05
+river	21	05
+oban	21	05
+solid queue	21	05
+table-level locks	21	05
+index records and the gaps between them	21	05
+acquire locks in a consistent order	21	05
+multiple versions	21	05
+snapshot	21	05
+hint bits	21	05
+readers never block writers	21	05
+dead tuples	21	05
+xmin horizon	21	05
+in place	21	05
+undo log	21	05
+read view	21	05
+unique constraint	21	05
+flushed	21	06
+applied	21	06
+blocks all commits	21	06
+replication slot	21	06
+replication lag	21	06
+query conflicts	21	06
+logical replication	21	06
+change data capture	21	06
+gtids	21	06
+semi-synchronous replication	21	06
+group replication / innodb cluster	21	06
+patroni	21	06
+aurora, alloydb and neon	21	06
+logical	21	06
+physical base backup	21	06
+continuous wal archiving	21	06
+pitr to any second	21	06
+pgbackrest	21	06
+wal-g	21	06
+automated restore tests	21	06
+partition pruning	21	06
+cheap data retention	21	06
+list	21	06
+visibility map	21	07
+freezes	21	07
+for the entire cluster	21	07
+vanish	21	07
+freezing	21	07
+stops accepting new transactions	21	07
+separate os process	21	07
+actual parallelism the server can use	21	07
+connection pooler	21	07
+pooling modes	21	07
+minor versions	21	07
+major versions	21	07
+row store	21	08
+column store	21	08
+vectorized	21	08
+zone maps	21	08
+clickhouse	21	08
+htap	21	08
+redis / valkey	21	08
+rocksdb	21	08
+dynamodb design	21	08
+single-table design	21	08
+mongodb	21	08
+cassandra / scylladb	21	08
+clustering columns	21	08
+timescaledb	21	08
+prometheus tsdb	21	08
+cardinality	21	08
+secondary	21	08
+index-free adjacency	21	08
+google spanner	21	08
+truetime	21	08
+cockroachdb	21	08
+yugabytedb	21	08
+tidb	21	08
+vitess	21	08
+citus	21	08
+sqlite	21	08
+book 22 — distributed systems in depth	21	08
+partial failure	22	01
+crash-stop	22	01
+crash-recovery	22	01
+omission	22	01
+timing / performance	22	01
+byzantine	22	01
+gray failures	22	01
+two generals problem	22	01
+retries are necessary and dangerous	22	01
+timeouts are a trade-off	22	01
+exactly-once effect	22	01
+drifts	22	01
+ptp	22	01
+backwards	22	01
+monotonic clock	22	01
+last-write-wins	22	01
+lamport clocks	22	01
+vector clocks	22	01
+concurrent	22	01
+hybrid logical clocks (hlc)	22	01
+waits out the uncertainty	22	01
+external consistency	22	01
+fencing tokens	22	01
+flp	22	01
+cap	22	01
+partial synchrony	22	01
+single-leader	22	02
+write conflicts	22	02
+replicas, writes wait for	22	02
+acknowledgements and reads query	22	02
+replicas. if	22	02
+read repair	22	02
+anti-entropy	22	02
+merkle trees	22	02
+one copy	22	02
+locks and leader election	22	02
+uniqueness constraints	22	02
+cross-channel timing	22	02
+some	22	02
+available during partitions	22	02
+isolation levels	22	02
+consistency models	22	02
+strict serializability	22	02
+jepsen	22	02
+onsistency (linearizability) and	22	02
+else	22	02
+per operation	22	02
+silently loses	22	02
+follower	22	03
+candidate	22	03
+leader	22	03
+terms	22	03
+election timeout	22	03
+requestvote	22	03
+at least as up to date	22	03
+log matching	22	03
+committed	22	03
+persisted (fsync)	22	03
+linearizable reads	22	03
+readindex	22	03
+leader leases	22	03
+pre-vote	22	03
+check-quorum	22	03
+defragmentation	22	03
+prepare	22	03
+accept	22	03
+multi-paxos	22	03
+zab	22	03
+byzantine fault tolerant	22	03
+lease	22	03
+resource	22	03
+coordinator	22	04
+participants	22	04
+blocked	22	04
+xa transactions	22	04
+orphaned prepared transactions	22	04
+three-phase commit	22	04
+spanner	22	04
+transaction record	22	04
+percolator	22	04
+local transactions plus messages	22	04
+eventual consistency	22	04
+in the same local transaction	22	04
+dual-write problem	22	04
+compensating transaction	22	04
+no isolation	22	04
+retryable	22	04
+choreography	22	04
+orchestration	22	04
+replays	22	04
+within kafka	22	04
+reconciliation jobs	22	04
+key range	22	05
+key splitting / salting	22	05
+write batching	22	05
+local (document-partitioned)	22	05
+global (term-partitioned)	22	05
+avoid	22	05
+fixed number of partitions	22	05
+dynamic splitting/merging	22	05
+any node forwards	22	05
+routing tier	22	05
+smart clients	22	05
+phi accrual failure detector	22	05
+gossip	22	05
+swim	22	05
+suspect	22	05
+memberlist	22	05
+suspicion	22	05
+fenced	22	05
+tied requests	22	05
+replicated, partitioned, append-only log	22	06
+offsets	22	06
+topic	22	06
+broker	22	06
+replica / leader / followers	22	06
+isr (in-sync replicas)	22	06
+controller (kraft)	22	06
+producer	22	06
+consumer group	22	06
+segment files	22	06
+zero-copy	22	06
+tiered storage	22	06
+changing the partition count	22	06
+retries with multiple in-flight requests	22	06
+idempotent producer	22	06
+partitions cap consumer parallelism	22	06
+rebalances	22	06
+cooperative incremental rebalancing	22	06
+at most once	22	06
+exactly once	22	06
+idempotent processing	22	06
+tombstone	22	06
+schema registry	22	06
+kafka streams	22	06
+apache flink	22	06
+event time	22	06
+windows	22	06
+watermarks	22	06
+late events	22	06
+share groups	22	06
+strong eventual consistency	22	07
+state-based (cvrdt)	22	07
+operation-based (cmrdt)	22	07
+g-counter	22	07
+pn-counter	22	07
+lww-register	22	07
+mv-register	22	07
+or-set	22	07
+add wins	22	07
+maps and json	22	07
+yata	22	07
+yjs	22	07
+metadata growth	22	07
+semantic conflicts	22	07
+home region per user/tenant	22	07
+multi-region consensus	22	07
+active-active with conflict resolution	22	07
+active-passive (dr)	22	07
+locality controls	22	07
+regional failover	22	07
+properties	22	08
+shrinks	22	08
+checkers	22	08
+elle	22	08
+entire system in one process	22	08
+exactly reproducible	22	08
+foundationdb	22	08
+tigerbeetle	22	08
+model checking	22	08
+tla+	22	08
+chaos engineering	22	08
+steady state	22	08
+blast radius	22	08
+game days	22	08
+retry storms / metastable failures	22	08
+thundering herd after recovery	22	08
+hidden dependencies and cyclic recovery	22	08
+control plane overload	22	08
+race conditions in automation	22	08
+clock and leap-second issues	22	08
+certificate expiry	22	08
+blameless	22	08
+data race	23	01
+undefined behaviour	23	01
+read-modify-write	23	01
+store buffer	23	01
+to a single thread	23	01
+r1 = 0 and r2 = 0	23	01
+happens-before	23	01
+impossible in safe rust	23	01
+don't share	23	01
+locks	23	01
+confinement	23	01
+releases	23	02
+wraps the data it protects	23	02
+slow path	23	02
+reentrant	23	02
+fair	23	02
+rcu	23	02
+condition	23	02
+`while` loop	23	02
+spurious	23	02
+while holding the lock	23	02
+lost wake-up	23	02
+blocking queues	23	02
+counting semaphore	23	02
+countdown latch	23	02
+deadlock	23	02
+global lock ordering	23	02
+try-lock with timeout	23	02
+lockdep	23	02
+priority inversion	23	02
+mars pathfinder	23	02
+lock striping / sharding	23	02
+compare-and-swap (cas)	23	03
+cas loop	23	03
+biased reference counting	23	03
+lock-free	23	03
+wait-free	23	03
+succeeds	23	03
+tagged pointers / version counters	23	03
+safe memory reclamation	23	03
+hazard pointers	23	03
+epoch-based reclamation	23	03
+same 64-byte cache line	23	03
+well-tested library	23	03
+epoll	23	04
+libuv	23	04
+microtask queue	23	04
+thread pool	23	04
+blocking the event loop	23	04
+worker threads	23	04
+tokio	23	04
+cancel-safe	23	04
+kotlin coroutines	23	04
+java	23	04
+virtual threads	23	04
+structured concurrency	23	04
+unbounded queues	23	05
+pool exhaustion by a slow dependency	23	05
+bulkheads	23	05
+thread-pool deadlock	23	05
+carrier	23	05
+unmounts	23	05
+pinning	23	05
+pinned	23	05
+do not pool virtual threads	23	05
+semaphores	23	05
+scoped values	23	05
+steal	23	05
+netpoller	23	05
+preempted	23	05
+csp	23	05
+sender	23	05
+actor model	23	05
+mailbox	23	05
+per-process garbage collection	23	05
+"let it crash"	23	05
+supervision trees	23	05
+supervisors	23	05
+apache pekko	23	05
+orleans	23	05
+per process	23	05
+bigger problems	23	06
+compute-bound	23	06
+fork–join	23	06
+work stealing	23	06
+deque	23	06
+rayon	23	06
+common pool	23	06
+map	23	06
+reduce	23	06
+scan (prefix sum)	23	06
+stencil	23	06
+partition / shuffle	23	06
+associativity	23	06
+within	23	06
+gpus	23	06
+speedup vs threads	23	06
+turbo frequency effects	23	06
+unsynchronized conflicting accesses	23	07
+threadsanitizer (tsan)	23	07
+go race detector	23	07
+test suite and load tests	23	07
+enumerate	23	07
+loom	23	07
+shuttle	23	07
+a small number of preemptions	23	07
+checking invariants	23	07
+all thread or task stacks	23	07
+run	23	07
+wait	23	07
+minimize shared mutable state	23	07
+use high-level primitives	23	07
+encapsulate synchronization	23	07
+inject time, randomness and scheduling	23	07
+make operations idempotent	23	07
+code review checklist	23	07
+unions	24	01
+bit fields	24	01
+undefined	24	01
+sanitizers	24	01
+ptmalloc2	24	02
+bins	24	02
+coalesce	24	02
+buffer overflow	24	02
+out-of-bounds read	24	02
+use-after-free	24	02
+double free	24	02
+uninitialized memory	24	02
+integer overflow → small allocation	24	02
+type confusion	24	02
+addresssanitizer (asan)	24	02
+redzones	24	02
+quarantines	24	02
+fuzzers	24	02
+oss-fuzz	24	02
+document ownership	24	02
+reference counting	24	02
+arenas/memory contexts	24	02
+precompiled headers	24	03
+c++20 modules	24	03
+symbol table	24	03
+name mangling	24	03
+static libraries	24	03
+scanning libraries in command-line order	24	03
+mold	24	03
+lld	24	03
+shared libraries	24	03
+soname	24	03
+symbol versioning	24	03
+oldest	24	03
+musl	24	03
+static vs dynamic trade-offs	24	03
+sections	24	03
+abi	24	03
+c has a stable abi; c++ and rust do not	24	03
+cmake	24	03
+ninja	24	03
+bazel	24	03
+at compile time	24	04
+`copy`	24	04
+drop	24	04
+lifetimes	24	04
+fat pointers	24	04
+logic errors	24	04
+leaks	24	04
+wraps	24	04
+trait	24	05
+libraries	24	05
+`panic!`	24	05
+encapsulation	24	05
+safe apis	24	05
+miri	24	05
+pyo3	24	05
+maturin	24	05
+napi-rs	24	05
+fewer	24	06
+not on disk	24	06
+directory entry	24	06
+truncate	24	06
+measure first	24	06
+batch syscalls	24	06
+avoid allocation in hot paths	24	06
+mind data layout	24	06
+bound everything	24	06
+profile in production-like conditions	24	06
+tiny	25	01
+front end	25	01
+middle end	25	01
+back end	25	01
+when	25	01
+lexer	25	01
+positions	25	01
+maximal munch	25	01
+context-sensitive tokens	25	01
+deterministic finite automaton	25	01
+hand-written lexers	25	01
+syntax highlighting	25	01
+log and config parsing	25	01
+context-free grammar	25	02
+ambiguity	25	02
+parse tree	25	02
+ast	25	02
+concrete syntax trees	25	02
+recursive descent parser	25	02
+predictive	25	02
+ll(1)	25	02
+pratt parsing	25	02
+left-associative	25	02
+lr / lalr	25	02
+peg	25	02
+panic-mode recovery	25	02
+error productions	25	02
+error nodes in the tree	25	02
+tree-sitter	25	02
+` to the pratt parser so `2	25	02
+semantic analysis	25	03
+lexical (static) scoping	25	03
+definition	25	03
+environment chains	25	03
+upvalues / cells	25	03
+closure conversion	25	03
+type system	25	03
+nominal	25	03
+flow-sensitive typing	25	03
+hindley–milner	25	03
+type variables	25	03
+unification	25	03
+occurs check	25	03
+sound	25	03
+definite assignment	25	03
+exhaustiveness checking	25	03
+borrow checking	25	03
+nullness and taint analysis	25	03
+linters	25	03
+bytecode compiler	25	04
+superinstructions	25	04
+specializing adaptive interpreter	25	04
+dispatch optimization	25	04
+compact values	25	04
+inline caches	25	04
+hidden classes / shapes	25	04
+superinstructions and quickening	25	04
+register allocation of the vm state	25	04
+jit compilation	25	04
+control-flow graph (cfg)	25	05
+ssa	25	05
+basic block	25	05
+φ (phi) function	25	05
+def-use chains	25	05
+mem2reg	25	05
+dominance frontiers	25	05
+constant folding / propagation	25	05
+dead code elimination (dce)	25	05
+common subexpression elimination / gvn	25	05
+copy propagation	25	05
+loop-invariant code motion (licm)	25	05
+strength reduction / induction variables	25	05
+loop unrolling	25	05
+vectorization	25	05
+scalar evolution / loop deletion	25	05
+tail-call elimination	25	05
+escape analysis	25	05
+devirtualization	25	05
+alias analysis	25	05
+scalar evolution	25	05
+cranelift	25	05
+gcc	25	05
+qbe	25	05
+mlir	25	05
+register allocator	25	06
+spilled	25	06
+interfere	25	06
+graph colouring	25	06
+linear scan	25	06
+scheduling	25	06
+prologue/epilogue	25	06
+emission	25	06
+hotspot (jvm)	25	06
+on-stack replacement (osr)	25	06
+v8 (chrome, node.js)	25	06
+speculate	25	06
+deoptimize	25	06
+hidden class	25	06
+deoptimizes	25	06
+class hierarchy analysis	25	06
+tracing jit	25	06
+copy-and-patch	25	06
+warm-up traffic	25	06
+gradual traffic ramp	25	06
+class data sharing / aot caches	25	06
+aot compilation	25	06
+webassembly (wasm)	25	06
+wasi	25	06
+roots	25	07
+live	25	07
+cycles are never freed	25	07
+mark-sweep	25	07
+mark-compact	25	07
+copying (semispace)	25	07
+the generational hypothesis	25	07
+young generation	25	07
+old generation	25	07
+write barrier	25	07
+card table	25	07
+tri-colour invariant	25	07
+write barriers	25	07
+read/load barriers	25	07
+moved concurrently	25	07
+zgc	25	07
+per-process	25	07
+memory footprint	25	07
+jvm	25	07
+allocating less	25	07
+reachable	25	07
+retention paths	25	07
+language servers	25	07
+formatters	25	07
+linters and static analyzers	25	07
+transpilers and bundlers	25	07
+codemods and refactoring	25	07
+syntax-aware search	25	07
+query engines	25	07
+ml compilers	25	07
+book 26 — java and the jvm in depth	25	07
+long-term support (lts)	26	01
+previews	26	01
+shallow	26	01
+sealed	26	01
+algebraic data types	26	01
+guards	26	01
+unmodifiable	26	01
+sequenced collections	26	01
+gatherers	26	01
+return values	26	01
+checked	26	01
+unchecked	26	01
+try-with-resources	26	01
+suppressed	26	01
+wildcards	26	01
+pecs	26	01
+constant pool	26	02
+stack machine	26	02
+lazily	26	02
+linking	26	02
+preparation	26	02
+resolution	26	02
+initialization	26	02
+holder idiom	26	02
+delegate to their parent first	26	02
+name plus its defining loader	26	02
+version conflict	26	02
+strong encapsulation of jdk internals	26	02
+metaspace	26	02
+code cache	26	02
+thread stacks	26	02
+direct (off-heap) buffers	26	02
+gc data structures	26	02
+other native	26	02
+mark word	26	02
+class pointer	26	02
+compressed oops	26	02
+compact object headers	26	02
+crossing 32 gb of heap	26	02
+project valhalla	26	02
+compact strings	26	02
+interned	26	02
+string deduplication	26	02
+class data sharing (cds)	26	02
+aot cache	26	02
+crac	26	02
+graalvm native image	26	02
+java memory model	26	03
+transitive	26	03
+monitor	26	03
+bound the queue	26	03
+name threads	26	03
+size by workload	26	03
+separate pools for separate dependencies	26	03
+shut down	26	03
+handle `interruptedexception` properly	26	03
+platform thread	26	03
+virtual thread	26	03
+mounted	26	03
+they do not make cpu-bound work faster	26	03
+do not pool them	26	03
+threadlocals	26	03
+thread dumps	26	03
+graal	26	04
+deoptimization	26	04
+monomorphic / bimorphic call sites	26	04
+escape analysis + scalar replacement	26	04
+lock elision and coarsening	26	04
+loop optimizations	26	04
+intrinsics	26	04
+uncommon traps	26	04
+code cache full	26	04
+ergonomics	26	04
+serialgc	26	04
+size the heap from the live set	26	04
+set `-xms` equal to `-xmx`	26	04
+set one goal	26	04
+change one flag at a time	26	04
+reduce allocation	26	04
+tlab	26	04
+kernel oom killer	26	04
+eclipse mat	26	04
+dominator tree	26	04
+path to gc roots	26	04
+metaspace growth	26	04
+thread leaks	26	04
+native memory growth with glibc	26	04
+request latency breakdown	26	05
+use metrics	26	05
+jfr	26	05
+jdk mission control	26	05
+async-profiler	26	05
+safepoint bias	26	05
+flame graphs	26	05
+warm-up	26	05
+osr artefacts	26	05
+gc noise	26	05
+cpu frequency scaling	26	05
+error	26	05
+warm up	26	05
+scans	26	06
+auto-configuration	26	06
+bean definitions	26	06
+bean scopes	26	06
+conditionally	26	06
+proxies	26	06
+self-invocation bypasses the proxy	26	06
+roll back only on unchecked exceptions	26	06
+propagation	26	06
+keep transactions short	26	06
+lazy	26	06
+jooq	26	06
+servlet stack	26	06
+reactive stack	26	06
+http clients	26	06
+validation and errors	26	06
+cpu	26	06
+layered images	26	06
+startup and probes	26	06
+startup probe	26	06
+native image	26	06
+benefits	26	06
+costs	26	06
+closed-world assumption	26	06
+alternatives	26	06
+openrewrite	26	06
+changing	27	01
+change amplification	27	01
+cognitive load	27	01
+unknown unknowns	27	01
+obscurity	27	01
+coupling	27	01
+cohesion	27	01
+low coupling and high cohesion	27	01
+temporal coupling	27	01
+deployment coupling	27	01
+design decisions likely to change	27	01
+deep modules	27	01
+information leakage	27	01
+three	27	01
+actor	27	01
+closed	27	01
+expression problem	27	01
+without surprising the caller	27	01
+at the consumer	27	01
+dry	27	01
+knowledge	27	01
+kiss	27	01
+yagni	27	01
+law of demeter	27	01
+tell, don't ask	27	01
+composition over inheritance	27	01
+make illegal states unrepresentable	27	01
+functional core, imperative shell	27	01
+architecture decision records	27	01
+which	27	02
+global access	27	02
+anti-corruption layer	27	02
+memory leaks	27	02
+unclear control flow	27	02
+synchronous observers	27	02
+explicit state machines	27	02
+god object	27	02
+anemic domain model	27	02
+primitive obsession	27	02
+shotgun surgery	27	02
+feature envy	27	02
+speculative generality	27	02
+boolean parameters / flag arguments	27	02
+distributed monolith	27	02
+golden hammer	27	02
+aggregate	27	03
+modify one aggregate per transaction	27	03
+reference other aggregates by id	27	03
+keep aggregates small	27	03
+option a	27	03
+option b	27	03
+repository	27	03
+domain service	27	03
+application service	27	03
+bounded context	27	03
+module boundaries	27	03
+service boundaries	27	03
+customer–supplier	27	03
+conformist	27	03
+open host service + published language	27	03
+shared kernel	27	03
+separate ways	27	03
+supporting	27	03
+event storming	27	03
+example mapping	27	03
+domain storytelling	27	03
+quality attributes	27	04
+horizontal slicing	27	04
+hexagonal architecture	27	04
+ports	27	04
+adapters	27	04
+clean architecture	27	04
+onion architecture	27	04
+dependencies point inward, toward policy	27	04
+enforce dependency rules	27	04
+released together	27	04
+chains of synchronous calls	27	04
+shared database	27	04
+event notification	27	04
+event-carried state transfer	27	04
+event sourcing	27	04
+cqrs	27	04
+invisible flows	27	04
+duplicates and ordering	27	04
+schema evolution	27	04
+serverless functions	27	04
+space-based and cell-based architectures	27	04
+cells	27	04
+c4 model	27	04
+containers	27	04
+components	27	04
+adr	27	04
+only	27	05
+robustness rules	27	05
+minimum supported version	27	05
+upcasters	27	05
+decouple deployment from release	27	05
+release flags	27	05
+operational kill switches	27	05
+experiment flags	27	05
+permission flags	27	05
+refactoring	27	05
+large-scale refactoring	27	05
+code without tests	27	05
+identify the change point	27	05
+find test points	27	05
+break dependencies	27	05
+write characterization tests	27	05
+make the change	27	05
+seam	27	05
+approval or snapshot testing	27	05
+golden master testing at system level	27	05
+shadow traffic	27	05
+scientist	27	05
+technical debt	27	05
+impact	27	05
+hotspots	27	05
+inverse conway manoeuvre	27	06
+stream-aligned	27	06
+platform	27	06
+enabling	27	06
+complicated-subsystem	27	06
+remote caches	27	06
+lockfiles	27	06
+automated updates	27	06
+supply-chain security	27	06
+small changes	27	06
+a clear description	27	06
+automate the trivial	27	06
+review for	27	06
+tone	27	06
+turnaround	27	06
+diátaxis	27	06
+readme per service or module	27	06
+docs as code	27	06
+adrs	27	06
+c4 diagrams	27	06
+design documents (rfcs)	27	06
+golden paths	27	06
+dora metrics	27	06
+branch by abstraction	27	06
+book 28 — big data and data engineering	27	06
+read only the needed columns	28	01
+compression is far better	28	01
+vectorized execution	28	01
+dictionary	28	01
+run-length (rle)	28	01
+bit packing	28	01
+delta	28	01
+frame of reference	28	01
+apache parquet	28	01
+row-group skipping	28	01
+clustered	28	01
+page indexes and bloom filters	28	01
+orc	28	01
+avro	28	01
+arrow	28	01
+in-memory	28	01
+json / csv	28	01
+lance, vortex, nimble	28	01
+dimensional model	28	01
+fact tables	28	01
+grain	28	01
+dimension tables	28	01
+declare the grain first	28	01
+additive measures	28	01
+semi-additive	28	01
+non-additive	28	01
+conformed dimensions	28	01
+scd 2	28	01
+one big table (obt)	28	01
+data vault	28	01
+medallion layers	28	01
+semantic layer / metrics layer	28	01
+polars	28	02
+mapreduce	28	02
+deterministic tasks	28	02
+combiners	28	02
+spark	28	02
+dag	28	02
+actions	28	02
+narrow transformations	28	02
+pipelined	28	02
+wide transformations	28	02
+shuffle	28	02
+broadcast joins	28	02
+bucket	28	02
+adaptive query execution	28	02
+skew	28	02
+aqe skew join handling	28	02
+salting	28	02
+spills	28	02
+udfs	28	02
+pandas/arrow udfs	28	02
+jobs and stages	28	02
+stage detail	28	02
+sql tab	28	02
+executors	28	02
+trino / presto	28	02
+spark with native engines	28	02
+apache flink (batch mode)	28	02
+dask, ray	28	02
+polars, duckdb	28	02
+cloud warehouses	28	02
+overwriting a deterministic partition	28	02
+logical date	28	02
+table formats	28	03
+separate storage from compute	28	03
+snowflake	28	03
+bigquery	28	03
+redshift	28	03
+databricks sql	28	03
+select only the needed columns	28	03
+materialize	28	03
+auto-suspend	28	03
+data lake	28	03
+no atomicity	28	03
+listing cost	28	03
+no row-level changes	28	03
+fragile schema evolution	28	03
+metadata layer	28	03
+commits are atomic	28	03
+optimistic concurrency	28	03
+time travel	28	03
+schema evolution by column id	28	03
+hidden partitioning	28	03
+partition evolution	28	03
+row-level deletes and updates	28	03
+delete files	28	03
+delta lake	28	03
+uniform	28	03
+apache hudi	28	03
+lakehouse	28	03
+credential vending	28	03
+apache pinot	28	03
+apache druid	28	03
+starrocks / apache doris	28	03
+reprocess history	28	04
+lambda architecture	28	04
+ingestion time	28	04
+watermark	28	04
+bounded out-of-orderness	28	04
+late	28	04
+allowed lateness	28	04
+tumbling	28	04
+sliding (hopping)	28	04
+global + triggers	28	04
+flink	28	04
+state ttl	28	04
+distributed snapshots	28	04
+checkpoint barriers	28	04
+end-to-end exactly-once	28	04
+transactional sinks	28	04
+idempotent sinks	28	04
+savepoints	28	04
+spark structured streaming	28	04
+ksqldb, risingwave, materialize	28	04
+apache beam	28	04
+cloud services	28	04
+stream–table (enrichment) join	28	04
+stream–stream window join	28	04
+lookup join	28	04
+checkpoint duration and size	28	04
+watermark lag	28	04
+late-event rate	28	04
+etl	28	05
+elt	28	05
+log-based cdc	28	05
+initial snapshot	28	05
+replication slots	28	05
+schema changes	28	05
+the outbox pattern	28	05
+dbt	28	05
+slim ci	28	05
+incremental models	28	05
+apache airflow	28	05
+dagster	28	05
+prefect	28	05
+cloud and others	28	05
+idempotent tasks	28	05
+logical dates	28	05
+orchestrators orchestrate	28	05
+sensors and asset-based triggers	28	05
+sla misses	28	05
+circuit breakers	28	05
+write–audit–publish	28	05
+data contract	28	05
+centralized data team	28	06
+data mesh	28	06
+data products	28	06
+self-serve platform	28	06
+federated computational governance	28	06
+data catalog	28	06
+lineage	28	06
+openlineage	28	06
+least privilege by role	28	06
+fine-grained controls	28	06
+auditing	28	06
+notebooks and exports	28	06
+pseudonymization	28	06
+crypto-shredding	28	06
+aggregation and k-anonymity thresholds	28	06
+differential privacy	28	06
+synthetic or masked data	28	06
+attribute cost	28	06
+guardrails	28	06
+find the top queries	28	06
+storage tiers	28	06
+right-size compute	28	06
+unit economics	28	06
+point-in-time correctness	28	06
+current	28	06
+feature stores	28	06
+training–serving skew	28	06
+dataset versioning and reproducibility	28	06
+unstructured data and ai pipelines	28	06
+start simple	28	06
+make it reliable	28	06
+make it governed	28	06
+scale it	28	06
+book 29 — ui/ux design for engineers	28	06
+f-shaped scanning	29	01
+size, weight, colour and position	29	01
+banner blindness	29	01
+proximity	29	01
+similarity	29	01
+common region	29	01
+continuity	29	01
+figure–ground	29	01
+where the user is looking	29	01
+recognition over recall	29	01
+keep context visible	29	01
+chunk information	29	01
+intrinsic load	29	01
+extraneous load	29	01
+hick's law	29	01
+defaults are powerful	29	01
+choice overload	29	01
+fitts's law	29	01
+large and close	29	01
+touch targets	29	01
+screen edges and corners	29	01
+thumb zones on phones	29	01
+mental models	29	01
+affordance / signifier	29	01
+feedback	29	01
+mapping	29	01
+conceptual model	29	01
+the gulfs	29	01
+gulf of execution	29	01
+gulf of evaluation	29	01
+slips	29	01
+mistakes	29	01
+soft deletes	29	01
+skeleton screens	29	01
+progressive loading	29	01
+prefetching	29	01
+determinate progress bars	29	01
+aesthetic–usability effect	29	01
+dark patterns	29	01
+user interviews	29	02
+contextual inquiry	29	02
+usability testing	29	02
+surveys	29	02
+analytics and session data	29	02
+card sorting / tree testing	29	02
+a/b testing	29	02
+support tickets, sales calls, reviews	29	02
+qualitative	29	02
+quantitative	29	02
+what people say	29	02
+what people do	29	02
+specific past behaviour	29	02
+user's vocabulary	29	02
+think aloud	29	02
+sus	29	02
+personas	29	02
+jobs to be done	29	02
+journey maps	29	02
+opportunity solution trees	29	02
+information architecture	29	02
+objects	29	02
+global navigation	29	02
+local navigation	29	02
+breadcrumbs	29	02
+contextual links	29	02
+open card sorting	29	02
+closed card sorting	29	02
+tree testing	29	02
+empty (first use)	29	02
+empty (no results)	29	02
+partial / streaming	29	02
+offline / degraded	29	02
+permission denied	29	02
+too much data	29	02
+ideal	29	02
+microinteractions	29	02
+modal dialogs	29	02
+non-modal alternatives	29	02
+modes	29	02
+notifications and interruptions	29	02
+input methods	29	02
+network and device constraints	29	02
+tabular figures	29	03
+modular scale	29	03
+fluid type	29	03
+sparingly	29	03
+scale of shades	29	03
+apca	29	03
+more whitespace	29	03
+left-align	29	03
+right-align numbers	29	03
+one primary action	29	03
+page title	29	03
+supporting information	29	03
+squint test	29	03
+removed	29	03
+icon set	29	03
+depth and elevation	29	03
+status	29	03
+optional	29	04
+reused	29	04
+one column	29	04
+labels above inputs	29	04
+never use placeholders as labels	29	04
+help text	29	04
+group related fields	29	04
+field width signals expected length	29	04
+allow paste	29	04
+show password	29	04
+next to its field	29	04
+summary at the top	29	04
+never clear the user's input	29	04
+enabled	29	04
+what happened	29	04
+how to fix it	29	04
+save progress	29	04
+disclose requirements up front	29	04
+review step	29	04
+clear	29	04
+concise	29	04
+specific	29	04
+human but not cute	29	04
+front-loaded	29	04
+localize	29	04
+do not reveal	29	04
+primitive tokens	29	05
+semantic tokens	29	05
+component tokens	29	05
+theming	29	05
+w3c design tokens community group format	29	05
+a clear api	29	05
+all states	29	05
+accessibility built in	29	05
+documentation	29	05
+tests	29	05
+dev mode	29	05
+variables and tokens	29	05
+auto layout	29	05
+components and variants	29	05
+code connect	29	05
+component properties	29	05
+constraints and responsive behaviour	29	05
+missing states	29	05
+data reality	29	05
+feasibility and cost	29	05
+fidelity levels	29	05
+code prototypes	29	05
+design engineers	29	05
+ai-assisted tools	29	05
+events	29	06
+tracking plan	29	06
+validate events	29	06
+track server-side	29	06
+respect privacy and consent	29	06
+conversion rate	29	06
+funnel	29	06
+activation	29	06
+retention	29	06
+engagement / frequency	29	06
+task success and time on task	29	06
+feature adoption	29	06
+errors and rage signals	29	06
+csat	29	06
+nps	29	06
+customer effort score	29	06
+heart	29	06
+goals → signals → metrics	29	06
+north star metric	29	06
+guardrail metrics	29	06
+a/b test	29	06
+hypothesis	29	06
+primary metric	29	06
+randomization unit	29	06
+minimum detectable effect (mde)	29	06
+sample size	29	06
+interval	29	06
+peeking	29	06
+sample ratio mismatch	29	06
+cuped	29	06
+automated checks in ci	29	06
+manual testing	29	06
+testing with disabled users	29	06
+legal context	29	06
+situational and temporary disabilities	29	06
+literacy and digital familiarity	29	06
+cognitive accessibility	29	06
+proposition	30	01
+contrapositive	30	01
+converse	30	01
+truth table	30	01
+sat	30	01
+predicates	30	01
+quantifiers	30	01
+negating a quantifier	30	01
+set	30	01
+permission checks	30	01
+diffing configurations	30	01
+inclusion–exclusion	30	01
+relation	30	01
+equivalence relation	30	01
+partitions	30	01
+partial order	30	01
+transitive closure	30	01
+exactly one	30	01
+pure functions	30	01
+inductive step	30	01
+structural induction	30	01
+recursion correctness and termination	30	01
+termination	30	01
+model checkers	30	01
+smt solvers	30	01
+proof assistants	30	01
+product rule	30	02
+sum rule	30	02
+permutations	30	02
+combinations	30	02
+combinatorial explosion	30	02
+hash collisions are unavoidable	30	02
+if a and b are independent	30	02
+conditional probability	30	02
+in series	30	02
+redundant	30	02
+together	30	02
+transient, independent	30	02
+expected value	30	02
+linear	30	02
+cost of a cache	30	02
+expected attempts until success	30	02
+coupon collector	30	02
+≈ 77,163	30	02
+≈ 2.7 × 10¹⁸	30	02
+≈ 9.4 × 10⁻²⁰	30	02
+never use random 32-bit ids	30	02
+short url codes	30	02
+hash-based deduplication	30	02
+birthday attacks	30	02
+alerting	30	02
+security detection	30	02
+ml evaluation	30	02
+naive bayes classifiers	30	02
+bernoulli / binomial	30	02
+geometric	30	02
+poisson	30	02
+exponential	30	02
+normal (gaussian)	30	02
+log-normal	30	02
+latencies	30	02
+power law / zipf	30	02
+latencies are not normally distributed	30	02
+bathtub curve	30	02
+probabilistic data structures	30	02
+randomized algorithms	30	02
+users make many requests	30	03
+fan-out amplifies tails	30	03
+percentiles need enough samples	30	03
+watch for coordinated omission	30	03
+standard deviation	30	03
+coefficient of variation	30	03
+median absolute deviation	30	03
+interquartile range	30	03
+bimodal	30	03
+latency heatmaps	30	03
+standard error of a mean	30	03
+proportions	30	03
+central limit theorem	30	03
+both versions several times	30	03
+confidence interval of the difference	30	03
+p-value	30	03
+if there were no real difference	30	03
+linear regression	30	03
+correlation is not causation	30	03
+confounder	30	03
+simpson's paradox	30	03
+leave headroom	30	03
+reduce variability	30	03
+bound queues and shed load	30	03
+measure the cost per unit of work	30	03
+find the bottleneck resource	30	03
+compute capacity	30	03
+validate with load tests	30	03
+dot product	30	04
+norm (length)	30	04
+normalized	30	04
+approximate nearest-neighbour	30	04
+product quantization	30	04
+a dataset	30	04
+a linear transformation	30	04
+matrix multiplication	30	04
+not commutative	30	04
+associative	30	04
+homogeneous coordinates	30	04
+least squares	30	04
+eigenvector	30	04
+eigenvalue	30	04
+stability analysis	30	04
+principal component analysis (pca)	30	04
+a = u σ vᵀ	30	04
+singular values	30	04
+best rank-k approximation	30	04
+matrix-factorization recommender systems	30	04
+lora	30	04
+y = activation(wx + b)	30	04
+softmax	30	04
+vectorize	30	04
+memory layout matters	30	04
+sparse matrices	30	04
+numerical stability	30	04
+condition number	30	04
+exponential growth	30	05
+doubling time	30	05
+logarithm	30	05
+log scales	30	05
+derivative	30	05
+chain rule	30	05
+rate of change	30	05
+sensitivity analysis	30	05
+control systems	30	05
+partial derivative	30	05
+gradient	30	05
+loss function	30	05
+gradient descent	30	05
+learning rate	30	05
+momentum	30	05
+adam	30	05
+adamw	30	05
+learning-rate schedules	30	05
+reverse-mode automatic differentiation	30	05
+vanishing and exploding gradients	30	05
+convex optimization	30	05
+linear and integer programming	30	05
+black-box optimization	30	05
+binary search over a monotonic parameter	30	05
+integral	30	05
+total from a rate	30	05
+probability from a density	30	05
+expected values of continuous variables	30	05
+error budgets	30	05
+amortized analysis	30	05
+a mod n	30	06
+greatest common divisor	30	06
+extended euclidean algorithm	30	06
+modular inverse	30	06
+fermat's little theorem	30	06
+miller–rabin	30	06
+modular exponentiation	30	06
+factoring	30	06
+signatures	30	06
+discrete logarithm problem	30	06
+ephemeral	30	06
+elliptic-curve cryptography	30	06
+x25519	30	06
+ecdsa p-256	30	06
+shor's algorithm	30	06
+ml-kem	30	06
+ml-dsa	30	06
+slh-dsa	30	06
+cryptographic hash function	30	06
+preimage resistance	30	06
+second-preimage resistance	30	06
+collision resistance	30	06
+broken	30	06
+hmac	30	06
+constant-time	30	06
+password hashing	30	06
+slow and memory-hard	30	06
+entropy	30	06
+compression limits	30	06
+password and key strength	30	06
+if the choice is uniformly random	30	06
+randomness for security	30	06
+channel capacity and error correction	30	06
+erasure coding	30	06
+cross-entropy and kl divergence	30	06
+perplexity	30	06
+ieee 754	30	06
+never use floating point for money	30	06
+javascript numbers are doubles	30	06
+summation order matters	30	06
+special values	30	06
+catastrophic cancellation	30	06
+lower-precision formats	30	06
+supervised	31	01
+unsupervised	31	01
+self-supervised	31	01
+reinforcement learning	31	01
+the decision	31	01
+the prediction that supports it	31	01
+the label definition	31	01
+: only information known at t	31	01
+the success metric	31	01
+the baseline	31	01
+training set	31	01
+validation set	31	01
+test set	31	01
+cross-validation	31	01
+time-based splits	31	01
+group splits	31	01
+stratification	31	01
+underfitting	31	01
+overfitting	31	01
+regularization	31	01
+mean squared error	31	01
+feature scaling	31	01
+interpretation	31	01
+holding the others fixed	31	01
+non-linear relationships	31	01
+sigmoid	31	01
+log loss	31	01
+l2 (ridge)	31	01
+l1 (lasso)	31	01
+elastic net	31	01
+hyperparameter	31	01
+grid search	31	01
+random search	31	01
+bayesian optimization	31	01
+nested cross-validation	31	01
+xgboost	31	02
+lightgbm	31	02
+catboost	31	02
+number of trees and learning rate	31	02
+tree complexity	31	02
+row and column subsampling	31	02
+l1/l2 regularization	31	02
+aggregations over windows	31	02
+ratios and differences	31	02
+time features	31	02
+velocity features	31	02
+text	31	02
+geographic	31	02
+graph features	31	02
+one-hot encoding	31	02
+target encoding	31	02
+out-of-fold	31	02
+native categorical support	31	02
+embeddings	31	02
+target leakage	31	02
+temporal leakage	31	02
+point-in-time	31	02
+train/test contamination	31	02
+proxy leakage	31	02
+feature importance	31	02
+permutation importance	31	02
+shap values	31	02
+partial dependence and ice plots	31	02
+reason codes	31	02
+k-means	31	02
+dbscan and hdbscan	31	02
+hierarchical clustering	31	02
+statistical baselines	31	02
+isolation forests	31	02
+autoencoders	31	02
+distance or density methods	31	02
+umap	31	02
+t-sne	31	02
+collaborative filtering	31	02
+content features	31	02
+learning-to-rank	31	02
+candidate generation	31	02
+confusion matrix	31	03
+actually positive	31	03
+actually negative	31	03
+precision	31	03
+recall	31	03
+the threshold is a business decision	31	03
+pr auc	31	03
+precision at k	31	03
+class weights	31	03
+resampling	31	03
+more positive labels	31	03
+ndcg@k	31	03
+mae	31	03
+rmse	31	03
+mape	31	03
+smape	31	03
+quantile (pinball) loss	31	03
+naive baselines	31	03
+rolling-origin backtesting	31	03
+calibrated	31	03
+reliability diagrams	31	03
+brier score	31	03
+expected calibration error	31	03
+distribution match	31	03
+slices	31	03
+label quality	31	03
+selection bias from the current system	31	03
+shadow mode	31	03
+canary or a/b test	31	03
+interleaving	31	03
+long-term holdouts	31	03
+activation function	31	04
+batch normalization	31	04
+layer normalization	31	04
+residual connections	31	04
+learning-rate range test	31	04
+gradient clipping	31	04
+dropout	31	04
+data augmentation	31	04
+early stopping	31	04
+label smoothing	31	04
+overfit a tiny batch	31	04
+weight sharing	31	04
+inductive biases	31	04
+vision transformers	31	04
+transfer learning	31	04
+lstms	31	04
+grus	31	04
+state-space models	31	04
+embedding layer	31	04
+variational autoencoders	31	04
+gans	31	04
+diffusion models	31	04
+tpus	31	04
+mixed precision	31	04
+distributed training	31	04
+data parallelism	31	04
+sharded data parallelism	31	04
+tensor and pipeline parallelism	31	04
+input pipelines	31	04
+costs and limits are in tokens	31	05
+several times more tokens	31	05
+character-level tasks are hard	31	05
+query	31	05
+causal mask	31	05
+multi-head attention	31	05
+grouped-query attention	31	05
+square of the sequence length	31	05
+flashattention	31	05
+≈ 124 million parameters	31	05
+mixture-of-experts	31	05
+cross-entropy on next-token prediction	31	05
+scaling laws	31	05
+serve	31	05
+supervised fine-tuning (sft)	31	05
+preference optimization	31	05
+rlhf	31	05
+dpo	31	05
+constitutional ai / rlaif	31	05
+reasoning	31	05
+safety training and evaluation	31	05
+plausible continuations	31	05
+prompting	31	05
+rag	31	05
+fine-tuning	31	05
+distillation	31	05
+behaviour and format	31	05
+facts	31	05
+parameter-efficient fine-tuning	31	05
+qlora	31	05
+prefill	31	05
+decode	31	05
+time per output token	31	05
+continuous batching	31	05
+pagedattention	31	05
+speculative decoding	31	05
+prefix caching	31	05
+tensor parallelism	31	05
+decoding	31	05
+greedy	31	05
+temperature	31	05
+top-p	31	05
+top-k	31	05
+constrained decoding	31	05
+mlops	31	06
+training data snapshot	31	06
+feature definitions and code	31	06
+evaluation results	31	06
+experiment tracking	31	06
+model registry	31	06
+model cards	31	06
+one preprocessing code path	31	06
+log the features at serving time	31	06
+compare distributions	31	06
+batch scoring	31	06
+online (real-time) inference	31	06
+streaming inference	31	06
+on-device / edge	31	06
+llm apis and self-hosted llms	31	06
+fallbacks	31	06
+offline gates	31	06
+shadow deployment	31	06
+gradual ramp-up	31	06
+keep the previous model deployable	31	06
+service health	31	06
+data quality	31	06
+drift	31	06
+data drift (covariate shift)	31	06
+concept drift	31	06
+label drift	31	06
+label delay	31	06
+feedback loops	31	06
+explainability	31	06
+privacy	31	06
+regulation	31	06
+eu ai act	31	06
+admission control	32	01
+mutating admission	32	01
+validating admission	32	01
+validation and persistence	32	01
+watches	32	01
+watch cache	32	01
+etcd	32	01
+latency-sensitive	32	01
+size limits	32	01
+back up	32	01
+controller	32	01
+level-triggered, not edge-triggered	32	01
+informers	32	01
+work queue	32	01
+ownership and garbage collection	32	01
+finalizers	32	01
+which step	32	01
+customresourcedefinitions	32	01
+operator	32	01
+filtering	32	01
+taints	32	01
+scoring	32	01
+topology spread constraints	32	01
+priority and preemption	32	01
+poddisruptionbudgets	32	01
+kubelet	32	01
+cri	32	01
+probes	32	01
+eviction	32	01
+qos classes	32	01
+guaranteed	32	01
+burstable	32	01
+besteffort	32	01
+memory limits are hard	32	01
+cpu limits throttle	32	01
+cni plugins	32	02
+overlay	32	02
+kube-proxy in iptables mode	32	02
+new connection	32	02
+kube-proxy in ipvs mode	32	02
+cilium ebpf	32	02
+: kube-proxy balances	32	02
+coredns	32	02
+nodelocal dnscache	32	02
+ambient mode	32	02
+mutual tls	32	02
+ephemeral volumes	32	02
+access mode	32	02
+storageclass	32	02
+persistentvolume	32	02
+zonal	32	02
+cannot move	32	02
+application-level replication	32	02
+operators	32	02
+volumesnapshots	32	02
+velero	32	02
+horizontal pod autoscaler (hpa)	32	03
+vertical pod autoscaler (vpa)	32	03
+cluster autoscaler / karpenter	32	03
+cpu is a lagging proxy	32	03
+scale up fast and down slowly	32	03
+readiness and startup time	32	03
+cluster autoscaler	32	03
+consolidates	32	03
+placeholder pods	32	03
+spot and preemptible instances	32	03
+serviceaccount	32	03
+workload identity	32	03
+kyverno	32	03
+opa gatekeeper	32	03
+validatingadmissionpolicy	32	03
+signatures verified	32	03
+runtime security	32	03
+encryption at rest	32	03
+external secrets operator	32	03
+secrets store csi driver	32	03
+encrypted	32	03
+resourcequota	32	03
+limitrange	32	03
+applicationsets	32	03
+upgrade add-ons for compatibility	32	03
+upgrade the control plane	32	03
+upgrade nodes	32	03
+validate in staging clusters first	32	03
+measure efficiency	32	03
+right-size requests	32	03
+choose cheaper compute	32	03
+scale to zero	32	03
+watch network costs	32	03
+show costs to teams	32	03
+availability zone	32	04
+active–active multi-region	32	04
+load balancing	32	04
+caches and queues	32	04
+zonal isolation	32	04
+data residency	32	04
+single-writer, async replicas	32	04
+multi-writer, last-writer-wins / crdt	32	04
+partitioned by home region	32	04
+strong consistency	32	04
+home-region partitioning	32	04
+dns-based routing	32	04
+anycast global load balancers	32	04
+cdns and edge compute	32	04
+shuffle sharding	32	04
+global control plane	32	04
+the same deployment	32	04
+shared certificates	32	04
+bootstrap dependencies	32	04
+third-party services	32	04
+test failover regularly	32	04
+quotas and limits	32	04
+vpc design	32	04
+connectivity	32	04
+privatelink	32	04
+egress control and cost	32	04
+vpc endpoints	32	04
+data transfer	32	04
+storage lifecycle	32	04
+right-size managed services	32	04
+synthetic probes	32	05
+focus on critical user journeys	32	05
+exclude invalid events	32	05
+dependencies cap you	32	05
+start from current performance	32	05
+error budget policy	32	05
+budget remaining	32	05
+budget exhausted	32	05
+a single incident	32	05
+burn-rate alerts	32	05
+multi-window, multi-burn-rate	32	05
+still happening	32	05
+measure alert quality	32	05
+owning team	32	05
+profiles	32	05
+cardinality and cost	32	05
+toil	32	05
+change freezes	32	05
+incident commander (ic)	32	06
+operations / subject-matter leads	32	06
+communications lead	32	06
+scribe	32	06
+roll back	32	06
+fail over or drain	32	06
+turn off the feature	32	06
+shed load or degrade gracefully	32	06
+scale up	32	06
+restart	32	06
+postmortem	32	06
+system	32	06
+share widely	32	06
+patterns across incidents	32	06
+define steady state	32	06
+hypothesize	32	06
+inject a realistic failure	32	06
+observe	32	06
+abort conditions	32	06
+learn and fix	32	06
+disaster-recovery tests	32	06
+platform engineering	32	06
+internal developer platform	32	06
+treat the platform as a product	32	06
+paved roads, not walls	32	06
+thinnest viable platform	32	06
+measure outcomes	32	06

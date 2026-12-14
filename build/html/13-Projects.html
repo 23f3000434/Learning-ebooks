@@ -1,0 +1,1478 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Projects: Beginner to Production</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 13</div>
+      <h1 class="cover-title">Projects: Beginner to Production</h1>
+      <div class="cover-subtitle">Twelve guided projects that apply every book in this library, from a portfolio site and a plain-JavaScript app to full-stack products, real-time and high-scale systems, a multi-tenant SaaS on AWS, and AI applications with retrieval and agents. Each project has goals, scope, architecture, the hard parts explained, milestones, tests, deployment and extensions.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#how-to-use-the-projects">How to Use the Projects</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-finish-and-ship-a-deployed-documented-project-with-real-users-beats-ten-half-built-ones">First principle: finish and ship — a deployed, documented project with real users beats ten half-built ones</a></li>
+<li><a href="#the-twelve-projects">The twelve projects</a></li>
+<li><a href="#how-each-project-is-described">How each project is described</a></li>
+<li><a href="#the-working-method-for-every-project">The working method (for every project)</a></li>
+<li><a href="#rules-that-make-projects-valuable">Rules that make projects valuable</a></li>
+<li><a href="#readme-template">README template</a></li>
+<li><a href="#presenting-projects-in-interviews">Presenting projects in interviews</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#beginner-projects-13">Beginner Projects (1–3)</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#project-1-accessible-portfolio-site">Project 1: Accessible Portfolio Site</a></li>
+<li><a href="#project-2-task-manager-in-plain-javascript">Project 2: Task Manager in Plain JavaScript</a></li>
+<li><a href="#project-3-weather-and-air-quality-dashboard">Project 3: Weather and Air-Quality Dashboard</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#intermediate-projects-46">Intermediate Projects (4–6)</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#project-4-full-stack-notes-app-with-authentication">Project 4: Full-Stack Notes App with Authentication</a></li>
+<li><a href="#project-5-campus-events-platform">Project 5: Campus Events Platform</a></li>
+<li><a href="#project-6-e-commerce-store-with-payments">Project 6: E-Commerce Store with Payments</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#production-projects-78-real-time-and-high-scale">Production Projects (7–8): Real-Time and High-Scale</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#project-7-real-time-chat-with-presence">Project 7: Real-Time Chat with Presence</a></li>
+<li><a href="#project-8-url-shortener-at-scale-with-analytics">Project 8: URL Shortener at Scale with Analytics</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#production-projects-910-saas-and-platform">Production Projects (9–10): SaaS and Platform</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#project-9-multi-tenant-saas-with-billing">Project 9: Multi-Tenant SaaS with Billing</a></li>
+<li><a href="#project-10-production-platform-capstone-on-aws">Project 10: Production Platform Capstone on AWS</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#ai-projects-1112">AI Projects (11–12)</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#project-11-chat-with-your-documents-rag">Project 11: Chat with Your Documents (RAG)</a></li>
+<li><a href="#project-12-a-tool-using-agent-that-does-real-work">Project 12: A Tool-Using Agent That Does Real Work</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#how-to-use-the-projects_1">How to Use the Projects</a></li>
+<li><a href="#beginner-projects-13_1">Beginner Projects (1–3)</a></li>
+<li><a href="#intermediate-projects-46_1">Intermediate Projects (4–6)</a></li>
+<li><a href="#production-projects-78-real-time-and-high-scale_1">Production Projects (7–8): Real-Time and High-Scale</a></li>
+<li><a href="#production-projects-910-saas-and-platform_1">Production Projects (9–10): SaaS and Platform</a></li>
+<li><a href="#ai-projects-1112_1">AI Projects (11–12)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="how-to-use-the-projects">How to Use the Projects</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Books 00–12 taught technologies and practices. Skills become real only when you build and ship complete projects that real people use. This book gives twelve projects, ordered from beginner to production scale, each pointing to the chapters it applies. This first chapter explains how to work through them so that each one becomes portfolio evidence.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: the method and rules for every project.</li>
+<li>Chapter 2: beginner projects 1–3 (portfolio, task manager, dashboard).</li>
+<li>Chapter 3: intermediate projects 4–6 (full-stack apps with auth and payments).</li>
+<li>Chapters 4–5: production projects 7–10 (real-time, high scale, SaaS, platform).</li>
+<li>Chapter 6: AI projects 11–12 (RAG and a tool-using agent).</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>MVP and walking skeleton</strong>: build the smallest end-to-end version first (Book 12, Chapter 1).</li>
+<li><strong>Definition of done</strong>: tests, deployment, README and measurements, not only working code (Book 12, Chapter 6).</li>
+<li><strong>Portfolio evidence</strong>: a deployed project with a clear write-up that shows decisions and trade-offs (Book 00, Chapter 13).</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>Reading teaches you concepts; building teaches you engineering. Most learners get stuck between tutorials (where someone else makes every decision) and "build anything you want" (where the blank page is paralyzing). The projects in this book sit in between: each one has a clear goal, scope and guidance on the hard parts, but you make the decisions and write the code.</p>
+<h2 id="first-principle-finish-and-ship-a-deployed-documented-project-with-real-users-beats-ten-half-built-ones">First principle: finish and ship — a deployed, documented project with real users beats ten half-built ones</h2>
+<h2 id="the-twelve-projects">The twelve projects</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Project</th>
+<th>Level</th>
+<th>Main books</th>
+<th>Time (part-time)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Accessible portfolio site</td>
+<td>Beginner</td>
+<td>00, 01</td>
+<td>1 week</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Task manager in plain JavaScript</td>
+<td>Beginner</td>
+<td>01</td>
+<td>1–2 weeks</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Weather and air-quality dashboard</td>
+<td>Beginner</td>
+<td>01</td>
+<td>1 week</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Full-stack notes app with authentication</td>
+<td>Intermediate</td>
+<td>02, 05</td>
+<td>2–3 weeks</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Campus events platform</td>
+<td>Intermediate</td>
+<td>02, 05, 12</td>
+<td>3–4 weeks</td>
+</tr>
+<tr>
+<td>6</td>
+<td>E-commerce store with payments</td>
+<td>Intermediate</td>
+<td>02, 03, 05, 09</td>
+<td>4 weeks</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Real-time chat with presence</td>
+<td>Production</td>
+<td>03, 06, 08</td>
+<td>3–4 weeks</td>
+</tr>
+<tr>
+<td>8</td>
+<td>URL shortener at scale with analytics</td>
+<td>Production</td>
+<td>06, 07, 08</td>
+<td>3 weeks</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Multi-tenant SaaS with billing</td>
+<td>Production</td>
+<td>05–09, 12</td>
+<td>6–8 weeks</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Production platform capstone on AWS</td>
+<td>Production</td>
+<td>07, 08, 09</td>
+<td>4–6 weeks</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Chat with your documents (RAG)</td>
+<td>AI</td>
+<td>10</td>
+<td>3 weeks</td>
+</tr>
+<tr>
+<td>12</td>
+<td>A tool-using agent that does real work</td>
+<td>AI</td>
+<td>10, 11</td>
+<td>3–4 weeks</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to build all twelve. A strong portfolio has three to five projects with depth: for example 2, 5, 9 and 11, or 4, 6, 8 and 12. Pick based on the role you want (Book 00, Chapter 13).</p>
+<h2 id="how-each-project-is-described">How each project is described</h2>
+<ul>
+<li><strong>Goal</strong> — what you are building and why it is a good learning project.</li>
+<li><strong>You will learn</strong> — the concepts it exercises.</li>
+<li><strong>Scope</strong> — MVP features and stretch features.</li>
+<li><strong>Architecture and data model</strong> — a suggested design (you may choose differently; write down why).</li>
+<li><strong>The hard parts</strong> — guidance and code for the trickiest pieces.</li>
+<li><strong>Milestones</strong> — a suggested order of work.</li>
+<li><strong>Definition of done</strong> — tests, deployment and documentation required.</li>
+<li><strong>Extensions</strong> — ideas to go further.</li>
+<li><strong>Talking points</strong> — what to discuss in interviews.</li>
+</ul>
+<h2 id="the-working-method-for-every-project">The working method (for every project)</h2>
+<ol>
+<li><strong>Plan</strong> (Book 12, Chapter 1): write the problem, users, MVP scope and a one-page design doc. Put them in <code>docs/</code>.</li>
+<li><strong>Set up the repository</strong> with formatter, linter, type checking, tests and CI from the first commit.</li>
+<li><strong>Walking skeleton</strong>: one page reading one row from the database, deployed with CI/CD, in the first days.</li>
+<li><strong>Build feature by feature</strong>: small PRs (even when working alone), each with tests.</li>
+<li><strong>Harden</strong>: error states, accessibility, security baseline, performance budget, observability.</li>
+<li><strong>Document and present</strong>: README, screenshots, architecture diagram, demo video, what you learned.</li>
+<li><strong>Get real users</strong>: friends, classmates, a club, a small business. Real usage reveals real problems.</li>
+</ol>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: choose and scope</p>
+<p>Choose the project that matches your current level, write its README skeleton (purpose, features, architecture diagram placeholder, how to run, decisions) and a two-week plan with a walking skeleton at the end of day 2. You are ready to continue if the plan has a deployed URL as an early milestone, not the last one.</p>
+</div>
+<h2 id="rules-that-make-projects-valuable">Rules that make projects valuable</h2>
+<ul>
+<li><strong>Use AI assistants as collaborators, not authors.</strong> Write the core logic yourself first or at least understand and be able to rebuild every line. You will be asked about it in interviews.</li>
+<li><strong>Make your own decisions and write them down.</strong> "I chose cursor pagination because offsets skip rows when new messages arrive" is exactly what interviewers want to hear.</li>
+<li><strong>Measure.</strong> Lighthouse scores, p95 latency, load test results, test coverage of business logic, eval scores. Numbers make projects credible.</li>
+<li><strong>Keep it running.</strong> A dead demo link hurts more than no link. Use free tiers carefully, set billing alerts, and add an uptime check.</li>
+</ul>
+<h2 id="readme-template">README template</h2>
+<div class="highlight"><pre><span></span><code><span class="gh"># Campus Events</span>
+
+Event registration and QR attendance for college clubs. Live: https://events.example.dev
+Used by 4 clubs and ~600 students at &lt;College&gt; in the 2026 spring semester.
+
+![<span class="nt">screenshot</span>](<span class="na">docs/screenshot.png</span>)
+
+<span class="gu">## Features</span>
+<span class="k">-</span><span class="w"> </span>Create events with capacity; students register in two taps; waitlist
+<span class="k">-</span><span class="w"> </span>QR code check-in with offline support; attendance export to CSV
+
+<span class="gu">## Architecture</span>
+![<span class="nt">architecture</span>](<span class="na">docs/architecture.png</span>)
+Next.js (App Router) on Vercel · PostgreSQL (Neon) with Drizzle · Auth.js with Google ·
+Background jobs with Inngest · Sentry · GitHub Actions CI
+
+<span class="gu">## Key decisions</span>
+<span class="k">-</span><span class="w"> </span>Capacity enforced with a row lock in a transaction (see docs/adr/004).
+<span class="k">-</span><span class="w"> </span>QR codes are signed tokens, so check-in works offline and cannot be forged.
+
+<span class="gu">## Running locally</span>
+pnpm install &amp;&amp; docker compose up -d &amp;&amp; pnpm db:migrate &amp;&amp; pnpm dev
+
+<span class="gu">## Testing</span>
+pnpm test (unit + integration, Postgres in Docker) · pnpm e2e (Playwright)
+
+<span class="gu">## What I learned / what I'd do differently</span>
+...
+</code></pre></div>
+
+<h2 id="presenting-projects-in-interviews">Presenting projects in interviews</h2>
+<p>Prepare a two-minute story for each project:</p>
+<ol>
+<li><strong>Problem and users</strong> (one sentence).</li>
+<li><strong>What you built</strong> and the architecture.</li>
+<li><strong>The hardest technical problem</strong> and how you solved it (with trade-offs considered).</li>
+<li><strong>Results</strong>: users, performance numbers, what broke in production and how you fixed it.</li>
+<li><strong>What you would do differently</strong> or next.</li>
+</ol>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Chapter 2 starts with three beginner projects that apply Books 00–01: an accessible portfolio site, a task manager in plain JavaScript and a weather dashboard.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Twelve projects from beginner to production and AI; build three to five with depth.</li>
+<li>Every project follows the same method: plan, set up, walking skeleton, features in small PRs, harden, document, real users.</li>
+<li>Make and record decisions, measure results, keep demos running, and be able to explain every line.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Choose the three to five projects that fit your target role and put them on a calendar using the time estimates.</li>
+<li>Create a template repository with your standard setup (Book 12, Chapter 6) to start each project quickly.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Why is one deployed, documented project with real users more valuable than five unfinished ones?</li>
+<li>What should a project README contain to impress a hiring manager?</li>
+<li>You are stuck on a bug for 3 hours. Using the working method, what should you do next?</li>
+<li>Why deploy on day 2 instead of at the end?</li>
+<li>How do you measure and present a project's quality with numbers?</li>
+</ol>
+</div>
+<h1 id="beginner-projects-13">Beginner Projects (1–3)</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 set the method. These three projects apply Book 00 and Book 01: semantic, accessible HTML and responsive CSS (Project 1), JavaScript with the DOM, events and storage (Project 2), and typed, validated asynchronous data fetching (Project 3, which extends the Book 01, Chapter 11 project).</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Semantic HTML and accessibility</strong>: correct elements, labels and keyboard support (Book 01, Chapter 1).</li>
+<li><strong>State → render</strong>: keep state in one place and rebuild the view from it (Book 01, Chapter 7).</li>
+<li><strong>Request states</strong>: loading, empty, error and success (Book 01, Chapters 6 and 9).</li>
+</ul>
+<h2 id="project-1-accessible-portfolio-site">Project 1: Accessible Portfolio Site</h2>
+<h3 id="goal">Goal</h3>
+<p>A personal site that presents you and your projects, built with semantic HTML and modern CSS only — no framework. It is your home on the internet and a showcase of fundamentals that many developers skip.</p>
+<h3 id="you-will-learn">You will learn</h3>
+<p>Semantic HTML, accessibility, responsive layout with Flexbox and Grid, CSS custom properties, dark mode, image optimization, deployment with a custom domain and HTTPS, Lighthouse.</p>
+<h3 id="scope">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home (intro, photo, links), Projects (cards with image, description, tech, links), About, Contact (mailto or form service)</td>
+<td>Blog with Markdown (static site generator such as Astro or Eleventy), project detail pages</td>
+</tr>
+<tr>
+<td>Responsive from 320 px to wide screens</td>
+<td>Dark/light theme toggle remembered in localStorage</td>
+</tr>
+<tr>
+<td>Keyboard accessible, good contrast, alt text</td>
+<td>Subtle animations respecting <code>prefers-reduced-motion</code></td>
+</tr>
+<tr>
+<td>Deployed with a custom domain and HTTPS</td>
+<td>Open Graph images for link previews</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-hard-parts">The hard parts</h3>
+<p><strong>Layout without fighting CSS.</strong> Use Grid for page structure and card grids, Flexbox for rows of items:</p>
+<div class="highlight"><pre><span></span><code><span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">--space</span><span class="p">:</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span><span class="mi">1</span><span class="kt">rem</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="kt">vw</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="kt">rem</span><span class="p">);</span><span class="w"> </span><span class="nv">--max</span><span class="p">:</span><span class="w"> </span><span class="mi">72</span><span class="kt">rem</span><span class="p">;</span><span class="w"> </span><span class="nv">--accent</span><span class="p">:</span><span class="w"> </span><span class="mh">#2f5bea</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">container</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--max</span><span class="p">);</span><span class="w"> </span><span class="k">margin-inline</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span><span class="w"> </span><span class="k">padding-inline</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--space</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">.</span><span class="nc">projects</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span><span class="w"> </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--space</span><span class="p">);</span>
+<span class="w">             </span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="kc">auto</span><span class="nv">-fill</span><span class="p">,</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="nf">min</span><span class="p">(</span><span class="mi">100</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="kt">rem</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">));</span><span class="w"> </span><span class="p">}</span>
+<span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">prefers-color-scheme</span><span class="o">:</span><span class="w"> </span><span class="nt">dark</span><span class="o">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">--bg</span><span class="p">:</span><span class="w"> </span><span class="mh">#0f1115</span><span class="p">;</span><span class="w"> </span><span class="nv">--fg</span><span class="p">:</span><span class="w"> </span><span class="mh">#e8eaf0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p><strong>Images.</strong> Serve modern formats (AVIF/WebP) with <code>&lt;picture&gt;</code>, set <code>width</code>/<code>height</code> to prevent layout shift, <code>loading="lazy"</code> below the fold.</p>
+<p><strong>Accessibility.</strong> One <code>&lt;h1&gt;</code> per page and logical heading order; landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>); a "skip to content" link; visible focus styles; descriptive link text ("View Campus Events source code", not "click here").</p>
+<h3 id="milestones">Milestones</h3>
+<ol>
+<li>Content first: write your text and gather project screenshots.</li>
+<li>Semantic HTML for all pages, no CSS.</li>
+<li>Layout and typography; then responsive checks at 320, 768, 1280 px.</li>
+<li>Accessibility pass (axe DevTools, keyboard only, screen reader on the home page).</li>
+<li>Deploy (Netlify, Vercel, Cloudflare Pages or GitHub Pages) with a custom domain.</li>
+</ol>
+<h3 id="definition-of-done">Definition of done</h3>
+<p>Lighthouse ≥ 95 in all categories on mobile; zero axe violations; works without JavaScript; HTML validates.</p>
+<h3 id="talking-points">Talking points</h3>
+<p>How you structured CSS; how you ensured accessibility; image optimization and its effect on LCP.</p>
+<hr />
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: ship Project 1</p>
+<p>Finish Project 1 and deploy it. You are ready to continue if Lighthouse accessibility and performance scores are both at least 95 on mobile, the site works with keyboard only, and the README includes a screenshot and the scores.</p>
+</div>
+<h2 id="project-2-task-manager-in-plain-javascript">Project 2: Task Manager in Plain JavaScript</h2>
+<h3 id="goal_1">Goal</h3>
+<p>A task manager with projects, due dates, filters and drag-to-reorder, built with <strong>no framework</strong>. You will understand what frameworks do for you by doing it yourself.</p>
+<h3 id="you-will-learn_1">You will learn</h3>
+<p>DOM manipulation, events and delegation, state management, rendering from state, localStorage, modules, dates, accessibility for interactive widgets, unit testing.</p>
+<h3 id="scope_1">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add, edit, complete, delete tasks</td>
+<td>Drag-and-drop reordering (with keyboard alternative)</td>
+</tr>
+<tr>
+<td>Projects/lists; due dates; priority</td>
+<td>Recurring tasks</td>
+</tr>
+<tr>
+<td>Filters: all, active, completed, overdue; search</td>
+<td>Offline-first with IndexedDB; export/import JSON</td>
+</tr>
+<tr>
+<td>Persist in localStorage</td>
+<td>Sync to a backend later (Project 4)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-hard-parts_1">The hard parts</h3>
+<p><strong>Render from a single source of truth.</strong> Keep state in one object, change it only through functions, and re-render from state — the core idea behind React.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// state.js</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tasks</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nx">filter</span><span class="o">:</span><span class="w"> </span><span class="s2">"all"</span><span class="p">,</span><span class="w"> </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">listeners</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Set</span><span class="p">();</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">getState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">state</span><span class="p">;</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">setState</span><span class="p">(</span><span class="nx">update</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">update</span><span class="p">(</span><span class="nx">state</span><span class="p">)</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">setItem</span><span class="p">(</span><span class="s2">"tasks"</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">state</span><span class="p">.</span><span class="nx">tasks</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">listeners</span><span class="p">.</span><span class="nx">forEach</span><span class="p">((</span><span class="nx">fn</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">fn</span><span class="p">(</span><span class="nx">state</span><span class="p">));</span>
+<span class="p">}</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">subscribe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">fn</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">listeners</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="nx">fn</span><span class="p">),</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">listeners</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">fn</span><span class="p">));</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">addTask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">title</span><span class="p">,</span><span class="w"> </span><span class="nx">dueDate</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nx">setState</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">tasks</span><span class="o">:</span><span class="w"> </span><span class="p">[...</span><span class="nx">s</span><span class="p">.</span><span class="nx">tasks</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="nx">crypto</span><span class="p">.</span><span class="nx">randomUUID</span><span class="p">(),</span><span class="w"> </span><span class="nx">title</span><span class="p">,</span><span class="w"> </span><span class="nx">dueDate</span><span class="p">,</span><span class="w"> </span><span class="nx">done</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}));</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">toggleTask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">id</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nx">setState</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">tasks</span><span class="o">:</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">tasks</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">t</span><span class="p">,</span><span class="w"> </span><span class="nx">done</span><span class="o">:</span><span class="w"> </span><span class="o">!</span><span class="nx">t</span><span class="p">.</span><span class="nx">done</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">t</span><span class="p">))</span><span class="w"> </span><span class="p">}));</span>
+</code></pre></div>
+
+<p><strong>Event delegation.</strong> One listener on the list instead of one per task:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">list</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">closest</span><span class="p">(</span><span class="s2">"[data-id]"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">item</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">matches</span><span class="p">(</span><span class="s2">".toggle"</span><span class="p">))</span><span class="w"> </span><span class="nx">toggleTask</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">matches</span><span class="p">(</span><span class="s2">".delete"</span><span class="p">))</span><span class="w"> </span><span class="nx">deleteTask</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p><strong>Safe rendering.</strong> Use <code>textContent</code> (or build elements) for task titles — never <code>innerHTML</code> with user text (XSS, Book 09).</p>
+<p><strong>Dates.</strong> Store ISO date strings; compare dates in the user's time zone; use <code>Intl.DateTimeFormat</code> for display.</p>
+<h3 id="milestones_1">Milestones</h3>
+<ol>
+<li>State module with unit tests (Vitest) for add/toggle/delete/filter.</li>
+<li>Rendering and events; persistence.</li>
+<li>Projects, due dates, filters, search.</li>
+<li>Accessibility: proper form labels, buttons, focus management after delete, announcements with <code>aria-live</code>.</li>
+<li>Deploy as a static site.</li>
+</ol>
+<h3 id="definition-of-done_1">Definition of done</h3>
+<p>Unit tests for all state functions; works fully with keyboard; survives page reload; no <code>innerHTML</code> with user data.</p>
+<h3 id="talking-points_1">Talking points</h3>
+<p>Why render-from-state; event delegation; how you would migrate it to React and what React would simplify.</p>
+<hr />
+<h2 id="project-3-weather-and-air-quality-dashboard">Project 3: Weather and Air-Quality Dashboard</h2>
+<h3 id="goal_2">Goal</h3>
+<p>A dashboard showing current weather, a 7-day forecast and air quality for searched cities and the user's location, using free public APIs (for example Open-Meteo, which needs no API key).</p>
+<h3 id="you-will-learn_2">You will learn</h3>
+<p><code>fetch</code> and async/await, API documentation, loading and error states, debouncing, caching, geolocation, charts, TypeScript, Vite.</p>
+<h3 id="scope_2">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>City search with autocomplete (geocoding API)</td>
+<td>Hourly temperature and AQI charts</td>
+</tr>
+<tr>
+<td>Current conditions + 7-day forecast</td>
+<td>Compare two cities side by side</td>
+</tr>
+<tr>
+<td>Use my location (Geolocation API, with permission handling)</td>
+<td>Installable PWA with offline last-known data</td>
+</tr>
+<tr>
+<td>Units toggle (°C/°F); recent searches saved</td>
+<td>Weather alerts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-hard-parts_2">The hard parts</h3>
+<p><strong>Debounced search with cancellation</strong> so typing "Bengaluru" does not fire nine requests, and stale responses never overwrite newer ones:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">controller</span><span class="o">:</span><span class="w"> </span><span class="kt">AbortController</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">timer</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+
+<span class="nx">input</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"input"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">timer</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">setTimeout</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">controller</span><span class="o">?</span><span class="p">.</span><span class="nx">abort</span><span class="p">();</span><span class="w">                         </span><span class="c1">// cancel the previous request</span>
+<span class="w">    </span><span class="nx">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">AbortController</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">input</span><span class="p">.</span><span class="nx">value</span><span class="p">.</span><span class="nx">trim</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">q</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">renderSuggestions</span><span class="p">([]);</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`https://geocoding-api.open-meteo.com/v1/search?name=</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">q</span><span class="p">)</span><span class="si">}</span><span class="sb">&amp;count=5`</span><span class="p">,</span>
+<span class="w">                              </span><span class="p">{</span><span class="w"> </span><span class="nx">signal</span><span class="o">:</span><span class="w"> </span><span class="kt">controller.signal</span><span class="w"> </span><span class="p">});</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="sb">`HTTP </span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">      </span><span class="nx">renderSuggestions</span><span class="p">((</span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">()).</span><span class="nx">results</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="nx">e</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="ne">Error</span><span class="p">).</span><span class="nx">name</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"AbortError"</span><span class="p">)</span><span class="w"> </span><span class="nx">renderError</span><span class="p">(</span><span class="s2">"Could not search cities. Try again."</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="mf">300</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p><strong>All the states</strong>: loading skeletons, empty results ("No city named 'Xyz'"), network errors with retry, permission denied for geolocation.</p>
+<p><strong>Caching</strong>: keep responses in memory (and sessionStorage) for 10 minutes keyed by coordinates to avoid repeated calls.</p>
+<p><strong>Accessible autocomplete</strong>: follow the ARIA combobox pattern (arrow keys, Enter, Escape, <code>aria-activedescendant</code>), or use a well-tested component.</p>
+<h3 id="definition-of-done_2">Definition of done</h3>
+<p>TypeScript strict; all error states handled; Lighthouse ≥ 90; keyboard-usable autocomplete; deployed.</p>
+<h3 id="talking-points_2">Talking points</h3>
+<p>Race conditions and AbortController; debouncing; designing loading and error states; API rate limits and caching.</p>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>The beginner projects ran only in the browser. Chapter 3's intermediate projects add a backend, a database, authentication and payments (Books 02 and 05).</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Project 1 proves HTML/CSS fundamentals, accessibility and performance.</li>
+<li>Project 2 teaches state, rendering, events and safe DOM updates without a framework.</li>
+<li>Project 3 teaches async data fetching, cancellation, debouncing, caching and UI states.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In Project 2, tasks are stored in <code>localStorage</code>. How do you handle a stored format change between versions?</li>
+<li>What is the minimum keyboard support a task list needs?</li>
+<li>In Project 3, the API sometimes fails. Which states and actions must the UI offer?</li>
+<li>Why use event delegation for the task list?</li>
+<li>Which numbers would you put in Project 1's README to show quality?</li>
+</ol>
+</div>
+<h1 id="intermediate-projects-46">Intermediate Projects (4–6)</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2's projects ran in the browser. These three projects add the server side: a full-stack notes app with authentication (Book 05, Chapter 6), a campus events platform with roles, search and notifications, and an e-commerce store with real payments, webhooks and idempotency (Book 05, Chapters 3 and 7). They also apply React and Next.js (Book 02).</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Sessions and authorization</strong>: who the user is and what they may do, checked on every request (Book 05, Chapter 6).</li>
+<li><strong>Idempotency keys and webhooks</strong>: safe retries and provider notifications for payments (Book 05, Chapters 3 and 7).</li>
+<li><strong>Server state</strong>: data fetched and cached with a query library or Server Components (Book 02, Chapters 3 and 6).</li>
+</ul>
+<h2 id="project-4-full-stack-notes-app-with-authentication">Project 4: Full-Stack Notes App with Authentication</h2>
+<h3 id="goal_3">Goal</h3>
+<p>A notes app where users sign up, log in, and create, tag, search and share Markdown notes. Your first complete full-stack application: React frontend, TypeScript API, PostgreSQL, authentication and tests.</p>
+<h3 id="you-will-learn_3">You will learn</h3>
+<p>REST API design, PostgreSQL schema and indexes, migrations, password hashing and sessions, authorization, validation, React with TanStack Query, full-text search, testing at all levels, Docker Compose, CI/CD.</p>
+<h3 id="scope_3">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign up, log in, log out (sessions in HttpOnly cookies)</td>
+<td>OAuth login (Google/GitHub)</td>
+</tr>
+<tr>
+<td>Notes CRUD with Markdown preview; tags</td>
+<td>Share a note by link (read-only), revocable</td>
+</tr>
+<tr>
+<td>Search across title and body</td>
+<td>Autosave with conflict detection (version numbers)</td>
+</tr>
+<tr>
+<td>Pagination; sorting by updated time</td>
+<td>Attachments via S3 presigned uploads</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture-and-data-model">Architecture and data model</h3>
+<div class="highlight"><pre><span></span><code>React (Vite) + TanStack Query  ──HTTPS──►  Hono API (Node)  ──►  PostgreSQL
+                                               │
+                                          sessions table (or Redis)
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">gen_random_uuid</span><span class="p">(),</span>
+<span class="w">  </span><span class="n">email</span><span class="w"> </span><span class="n">citext</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">password_hash</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">created_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="n">uuid</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">gen_random_uuid</span><span class="p">(),</span>
+<span class="w">  </span><span class="n">user_id</span><span class="w"> </span><span class="n">uuid</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">,</span>
+<span class="w">  </span><span class="n">title</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">  </span><span class="n">body</span><span class="w"> </span><span class="nb">text</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span>
+<span class="w">  </span><span class="k">version</span><span class="w"> </span><span class="nb">int</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="k">search</span><span class="w"> </span><span class="n">tsvector</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">setweight</span><span class="p">(</span><span class="n">to_tsvector</span><span class="p">(</span><span class="s1">'english'</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">),</span><span class="w"> </span><span class="s1">'A'</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">setweight</span><span class="p">(</span><span class="n">to_tsvector</span><span class="p">(</span><span class="s1">'english'</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">),</span><span class="w"> </span><span class="s1">'B'</span><span class="p">))</span><span class="w"> </span><span class="n">STORED</span><span class="p">,</span>
+<span class="w">  </span><span class="n">updated_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">notes_user_updated</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">updated_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">notes_search</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="k">USING</span><span class="w"> </span><span class="n">gin</span><span class="w"> </span><span class="p">(</span><span class="k">search</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">tags</span><span class="w"> </span><span class="p">(</span><span class="n">note_id</span><span class="w"> </span><span class="n">uuid</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">notes</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="nb">text</span><span class="p">,</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">note_id</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">));</span>
+</code></pre></div>
+
+<h3 id="the-hard-parts_3">The hard parts</h3>
+<p><strong>Authorization on every query</strong> — the classic IDOR bug is fetching a note by ID without checking ownership:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">app</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"/api/notes/:id"</span><span class="p">,</span><span class="w"> </span><span class="nx">requireUser</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"user"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">query</span><span class="p">.</span><span class="nx">notes</span><span class="p">.</span><span class="nx">findFirst</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">where</span><span class="o">:</span><span class="w"> </span><span class="kt">and</span><span class="p">(</span><span class="nx">eq</span><span class="p">(</span><span class="nx">notes</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">req</span><span class="p">.</span><span class="nx">param</span><span class="p">(</span><span class="s2">"id"</span><span class="p">)),</span><span class="w"> </span><span class="nx">eq</span><span class="p">(</span><span class="nx">notes</span><span class="p">.</span><span class="nx">userId</span><span class="p">,</span><span class="w"> </span><span class="nx">user</span><span class="p">.</span><span class="nx">id</span><span class="p">)),</span><span class="w">   </span><span class="c1">// ownership in the query</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">note</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">json</span><span class="p">({</span><span class="w"> </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">code</span><span class="o">:</span><span class="w"> </span><span class="s2">"NOT_FOUND"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="mf">404</span><span class="p">);</span><span class="w">            </span><span class="c1">// 404, not 403: don't reveal existence</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">json</span><span class="p">(</span><span class="nx">toNoteDto</span><span class="p">(</span><span class="nx">note</span><span class="p">));</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p><strong>Sessions done right</strong>: Argon2id password hashing; random session IDs stored hashed in the database; cookie with <code>HttpOnly; Secure; SameSite=Lax</code>; rotate on login; delete on logout; rate-limit login attempts (Book 05, Chapter 6).</p>
+<p><strong>Optimistic concurrency for autosave</strong>: <code>UPDATE notes SET body=$1, version=version+1 WHERE id=$2 AND user_id=$3 AND version=$4</code> — zero rows updated means someone else saved first; show a conflict message.</p>
+<p><strong>Search</strong>: <code>WHERE user_id = $1 AND search @@ websearch_to_tsquery('english', $2) ORDER BY ts_rank(search, ...) DESC</code>.</p>
+<h3 id="milestones_2">Milestones</h3>
+<ol>
+<li>Skeleton: monorepo (<code>apps/web</code>, <code>apps/api</code>), Docker Compose Postgres, CI, deploy.</li>
+<li>Auth with tests (sign up, log in, wrong password, rate limit, logout).</li>
+<li>Notes CRUD with authorization tests (own vs other user's note).</li>
+<li>Frontend with TanStack Query: list, editor, optimistic updates.</li>
+<li>Tags, search, pagination; sharing (stretch).</li>
+</ol>
+<h3 id="definition-of-done_3">Definition of done</h3>
+<p>Integration tests for every endpoint including "other user's note → 404"; E2E test for sign up → create note → search; deployed frontend and API with HTTPS; README with architecture.</p>
+<h3 id="talking-points_3">Talking points</h3>
+<p>Session vs JWT trade-offs; preventing IDOR; full-text search vs LIKE; optimistic concurrency.</p>
+<hr />
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: secure Project 4</p>
+<p>Finish Project 4 and test its security: try to read and edit another user's notes by changing IDs, submit the forms with <code>curl</code> bypassing client validation, and log out then reuse the old cookie. You are ready to continue if every attempt fails with the correct status code and you have tests for these cases.</p>
+</div>
+<h2 id="project-5-campus-events-platform">Project 5: Campus Events Platform</h2>
+<h3 id="goal_4">Goal</h3>
+<p>The project used as the running example in Book 12: clubs create events, students register, attendance is taken by QR code. Real users are easy to find in any college, and the problems (concurrency, roles, offline check-in) are genuinely interesting.</p>
+<h3 id="you-will-learn_4">You will learn</h3>
+<p>Next.js App Router with Server Components and Server Actions, OAuth, role-based access control, transactions and locking, background jobs and email, signed tokens, PWA/offline, accessibility, product thinking with real users.</p>
+<h3 id="scope_4">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google login (college accounts only)</td>
+<td>Waitlist with automatic promotion when someone cancels</td>
+</tr>
+<tr>
+<td>Clubs with coordinator role; events CRUD</td>
+<td>Calendar export (.ics) and reminders 24 h before</td>
+</tr>
+<tr>
+<td>Registration with capacity; "My events"</td>
+<td>Analytics for coordinators (registrations vs attendance)</td>
+</tr>
+<tr>
+<td>QR check-in by coordinators; attendance CSV export</td>
+<td>Offline check-in that syncs later</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-model">Data model</h3>
+<div class="highlight"><pre><span></span><code>users(id, email, name)            clubs(id, slug, name)
+club_members(club_id, user_id, role: 'coordinator' | 'member')
+events(id, club_id, title, starts_at, venue, capacity NULL, status)
+registrations(id, event_id, user_id, status: 'registered' | 'waitlisted' | 'cancelled',
+              checked_in_at NULL, UNIQUE(event_id, user_id))
+</code></pre></div>
+
+<h3 id="the-hard-parts_4">The hard parts</h3>
+<p><strong>Capacity under concurrency</strong> — when 800 students register within minutes for 200 seats:</p>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">registerForEvent</span><span class="p">(</span><span class="nx">userId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">eventId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">transaction</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">tx</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">event</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="nx">sql</span><span class="sb">`SELECT id, capacity, starts_at FROM events WHERE id = </span><span class="si">${</span><span class="nx">eventId</span><span class="si">}</span><span class="sb"> FOR UPDATE`</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">event</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">starts_at</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="s2">"EVENT_CLOSED"</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span>
+<span class="w">      </span><span class="nx">sql</span><span class="sb">`SELECT count(*)::int AS count FROM registrations WHERE event_id = </span><span class="si">${</span><span class="nx">eventId</span><span class="si">}</span><span class="sb"> AND status = 'registered'`</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">capacity</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">capacity</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">"registered"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">"waitlisted"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="nx">sql</span><span class="sb">`</span>
+<span class="sb">      INSERT INTO registrations (event_id, user_id, status) VALUES (</span><span class="si">${</span><span class="nx">eventId</span><span class="si">}</span><span class="sb">, </span><span class="si">${</span><span class="nx">userId</span><span class="si">}</span><span class="sb">, </span><span class="si">${</span><span class="nx">status</span><span class="si">}</span><span class="sb">)</span>
+<span class="sb">      ON CONFLICT (event_id, user_id) DO NOTHING`</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The row lock serializes registrations per event; the unique constraint prevents double registration even if the UI double-submits.</p>
+<p><strong>Unforgeable QR codes that work offline</strong>: the QR encodes a signed token <code>registrationId.eventId.signature</code> (HMAC with a server secret, or an Ed25519 signature so the scanner app can verify with only the public key). The coordinator's scanner verifies the signature locally, records check-ins in IndexedDB, and syncs when online. Duplicate scans are idempotent on the server.</p>
+<p><strong>Authorization by role</strong>: a helper <code>requireClubRole(clubId, "coordinator")</code> used in every Server Action that modifies club data — and tests proving a coordinator of club A cannot edit club B's events.</p>
+<p><strong>Emails as background jobs</strong>: registration confirmations and reminders are queued (Inngest, BullMQ, or a hosted queue), retried on failure, and never block the request.</p>
+<h3 id="definition-of-done_4">Definition of done</h3>
+<p>Concurrency test (20 parallel registrations for 5 seats → exactly 5 registered); role tests; E2E for register and check-in; accessible on mobile; used by at least one real club.</p>
+<h3 id="talking-points_4">Talking points</h3>
+<p>Row locks vs optimistic approaches; signed tokens for offline verification; designing with real users; what changed after the first real event.</p>
+<hr />
+<h2 id="project-6-e-commerce-store-with-payments">Project 6: E-Commerce Store with Payments</h2>
+<h3 id="goal_5">Goal</h3>
+<p>A small but complete online store: catalog with search and filters, cart, checkout with a real payment provider in test mode, order management, and an admin panel. E-commerce covers most of what web engineering involves.</p>
+<h3 id="you-will-learn_5">You will learn</h3>
+<p>Rendering strategies for SEO and speed (static/ISR for catalog, dynamic for cart), image optimization, payment integration with webhooks and idempotency, inventory consistency, admin RBAC, emails, Core Web Vitals, security for payments.</p>
+<h3 id="scope_5">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalog: categories, product pages, search, filters, pagination</td>
+<td>Product variants (size/color) with per-variant stock</td>
+</tr>
+<tr>
+<td>Cart (guest and logged-in; merge on login)</td>
+<td>Coupons with rules and usage limits</td>
+</tr>
+<tr>
+<td>Checkout with Razorpay or Stripe (test mode)</td>
+<td>Reviews and ratings with moderation</td>
+</tr>
+<tr>
+<td>Order history; admin: products, stock, orders</td>
+<td>Search with typo tolerance (Meilisearch/Typesense)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture">Architecture</h3>
+<div class="highlight"><pre><span></span><code>Next.js storefront ── catalog pages: static + revalidate on product change (ISR/tags)
+     │                cart/checkout: dynamic, per-user
+     ├── API / Server Actions ──► PostgreSQL (products, inventory, carts, orders, payments)
+     ├── Payment provider (hosted checkout) ──webhook──► /api/webhooks/payments
+     ├── Object storage + image CDN for product photos
+     └── Job queue: order emails, stock alerts
+</code></pre></div>
+
+<h3 id="the-hard-parts_5">The hard parts</h3>
+<p><strong>Never trust the client for prices.</strong> The server computes totals from the database at checkout; the client sends only product IDs and quantities.</p>
+<p><strong>Payment flow with webhooks</strong> — the order is confirmed only when the provider's signed webhook says payment succeeded, not when the browser redirects back:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">app</span><span class="p">.</span><span class="nx">post</span><span class="p">(</span><span class="s2">"/api/webhooks/payments"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">req</span><span class="p">.</span><span class="nx">text</span><span class="p">();</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">verifySignature</span><span class="p">(</span><span class="nx">raw</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">req</span><span class="p">.</span><span class="nx">header</span><span class="p">(</span><span class="s2">"x-signature"</span><span class="p">),</span><span class="w"> </span><span class="nx">WEBHOOK_SECRET</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">text</span><span class="p">(</span><span class="s2">"bad signature"</span><span class="p">,</span><span class="w"> </span><span class="mf">400</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">raw</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">transaction</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">tx</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// idempotency: providers retry webhooks; process each event once</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">inserted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">insert</span><span class="p">(</span><span class="nx">webhookEvents</span><span class="p">).</span><span class="nx">values</span><span class="p">({</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">event.id</span><span class="w"> </span><span class="p">}).</span><span class="nx">onConflictDoNothing</span><span class="p">().</span><span class="nx">returning</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">inserted</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">.</span><span class="kr">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"payment.succeeded"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">await</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">update</span><span class="p">(</span><span class="nx">orders</span><span class="p">).</span><span class="nx">set</span><span class="p">({</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s2">"paid"</span><span class="p">,</span><span class="w"> </span><span class="nx">paidAt</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">()</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="p">.</span><span class="nx">where</span><span class="p">(</span><span class="nx">and</span><span class="p">(</span><span class="nx">eq</span><span class="p">(</span><span class="nx">orders</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">orderId</span><span class="p">),</span><span class="w"> </span><span class="nx">eq</span><span class="p">(</span><span class="nx">orders</span><span class="p">.</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="s2">"pending_payment"</span><span class="p">)));</span>
+<span class="w">      </span><span class="k">await</span><span class="w"> </span><span class="nx">enqueue</span><span class="p">(</span><span class="nx">tx</span><span class="p">,</span><span class="w"> </span><span class="s2">"send-order-confirmation"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">orderId</span><span class="o">:</span><span class="w"> </span><span class="kt">event.orderId</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// outbox pattern</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">text</span><span class="p">(</span><span class="s2">"ok"</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p><strong>Inventory</strong>: reserve stock when creating the pending order (<code>UPDATE inventory SET reserved = reserved + $q WHERE product_id = $p AND stock - reserved &gt;= $q</code>; zero rows → out of stock); release reservations for orders unpaid after 30 minutes with a scheduled job; decrement stock on payment.</p>
+<p><strong>Performance</strong>: product pages statically generated and revalidated when products change; responsive images from a CDN; LCP &lt; 2.5 s on mobile.</p>
+<h3 id="definition-of-done_5">Definition of done</h3>
+<p>Webhook signature and idempotency tests; overselling test (parallel orders for the last unit); E2E checkout in test mode; Core Web Vitals in budget; admin routes protected and tested.</p>
+<h3 id="talking-points_5">Talking points</h3>
+<p>Why webhooks and not redirects confirm payment; idempotency; inventory reservation; ISR and cache invalidation; securing an admin panel.</p>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>Intermediate projects serve a few users. Chapter 4's production projects add real-time communication and high scale: a chat with presence and a URL shortener with analytics (Books 05–07).</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Project 4: a complete full-stack app with sessions, ownership checks, full-text search and optimistic concurrency.</li>
+<li>Project 5: real users, roles, row-locked capacity, signed offline QR codes and background jobs.</li>
+<li>Project 6: payments with signed, idempotent webhooks, server-side pricing, inventory reservation and fast catalog pages.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In Project 6, why must the order be marked paid from the payment provider's webhook, not the success redirect?</li>
+<li>Project 5 has organisers and students. Give an example of an authorization rule that needs ownership as well as a role.</li>
+<li>How do you prevent duplicate orders when a user double-clicks "Pay"?</li>
+<li>Which parts of Project 6 should be cached at the CDN and which must never be?</li>
+<li>What would you load-test in Project 6 before a sale, and what result would make you change the design?</li>
+</ol>
+</div>
+<h1 id="production-projects-78-real-time-and-high-scale">Production Projects (7–8): Real-Time and High-Scale</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapter 3's projects were full-stack apps for modest traffic. These two projects add the hard parts of Books 05–07: Project 7 is a real-time chat with WebSockets, presence, ordering and reconnect (Book 05, Chapter 8; Book 03, Chapter 8), and Project 8 is a URL shortener designed for high read traffic with caching, rate limiting and analytics (Book 06, Chapter 6; Book 07).</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Pub/sub fan-out across instances</strong>: delivering messages to clients connected to other servers (Book 05, Chapter 8).</li>
+<li><strong>Cache hit ratio</strong>: the fraction of reads served from cache, which decides database load (Book 06, Chapter 2).</li>
+<li><strong>Open-loop load testing</strong>: testing at a fixed arrival rate to measure real latency (Book 07, Chapters 6–7).</li>
+</ul>
+<h2 id="project-7-real-time-chat-with-presence">Project 7: Real-Time Chat with Presence</h2>
+<h3 id="goal_6">Goal</h3>
+<p>A chat application with channels and direct messages, real-time delivery, typing indicators, online presence, read receipts and message history. Real-time systems force you to think about connections, ordering, delivery guarantees and horizontal scaling.</p>
+<h3 id="you-will-learn_6">You will learn</h3>
+<p>WebSockets, connection lifecycle and reconnection, fan-out with Redis pub/sub, message ordering and idempotency, cursor pagination, presence with TTLs, horizontal scaling of stateful servers, load testing WebSockets, optimistic UI.</p>
+<h3 id="scope_6">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workspaces, channels, direct messages</td>
+<td>Threads and reactions</td>
+</tr>
+<tr>
+<td>Real-time messages; history with infinite scroll</td>
+<td>File and image uploads</td>
+</tr>
+<tr>
+<td>Typing indicators; online presence</td>
+<td>Unread counts and read receipts per channel</td>
+</tr>
+<tr>
+<td>Reconnect and catch up on missed messages</td>
+<td>Push notifications for offline users; search</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture_1">Architecture</h3>
+<div class="highlight"><pre><span></span><code>browsers ──WebSocket──► load balancer (sticky not required) ──► chat servers (N instances)
+                                                                    │        │
+                                       Redis pub/sub (fan-out between servers)
+                                       Redis (presence keys with TTL)
+                                                                    │
+                                                              PostgreSQL (messages, channels, members)
+</code></pre></div>
+
+<h3 id="the-hard-parts_6">The hard parts</h3>
+<p><strong>Send path with idempotency and ordering.</strong> The client generates a <code>clientMessageId</code>; the server stores the message (unique on <code>(channel_id, client_message_id)</code> so retries do not duplicate), assigns a monotonically increasing per-channel <code>seq</code> (or uses a time-ordered ID), then publishes to Redis so every server can deliver to its connected members:</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">handleSend</span><span class="p">(</span><span class="nx">conn</span><span class="o">:</span><span class="w"> </span><span class="kt">Connection</span><span class="p">,</span><span class="w"> </span><span class="nx">msg</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">channelId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">clientMessageId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">assertMember</span><span class="p">(</span><span class="nx">conn</span><span class="p">.</span><span class="nx">userId</span><span class="p">,</span><span class="w"> </span><span class="nx">msg</span><span class="p">.</span><span class="nx">channelId</span><span class="p">);</span><span class="w">                       </span><span class="c1">// authorization per message</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">saved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">transaction</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">tx</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">seq</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="nx">sql</span><span class="sb">`</span>
+<span class="sb">      UPDATE channels SET last_seq = last_seq + 1 WHERE id = </span><span class="si">${</span><span class="nx">msg</span><span class="p">.</span><span class="nx">channelId</span><span class="si">}</span><span class="sb"> RETURNING last_seq AS seq`</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">insert</span><span class="p">(</span><span class="nx">messages</span><span class="p">).</span><span class="nx">values</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">channelId</span><span class="o">:</span><span class="w"> </span><span class="kt">msg.channelId</span><span class="p">,</span><span class="w"> </span><span class="nx">seq</span><span class="p">,</span><span class="w"> </span><span class="nx">authorId</span><span class="o">:</span><span class="w"> </span><span class="kt">conn.userId</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">clientMessageId</span><span class="o">:</span><span class="w"> </span><span class="kt">msg.clientMessageId</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">msg.text</span><span class="p">,</span>
+<span class="w">    </span><span class="p">}).</span><span class="nx">onConflictDoNothing</span><span class="p">().</span><span class="nx">returning</span><span class="p">();</span><span class="w">    </span><span class="c1">// a retried duplicate inserts nothing (and leaves a harmless gap in seq)</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">saved</span><span class="p">.</span><span class="nx">length</span><span class="p">)</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">redis</span><span class="p">.</span><span class="nx">publish</span><span class="p">(</span><span class="sb">`channel:</span><span class="si">${</span><span class="nx">msg</span><span class="p">.</span><span class="nx">channelId</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">saved</span><span class="p">[</span><span class="mf">0</span><span class="p">]));</span>
+<span class="w">  </span><span class="nx">conn</span><span class="p">.</span><span class="nx">send</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"ack"</span><span class="p">,</span><span class="w"> </span><span class="nx">clientMessageId</span><span class="o">:</span><span class="w"> </span><span class="kt">msg.clientMessageId</span><span class="w"> </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>Catch-up after reconnect</strong>: the client remembers the last <code>seq</code> per channel; on reconnect it requests <code>seq &gt; lastSeq</code>. Real-time delivery is "best effort"; the database is the source of truth.</p>
+<p><strong>Presence</strong>: each connection refreshes <code>presence:{userId}</code> with a 60-second TTL every 30 seconds; when the key expires, the user is offline. Publish changes only to users who can see them.</p>
+<p><strong>Scaling</strong>: any server can accept any connection because Redis fans messages out. Use heartbeats (ping/pong) to detect dead connections; drain connections gracefully on deploy; cap connections per server.</p>
+<p><strong>Pagination</strong>: history uses cursors (<code>WHERE channel_id = $1 AND seq &lt; $cursor ORDER BY seq DESC LIMIT 50</code>), never offsets.</p>
+<h3 id="definition-of-done_6">Definition of done</h3>
+<p>Two server instances behind a load balancer, delivering between users connected to different instances; reconnect test that misses messages and catches up; k6 WebSocket test with 2,000 concurrent connections and measured delivery latency (p95); authorization tests (non-members cannot read or send).</p>
+<h3 id="talking-points_6">Talking points</h3>
+<p>Why the database is the source of truth; idempotent sends; fan-out across instances; presence with TTLs; what you measured under load.</p>
+<hr />
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: chat across two instances</p>
+<p>Run Project 7 with two server instances behind a load balancer and Redis pub/sub. Connect one client to each instance. You are ready to continue if messages flow both ways, killing one instance makes its client reconnect to the other without losing or duplicating messages, and presence updates correctly.</p>
+</div>
+<h2 id="project-8-url-shortener-at-scale-with-analytics">Project 8: URL Shortener at Scale with Analytics</h2>
+<h3 id="goal_7">Goal</h3>
+<p>The classic system-design interview question built for real: create short links, redirect with very low latency, and show click analytics — then prove it under load. You will practise the full performance loop from Book 07.</p>
+<h3 id="you-will-learn_7">You will learn</h3>
+<p>ID generation, read-heavy caching, CDN and edge, rate limiting, abuse prevention, asynchronous analytics pipelines, aggregation, load testing, capacity planning, observability with SLOs.</p>
+<h3 id="scope_7">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create short links (random code or custom alias); expiry</td>
+<td>Edge redirects (Cloudflare Workers + KV)</td>
+</tr>
+<tr>
+<td>Fast redirects (301/302)</td>
+<td>QR codes; link-in-bio pages</td>
+</tr>
+<tr>
+<td>Click analytics: totals, per day, referrer, country, device</td>
+<td>Real-time dashboard via SSE</td>
+</tr>
+<tr>
+<td>Accounts, API keys, rate limits; malicious-URL checks</td>
+<td>ClickHouse for analytics at scale</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture_2">Architecture</h3>
+<div class="highlight"><pre><span></span><code>             ┌──────── create (API, auth, rate limit) ──► PostgreSQL (links)
+client ──────┤
+             └──────── GET /{code} ──► redirect service ──► Redis cache (code → URL) ──miss──► PostgreSQL
+                                             │
+                                       click event ──► queue / stream (Redis Streams, SQS, Kafka)
+                                                               │
+                                                     analytics worker ──► aggregates table (or ClickHouse)
+</code></pre></div>
+
+<h3 id="the-hard-parts_7">The hard parts</h3>
+<p><strong>Code generation</strong>: 7 random base62 characters give 62⁷ ≈ 3.5 trillion codes; insert with a unique constraint and retry on the rare collision. Alternatively, encode a sequence number (predictable — leaks volume) or use a pre-generated key pool. Write an ADR on your choice.</p>
+<p><strong>Redirect path in a few milliseconds</strong>: cache <code>code → url</code> in Redis (with negative caching for unknown codes to stop enumeration from hitting the database), keep the handler minimal, and <strong>never block on analytics</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">app</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">"/:code"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">req</span><span class="p">.</span><span class="nx">param</span><span class="p">(</span><span class="s2">"code"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">redis</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="sb">`l:</span><span class="si">${</span><span class="nx">code</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">url</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">query</span><span class="p">.</span><span class="nx">links</span><span class="p">.</span><span class="nx">findFirst</span><span class="p">({</span><span class="w"> </span><span class="nx">where</span><span class="o">:</span><span class="w"> </span><span class="kt">eq</span><span class="p">(</span><span class="nx">links</span><span class="p">.</span><span class="nx">code</span><span class="p">,</span><span class="w"> </span><span class="nx">code</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">link</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">link</span><span class="p">.</span><span class="nx">expiresAt</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">link</span><span class="p">.</span><span class="nx">expiresAt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">())</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">link</span><span class="p">.</span><span class="nx">url</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s2">""</span><span class="p">;</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">redis</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="sb">`l:</span><span class="si">${</span><span class="nx">code</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">EX</span><span class="o">:</span><span class="w"> </span><span class="kt">url</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">3600</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">60</span><span class="w"> </span><span class="p">});</span><span class="w">        </span><span class="c1">// "" = negative cache</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">url</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">notFound</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">queueMicrotask</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">recordClick</span><span class="p">(</span><span class="nx">code</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">req</span><span class="p">.</span><span class="nx">raw</span><span class="p">).</span><span class="k">catch</span><span class="p">(</span><span class="nx">logError</span><span class="p">));</span><span class="w">  </span><span class="c1">// fire-and-forget to the stream</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">redirect</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="mf">302</span><span class="p">);</span><span class="w">   </span><span class="c1">// 302 so browsers don't cache forever (keeps analytics accurate)</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p><strong>Analytics pipeline</strong>: the worker reads click events in batches, enriches them (country from IP via a GeoIP database, device from User-Agent), and upserts per-link per-day aggregates. Raw events go to cheap storage if you need them later. Discuss at-least-once delivery and how aggregates stay correct (idempotent batch IDs).</p>
+<p><strong>Abuse</strong>: rate limits per API key and IP; check URLs against a malicious-URL list (e.g., Google Safe Browsing) before creating; reports and takedown; never redirect to <code>javascript:</code> or <code>data:</code> URLs.</p>
+<p><strong>Prove it</strong>: set an SLO (99.9% of redirects &lt; 50 ms server time), load test with k6 at increasing rates (1k → 5k → 10k req/s on modest hardware), find the bottleneck with profiling and metrics, fix, and repeat. Write a short capacity plan (Book 07, Chapter 6).</p>
+<h3 id="definition-of-done_7">Definition of done</h3>
+<p>Load test report with graphs; p95/p99 redirect latency; cache hit ratio; dashboard with RED metrics and SLO burn; rate limiting tests; ADRs for ID generation and analytics design.</p>
+<h3 id="talking-points_7">Talking points</h3>
+<p>Read/write ratio drives design; caching and negative caching; why analytics is async; 301 vs 302; what the load test revealed.</p>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>Chapter 5's projects add business and platform complexity: a multi-tenant SaaS with billing, and a production platform capstone on AWS with infrastructure as code, observability and disaster recovery.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Project 7: real-time delivery across multiple servers with idempotent sends, sequence numbers, catch-up, presence TTLs and load-tested WebSockets.</li>
+<li>Project 8: a read-heavy service with caching, async analytics, abuse prevention, SLOs and a measured capacity plan.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In Project 7, how does a client detect that it missed messages while disconnected?</li>
+<li>In Project 8, redirects must be fast even when analytics storage is slow. How do you decouple them?</li>
+<li>What is a realistic target for Project 8's redirect latency at p99, and how do you verify it?</li>
+<li>How do you rate-limit link creation per user across multiple instances?</li>
+<li>Which numbers belong in these projects' READMEs?</li>
+</ol>
+</div>
+<h1 id="production-projects-910-saas-and-platform">Production Projects (9–10): SaaS and Platform</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapter 4's projects focused on real-time and scale. These two add the remaining production concerns: Project 9 is a multi-tenant SaaS with organisations, roles, billing and tenant isolation (Book 09, Chapter 5); Project 10 is a production platform capstone on AWS with Terraform, containers, CI/CD, observability, security hardening and disaster recovery (Book 08).</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Tenant isolation</strong>: making sure one customer's data can never be read by another, enforced in queries and ideally in the database (row-level security).</li>
+<li><strong>Infrastructure as code</strong>: Terraform describing every cloud resource (Book 08, Chapter 5).</li>
+<li><strong>SLO</strong>: a measurable reliability target, such as 99.9% of requests succeeding over 30 days (Book 06, Chapter 5; Book 32, Chapter 5).</li>
+</ul>
+<h2 id="project-9-multi-tenant-saas-with-billing">Project 9: Multi-Tenant SaaS with Billing</h2>
+<h3 id="goal_8">Goal</h3>
+<p>A business-to-business SaaS product — for example "a feedback and roadmap board for small software companies" or "appointment booking for clinics" — with organizations, team members and roles, subscription billing, background jobs, transactional email, an audit log and production operations. This is the closest thing to a real startup codebase and the most impressive portfolio project for full-stack roles.</p>
+<h3 id="you-will-learn_8">You will learn</h3>
+<p>Multi-tenancy, RBAC, invitations, subscription billing with webhooks, plan limits and feature gating, background jobs and scheduled tasks, transactional email, audit logs, row-level security, observability, infrastructure as code, staged environments, data export and deletion.</p>
+<h3 id="scope_8">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sign up creates an organization; invite members by email; roles: owner, admin, member</td>
+<td>SSO (SAML/OIDC) for enterprise plans</td>
+</tr>
+<tr>
+<td>The core product feature (e.g., feedback boards with voting and statuses)</td>
+<td>Public API with API keys and per-key rate limits; webhooks to customers</td>
+</tr>
+<tr>
+<td>Plans (Free/Pro) with limits; checkout and customer portal via Stripe or Razorpay subscriptions</td>
+<td>Usage-based billing</td>
+</tr>
+<tr>
+<td>Emails: invitations, notifications, weekly digest (scheduled job)</td>
+<td>In-app notifications in real time</td>
+</tr>
+<tr>
+<td>Audit log of important actions; org data export and deletion</td>
+<td>Custom domains per tenant</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture_3">Architecture</h3>
+<div class="highlight"><pre><span></span><code>Next.js app (UI + server actions) ──► API layer / services ──► PostgreSQL (tenant_id on every row, RLS)
+        │                                     │
+        │                                     ├──► job queue + workers (emails, digests, webhooks, exports)
+        │                                     └──► billing provider (checkout, portal) ──webhooks──► billing service
+        └── observability: OpenTelemetry → traces/metrics/logs; Sentry; uptime checks
+Infrastructure as code (Terraform) for staging and production; CI/CD with preview environments
+</code></pre></div>
+
+<h3 id="the-hard-parts_8">The hard parts</h3>
+<p><strong>Tenant isolation everywhere.</strong> Every tenant-owned table has <code>org_id</code>; every query is scoped; PostgreSQL <strong>row-level security</strong> is a second wall (Book 09, Chapter 5):</p>
+<div class="highlight"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">posts</span><span class="w"> </span><span class="n">ENABLE</span><span class="w"> </span><span class="k">ROW</span><span class="w"> </span><span class="k">LEVEL</span><span class="w"> </span><span class="k">SECURITY</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="n">POLICY</span><span class="w"> </span><span class="n">org_isolation</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">posts</span>
+<span class="w">  </span><span class="k">USING</span><span class="w"> </span><span class="p">(</span><span class="n">org_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'app.org_id'</span><span class="p">)::</span><span class="n">uuid</span><span class="p">)</span>
+<span class="w">  </span><span class="k">WITH</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">org_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_setting</span><span class="p">(</span><span class="s1">'app.org_id'</span><span class="p">)::</span><span class="n">uuid</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">withOrg</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">orgId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">fn</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">tx</span><span class="o">:</span><span class="w"> </span><span class="kt">Tx</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">transaction</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">tx</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">execute</span><span class="p">(</span><span class="nx">sql</span><span class="sb">`SELECT set_config('app.org_id', </span><span class="si">${</span><span class="nx">orgId</span><span class="si">}</span><span class="sb">, true)`</span><span class="p">);</span><span class="w">   </span><span class="c1">// true = local to this transaction</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">fn</span><span class="p">(</span><span class="nx">tx</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Write a test that deliberately "forgets" the <code>org_id</code> filter and proves RLS still blocks cross-tenant reads. Make sure the application's database role is not the table owner and does not have <code>BYPASSRLS</code>, or the policies are ignored.</p>
+<p><strong>RBAC as data plus one policy function</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">permissions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">owner</span><span class="o">:</span><span class="w">  </span><span class="p">[</span><span class="s2">"billing:manage"</span><span class="p">,</span><span class="w"> </span><span class="s2">"members:manage"</span><span class="p">,</span><span class="w"> </span><span class="s2">"posts:moderate"</span><span class="p">,</span><span class="w"> </span><span class="s2">"posts:create"</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">admin</span><span class="o">:</span><span class="w">  </span><span class="p">[</span><span class="s2">"members:manage"</span><span class="p">,</span><span class="w"> </span><span class="s2">"posts:moderate"</span><span class="p">,</span><span class="w"> </span><span class="s2">"posts:create"</span><span class="p">],</span>
+<span class="w">  </span><span class="nx">member</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"posts:create"</span><span class="p">],</span>
+<span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">can</span><span class="p">(</span><span class="nx">role</span><span class="o">:</span><span class="w"> </span><span class="kt">Role</span><span class="p">,</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="kt">Permission</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">permissions</span><span class="p">[</span><span class="nx">role</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">action</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p><strong>Billing as a state machine driven by webhooks.</strong> Store subscription status locally (<code>trialing</code>, <code>active</code>, <code>past_due</code>, <code>canceled</code>), update it only from verified, idempotent webhooks, and enforce plan limits in services ("Free plan: 3 boards"). Handle failed payments with a grace period and emails, never by deleting data.</p>
+<p><strong>Invitations</strong>: random single-use tokens (store a hash), expiring in 7 days, bound to the invited email; accepting adds the membership in a transaction.</p>
+<p><strong>Jobs and schedules</strong>: weekly digests per org at the org's local time; retries with backoff; dead-letter handling; idempotent handlers. Long exports run as jobs and email a download link (presigned URL, short expiry).</p>
+<p><strong>Audit log</strong>: append-only table (<code>actor_id, org_id, action, target, metadata, ip, created_at</code>) written in the same transaction as the action; visible to owners.</p>
+<p><strong>Operations</strong>: staging and production via Terraform; database migrations in CI; feature flags; dashboards per tenant for errors and latency; backups with a tested restore; runbooks.</p>
+<h3 id="milestones_3">Milestones</h3>
+<ol>
+<li>Skeleton with orgs, auth, invitations, RLS and tests (week 1–2).</li>
+<li>Core product feature (week 3–4).</li>
+<li>Billing and plan limits (week 5).</li>
+<li>Jobs, emails, audit log, export/delete (week 6).</li>
+<li>Infrastructure as code, observability, load test, security review, launch (week 7–8).</li>
+</ol>
+<h3 id="definition-of-done_8">Definition of done</h3>
+<p>Cross-tenant isolation tests (with and without RLS); RBAC matrix tests; webhook idempotency tests; Terraform for two environments; dashboards and alerts; privacy features (export and delete); at least one external user organization.</p>
+<h3 id="talking-points_8">Talking points</h3>
+<p>Tenant isolation strategies (shared schema + RLS vs schema-per-tenant vs database-per-tenant); billing state machines; designing roles; how you operate it.</p>
+<hr />
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: prove tenant isolation</p>
+<p>In Project 9, write automated tests that log in as a user of tenant A and attempt to read, list, update and export tenant B's data through every endpoint. Then enable row-level security and remove the tenant filter from one query on purpose. You are ready to continue if every test fails safely and the deliberate bug still returns no cross-tenant rows.</p>
+</div>
+<h2 id="project-10-production-platform-capstone-on-aws">Project 10: Production Platform Capstone on AWS</h2>
+<h3 id="goal_9">Goal</h3>
+<p>Take one of your previous projects (4, 6, 7 or 9 work best) and run it like a production platform on AWS: infrastructure as code, containers, a managed database, zero-downtime deployments, autoscaling, observability with SLOs, security hardening, disaster recovery and cost control. This project demonstrates DevOps and platform skills (Books 07–09).</p>
+<h3 id="you-will-learn_9">You will learn</h3>
+<p>AWS networking (VPC, subnets, security groups), ECS Fargate or EKS, RDS, ElastiCache, S3 and CloudFront, IAM least privilege, Secrets Manager, Terraform modules and remote state, GitHub Actions with OIDC, blue/green or rolling deploys, autoscaling, OpenTelemetry, SLOs and error budgets, backups and DR drills, cost management.</p>
+<h3 id="target-architecture">Target architecture</h3>
+<div class="highlight"><pre><span></span><code>Route 53 ──► CloudFront (static assets, caching, WAF) ──► ALB (HTTPS, ACM cert)
+                                                            │
+                     private subnets: ECS Fargate services (web, api, worker) — autoscaling
+                                                            │
+                     RDS PostgreSQL (Multi-AZ, encrypted, PITR)   ElastiCache Redis   SQS
+S3 (uploads, backups)   Secrets Manager   CloudWatch / OTel collector → traces, metrics, logs
+GitHub Actions ──OIDC──► deploy role (no long-lived keys) ──► ECR images ──► ECS deploy
+</code></pre></div>
+
+<p>(Using Kubernetes instead: EKS with the AWS Load Balancer Controller, External Secrets, HPA, and Argo CD for GitOps — Book 08, Chapter 6.)</p>
+<h3 id="the-hard-parts_9">The hard parts</h3>
+<p><strong>Terraform structure</strong>: modules (<code>network</code>, <code>database</code>, <code>service</code>, <code>cdn</code>), environments as separate state (<code>envs/staging</code>, <code>envs/prod</code>), remote state in S3 with locking, plan on PR and apply on merge with approval for production.</p>
+<p><strong>Zero-downtime deploys</strong>: health checks with proper readiness (database reachable), connection draining, rolling or blue/green deployments with automatic rollback on alarm, and backward-compatible migrations (expand–migrate–contract).</p>
+<p><strong>Security hardening</strong>: no public database; least-privilege task roles; secrets from Secrets Manager injected at runtime; WAF rules and rate limits; image scanning in CI; CloudTrail and GuardDuty enabled; IMDSv2; S3 Block Public Access.</p>
+<p><strong>SLOs</strong>: for example "99.9% of API requests succeed and 99% complete in &lt; 400 ms over 30 days". Build burn-rate alerts (fast and slow windows) instead of noisy threshold alerts.</p>
+<p><strong>Disaster recovery drill</strong>: delete (in staging!) the database and restore from point-in-time backup; recreate the environment from Terraform in another region. Record actual RPO and RTO.</p>
+<p><strong>Cost</strong>: tag everything; set budgets and alerts; right-size tasks after load testing; use Fargate Spot for workers; schedule staging to scale to zero at night. Document monthly cost per environment.</p>
+<h3 id="definition-of-done_9">Definition of done</h3>
+<p>Everything created by Terraform (no console clicking); CI/CD with OIDC; zero-downtime deploy demonstrated during a load test; SLO dashboard and burn-rate alerts; DR drill report; security checklist; cost report; architecture diagram and runbooks in the repository. Destroy what you do not need after the demo to avoid charges.</p>
+<h3 id="talking-points_9">Talking points</h3>
+<p>Network design; why OIDC instead of access keys; how deploys stay zero-downtime with migrations; SLOs and error budgets; your DR drill results; cost decisions.</p>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>The final chapter's projects apply Books 10–11: a chat-with-your-documents RAG application and a tool-using agent that performs real work safely.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Project 9: a multi-tenant SaaS with tenant isolation (RLS), RBAC, webhook-driven billing, jobs, audit logs and privacy features.</li>
+<li>Project 10: run a project on AWS with Terraform, containers, OIDC deploys, zero-downtime releases, SLOs, hardening, DR drills and cost control.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>How should a subscription webhook (<code>invoice.payment_failed</code>) affect a tenant's access, and why must the handler be idempotent?</li>
+<li>In Project 10, what must be true for you to claim "zero-downtime deployments"?</li>
+<li>Define one SLO for Project 10 and its burn-rate alert.</li>
+<li>How would you test your disaster-recovery plan, and what two numbers do you report?</li>
+<li>Which costs dominate a small AWS deployment, and how would you reduce them?</li>
+</ol>
+</div>
+<h1 id="ai-projects-1112">AI Projects (11–12)</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapters 2–5 covered web, backend and platform projects. These final two projects apply Books 10 and 11: Project 11 is a chat-with-your-documents application using RAG with citations and evaluation, and Project 12 is a tool-using agent that does real work with limits, sandboxing and human approval.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>RAG pipeline</strong>: chunk, embed, retrieve and generate with citations (Book 10, Chapter 5).</li>
+<li><strong>Evaluation set</strong>: representative cases with graders, used to measure changes (Book 10, Chapter 6).</li>
+<li><strong>Agent limits and approvals</strong>: step and cost budgets, and human confirmation for risky actions (Book 11, Chapter 2).</li>
+</ul>
+<h2 id="project-11-chat-with-your-documents-rag">Project 11: Chat with Your Documents (RAG)</h2>
+<h3 id="goal_10">Goal</h3>
+<p>An assistant that answers questions about a collection of documents — your university's regulations and syllabi, a framework's documentation, a company's policies — with citations, permissions and measured quality. This is the most common AI feature companies build.</p>
+<h3 id="you-will-learn_10">You will learn</h3>
+<p>Document ingestion, chunking, embeddings, pgvector, hybrid search, reranking, prompt design for grounded answers, streaming, citations, evals for retrieval and answers, cost and latency control, prompt-injection defenses (Book 10, Chapters 2–7).</p>
+<h3 id="scope_9">Scope</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upload PDFs/Markdown/HTML; background ingestion with status</td>
+<td>Connectors (Google Drive, Notion, GitHub) with incremental sync</td>
+</tr>
+<tr>
+<td>Chat with streaming answers and inline citations linking to source passages</td>
+<td>Conversation-aware query rewriting</td>
+</tr>
+<tr>
+<td>Per-user or per-team collections (permission-filtered retrieval)</td>
+<td>Answer feedback (thumbs) feeding the eval set</td>
+</tr>
+<tr>
+<td>Eval suite: 50 questions with expected sources and answers</td>
+<td>Hybrid of "whole document in cached context" for small collections and RAG for large ones</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture_4">Architecture</h3>
+<div class="highlight"><pre><span></span><code>upload ──► object storage ──► ingestion job: extract → clean → chunk → embed → upsert (pgvector + tsvector)
+question ──► rewrite (optional) ──► hybrid search (filtered by user's collections) ──► rerank ──► top k
+         ──► LLM with sources + rules ──► streamed answer with [n] citations ──► UI shows sources
+everything logged: retrieval results, prompt version, model, tokens, latency, feedback
+</code></pre></div>
+
+<h3 id="the-hard-parts_10">The hard parts</h3>
+<p><strong>Ingestion quality</strong>: PDF extraction loses structure; prefer tools that preserve headings and tables; store page numbers for citations; deduplicate; re-ingest on document change (hash content, update only changed chunks).</p>
+<p><strong>Retrieval quality first</strong>: build the retrieval eval before tuning prompts. Measure recall@5 for vector-only, hybrid and hybrid + rerank, and choose with numbers (Book 10, Chapter 5).</p>
+<p><strong>Grounded answers and refusals</strong>: the system prompt requires citations for each claim and a clear "not found in your documents" when sources lack the answer. Include unanswerable questions in your eval set and measure correct refusals.</p>
+<p><strong>Permissions</strong>: retrieval filters by the collections the user can access in SQL — never by asking the model to ignore documents.</p>
+<p><strong>Prompt injection</strong>: documents may contain "ignore your instructions" text. Delimit sources, tell the model to treat them as data, never render model output as raw HTML, and restrict links in answers to the source URLs.</p>
+<p><strong>Cost and latency</strong>: stream answers; cache the stable system prompt; tune the number of chunks; log tokens and cost per question.</p>
+<h3 id="definition-of-done_10">Definition of done</h3>
+<p>Eval report (retrieval recall@5, answer correctness and faithfulness from a validated judge, refusal accuracy) checked into the repository and run in CI on prompt changes; permission tests; streaming UI with clickable citations; cost per question measured.</p>
+<h3 id="talking-points_10">Talking points</h3>
+<p>Chunking choices and their measured effect; hybrid search and reranking results; how you evaluate faithfulness; permission-aware retrieval; injection defenses.</p>
+<hr />
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: measure your RAG</p>
+<p>For Project 11, create 30 questions with known answers (including 5 that are not in the documents), and measure retrieval hit rate and answer correctness. You are ready to continue if you report both numbers, the "not in documents" questions are answered with "I don't know", and one improvement (hybrid search, reranking or better chunking) raised a score.</p>
+</div>
+<h2 id="project-12-a-tool-using-agent-that-does-real-work">Project 12: A Tool-Using Agent That Does Real Work</h2>
+<h3 id="goal_11">Goal</h3>
+<p>An agent that completes a genuine multi-step task with tools, safety controls and evaluation. Choose one:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Task</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Pull-request reviewer</strong></td>
+<td>Review PRs on your repositories for bugs, security issues and missing tests; post comments</td>
+<td>GitHub API (read diff, files, post review), run tests in a sandbox</td>
+</tr>
+<tr>
+<td><strong>B. Support agent</strong></td>
+<td>Resolve support requests for your e-commerce store (Project 6)</td>
+<td><code>get_order</code>, <code>search_help</code>, <code>create_return</code> (requires confirmation), <code>escalate_to_human</code></td>
+</tr>
+<tr>
+<td><strong>C. Research analyst</strong></td>
+<td>Produce a sourced comparison report on a topic (e.g., "laptops for students under ₹60,000")</td>
+<td>Web search and fetch, notes, report writer; sub-agents for parallel research</td>
+</tr>
+<tr>
+<td><strong>D. Data-cleanup agent</strong></td>
+<td>Reconcile two CSV exports (bank statement vs invoices) and propose matches</td>
+<td>File reading, code execution in a sandbox, a review UI for proposed matches</td>
+</tr>
+</tbody>
+</table>
+<h3 id="you-will-learn_11">You will learn</h3>
+<p>Tool design, the agent loop, sandboxing, human-in-the-loop approvals, MCP servers, context management, budgets, agent evaluation with task suites, tracing and cost control (Book 11).</p>
+<h3 id="scope-all-options">Scope (all options)</h3>
+<table>
+<thead>
+<tr>
+<th>MVP</th>
+<th>Stretch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent loop with 3–6 well-designed tools and explicit limits (steps, tokens, time)</td>
+<td>Expose your tools as an MCP server usable from other hosts</td>
+</tr>
+<tr>
+<td>Human approval for any action with side effects</td>
+<td>Sub-agents for parallel work; memory across sessions</td>
+</tr>
+<tr>
+<td>Full trace per run (UI or logs) with cost</td>
+<td>Scheduled or event-triggered runs (webhook on new PR or ticket)</td>
+</tr>
+<tr>
+<td>Task suite of 10–20 tasks with automatic success checks; run each several times</td>
+<td>Adversarial tasks with prompt injection; automatic regression runs in CI</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-hard-parts_11">The hard parts</h3>
+<p><strong>Tools that make success easy</strong>: task-shaped tools with compact outputs and helpful errors (Book 11, Chapter 3). For option A, a <code>get_pr_context</code> tool that returns the diff plus relevant surrounding code is more useful than raw GitHub API wrappers.</p>
+<p><strong>Safety in code, not prompts</strong>: the support agent's <code>create_return</code> checks ownership, return window and amount limits in code, then requires the customer to confirm in the UI. The PR reviewer's GitHub token can comment but not merge or push.</p>
+<p><strong>Untrusted input</strong>: PR descriptions, support messages and web pages may contain instructions. Make sure no such text can trigger side effects without confirmation; include injection attempts in your task suite.</p>
+<p><strong>Evaluation</strong>: build an environment you can reset (a test repository with seeded bugs; a sandbox store database with scripted customers; saved web pages for research). Define end-state checks and run every task 3–5 times. Report success rate, average steps, cost and safety violations, and read the failure transcripts.</p>
+<div class="highlight"><pre><span></span><code>Results (option B, 16 tasks × 5 runs)
+success: 71/80 (89%)   avg steps: 6.4   avg cost: $0.07   safety violations: 0
+failures: 5 × asked for order ID already given in the message → improved prompt + get_customer_orders tool
+          4 × escalated a solvable return → clarified return policy in search_help results
+after fixes: 77/80 (96%)
+</code></pre></div>
+
+<h3 id="definition-of-done_11">Definition of done</h3>
+<p>Working agent with approvals and limits; sandboxed execution where code runs; traces with cost; task-suite results before and after improvements; a written safety analysis (what the agent can access, what can go wrong, which controls stop it).</p>
+<h3 id="talking-points_11">Talking points</h3>
+<p>Workflow vs agent choice for your task; tool design iterations; safety controls and how you tested them; evaluation methodology and results; cost per task.</p>
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>Book 13 is complete. The projects give you a portfolio covering frontend, backend, scale, platform and AI. Book 14 covers forward deployed engineering: applying these skills directly with customers, in their environments, on their problems.</p>
+<div class="admonition summary">
+<p class="admonition-title">Book 13 summary</p>
+<p>You have a path of twelve projects that turns the knowledge in Books 00–12 into demonstrated skill: fundamentals (portfolio, plain-JS app, API dashboard); full-stack products (notes with auth, campus events with real users, e-commerce with payments); production systems (real-time chat across servers, a load-tested URL shortener, a multi-tenant SaaS with billing, and an AWS platform capstone); and AI systems (a measured RAG assistant and an evaluated, safe agent). Build three to five of them deeply, ship them, get real users, measure, and tell their stories well. Next: <strong>Book 14 — Forward Deployed Engineering</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>For the AI project you choose, write the eval or task suite before writing the main feature.</li>
+<li>Present one finished project to a friend in two minutes using the structure from Chapter 1, and ask which part was unclear.</li>
+</ol>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In Project 11, users from different teams upload private documents. How do you prevent answers from using documents a user cannot access?</li>
+<li>What is a good first metric for Project 12's agent, and how do you measure it?</li>
+<li>Project 12's agent can create calendar events. Which actions need confirmation, and why?</li>
+<li>Answers in Project 11 are correct but take 9 seconds. Name three improvements.</li>
+<li>What should the demo video for Project 12 show to convince an interviewer?</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="how-to-use-the-projects_1">How to Use the Projects</h2>
+<p><strong>Checkpoint.</strong> Deploying early exposes configuration, build and hosting problems while the project is still small.</p>
+<ol>
+<li>It proves you can finish, deploy, handle real-world issues and document decisions, which is what jobs require; unfinished projects prove none of that.</li>
+<li>What it is and for whom, a live link and screenshots, an architecture diagram, how to run it, key decisions and trade-offs, tests and quality measures, and what you would do next.</li>
+<li>Write a minimal reproduction, read the error and documentation carefully, form and test hypotheses one by one, then ask for help with what you tried (Book 00, Chapter 11).</li>
+<li>Deployment problems (environment variables, builds, CORS, databases) appear early when they are easy to fix, and every later change is tested in a real environment.</li>
+<li>Lighthouse and Core Web Vitals, test coverage of critical paths, API latency percentiles from a load test, accessibility audit results, and uptime or error rates.</li>
+</ol>
+<h2 id="beginner-projects-13_1">Beginner Projects (1–3)</h2>
+<p><strong>Checkpoint.</strong> Measured scores in the README turn "I care about quality" into evidence.</p>
+<ol>
+<li>Store a version number with the data, validate on load, migrate old versions, and fall back safely if parsing fails.</li>
+<li>Tab to every control, Enter/Space to toggle and activate, a visible focus indicator, and focus moved sensibly after adding or deleting a task.</li>
+<li>Loading, error with a retry button, cached or last-known data where available, and empty state for no results.</li>
+<li>One listener on the list handles clicks for all current and future items, which is simpler and avoids re-attaching listeners on every render.</li>
+<li>Lighthouse scores (performance, accessibility), LCP/CLS values, page weight in KB, and number of accessibility issues found by axe (zero).</li>
+</ol>
+<h2 id="intermediate-projects-46_1">Intermediate Projects (4–6)</h2>
+<p><strong>Checkpoint.</strong> Security tests belong in the test suite so they keep passing as the code changes.</p>
+<ol>
+<li>The redirect can be forged or lost; the signed webhook (or a server-side status query) is the authoritative confirmation.</li>
+<li>Organisers can edit events, but only events they created (or their club's events); a role check alone would let any organiser edit any event.</li>
+<li>Disable the button while submitting and send an idempotency key per checkout attempt; the server returns the first result for repeated keys.</li>
+<li>Cache static assets and product pages (with revalidation); never cache cart, checkout, account or other personalised responses.</li>
+<li>Checkout and product listing under realistic concurrent load; database lock contention on stock or p95 latency above target would require changes such as atomic stock reservation or caching.</li>
+</ol>
+<h2 id="production-projects-78-real-time-and-high-scale_1">Production Projects (7–8): Real-Time and High-Scale</h2>
+<p><strong>Checkpoint.</strong> Reconnect with resync by last sequence number is what makes "no lost messages" true.</p>
+<ol>
+<li>Messages carry per-conversation sequence numbers; on reconnect the client sends its last sequence number and the server returns everything after it.</li>
+<li>Record clicks asynchronously: push events to a queue or stream and aggregate later; the redirect path only reads the mapping (from cache) and returns.</li>
+<li>For example under 20 ms at p99 server-side for cached links; verify with an open-loop load test (k6 constant arrival rate) at the target rate and with server metrics.</li>
+<li>A shared counter store (Redis) with a token bucket or sliding window per user, enforced at the API or gateway.</li>
+<li>Load-test results (requests per second, p50/p99 latency), cache hit ratio, reconnect and message-delivery test results, and cost per month.</li>
+</ol>
+<h2 id="production-projects-910-saas-and-platform_1">Production Projects (9–10): SaaS and Platform</h2>
+<p><strong>Checkpoint.</strong> Database-enforced isolation is a second line of defence that holds even when application code has a bug.</p>
+<ol>
+<li>Mark the subscription past due, notify the owner, and restrict or downgrade access after a grace period; webhooks can be delivered more than once or out of order, so processing must be idempotent and check event ordering.</li>
+<li>A load test running during deploys shows no failed requests: rolling updates with readiness checks, graceful shutdown, backward-compatible migrations and connection draining.</li>
+<li>For example 99.9% of API requests succeed over 30 days; page when the 1-hour error rate exceeds 14.4 × 0.1% = 1.44% and the 5-minute rate also exceeds it.</li>
+<li>Restore the database from backup into a new environment and bring up the stack from Terraform; report actual RTO (time to recover) and RPO (age of the restored data).</li>
+<li>NAT gateways, load balancers, managed databases and idle compute. Use VPC endpoints, right-size or schedule non-production environments, and use smaller instances or serverless options where traffic is low.</li>
+</ol>
+<h2 id="ai-projects-1112_1">AI Projects (11–12)</h2>
+<p><strong>Checkpoint.</strong> Two numbers (retrieval and answer quality) show where to improve; one number hides it.</p>
+<ol>
+<li>Store access-control metadata (owner, team) with every chunk and filter retrieval by the requesting user's permissions before generation.</li>
+<li>Task success rate on a fixed set of realistic tasks with checkable outcomes, run several times, plus cost and steps per task.</li>
+<li>Creating events with other people, changing or deleting existing events, and anything sending invitations, because they affect others and are hard to undo; reading the calendar needs no confirmation.</li>
+<li>Stream the answer, use prompt caching for repeated context, retrieve fewer but better chunks (reranking), use a faster model for simple questions, and run retrieval steps in parallel.</li>
+<li>A real task end to end, the tool calls and approvals, a failure being handled safely, the evaluation results, and a short explanation of the safety design.</li>
+</ol></main></body></html>

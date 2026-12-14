@@ -1,0 +1,2065 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Frontend System Design</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+.admonition.challenge { background: #eefaf6; border-color: #0f8a6a; }
+.admonition.quiz { background: #fdf0f6; border-color: #b0306a; break-inside: auto; }
+.admonition.bridge { background: #f4f6fb; border-color: #4a5a8a; }
+.admonition.answers { background: #f7f7f7; border-color: #777; break-inside: auto; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 03</div>
+      <h1 class="cover-title">Frontend System Design</h1>
+      <div class="cover-subtitle">A repeatable framework for designing large frontend applications: requirements, architecture, rendering strategy, data and API design, state, real-time, offline, performance, accessibility, internationalization, security and micro-frontends, with full worked designs of real products.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#what-frontend-system-design-is-and-a-framework-for-it">What Frontend System Design Is, and a Framework for It</a><ul>
+<li><a href="#where-we-are">Where we are</a></li>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-frontend-system-design-is-about-the-client-as-a-system">First principle: frontend system design is about the client as a system</a></li>
+<li><a href="#the-radio-framework">The RADIO framework</a></li>
+<li><a href="#step-1-requirements">Step 1: Requirements</a></li>
+<li><a href="#step-2-architecture">Step 2: Architecture</a></li>
+<li><a href="#step-3-data-model">Step 3: Data model</a></li>
+<li><a href="#step-4-interface-api">Step 4: Interface (API)</a></li>
+<li><a href="#step-5-optimizations-and-deep-dives">Step 5: Optimizations and deep dives</a></li>
+<li><a href="#how-you-are-evaluated">How you are evaluated</a></li>
+<li><a href="#what-comes-next">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#rendering-strategy-and-application-architecture">Rendering Strategy and Application Architecture</a><ul>
+<li><a href="#where-we-are_1">Where we are</a></li>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-move-work-to-where-it-is-cheapest-and-closest">First principle: move work to where it is cheapest and closest</a></li>
+<li><a href="#choosing-per-route">Choosing per route</a></li>
+<li><a href="#the-cost-of-hydration-and-how-to-reduce-it">The cost of hydration and how to reduce it</a></li>
+<li><a href="#edge-rendering">Edge rendering</a></li>
+<li><a href="#application-architecture-patterns">Application architecture patterns</a></li>
+<li><a href="#layered-client-architecture">Layered client architecture</a></li>
+<li><a href="#routing-design">Routing design</a></li>
+<li><a href="#feature-flags-and-gradual-rollout">Feature flags and gradual rollout</a></li>
+<li><a href="#what-comes-next_1">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#data-apis-and-client-server-communication">Data, APIs and Client-Server Communication</a><ul>
+<li><a href="#where-we-are_2">Where we are</a></li>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#api-styles-from-the-clients-view">API styles from the client's view</a></li>
+<li><a href="#pagination">Pagination</a></li>
+<li><a href="#client-caching-layers">Client caching layers</a></li>
+<li><a href="#writes-making-mutations-robust">Writes: making mutations robust</a></li>
+<li><a href="#real-time-updates">Real-time updates</a></li>
+<li><a href="#offline-and-poor-networks">Offline and poor networks</a></li>
+<li><a href="#data-validation-at-the-boundary">Data validation at the boundary</a></li>
+<li><a href="#what-comes-next_2">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#cross-cutting-concerns-performance-accessibility-i18n-security-observability">Cross-Cutting Concerns: Performance, Accessibility, i18n, Security, Observability</a><ul>
+<li><a href="#where-we-are_3">Where we are</a></li>
+<li><a href="#performance-design">Performance design</a></li>
+<li><a href="#accessibility-by-design">Accessibility by design</a></li>
+<li><a href="#internationalization-i18n-and-localization-l10n">Internationalization (i18n) and localization (l10n)</a></li>
+<li><a href="#security-on-the-frontend">Security on the frontend</a></li>
+<li><a href="#observability-knowing-what-users-experience">Observability: knowing what users experience</a></li>
+<li><a href="#reliability-patterns-on-the-client">Reliability patterns on the client</a></li>
+<li><a href="#what-comes-next_3">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#micro-frontends-and-large-scale-frontend-organization">Micro-Frontends and Large-Scale Frontend Organization</a><ul>
+<li><a href="#where-we-are_4">Where we are</a></li>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-it-is-an-organizational-solution">First principle: it is an organizational solution</a></li>
+<li><a href="#how-to-split">How to split</a></li>
+<li><a href="#composition-techniques">Composition techniques</a></li>
+<li><a href="#hard-problems-and-their-solutions">Hard problems and their solutions</a></li>
+<li><a href="#the-platform-team">The platform team</a></li>
+<li><a href="#alternatives-that-scale-well-without-micro-frontends">Alternatives that scale well without micro-frontends</a></li>
+<li><a href="#what-comes-next_4">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#case-study-design-an-autocomplete-typeahead-component">Case Study: Design an Autocomplete / Typeahead Component</a><ul>
+<li><a href="#where-we-are_5">Where we are</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#data-model-component-state">Data model (component state)</a></li>
+<li><a href="#interface-component-api">Interface (component API)</a></li>
+<li><a href="#deep-dives">Deep dives</a></li>
+<li><a href="#summary-of-trade-offs">Summary of trade-offs</a></li>
+<li><a href="#what-comes-next_5">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#case-study-design-a-social-news-feed">Case Study: Design a Social News Feed</a><ul>
+<li><a href="#where-we-are_6">Where we are</a></li>
+<li><a href="#requirements_1">Requirements</a></li>
+<li><a href="#architecture_1">Architecture</a></li>
+<li><a href="#data-model">Data model</a></li>
+<li><a href="#interface-api">Interface (API)</a></li>
+<li><a href="#deep-dives_1">Deep dives</a></li>
+<li><a href="#trade-offs-summary">Trade-offs summary</a></li>
+<li><a href="#what-comes-next_6">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#case-studies-chat-application-and-collaborative-document-editor">Case Studies: Chat Application and Collaborative Document Editor</a><ul>
+<li><a href="#where-we-are_7">Where we are</a></li>
+<li><a href="#part-1-design-a-chat-app-web-client">Part 1: Design a Chat App (web client)</a></li>
+<li><a href="#part-2-design-a-collaborative-document-editor-like-google-docs">Part 2: Design a Collaborative Document Editor (like Google Docs)</a></li>
+<li><a href="#what-comes-next_7">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#case-studies-e-commerce-product-page-and-checkout-plus-practice-problems">Case Studies: E-commerce Product Page and Checkout, Plus Practice Problems</a><ul>
+<li><a href="#where-we-are_8">Where we are</a></li>
+<li><a href="#part-1-design-an-e-commerce-product-listing-product-page-and-checkout">Part 1: Design an E-commerce Product Listing, Product Page and Checkout</a></li>
+<li><a href="#part-2-practice-problems-apply-the-framework-yourself">Part 2: Practice problems (apply the framework yourself)</a></li>
+<li><a href="#what-comes-next_8">What comes next</a></li>
+</ul>
+</li>
+<li><a href="#answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</a><ul>
+<li><a href="#what-frontend-system-design-is-and-a-framework-for-it_1">What Frontend System Design Is, and a Framework for It</a></li>
+<li><a href="#rendering-strategy-and-application-architecture_1">Rendering Strategy and Application Architecture</a></li>
+<li><a href="#data-apis-and-client-server-communication_1">Data, APIs and Client-Server Communication</a></li>
+<li><a href="#cross-cutting-concerns-performance-accessibility-i18n-security-observability_1">Cross-Cutting Concerns: Performance, Accessibility, i18n, Security, Observability</a></li>
+<li><a href="#micro-frontends-and-large-scale-frontend-organization_1">Micro-Frontends and Large-Scale Frontend Organization</a></li>
+<li><a href="#case-study-design-an-autocomplete-typeahead-component_1">Case Study: Design an Autocomplete / Typeahead Component</a></li>
+<li><a href="#case-study-design-a-social-news-feed_1">Case Study: Design a Social News Feed</a></li>
+<li><a href="#case-studies-chat-application-and-collaborative-document-editor_1">Case Studies: Chat Application and Collaborative Document Editor</a></li>
+<li><a href="#case-studies-e-commerce-product-page-and-checkout-plus-practice-problems_1">Case Studies: E-commerce Product Page and Checkout, Plus Practice Problems</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="what-frontend-system-design-is-and-a-framework-for-it">What Frontend System Design Is, and a Framework for It</h1>
+<h2 id="where-we-are">Where we are</h2>
+<p>Book 02 taught you to build React and Next.js applications: components, server data, forms, state, rendering, accessibility, tests and performance. Each of those was a decision about one feature. Frontend system design is making all of those decisions together, up front, for a whole product, and explaining the trade-offs. This chapter gives a framework (RADIO) that the rest of the book applies.</p>
+<p>How this book is built:</p>
+<ul>
+<li>Chapter 1: the RADIO framework.</li>
+<li>Chapters 2–4: the main design areas (rendering and architecture; data and APIs; performance, accessibility, i18n, security and observability).</li>
+<li>Chapter 5: organising frontends for many teams (micro-frontends).</li>
+<li>Chapters 6–9: case studies that apply everything (autocomplete, news feed, chat and collaborative docs, e-commerce).</li>
+</ul>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Rendering strategies</strong>: CSR, SSR, SSG, ISR and streaming decide when and where HTML is produced (Book 02, Chapter 6).</li>
+<li><strong>Server state vs client state</strong>: data owned by a server must be cached and refreshed; UI state lives in the browser (Book 02, Chapters 3 and 5).</li>
+<li><strong>Non-functional requirement</strong>: a quality the system must have (fast, accessible, works offline, secure), as opposed to a feature it must provide.</li>
+</ul>
+<h2 id="the-problem">The problem</h2>
+<p>"Design the Facebook news feed." "Design an autocomplete." "Design Google Docs." In a frontend system design interview (and in real senior work), you get a vague product and must turn it into a clear architecture: what runs where, how data flows, how it stays fast, correct, accessible and secure — and what trade-offs you chose and why.</p>
+<p>Without a framework, people jump straight into component code, forget huge areas (offline, accessibility, error states), and run out of time. With a framework, you cover the important ground every time.</p>
+<h2 id="first-principle-frontend-system-design-is-about-the-client-as-a-system">First principle: frontend system design is about the client as a system</h2>
+<p>Backend system design asks: how do servers, databases and queues handle millions of users? <strong>Frontend system design</strong> asks: how does <strong>one client application</strong>, running on unreliable networks and devices you do not control, deliver a fast, correct and pleasant experience — and how do <strong>many engineers</strong> build it without stepping on each other?</p>
+<p>The client is a real distributed system node: it caches data, handles failures, synchronizes with servers, and manages its own state machine. Treat it that way.</p>
+<h2 id="the-radio-framework">The RADIO framework</h2>
+<p>A widely used structure (with variations) is <strong>RADIO</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Question</th>
+<th>Output</th>
+<th>Time (45-min interview)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R</strong>equirements</td>
+<td>What are we building, for whom, under what constraints?</td>
+<td>Functional + non-functional requirements, scope</td>
+<td>~5–8 min</td>
+</tr>
+<tr>
+<td><strong>A</strong>rchitecture</td>
+<td>What are the major pieces and how do they talk?</td>
+<td>Component/module diagram, rendering strategy</td>
+<td>~8–10 min</td>
+</tr>
+<tr>
+<td><strong>D</strong>ata model</td>
+<td>What data exists on the client, where does it live?</td>
+<td>Entities, client stores, normalized cache</td>
+<td>~5–8 min</td>
+</tr>
+<tr>
+<td><strong>I</strong>nterface (API)</td>
+<td>How does the client talk to servers, and components to each other?</td>
+<td>Endpoints/payloads, pagination, real-time protocol, component props</td>
+<td>~8–10 min</td>
+</tr>
+<tr>
+<td><strong>O</strong>ptimizations &amp; deep dives</td>
+<td>How do we make it fast, robust, accessible, secure?</td>
+<td>Performance, offline, a11y, i18n, security, observability</td>
+<td>~10–15 min</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-1-requirements">Step 1: Requirements</h2>
+<p>Never start designing before clarifying. Ask about:</p>
+<h3 id="functional-requirements-what-it-does">Functional requirements (what it does)</h3>
+<ul>
+<li>Core user actions (the 3–5 most important). Everything else is out of scope unless asked.</li>
+<li>Who are the users? Anonymous visitors, logged-in users, admins?</li>
+<li>Which platforms? Desktop web, mobile web, native apps?</li>
+</ul>
+<h3 id="non-functional-requirements-how-well-it-does-it">Non-functional requirements (how well it does it)</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Target devices and networks? (A ₹10,000 Android phone on 4G in India is very different from a MacBook on fiber.) LCP/INP targets?</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>How many items in a list (10 or 10 million)? How many concurrent users editing? Update frequency?</td>
+</tr>
+<tr>
+<td><strong>Availability / offline</strong></td>
+<td>Must it work offline or on flaky networks?</td>
+</tr>
+<tr>
+<td><strong>SEO</strong></td>
+<td>Must pages be indexed? Social previews?</td>
+</tr>
+<tr>
+<td><strong>Accessibility</strong></td>
+<td>WCAG 2.2 AA (default answer: yes, always)</td>
+</tr>
+<tr>
+<td><strong>Internationalization</strong></td>
+<td>Languages, right-to-left scripts, currencies, time zones?</td>
+</tr>
+<tr>
+<td><strong>Security / privacy</strong></td>
+<td>Sensitive data? Payments? User-generated content (XSS)?</td>
+</tr>
+<tr>
+<td><strong>Real-time</strong></td>
+<td>Do users need updates instantly?</td>
+</tr>
+<tr>
+<td><strong>Team</strong></td>
+<td>One team or many? Independent deployments needed?</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">State your assumptions out loud</p>
+<p>If the interviewer says "you decide", decide explicitly: "I'll assume 50M daily users, mostly mobile web, global, SEO matters for public pages, and real-time updates within a few seconds are enough." This shows judgment and gives you a fixed target.</p>
+</div>
+<h2 id="step-2-architecture">Step 2: Architecture</h2>
+<p>Draw the big boxes:</p>
+<div class="highlight"><pre><span></span><code>┌──────────────────────────────── Client ─────────────────────────────────┐
+│  ┌────────────┐   ┌─────────────────┐   ┌───────────────────────────┐   │
+│  │  UI layer  │◄──│ State / stores  │◄──│ Data layer (API client,   │   │
+│  │ (components│   │ (UI, URL, server│   │ cache, real-time, offline │   │
+│  │  &amp; routes) │──►│  cache)         │──►│ queue, service worker)    │   │
+│  └────────────┘   └─────────────────┘   └─────────────┬─────────────┘   │
+└───────────────────────────────────────────────────────┼─────────────────┘
+                                                        │ HTTP / WS / SSE
+                         ┌──────────────┐     ┌─────────▼─────────┐
+                         │ CDN (static, │     │ BFF / API gateway │──► services
+                         │ images, SSR) │     └───────────────────┘
+                         └──────────────┘
+</code></pre></div>
+
+<p>Decide and justify:</p>
+<ul>
+<li><strong>Rendering strategy</strong> per route (CSR, SSR, SSG/ISR, streaming) — next chapter.</li>
+<li><strong>Component hierarchy</strong> for the main screen.</li>
+<li><strong>Where data is fetched</strong> (server components/loaders vs client queries).</li>
+<li><strong>Real-time channel</strong> if needed (polling, SSE, WebSocket).</li>
+<li><strong>BFF</strong> (Backend for Frontend): a server layer owned by the frontend team that aggregates backend services into exactly the data each screen needs.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: requirements for a real product</p>
+<p>Pick a product (for example a ride-booking web app). Write five functional requirements, five non-functional requirements with numbers (for example "search results in under 300 ms at p75 on mid-range phones"), and three assumptions you would confirm with an interviewer. You are ready to continue if every non-functional requirement is measurable.</p>
+</div>
+<h2 id="step-3-data-model">Step 3: Data model</h2>
+<p>List the <strong>entities</strong> the client handles and their key fields, and decide <strong>where each piece of state lives</strong> (Book 02's classification):</p>
+<div class="highlight"><pre><span></span><code>Post   { id, authorId, text, media[], createdAt, likeCount, likedByMe, commentCount }
+User   { id, name, avatarUrl }
+Feed   { postIds[], nextCursor }
+
+Server state:  posts, users, feed pages  → normalized client cache
+URL state:     selected tab, open post id
+UI state:      composer text (draft, persisted), menu open
+</code></pre></div>
+
+<p><strong>Normalization</strong>: store each entity once by ID and reference it by ID elsewhere. If a user changes their avatar, you update one record instead of every post that embeds the user. GraphQL clients (Apollo, Relay) normalize automatically; with REST you can normalize manually or design payloads to avoid deep duplication.</p>
+<h2 id="step-4-interface-api">Step 4: Interface (API)</h2>
+<p>Define the <strong>client–server contract</strong> for the core actions:</p>
+<div class="highlight"><pre><span></span><code>GET  /api/feed?cursor=abc&amp;limit=20
+  → { items: Post[], users: Record&lt;id, User&gt;, nextCursor: "def" | null }
+
+POST /api/posts            { text, mediaIds[] }   Idempotency-Key: &lt;uuid&gt;
+  → 201 { post: Post }
+
+POST /api/posts/:id/like   → 200 { likeCount, likedByMe }
+WS   /realtime  events: post.created, post.liked, comment.created
+</code></pre></div>
+
+<p>Talk about: REST vs GraphQL, pagination style (cursor), payload shape (only what the screen needs), error format, idempotency for writes, and real-time protocol. Also define important <strong>component interfaces</strong> (props of the reusable components), especially for component-design questions like "design an autocomplete".</p>
+<h2 id="step-5-optimizations-and-deep-dives">Step 5: Optimizations and deep dives</h2>
+<p>Pick the deep dives that matter for <strong>this</strong> product, not a generic list:</p>
+<ul>
+<li><strong>Performance</strong>: initial load (code splitting, SSR, critical CSS, image strategy), runtime (virtualization, memoization), network (caching, prefetching, compression).</li>
+<li><strong>Reliability</strong>: error boundaries, retries with backoff, optimistic updates with rollback, offline support.</li>
+<li><strong>Accessibility</strong>: keyboard navigation, focus management, ARIA live regions, reduced motion.</li>
+<li><strong>Internationalization</strong>: translation loading, RTL, formatting.</li>
+<li><strong>Security</strong>: XSS (sanitization of user content), CSRF, CSP, auth token handling.</li>
+<li><strong>Observability</strong>: real-user monitoring, error tracking, analytics.</li>
+</ul>
+<h2 id="how-you-are-evaluated">How you are evaluated</h2>
+<p>Interviewers (and real design reviewers) look for:</p>
+<ol>
+<li><strong>Clarifying ambiguity</strong> instead of assuming silently.</li>
+<li><strong>Breadth</strong> — you covered the important dimensions.</li>
+<li><strong>Depth</strong> — you went deep where it matters (e.g., the virtualization strategy for a feed).</li>
+<li><strong>Trade-offs</strong> — "I chose X over Y because…, at the cost of…". There is no single right answer.</li>
+<li><strong>User focus</strong> — loading, empty, error states; slow networks; accessibility.</li>
+<li><strong>Communication</strong> — clear diagrams, structured thinking, checking in with the interviewer.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Common failure modes</p>
+<p>Starting to code immediately. Designing the backend in detail instead of the client. Ignoring error/empty/loading states. Ignoring accessibility. Listing buzzwords ("I'll use Redux, GraphQL, micro-frontends") without reasons.</p>
+</div>
+<h2 id="what-comes-next">What comes next</h2>
+<p>With requirements clear, the first big design decision is how pages are rendered and how the application is structured: per-route rendering, hydration cost, edge rendering and architecture patterns. Chapter 2 covers these.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Frontend system design treats the client as a real system on unreliable networks and devices.</li>
+<li>RADIO: Requirements → Architecture → Data model → Interface → Optimizations.</li>
+<li>Clarify functional and non-functional requirements; state assumptions.</li>
+<li>Decide rendering strategy, data flow, state placement, API contract, real-time channel.</li>
+<li>Deep-dive where the product needs it; always explain trade-offs.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>In an interview you are asked to "design Instagram's web feed" and you start drawing components immediately. What have you skipped, and what can go wrong?</li>
+<li>Give an example of a requirement that changes the rendering strategy, and one that changes the real-time channel.</li>
+<li>Why is a normalized client data model (entities by ID) useful for a feed where the same user appears in many posts?</li>
+<li>What is a BFF (backend for frontend), and name two problems it solves for a frontend team?</li>
+<li>List four things interviewers evaluate besides "the final diagram".</li>
+</ol>
+</div>
+<h1 id="rendering-strategy-and-application-architecture">Rendering Strategy and Application Architecture</h1>
+<h2 id="where-we-are_1">Where we are</h2>
+<p>Chapter 1 introduced the RADIO framework and why requirements come first. This chapter covers the "Architecture" step: choosing how each route renders (Book 02, Chapter 6, explained the strategies), reducing hydration cost, using the edge, and structuring application code so many engineers can work on it safely.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Hydration</strong>: running JavaScript on the client to make server HTML interactive (Book 00, Chapter 7; Book 02, Chapter 6).</li>
+<li><strong>CDN edge</strong>: servers in many cities that serve cached content near users (Book 00, Chapter 4).</li>
+<li><strong>Feature flag</strong>: a runtime switch that turns code paths on or off for chosen users without a new deploy.</li>
+</ul>
+<h2 id="the-problem_1">The problem</h2>
+<p>Every route in your app must answer: <strong>where and when is the HTML produced, and how much JavaScript does the browser need?</strong> The answer drives first-load speed, SEO, server cost, complexity and how fresh the data is. Getting this right per route is one of the most important frontend architecture decisions.</p>
+<h2 id="first-principle-move-work-to-where-it-is-cheapest-and-closest">First principle: move work to where it is cheapest and closest</h2>
+<ul>
+<li>Work done <strong>at build time</strong> is done once and served from a CDN to everyone: cheapest and fastest — but data can be stale.</li>
+<li>Work done <strong>on the server per request</strong> is fresh and personalized, close to the data, on powerful machines — but costs server time on every request.</li>
+<li>Work done <strong>in the browser</strong> costs nothing for you but runs on the user's device, which may be slow, and requires downloading JS first.</li>
+</ul>
+<h2 id="choosing-per-route">Choosing per route</h2>
+<table>
+<thead>
+<tr>
+<th>Route type</th>
+<th>Examples</th>
+<th>Recommended</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Marketing / docs / blog</td>
+<td>Home, pricing, articles</td>
+<td><strong>SSG</strong> (or ISR)</td>
+<td>Same for everyone; SEO; served from CDN</td>
+</tr>
+<tr>
+<td>Catalog / listing pages</td>
+<td>Product pages, category pages</td>
+<td><strong>ISR / cached SSR</strong> with on-demand revalidation; personalized bits streamed or client-fetched</td>
+<td>SEO + scale; data changes occasionally</td>
+</tr>
+<tr>
+<td>Search results</td>
+<td><code>/search?q=...</code></td>
+<td><strong>SSR</strong> (streamed), cache popular queries at the edge</td>
+<td>Infinite combinations; SEO for some</td>
+</tr>
+<tr>
+<td>Personalized feed / dashboard</td>
+<td>Home feed, inbox, account</td>
+<td><strong>SSR shell + streaming</strong> or <strong>CSR</strong> behind login</td>
+<td>No SEO need; highly dynamic</td>
+</tr>
+<tr>
+<td>Highly interactive tools</td>
+<td>Editors, canvas, spreadsheets</td>
+<td><strong>CSR</strong> (SPA-like) inside a server-rendered shell</td>
+<td>Mostly client logic; long sessions</td>
+</tr>
+<tr>
+<td>Checkout</td>
+<td>Cart, payment</td>
+<td><strong>SSR</strong> for first view; client interactivity; never cache</td>
+<td>Correctness, security, speed</td>
+</tr>
+</tbody>
+</table>
+<p>Modern frameworks let you <strong>mix</strong> these per route, and even within a page (static shell + dynamic streamed holes = Partial Prerendering).</p>
+<h2 id="the-cost-of-hydration-and-how-to-reduce-it">The cost of hydration and how to reduce it</h2>
+<p>With classic SSR, the browser must download JS for <strong>every</strong> component on the page and re-run it to hydrate — even for parts that are never interactive. Strategies to reduce this:</p>
+<ol>
+<li><strong>Server Components</strong>: non-interactive parts ship no JS.</li>
+<li><strong>Islands</strong> (Astro): only interactive islands hydrate.</li>
+<li><strong>Lazy/progressive hydration</strong>: hydrate below-the-fold or rarely used parts on visibility or interaction.</li>
+<li><strong>Selective hydration</strong> (React 18+): Suspense boundaries hydrate independently, and React prioritizes the part the user interacts with first.</li>
+<li><strong>Resumability</strong> (Qwik): no hydration at all.</li>
+</ol>
+<h2 id="edge-rendering">Edge rendering</h2>
+<p><strong>Edge runtimes</strong> (Cloudflare Workers, Vercel/Netlify edge functions) run code in data centers near the user. Good for: redirects, A/B test bucketing, geolocation-based content, auth checks, lightweight personalization. Caution: if the page needs data from a database in one region, rendering at the edge far from the database can be <strong>slower</strong> (many round trips across the world). Render near your data, or cache data at the edge.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a per-route rendering table</p>
+<p>For an online learning platform, list eight routes (home, course catalogue, course detail, lesson player, quiz, profile, admin, checkout) and choose a rendering strategy and cache policy for each, with one sentence of justification. You are ready to continue if no route uses SSR only out of habit and every choice is tied to freshness, personalisation or SEO.</p>
+</div>
+<h2 id="application-architecture-patterns">Application architecture patterns</h2>
+<h3 id="monolithic-frontend-one-app-one-deploy">Monolithic frontend (one app, one deploy)</h3>
+<p>One codebase, one build, one deploy. Simplest. Scales well to dozens of engineers with good <strong>internal modularity</strong> (feature folders, lint-enforced boundaries, ownership files). <strong>This should be your default.</strong></p>
+<h3 id="monorepo-with-packages">Monorepo with packages</h3>
+<p>One repository with multiple apps and shared packages (<code>ui</code>, <code>utils</code>, <code>api-client</code>, <code>config</code>), managed with pnpm workspaces + Turborepo/Nx. Apps can deploy independently while sharing code with atomic changes across packages.</p>
+<div class="highlight"><pre><span></span><code>repo/
+├── apps/
+│   ├── web/          (Next.js customer site)
+│   ├── admin/        (Vite SPA)
+│   └── mobile/       (Expo)
+└── packages/
+    ├── ui/           (design system)
+    ├── api-client/   (typed API calls + Zod schemas)
+    └── config/       (eslint, tsconfig)
+</code></pre></div>
+
+<h3 id="micro-frontends">Micro-frontends</h3>
+<p>Split the frontend into <strong>independently developed and deployed</strong> applications, owned by different teams, composed at runtime into one experience. Covered in depth in the micro-frontends chapter. Use only when organizational scale demands it; the costs are significant.</p>
+<h3 id="backend-for-frontend-bff">Backend for Frontend (BFF)</h3>
+<p>A thin server layer, owned by the frontend team, between the browser and backend services:</p>
+<div class="highlight"><pre><span></span><code>Browser ──► BFF (Next.js server / Node) ──► user-service
+                                         ──► catalog-service
+                                         ──► recommendations-service
+</code></pre></div>
+
+<p>Benefits: one request per screen instead of many; payloads shaped for the UI; secrets stay on the server; auth via secure cookies; protocol translation (gRPC/internal → JSON). Next.js Server Components and Server Functions effectively make the framework server a BFF. Mobile and web may have separate BFFs because they need different data shapes.</p>
+<h2 id="layered-client-architecture">Layered client architecture</h2>
+<p>Inside the app, separate concerns into layers with one-way dependencies:</p>
+<div class="highlight"><pre><span></span><code>  Routes / pages          (composition, data loading per route)
+        │
+  Features                (cart, checkout, search: UI + logic for one domain)
+        │
+  Shared UI               (design system components: no business logic)
+        │
+  Domain &amp; data layer     (API client, schemas, caching, domain functions: pure, testable)
+        │
+  Platform                (fetch wrapper, logging, analytics, feature flags, i18n)
+</code></pre></div>
+
+<p>Rules: lower layers never import from higher ones; features do not import each other's internals. Enforce with lint rules (<code>eslint-plugin-boundaries</code>, Nx module boundaries) rather than hope.</p>
+<h2 id="routing-design">Routing design</h2>
+<ul>
+<li><strong>URL is the source of truth</strong> for navigational state; every meaningful screen has a URL.</li>
+<li><strong>Nested routes and layouts</strong> keep shells (sidebar, header) mounted while content changes.</li>
+<li><strong>Route-level code splitting</strong> so each route loads only its code.</li>
+<li><strong>Data loading at the route level</strong> starts fetches in parallel with code loading (no waterfalls).</li>
+<li><strong>Prefetch</strong> likely next routes on hover/viewport.</li>
+<li><strong>Guarding</strong>: redirect unauthenticated users on the server (middleware) — client-side checks are only for UX.</li>
+</ul>
+<h2 id="feature-flags-and-gradual-rollout">Feature flags and gradual rollout</h2>
+<p>Large frontends ship behind <strong>feature flags</strong>: code is deployed but enabled for 1% → 10% → 100% of users, by segment, with instant rollback without redeploy. Also used for A/B experiments. Evaluate flags on the server where possible to avoid flicker (showing old UI, then switching). Remove flags after rollout — stale flags become technical debt.</p>
+<h2 id="what-comes-next_1">What comes next</h2>
+<p>Rendering decides where HTML comes from. Most pages also need data: which API style to use, how to paginate, cache, write safely, update in real time and survive bad networks. Chapter 3 covers data and client–server communication.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Choose rendering per route: SSG for static, ISR/cached SSR for catalogs, SSR/streaming for dynamic, CSR for tools behind login.</li>
+<li>Reduce hydration cost with Server Components, islands, selective/lazy hydration.</li>
+<li>Edge rendering helps only if data is also near the edge.</li>
+<li>Default to a modular monolith or monorepo; micro-frontends only for organizational scale.</li>
+<li>Use a BFF to shape data for screens and keep secrets server-side.</li>
+<li>Layered architecture with enforced boundaries; URL as navigation truth; feature flags for safe rollout.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Rendering at the edge moved HTML generation to a city near the user, but pages got slower. The database is in one region. Explain why.</li>
+<li>A product catalogue has 2 million pages and prices change a few times a day. Why is SSG at build time a bad fit, and what would you use?</li>
+<li>Name two techniques that reduce hydration cost and say what each avoids.</li>
+<li>Why do most teams benefit from a modular monolith or monorepo before micro-frontends?</li>
+<li>How do feature flags make deployments safer? Give one risk they introduce.</li>
+</ol>
+</div>
+<h1 id="data-apis-and-client-server-communication">Data, APIs and Client-Server Communication</h1>
+<h2 id="where-we-are_2">Where we are</h2>
+<p>Chapter 2 settled where rendering happens. This chapter is about the data that flows between client and server: which API style to use, how to paginate large lists, how to cache, how to make writes robust, how to push updates in real time and how to behave offline. It builds on the server-state ideas from Book 02, Chapter 3 and the real-time APIs from Book 01, Chapter 8.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Idempotency key</strong>: a unique ID sent with a write so that repeating the request does not repeat the effect (Book 02, Chapter 4).</li>
+<li><strong>Stale-while-revalidate</strong>: show cached data immediately, then refresh it in the background (Book 00, Chapter 6).</li>
+<li><strong>Cursor</strong>: an opaque marker for "where the last page ended", used instead of page numbers for changing lists.</li>
+</ul>
+<h2 id="the-problem_2">The problem</h2>
+<p>The frontend's view of the world is a <strong>copy</strong> of server data that can become stale the moment it arrives, fetched over a network that is slow and sometimes fails. Designing how the client gets, caches, updates and synchronizes data is the heart of frontend system design.</p>
+<h2 id="api-styles-from-the-clients-view">API styles from the client's view</h2>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>How the client sees it</th>
+<th>Strengths</th>
+<th>Weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>REST</strong></td>
+<td>Resources at URLs: <code>GET /products/7</code></td>
+<td>Simple, HTTP caching works, universal</td>
+<td>Over-fetching / under-fetching; many requests per screen</td>
+</tr>
+<tr>
+<td><strong>GraphQL</strong></td>
+<td>One endpoint; client asks for exactly the fields it needs</td>
+<td>Precise data, one request per screen, strong typing, normalized caches</td>
+<td>HTTP caching harder; server complexity; query cost control</td>
+</tr>
+<tr>
+<td><strong>tRPC / typed RPC</strong></td>
+<td>Call server functions with end-to-end TypeScript types</td>
+<td>Excellent DX in TS monorepos</td>
+<td>Couples client and server; TS only</td>
+</tr>
+<tr>
+<td><strong>Server Functions (RSC)</strong></td>
+<td>Call <code>"use server"</code> functions directly</td>
+<td>No API layer to maintain for your own UI</td>
+<td>Framework-specific; still a public endpoint</td>
+</tr>
+<tr>
+<td><strong>gRPC-web / Connect</strong></td>
+<td>Generated clients from protobuf schemas</td>
+<td>Efficient, typed, streaming</td>
+<td>Tooling; less browser-native</td>
+</tr>
+</tbody>
+</table>
+<p>For most products: REST (or framework Server Functions) for your own web app via a BFF; GraphQL when many clients need flexible data from many services; public APIs as REST with OpenAPI.</p>
+<h3 id="over-fetching-and-under-fetching">Over-fetching and under-fetching</h3>
+<ul>
+<li><strong>Over-fetching</strong>: the endpoint returns 60 fields; the card needs 5. Wasted bandwidth and parsing on slow phones.</li>
+<li><strong>Under-fetching</strong>: the screen needs data from 4 endpoints → 4 requests, maybe sequential (waterfall).</li>
+</ul>
+<p>Fixes: BFF endpoints shaped per screen, GraphQL, or sparse fieldsets (<code>?fields=id,name,price</code>) and includes (<code>?include=author</code>).</p>
+<h2 id="pagination">Pagination</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Request</th>
+<th>Good for</th>
+<th>Problems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Offset</strong></td>
+<td><code>?offset=40&amp;limit=20</code></td>
+<td>Tables with page numbers, jumping to page N</td>
+<td>Slow for deep pages in databases; items shift when new ones are inserted → duplicates or skips</td>
+</tr>
+<tr>
+<td><strong>Cursor</strong></td>
+<td><code>?after=eyJpZCI6...&amp;limit=20</code></td>
+<td>Feeds, infinite scroll, real-time lists</td>
+<td>Cannot jump to page N; cursor is opaque</td>
+</tr>
+<tr>
+<td><strong>Keyset</strong> (a kind of cursor)</td>
+<td><code>?createdBefore=2026-11-28T10:00Z&amp;id&lt;9123</code></td>
+<td>Large sorted datasets</td>
+<td>Requires a stable unique sort order</td>
+</tr>
+</tbody>
+</table>
+<p>For feeds and infinite scroll, always use <strong>cursor pagination</strong>. The response includes <code>nextCursor</code> (null at the end).</p>
+<h2 id="client-caching-layers">Client caching layers</h2>
+<div class="highlight"><pre><span></span><code>Component ─► in-memory query cache (TanStack Query / Apollo / RSC router cache)
+          ─► browser HTTP cache (Cache-Control, ETag)
+          ─► service worker cache (offline)
+          ─► IndexedDB (persisted data)
+          ─► CDN cache ─► origin server
+</code></pre></div>
+
+<p>Design questions:</p>
+<ul>
+<li><strong>What is the freshness requirement</strong> of each data type? (Stock price: seconds. Product description: hours. Country list: forever.)</li>
+<li><strong>Stale-while-revalidate</strong>: show cached data instantly, refresh in the background. The best default for perceived speed.</li>
+<li><strong>Invalidation</strong>: after a mutation, which cached queries become wrong? Invalidate by key/tag, or update the cache directly from the mutation response.</li>
+<li><strong>Normalization</strong>: store entities once by ID to keep all views consistent.</li>
+<li><strong>Memory limits</strong>: evict unused data (gcTime), cap list sizes in long sessions.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: paginate correctly</p>
+<p>Implement offset pagination and cursor pagination over the same list of 100 items, then insert 3 new items at the top between loading page 1 and page 2. You are ready to continue if you can show the offset version repeating items on page 2 while the cursor version does not.</p>
+</div>
+<h2 id="writes-making-mutations-robust">Writes: making mutations robust</h2>
+<ol>
+<li><strong>Optimistic updates</strong> for low-risk, high-frequency actions (like, follow, reorder, mark read). Roll back and show an error if the server rejects.</li>
+<li><strong>Pessimistic (wait for server)</strong> for high-risk actions (payment, delete account, publish).</li>
+<li><strong>Idempotency keys</strong>: the client generates a UUID per logical action and sends it as a header; the server ignores duplicates. Makes retries safe for "create" actions (orders, payments, messages).</li>
+<li><strong>Disable or debounce</strong> repeated triggers; show pending state.</li>
+<li><strong>Conflict handling</strong>: if two clients edit the same thing, use version numbers / ETags (<code>If-Match</code>) so the server rejects stale writes (<code>409 Conflict</code> / <code>412 Precondition Failed</code>), then let the user resolve.</li>
+</ol>
+<h2 id="real-time-updates">Real-time updates</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Updates every few minutes are fine</td>
+<td><strong>Polling</strong> (with <code>staleTime</code>, refetch on focus)</td>
+</tr>
+<tr>
+<td>Server pushes events to the client (notifications, live scores, AI tokens, stock tickers)</td>
+<td><strong>Server-Sent Events</strong> — simple, HTTP-based, auto-reconnect</td>
+</tr>
+<tr>
+<td>Two-way, low-latency, frequent messages (chat, multiplayer, collaborative editing presence)</td>
+<td><strong>WebSocket</strong></td>
+</tr>
+<tr>
+<td>Audio/video/peer-to-peer data</td>
+<td><strong>WebRTC</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Real-time design checklist:</p>
+<ul>
+<li><strong>Reconnection</strong> with exponential backoff and jitter; show connection status.</li>
+<li><strong>Resync after reconnect</strong>: events missed while disconnected must be fetched (send "last event ID / sequence number"; SSE supports <code>Last-Event-ID</code>).</li>
+<li><strong>Ordering and duplicates</strong>: events may arrive out of order or twice; use sequence numbers and idempotent handling by ID.</li>
+<li><strong>Merging into the cache</strong>: a <code>post.liked</code> event updates the cached post; a <code>post.created</code> event prepends to the feed (or shows a "5 new posts" pill instead of shifting content under the user's eyes).</li>
+<li><strong>Fan-out cost</strong>: do not open a socket per widget; use one multiplexed connection per tab (or a SharedWorker across tabs).</li>
+<li><strong>Backpressure</strong>: if events arrive faster than the UI can render (busy chat rooms, tickers), batch updates per animation frame.</li>
+</ul>
+<h2 id="offline-and-poor-networks">Offline and poor networks</h2>
+<p>Levels of offline support:</p>
+<ol>
+<li><strong>Graceful degradation</strong>: detect offline, show a banner, disable actions that need the network, keep showing cached data.</li>
+<li><strong>Offline reading</strong>: service worker caches the app shell and recently viewed data (IndexedDB).</li>
+<li><strong>Offline writing</strong>: queue mutations in IndexedDB (an <strong>outbox</strong>) and replay them when online (Background Sync). Needs idempotency keys and conflict handling.</li>
+<li><strong>Local-first</strong>: the local database is the primary copy; sync happens in the background using <strong>CRDTs</strong> or sync engines (Yjs, Automerge, Replicache/Zero, ElectricSQL, PowerSync). Great for collaborative and offline-heavy apps; complex.</li>
+</ol>
+<p>Poor network design: small payloads, compression (Brotli), request priorities, skeletons, timeouts with retry, and avoiding chatty APIs.</p>
+<h2 id="data-validation-at-the-boundary">Data validation at the boundary</h2>
+<p>Every response from the network should be validated (Zod) before entering your cache — especially in large organizations where backend teams deploy independently. A schema mismatch should become a <strong>logged, handled error</strong>, not a white screen. Generate types from OpenAPI / GraphQL schemas to keep client and server contracts aligned, and use contract tests in CI.</p>
+<h2 id="what-comes-next_2">What comes next</h2>
+<p>Data, rendering and architecture are the core of a frontend design. Every design must also address qualities that cut across all features: performance budgets, accessibility, internationalisation, security and observability. Chapter 4 covers them.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>REST, GraphQL, typed RPC and Server Functions each fit different situations; a BFF shapes data per screen.</li>
+<li>Use cursor pagination for feeds; offset for page-numbered tables.</li>
+<li>Design caching per data freshness; stale-while-revalidate as default; invalidate on mutation; normalize entities.</li>
+<li>Optimistic for low-risk writes, pessimistic for high-risk; idempotency keys; version-based conflict detection.</li>
+<li>Real-time: polling &lt; SSE &lt; WebSocket &lt; WebRTC; handle reconnect, resync, ordering, duplicates and batching.</li>
+<li>Offline: degrade → read → write queue → local-first.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A feed uses <code>?page=3&amp;limit=20</code>. New posts are added constantly. What goes wrong while scrolling, and what should the API use instead?</li>
+<li>Liking a post: optimistic or pessimistic update? Transferring money: which one? Justify both.</li>
+<li>A WebSocket reconnects after 40 seconds offline. List three things the client must do to avoid missing or duplicating messages.</li>
+<li>Two tabs edit the same document title offline and both come online. Describe how version-based conflict detection works and what the user should see.</li>
+<li>When would GraphQL be a better fit than REST for a frontend, and what does it cost on the server side?</li>
+</ol>
+</div>
+<h1 id="cross-cutting-concerns-performance-accessibility-i18n-security-observability">Cross-Cutting Concerns: Performance, Accessibility, i18n, Security, Observability</h1>
+<h2 id="where-we-are_3">Where we are</h2>
+<p>Chapters 1–3 designed rendering, architecture and data. This chapter covers the qualities that every feature must have and that interviewers and users notice when they are missing: performance budgets, accessibility (Book 02, Chapter 8), internationalisation, frontend security and observability of real user experience. Book 04 and Book 09 go deeper into performance and security.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Core Web Vitals</strong>: LCP (loading), INP (responsiveness) and CLS (visual stability), measured on real users (Book 00, Chapter 7).</li>
+<li><strong>XSS and CSRF</strong>: injecting script into a page, and tricking a browser into sending an authenticated request from another site (Book 00, Chapter 6; Book 01, Chapter 7).</li>
+<li><strong>Source map</strong>: a file that maps minified production code back to original source lines, used to read production stack traces.</li>
+</ul>
+<p>These topics apply to every design. In an interview, raising the relevant ones without being asked is a strong senior signal. In real products, they decide whether users can actually use what you built.</p>
+<h2 id="performance-design">Performance design</h2>
+<p>Book 04 is a full book on performance. In a design discussion, cover these levels briefly and go deep where the product needs it:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Key techniques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Network</strong></td>
+<td>CDN for static assets; HTTP/2–3; Brotli; long-lived immutable caching of hashed assets; preconnect to critical origins; small API payloads</td>
+</tr>
+<tr>
+<td><strong>Initial load</strong></td>
+<td>Right rendering strategy; route code splitting; critical CSS inline; preload LCP image and key fonts; defer third-party scripts; performance budgets</td>
+</tr>
+<tr>
+<td><strong>Images &amp; media</strong></td>
+<td>Responsive <code>srcset</code>/<code>sizes</code>; AVIF/WebP; lazy-load below the fold; explicit dimensions; image CDN; adaptive video streaming (HLS/DASH)</td>
+</tr>
+<tr>
+<td><strong>Runtime</strong></td>
+<td>Virtualize long lists; avoid long tasks (split work, <code>scheduler.yield()</code>, workers); transitions for heavy updates; animate transform/opacity only</td>
+</tr>
+<tr>
+<td><strong>Perceived</strong></td>
+<td>Skeletons; optimistic updates; prefetch on hover/viewport; instant navigation from cache</td>
+</tr>
+</tbody>
+</table>
+<p>Set <strong>budgets</strong> in the requirements phase: e.g., "LCP &lt; 2.5 s and INP &lt; 200 ms at the 75th percentile on mid-range Android over 4G; initial JS &lt; 170 KB compressed."</p>
+<h2 id="accessibility-by-design">Accessibility by design</h2>
+<p>Accessibility is not a final checklist; it shapes component architecture:</p>
+<ul>
+<li><strong>Semantic structure</strong>: landmarks (<code>header</code>, <code>nav</code>, <code>main</code>), heading hierarchy, real buttons and links.</li>
+<li><strong>Keyboard model</strong> for every custom widget (follow WAI-ARIA Authoring Practices): what Tab, arrows, Enter, Esc do.</li>
+<li><strong>Focus management</strong>: move focus into dialogs and back to the trigger on close; after route changes, move focus to the new page's heading and announce the title; after deleting an item, move focus to a sensible neighbor.</li>
+<li><strong>Live regions</strong> (<code>aria-live</code>) for dynamic updates: new chat messages, search result counts, toasts, form errors.</li>
+<li><strong>Infinite scroll</strong> problems: keyboard users cannot reach the footer; provide a "Load more" button alternative or keep the footer elsewhere; announce new items.</li>
+<li><strong>Motion and media</strong>: respect <code>prefers-reduced-motion</code>; captions; no autoplay with sound.</li>
+<li><strong>Color and zoom</strong>: contrast tokens; layouts that survive 200% zoom and 400% reflow (320px wide).</li>
+<li><strong>Process</strong>: accessible design system primitives, automated checks (axe) in CI, manual screen reader testing for key flows.</li>
+</ul>
+<h2 id="internationalization-i18n-and-localization-l10n">Internationalization (i18n) and localization (l10n)</h2>
+<p><strong>i18n</strong> is making the app <em>able</em> to support many locales; <strong>l10n</strong> is translating and adapting for a specific locale.</p>
+<p>Design decisions:</p>
+<ul>
+<li><strong>Message catalogs</strong> with keys and ICU message format for plurals and gender:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"cart.items"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{count, plural, =0 {Your cart is empty} one {# item} other {# items}}"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<ul>
+<li><strong>Loading translations</strong>: split per locale and per route; do not ship all languages to everyone. Server-render in the user's locale.</li>
+<li><strong>Locale detection</strong>: explicit user choice (saved) &gt; URL (<code>/fr/...</code>, best for SEO with <code>hreflang</code>) &gt; <code>Accept-Language</code> header.</li>
+<li><strong>Formatting</strong>: <code>Intl</code> for numbers, currencies, dates, relative times, lists; time zones handled at display time.</li>
+<li><strong>Right-to-left</strong> (Arabic, Hebrew, Urdu): <code>dir="rtl"</code>; CSS logical properties (<code>margin-inline-start</code>) everywhere; mirror directional icons.</li>
+<li><strong>Text expansion</strong>: German and Finnish strings are often 30–40% longer than English; never design fixed-width text containers.</li>
+<li><strong>Never concatenate</strong> translated fragments ("You have " + n + " messages") — word order differs between languages.</li>
+<li><strong>Fonts and scripts</strong>: Devanagari, Chinese, Japanese need appropriate font stacks and line-height.</li>
+</ul>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a cross-cutting checklist</p>
+<p>Write a one-page checklist for a new feature covering a performance budget (with numbers), keyboard and screen reader behaviour, translation and formatting, security risks and the events you will log. Apply it to a feature you know. You are ready to continue if every item can be verified by a test or a measurement.</p>
+</div>
+<h2 id="security-on-the-frontend">Security on the frontend</h2>
+<p>The frontend cannot protect secrets or enforce authorization — the server must. But the frontend can create or prevent many vulnerabilities (Book 09 goes deep):</p>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Frontend design response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XSS</strong> (injected scripts)</td>
+<td>Framework escaping by default; never <code>dangerouslySetInnerHTML</code>/<code>innerHTML</code> with user content unless sanitized (DOMPurify); <strong>Content Security Policy</strong> with nonces; Trusted Types</td>
+</tr>
+<tr>
+<td><strong>Token theft</strong></td>
+<td>Session in <strong>HttpOnly, Secure, SameSite</strong> cookies, not localStorage</td>
+</tr>
+<tr>
+<td><strong>CSRF</strong></td>
+<td>SameSite cookies + CSRF tokens or checking <code>Origin</code> for state-changing requests</td>
+</tr>
+<tr>
+<td><strong>Clickjacking</strong></td>
+<td><code>frame-ancestors 'none'</code> in CSP (or <code>X-Frame-Options: DENY</code>)</td>
+</tr>
+<tr>
+<td><strong>Third-party scripts</strong></td>
+<td>Minimize; load with Subresource Integrity (SRI) when from CDNs; sandbox iframes; isolate tag managers</td>
+</tr>
+<tr>
+<td><strong>Open redirects</strong></td>
+<td>Validate <code>?returnTo=</code> against an allowlist of internal paths</td>
+</tr>
+<tr>
+<td><strong>Sensitive data exposure</strong></td>
+<td>Never put secrets in bundles or env vars with public prefixes; avoid logging PII to analytics; clear data on logout</td>
+</tr>
+<tr>
+<td><strong>Supply chain</strong></td>
+<td>Lock files, dependency review, automated updates, minimal dependencies</td>
+</tr>
+</tbody>
+</table>
+<h2 id="observability-knowing-what-users-experience">Observability: knowing what users experience</h2>
+<p>You cannot fix what you cannot see. Design for:</p>
+<ul>
+<li><strong>Real User Monitoring (RUM)</strong>: collect Core Web Vitals (LCP, INP, CLS) and custom timings from real users (<code>web-vitals</code> library → analytics backend), segmented by device, country, route and release.</li>
+<li><strong>Error tracking</strong>: catch errors (error boundaries, <code>window.onerror</code>, <code>unhandledrejection</code>) and send them with context (release version, route, user agent, breadcrumbs of recent actions) to Sentry or similar. Upload source maps privately.</li>
+<li><strong>Product analytics</strong>: events for key funnels (view → add to cart → checkout → purchase). Define an event schema; respect consent (GDPR / India's DPDP Act).</li>
+<li><strong>Logging from the client</strong>: batch and send with <code>sendBeacon</code> on <code>visibilitychange</code>; sample high-volume events.</li>
+<li><strong>Session replay</strong> (with privacy masking) for debugging confusing user reports.</li>
+<li><strong>Release correlation</strong>: tag all telemetry with the deployed version to spot regressions immediately and roll back.</li>
+</ul>
+<h2 id="reliability-patterns-on-the-client">Reliability patterns on the client</h2>
+<ul>
+<li><strong>Error boundaries</strong> around independent widgets so one failure does not blank the page.</li>
+<li><strong>Timeouts</strong> on every request; <strong>retries</strong> with backoff for idempotent requests.</li>
+<li><strong>Circuit breaker</strong> idea on the client: if a non-critical service (recommendations) keeps failing, stop calling it for a while and hide the widget.</li>
+<li><strong>Graceful degradation</strong>: core flows work even if enhancements (chat widget, personalization) fail.</li>
+<li><strong>Version skew</strong>: after a deploy, users with old tabs may request chunks that no longer exist. Keep old assets available for a while, detect chunk load errors and prompt a reload, and keep APIs backward compatible.</li>
+</ul>
+<h2 id="what-comes-next_3">What comes next</h2>
+<p>So far the designs assumed one team owns one frontend. Large organisations have dozens of teams working on the same product. Chapter 5 covers micro-frontends and the other ways to organise frontends at that scale.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Raise performance budgets, accessibility, i18n, security and observability proactively.</li>
+<li>Accessibility shapes component design: semantics, keyboard models, focus management, live regions.</li>
+<li>i18n: ICU messages, per-locale loading, Intl formatting, RTL with logical properties, no string concatenation.</li>
+<li>Frontend security: prevent XSS, keep tokens out of JS, CSP, careful third parties.</li>
+<li>Observability: RUM with Web Vitals, error tracking with source maps, analytics with consent, release tagging.</li>
+<li>Reliability: boundaries, timeouts, retries, graceful degradation, handling version skew.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A product name is shown as <code>"Added " + count + " items to cart"</code>. Why does this break in other languages, and what is the correct approach?</li>
+<li>Your CSP is <code>script-src 'self'</code>. A marketing team adds a tag manager script from another domain. What happens, and how should it be handled?</li>
+<li>A production error shows <code>TypeError at a.js:1:48213</code>. What do you need to turn this into a useful stack trace, and why should it not be public?</li>
+<li>Which Web Vital would a slow "Add to cart" click handler hurt, and how would you see it in RUM data?</li>
+<li>After a deploy, users with old tabs open get errors when loading new chunks. What is this problem called and how do you handle it?</li>
+</ol>
+</div>
+<h1 id="micro-frontends-and-large-scale-frontend-organization">Micro-Frontends and Large-Scale Frontend Organization</h1>
+<h2 id="where-we-are_4">Where we are</h2>
+<p>Chapters 1–4 designed a single frontend application. Large organisations face a different problem: 20 teams changing one codebase, waiting on one release train. Micro-frontends split the frontend so teams can build and deploy independently. This chapter explains when that is worth its real costs, how to split and compose, and the alternatives.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Deployment</strong>: releasing a new version to users; independent deployment means one team can release without coordinating with others.</li>
+<li><strong>Design system</strong>: shared tokens and components that keep a product consistent (Book 02, Chapter 7).</li>
+<li><strong>Monorepo</strong>: one repository containing many projects, with tooling that builds and tests only what changed.</li>
+</ul>
+<h2 id="the-problem_3">The problem</h2>
+<p>Consider an e-commerce company with 200 frontend engineers in 20 teams: search, product page, cart, checkout, account, seller tools. With one frontend application:</p>
+<ul>
+<li>Every deploy contains everyone's changes; one team's bug blocks everyone's release.</li>
+<li>Builds and test suites take 40 minutes.</li>
+<li>Teams wait on each other for reviews in shared code.</li>
+<li>Upgrading React requires coordinating all 20 teams at once.</li>
+</ul>
+<p><strong>Micro-frontends</strong> apply the microservices idea to the frontend: split the UI into pieces that <strong>independent teams develop, test and deploy independently</strong>, composed into one experience for the user.</p>
+<h2 id="first-principle-it-is-an-organizational-solution">First principle: it is an organizational solution</h2>
+<p>Micro-frontends solve <strong>people and process</strong> problems (team autonomy, independent releases), not technical performance problems. In fact they usually make performance, consistency and complexity <strong>worse</strong>. Use them when the organizational pain is greater than the technical cost.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not start with micro-frontends</p>
+<p>For one team or a few teams, a well-structured <strong>modular monolith</strong> or <strong>monorepo</strong> with clear ownership and fast CI gives most of the benefits with far fewer problems. Consider micro-frontends when many teams are truly blocked by a shared deploy.</p>
+</div>
+<h2 id="how-to-split">How to split</h2>
+<p>Split <strong>vertically by business domain</strong>, so each team owns a slice end to end (UI + BFF + sometimes backend):</p>
+<div class="highlight"><pre><span></span><code>           ┌──────────────────────── Shell (app container) ───────────────────────┐
+           │  header / navigation / auth / design system / shared services          │
+           ├───────────────┬────────────────┬───────────────┬──────────────────────┤
+ Routes:   │  /search/*    │  /product/*    │  /cart,       │  /account/*          │
+           │  Search team  │  Product team  │  /checkout/*  │  Account team        │
+           │               │                │  Checkout team│                      │
+           └───────────────┴────────────────┴───────────────┴──────────────────────┘
+</code></pre></div>
+
+<p>Prefer <strong>route-level</strong> splits (each micro-frontend owns whole pages). Splitting one page into fragments from many teams is possible (e.g., a "recommendations" widget on the product page) but harder.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: split a real product</p>
+<p>For an e-commerce site with search, product pages, cart, checkout and account, draw how you would split it between five teams: which routes each team owns, what is shared, and how the header's cart count is updated when another team's page adds an item. You are ready to continue if no two teams must deploy together for a normal feature.</p>
+</div>
+<h2 id="composition-techniques">Composition techniques</h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>How</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Separate apps + links</strong> (multi-page)</td>
+<td>Each domain is its own app on its own path; navigation is a full page load</td>
+<td>Simplest, strongest isolation</td>
+<td>Full reloads between domains; shared shell duplicated</td>
+</tr>
+<tr>
+<td><strong>Server-side composition</strong></td>
+<td>Server/edge assembles HTML fragments from different services (SSI, ESI, edge includes, fragment frameworks)</td>
+<td>Fast first load, SEO-friendly</td>
+<td>Infrastructure complexity</td>
+</tr>
+<tr>
+<td><strong>Build-time composition</strong></td>
+<td>Micro-frontends published as npm packages, built into one app</td>
+<td>Simple tooling</td>
+<td>Not independent deploys — defeats the purpose</td>
+</tr>
+<tr>
+<td><strong>Run-time composition via Module Federation</strong></td>
+<td>Shell loads remote JS bundles at runtime (Webpack/Rspack Module Federation, Vite federation plugins) and shares dependencies like React</td>
+<td>Independent deploys, SPA-like navigation, shared deps</td>
+<td>Version coordination, runtime failures, complex debugging</td>
+</tr>
+<tr>
+<td><strong>iframes</strong></td>
+<td>Each piece in an iframe</td>
+<td>Total isolation (security, styles)</td>
+<td>Poor UX: sizing, routing, accessibility, performance</td>
+</tr>
+<tr>
+<td><strong>Web Components</strong></td>
+<td>Each micro-frontend exposes custom elements</td>
+<td>Framework-agnostic</td>
+<td>Shadow DOM styling, SSR limitations</td>
+</tr>
+</tbody>
+</table>
+<h3 id="module-federation-example-conceptual">Module Federation example (conceptual)</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// shell config</span>
+<span class="ow">new</span><span class="w"> </span><span class="nx">ModuleFederationPlugin</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">remotes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">checkout</span><span class="o">:</span><span class="w"> </span><span class="s2">"checkout@https://cdn.example.com/checkout/remoteEntry.js"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">shared</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">react</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">singleton</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">requiredVersion</span><span class="o">:</span><span class="w"> </span><span class="s2">"^19.0.0"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="s2">"react-dom"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">singleton</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">requiredVersion</span><span class="o">:</span><span class="w"> </span><span class="s2">"^19.0.0"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
+
+<span class="c1">// shell routes</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">CheckoutApp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lazy</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s2">"checkout/App"</span><span class="p">));</span>
+<span class="o">&lt;</span><span class="nx">Route</span><span class="w"> </span><span class="nx">path</span><span class="o">=</span><span class="s2">"/checkout/*"</span><span class="w"> </span><span class="nx">element</span><span class="o">=</span><span class="p">{</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="nx">ErrorBoundary</span><span class="w"> </span><span class="nx">fallback</span><span class="o">=</span><span class="p">{</span><span class="o">&lt;</span><span class="nx">CheckoutUnavailable</span><span class="w"> </span><span class="o">/&gt;</span><span class="p">}</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="nx">Suspense</span><span class="w"> </span><span class="nx">fallback</span><span class="o">=</span><span class="p">{</span><span class="o">&lt;</span><span class="nx">PageSkeleton</span><span class="w"> </span><span class="o">/&gt;</span><span class="p">}</span><span class="o">&gt;&lt;</span><span class="nx">CheckoutApp</span><span class="w"> </span><span class="o">/&gt;&lt;</span><span class="err">/Suspense&gt;</span>
+<span class="w">  </span><span class="o">&lt;</span><span class="sr">/ErrorBoundary&gt;} /</span><span class="o">&gt;</span>
+</code></pre></div>
+
+<h2 id="hard-problems-and-their-solutions">Hard problems and their solutions</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inconsistent UI</strong></td>
+<td>Shared <strong>design system</strong> package with tokens; visual review; lint rules</td>
+</tr>
+<tr>
+<td><strong>Duplicate dependencies</strong> (three copies of React)</td>
+<td>Shared singletons in federation; agreed version ranges; platform team owns upgrades</td>
+</tr>
+<tr>
+<td><strong>Communication between micro-frontends</strong></td>
+<td>Keep it minimal. Use the <strong>URL</strong>, browser <strong>custom events</strong> (<code>window.dispatchEvent(new CustomEvent("cart:updated"))</code>), or a tiny shared event bus. <strong>Never</strong> share a global store across teams</td>
+</tr>
+<tr>
+<td><strong>Shared state (user, cart count)</strong></td>
+<td>Shell provides a small, versioned API (current user, auth token access, navigation); domains own their data via their own BFFs</td>
+</tr>
+<tr>
+<td><strong>Routing</strong></td>
+<td>Shell owns top-level routes; each micro-frontend owns its sub-routes</td>
+</tr>
+<tr>
+<td><strong>CSS conflicts</strong></td>
+<td>CSS Modules / scoped styles / prefixes; no global styles except the design system's reset and tokens</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Performance budgets per micro-frontend; shared vendor chunks; monitor total JS; prefer server composition for first load</td>
+</tr>
+<tr>
+<td><strong>Failure isolation</strong></td>
+<td>Error boundary and fallback around each remote; timeouts on remote loading</td>
+</tr>
+<tr>
+<td><strong>Testing</strong></td>
+<td>Each team tests its piece; contract tests for shell APIs; E2E smoke tests for integrated critical journeys</td>
+</tr>
+<tr>
+<td><strong>Version skew</strong></td>
+<td>Remotes must stay backward compatible with the shell's API; versioned remote manifests; ability to pin or roll back a remote</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-platform-team">The platform team</h2>
+<p>Successful micro-frontend organizations have a <strong>platform (or "frontend infrastructure") team</strong> that owns: the shell, design system, build tooling and templates, shared observability, performance budgets, and upgrade paths. Product teams then focus on their domains.</p>
+<h2 id="alternatives-that-scale-well-without-micro-frontends">Alternatives that scale well without micro-frontends</h2>
+<ul>
+<li><strong>Monorepo + modular monolith</strong> with code ownership (<code>CODEOWNERS</code>), enforced module boundaries, and <strong>affected-only</strong> builds/tests (Nx, Turborepo) — fast CI even with hundreds of engineers.</li>
+<li><strong>Trunk-based development + feature flags</strong> — teams merge daily and release independently via flags rather than via separate deploys.</li>
+<li><strong>Multiple apps by audience</strong> (customer web, seller portal, admin) — natural boundaries without runtime composition.</li>
+</ul>
+<h2 id="what-comes-next_4">What comes next</h2>
+<p>You now have the full design toolkit. The remaining chapters apply it to classic case studies, starting with a component that looks simple but touches almost every concern: autocomplete. Chapter 6 designs it end to end.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Micro-frontends solve team autonomy and independent deployment at large organizational scale.</li>
+<li>Split vertically by business domain, preferably by route.</li>
+<li>Compose via separate apps, server-side composition, Module Federation, Web Components or iframes — each with trade-offs.</li>
+<li>Solve consistency with a shared design system; keep cross-app communication minimal (URL, events).</li>
+<li>A platform team is essential. Many organizations are better served by a modular monorepo.</li>
+</ul>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A company with one 6-person frontend team wants micro-frontends "for scalability". What do you recommend and why?</li>
+<li>Two micro-frontends bundle different versions of React. Name two problems this causes.</li>
+<li>Compare iframes and Module Federation as composition methods on isolation and performance.</li>
+<li>Why should micro-frontends communicate through the URL and events rather than sharing a global store?</li>
+<li>What does a platform team provide in a micro-frontend organisation?</li>
+</ol>
+</div>
+<h1 id="case-study-design-an-autocomplete-typeahead-component">Case Study: Design an Autocomplete / Typeahead Component</h1>
+<h2 id="where-we-are_5">Where we are</h2>
+<p>Chapters 1–5 gave the framework and the design areas. This first case study applies them to an autocomplete (typeahead) component: it touches requirements, component API design, data fetching races (Book 01, Chapter 6), caching (Chapter 3), accessibility with keyboard and screen readers (Book 02, Chapter 8) and performance.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Debounce</strong>: delay an action until input has paused for a set time (Book 01, Chapter 5).</li>
+<li><strong>AbortController</strong>: a browser API that cancels an in-flight <code>fetch</code> (Book 01, Chapter 6).</li>
+<li><strong>Combobox pattern</strong>: the WAI-ARIA pattern for an input with a popup list of suggestions, controlled with arrow keys.</li>
+</ul>
+<p>A classic "component design" question. It looks small, but it tests performance, networking, caching, accessibility and API design at once. Used everywhere: search bars, address fields, mentions (@user), command palettes.</p>
+<h2 id="requirements">Requirements</h2>
+<p><strong>Clarifying questions and assumed answers:</strong></p>
+<ul>
+<li>Generic reusable component or one product's search? → <strong>Reusable component</strong> used by several teams (search bar, user picker, city picker).</li>
+<li>Data source? → Remote API (large dataset) <strong>and</strong> local lists (small).</li>
+<li>Result types? → Text by default; teams can render custom items (avatar + name).</li>
+<li>Devices? → Desktop and mobile web.</li>
+<li>Accessibility? → WCAG 2.2 AA, full keyboard and screen reader support.</li>
+</ul>
+<p><strong>Functional:</strong></p>
+<ol>
+<li>Show suggestions as the user types.</li>
+<li>Navigate suggestions with keyboard and mouse/touch; select one.</li>
+<li>Customizable item rendering, minimum query length, debounce, max results.</li>
+<li>Loading, empty ("No results"), and error states.</li>
+</ol>
+<p><strong>Non-functional:</strong></p>
+<ul>
+<li>Feels instant: suggestions within ~100–300 ms on a good network.</li>
+<li>Does not overload the server (not one request per keystroke).</li>
+<li>Correct under races (old responses never overwrite new ones).</li>
+<li>Accessible (combobox pattern).</li>
+</ul>
+<h2 id="architecture">Architecture</h2>
+<div class="highlight"><pre><span></span><code>┌──────────────────────────── &lt;Autocomplete&gt; ─────────────────────────────┐
+│  Input (combobox role)  ──onChange──►  Controller (state machine)        │
+│                                          │                               │
+│                                          ├─► debounce ─► Data source     │
+│                                          │               (fetch fn,      │
+│                                          │                cache, abort)  │
+│                                          ▼                               │
+│  Listbox (popup) ◄── results / highlightedIndex / status                 │
+│    └─ Option × N  (renderItem from props)                                │
+└──────────────────────────────────────────────────────────────────────────┘
+</code></pre></div>
+
+<p>Split into: a <strong>headless hook</strong> <code>useAutocomplete</code> (logic, state, keyboard, ARIA props) and a <strong>default UI</strong> built on it. Teams needing custom UI use the hook directly. This is the headless-component pattern.</p>
+<h2 id="data-model-component-state">Data model (component state)</h2>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"idle"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"loading"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"success"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"error"</span><span class="p">;</span>
+<span class="kr">type</span><span class="w"> </span><span class="nx">AutocompleteState</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">results</span><span class="o">:</span><span class="w"> </span><span class="kt">T</span><span class="p">[];</span>
+<span class="w">  </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="kt">Status</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">isOpen</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">highlightedIndex</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w">      </span><span class="c1">// -1 = none</span>
+<span class="w">  </span><span class="nx">error?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>Plus a <strong>cache</strong>: <code>Map&lt;string, { results: T[]; at: number }&gt;</code> keyed by normalized query (trimmed, lowercased), with size limit (LRU, e.g., 100 entries) and TTL (e.g., 5 minutes).</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: handle the race</p>
+<p>Build a minimal autocomplete against a public API (or a mock with random delays of 50–800 ms). Type quickly. You are ready to continue if the displayed suggestions always match the current input text, even when responses arrive out of order.</p>
+</div>
+<h2 id="interface-component-api">Interface (component API)</h2>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">AutocompleteProps</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">                                         </span><span class="c1">// required: accessible name</span>
+<span class="w">  </span><span class="nx">fetchSuggestions</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">signal</span><span class="o">:</span><span class="w"> </span><span class="kt">AbortSignal</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">T</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">getItemKey</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="o">:</span><span class="w"> </span><span class="kt">T</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">getItemLabel</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="o">:</span><span class="w"> </span><span class="kt">T</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">                     </span><span class="c1">// text placed in the input on select</span>
+<span class="w">  </span><span class="nx">renderItem</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="o">:</span><span class="w"> </span><span class="kt">T</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">highlighted</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">React</span><span class="p">.</span><span class="nx">ReactNode</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">onSelect</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="o">:</span><span class="w"> </span><span class="kt">T</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">minQueryLength?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w">                               </span><span class="c1">// default 1</span>
+<span class="w">  </span><span class="nx">debounceMs?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w">                                   </span><span class="c1">// default 200</span>
+<span class="w">  </span><span class="nx">maxResults?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w">                                   </span><span class="c1">// default 8</span>
+<span class="w">  </span><span class="nx">placeholder?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">emptyMessage?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>Server API for a search use case:</p>
+<div class="highlight"><pre><span></span><code>GET /api/suggest?q=red%20ru&amp;limit=8
+→ 200 { "items": [ { "id": "p1", "label": "Red Runner", "type": "product" }, ... ] }
+Cache-Control: public, max-age=60
+</code></pre></div>
+
+<p>Server notes: prefix search over a precomputed index (a <strong>trie</strong> or search engine like Elasticsearch/OpenSearch/Typesense with edge n-grams); rank by popularity; cache popular prefixes at the CDN.</p>
+<h2 id="deep-dives">Deep dives</h2>
+<h3 id="1-reducing-requests">1. Reducing requests</h3>
+<ul>
+<li><strong>Debounce</strong> (≈150–300 ms): wait until typing pauses. Trade-off: shorter = more responsive but more requests.</li>
+<li><strong>Minimum length</strong> (e.g., 2 chars): one-letter queries are vague and expensive.</li>
+<li><strong>Cache</strong> results by query: Backspace from "red r" to "red" shows cached results instantly.</li>
+<li><strong>Prefix filtering locally</strong>: if the result for "red" was complete (fewer than limit), results for "red r" can be filtered from it locally without a request.</li>
+<li><strong>HTTP caching / CDN</strong> for popular prefixes.</li>
+</ul>
+<h3 id="2-race-conditions">2. Race conditions</h3>
+<p>User types "re" then "red". The "re" request is slow and arrives <strong>after</strong> "red" → wrong results. Solutions (use both):</p>
+<ul>
+<li><strong>Abort</strong> the previous request with AbortController when a new query starts.</li>
+<li><strong>Ignore stale responses</strong>: compare the response's query to the current query before applying.</li>
+</ul>
+<h3 id="3-keyboard-and-accessibility-wai-aria-combobox-pattern">3. Keyboard and accessibility (WAI-ARIA combobox pattern)</h3>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">label</span> <span class="na">id</span><span class="o">=</span><span class="s">"lbl"</span> <span class="na">for</span><span class="o">=</span><span class="s">"ac-input"</span><span class="p">&gt;</span>Search products<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"ac-input"</span> <span class="na">role</span><span class="o">=</span><span class="s">"combobox"</span> <span class="na">aria-autocomplete</span><span class="o">=</span><span class="s">"list"</span>
+       <span class="na">aria-expanded</span><span class="o">=</span><span class="s">"true"</span> <span class="na">aria-controls</span><span class="o">=</span><span class="s">"ac-list"</span>
+       <span class="na">aria-activedescendant</span><span class="o">=</span><span class="s">"ac-opt-2"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"off"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">ul</span> <span class="na">id</span><span class="o">=</span><span class="s">"ac-list"</span> <span class="na">role</span><span class="o">=</span><span class="s">"listbox"</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">"lbl"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span> <span class="na">id</span><span class="o">=</span><span class="s">"ac-opt-0"</span> <span class="na">role</span><span class="o">=</span><span class="s">"option"</span> <span class="na">aria-selected</span><span class="o">=</span><span class="s">"false"</span><span class="p">&gt;</span>Red Runner<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span> <span class="na">id</span><span class="o">=</span><span class="s">"ac-opt-1"</span> <span class="na">role</span><span class="o">=</span><span class="s">"option"</span> <span class="na">aria-selected</span><span class="o">=</span><span class="s">"false"</span><span class="p">&gt;</span>Red Rover Jacket<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span> <span class="na">id</span><span class="o">=</span><span class="s">"ac-opt-2"</span> <span class="na">role</span><span class="o">=</span><span class="s">"option"</span> <span class="na">aria-selected</span><span class="o">=</span><span class="s">"true"</span><span class="p">&gt;</span>Red Rose Mug<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">aria-live</span><span class="o">=</span><span class="s">"polite"</span> <span class="na">class</span><span class="o">=</span><span class="s">"visually-hidden"</span><span class="p">&gt;</span>3 suggestions available<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ArrowDown / ArrowUp</td>
+<td>Open list; move highlight (wrap around)</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Select highlighted item</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Close list; second Escape clears input</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>Close list; move focus normally (optionally select highlighted)</td>
+</tr>
+<tr>
+<td>Home / End</td>
+<td>Move cursor in the input (do not hijack)</td>
+</tr>
+</tbody>
+</table>
+<p>Focus <strong>stays in the input</strong>; the highlighted option is communicated with <code>aria-activedescendant</code>. Announce result counts through a polite live region. Scroll the highlighted option into view. Use <code>onMouseDown</code> + <code>preventDefault</code> on options so clicking does not blur the input before selection.</p>
+<h3 id="4-rendering-performance">4. Rendering performance</h3>
+<ul>
+<li>Limit visible results (8–10). For huge lists (command palettes with 1,000s of local items), virtualize.</li>
+<li>Highlight the matched substring safely (split text into React nodes, never inject HTML).</li>
+<li>Keep the input update urgent; render results as a transition if they are expensive.</li>
+</ul>
+<h3 id="5-mobile-considerations">5. Mobile considerations</h3>
+<ul>
+<li><code>type="search"</code>, <code>enterkeyhint="search"</code>, sensible <code>autocapitalize="off"</code>, <code>autocorrect="off"</code>.</li>
+<li>The popup must not be hidden by the on-screen keyboard; consider a full-screen search view on small screens.</li>
+<li>Touch targets ≥ 44 px.</li>
+</ul>
+<h3 id="6-error-and-edge-states">6. Error and edge states</h3>
+<ul>
+<li>Network error: show a small inline "Couldn't load suggestions" with retry; never block typing.</li>
+<li>Empty results: "No results for 'xyz'".</li>
+<li>Very fast typers: debounce handles it; show loading indicator only if waiting &gt; ~300 ms to avoid flicker.</li>
+<li>Special characters: always <code>encodeURIComponent</code>.</li>
+<li>Offline: use cache only; indicate offline.</li>
+</ul>
+<h2 id="summary-of-trade-offs">Summary of trade-offs</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Chosen</th>
+<th>Alternative</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request strategy</td>
+<td>Debounce 200 ms + cache + abort</td>
+<td>Throttle</td>
+<td>Debounce sends fewer requests for typing</td>
+</tr>
+<tr>
+<td>Component design</td>
+<td>Headless hook + default UI</td>
+<td>Single configurable component</td>
+<td>Reuse across very different UIs</td>
+</tr>
+<tr>
+<td>Focus model</td>
+<td><code>aria-activedescendant</code></td>
+<td>Moving real focus to options</td>
+<td>Keeps typing uninterrupted</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>In-memory LRU with TTL</td>
+<td>No cache / persisted</td>
+<td>Fast backspace; bounded memory</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_5">What comes next</h2>
+<p>Autocomplete was one component. The next case study is a whole page with an endless, frequently changing list: a social news feed, with pagination, virtualisation, media, real-time updates and posting. Chapter 7 designs it.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>Debounce of 300 ms vs throttle of 300 ms for autocomplete: which, and why?</li>
+<li>How many requests does typing "laptop" quickly send with a 250 ms debounce? With a minimum length of 2 and per-query caching, what happens when the user deletes back to "lap"?</li>
+<li>List the ARIA attributes the input needs in the combobox pattern and what each tells the screen reader.</li>
+<li>Why should the component be offered as a headless hook plus a default UI?</li>
+<li>The suggestion list contains user-generated product names. What security rule applies when highlighting the matched part?</li>
+</ol>
+</div>
+<h1 id="case-study-design-a-social-news-feed">Case Study: Design a Social News Feed</h1>
+<h2 id="where-we-are_6">Where we are</h2>
+<p>Chapter 6 designed one component. This case study designs a full page: a social news feed. It combines cursor pagination and caching (Chapter 3), virtualisation of long lists (Book 02, Chapter 10), image loading and layout stability (Book 04 previews), real-time "new posts" updates and optimistic posting with idempotency keys.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Virtualisation</strong>: rendering only the rows near the viewport, so a list of thousands of items costs the same as a list of 30.</li>
+<li><strong>Cursor pagination</strong>: loading the next page with a marker from the last item, stable while new items arrive (Chapter 3).</li>
+<li><strong>Placeholder (LQIP/blurhash)</strong>: a tiny blurred preview shown while the real image loads.</li>
+</ul>
+<p>Design the web client for a news feed like those in large social networks: an infinite, personalized list of posts with text, images and video, likes and comments, and new posts arriving in real time.</p>
+<h2 id="requirements_1">Requirements</h2>
+<p><strong>Functional (core):</strong></p>
+<ol>
+<li>Browse an infinite, personalized feed of posts.</li>
+<li>Like/unlike and comment on posts.</li>
+<li>Create a post with text and images.</li>
+<li>See new posts arrive without reloading.</li>
+</ol>
+<p>Out of scope (state it): stories, messaging, ads system internals, ranking algorithm.</p>
+<p><strong>Non-functional:</strong></p>
+<ul>
+<li>Hundreds of millions of users; many on mid-range Android phones over 4G.</li>
+<li>Fast first view: LCP &lt; 2.5 s at p75; smooth scrolling (no jank) even after 500+ posts.</li>
+<li>Interactions feel instant (INP &lt; 200 ms).</li>
+<li>Accessible; internationalized (RTL included).</li>
+<li>Feed is behind login → no SEO need for the feed itself (individual public posts may need SEO).</li>
+</ul>
+<h2 id="architecture_1">Architecture</h2>
+<div class="highlight"><pre><span></span><code>Browser
+ ├─ App shell (server-rendered: header, nav, composer placeholder)
+ ├─ Feed route
+ │    ├─ FeedList (virtualized)
+ │    │    └─ PostCard × N  (header, text, MediaGrid/VideoPlayer, ActionBar, CommentsPreview)
+ │    ├─ NewPostsPill ("5 new posts ↑")
+ │    └─ Composer (lazy-loaded editor + uploader)
+ ├─ Data layer: normalized cache (posts, users), feed pages, mutation queue
+ ├─ Real-time: one SSE/WebSocket connection per tab
+ └─ Service worker: app shell + static assets cache
+             │
+             ▼
+     BFF (feed API: aggregates ranking + posts + users + counts)  ── CDN for media
+</code></pre></div>
+
+<p><strong>Rendering strategy:</strong> server-render the shell and the <strong>first page</strong> of the feed (streamed), so content appears without waiting for client JS; hydrate interactive parts (action buttons, composer) selectively; subsequent pages are fetched on the client.</p>
+<h2 id="data-model">Data model</h2>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">User</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">handle</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">avatarUrl</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+<span class="kr">type</span><span class="w"> </span><span class="nx">Media</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"image"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"video"</span><span class="p">;</span><span class="w"> </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">               </span><span class="nx">blurhash?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">posterUrl?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">};</span>
+<span class="kr">type</span><span class="w"> </span><span class="nx">Post</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">authorId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">media</span><span class="o">:</span><span class="w"> </span><span class="kt">Media</span><span class="p">[];</span>
+<span class="w">  </span><span class="nx">createdAt</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">likeCount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">commentCount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">likedByMe</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// Normalized client cache</span>
+<span class="kr">type</span><span class="w"> </span><span class="nx">Store</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">users</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">User</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">posts</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">Post</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">feed</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">postIds</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span><span class="w"> </span><span class="nx">nextCursor</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s2">"idle"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"loading"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"error"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="nx">pendingNewPostIds</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span><span class="w">   </span><span class="c1">// arrived via real-time, not yet shown</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>Normalization means a like updates <code>posts[id]</code> once, and every place showing that post updates.</p>
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: infinite scroll that stays fast</p>
+<p>Build a feed of 5,000 mock posts with variable heights using a virtualisation library and an <code>IntersectionObserver</code> trigger to load the next page. You are ready to continue if the number of DOM nodes stays roughly constant while scrolling and returning from a post's detail page restores the scroll position.</p>
+</div>
+<h2 id="interface-api">Interface (API)</h2>
+<div class="highlight"><pre><span></span><code>GET /api/feed?cursor=&lt;opaque&gt;&amp;limit=10
+→ { posts: Post[], users: User[], nextCursor: string | null }
+
+POST /api/posts/:id/like        (Idempotency via PUT semantics)
+DELETE /api/posts/:id/like
+→ { likeCount, likedByMe }
+
+POST /api/media/upload-url  { contentType, size }  → { uploadUrl, mediaId }   (pre-signed)
+POST /api/posts  { text, mediaIds[] }   Idempotency-Key: &lt;uuid&gt;  → { post, author }
+
+GET /api/posts/:id/comments?cursor=…&amp;limit=20
+
+Real-time (SSE): event: feed.new_posts  data: { count, latestPostId }
+                 event: post.counts     data: { postId, likeCount, commentCount }
+</code></pre></div>
+
+<p>Why cursor pagination: posts are inserted at the top constantly; offset pagination would duplicate/skip items.</p>
+<h2 id="deep-dives_1">Deep dives</h2>
+<h3 id="1-infinite-scrolling-and-virtualization">1. Infinite scrolling and virtualization</h3>
+<ul>
+<li><strong>Trigger loading</strong> with an IntersectionObserver sentinel ~1–2 screens before the end (prefetch distance), not scroll events.</li>
+<li><strong>Virtualize</strong>: after hundreds of posts, keep only the posts near the viewport in the DOM. Posts have <strong>variable heights</strong> (text length, media) → use a virtualizer that measures items after render, and reserve media space with known aspect ratios to avoid jumps.</li>
+<li><strong>Preserve scroll position</strong> when navigating to a post and back: keep the feed cache and virtualizer offsets in memory (or restore by post ID anchor).</li>
+<li><strong>Memory</strong>: cap cached pages in very long sessions; drop media elements far off-screen.</li>
+<li><strong>Accessibility</strong>: use <code>role="feed"</code> with <code>article</code> items having <code>aria-posinset</code>/<code>aria-setsize</code> (or -1 if unknown); keyboard shortcuts (J/K to move between posts); provide a way to reach the footer.</li>
+</ul>
+<h3 id="2-media-performance">2. Media performance</h3>
+<ul>
+<li>Images served by an image CDN with <code>srcset</code> per width and AVIF/WebP; dimensions known from the API → no layout shift.</li>
+<li>Show a <strong>blurhash/LQIP</strong> placeholder, then the real image.</li>
+<li><strong>Lazy-load</strong> below-the-fold media; eager-load and prioritize (<code>fetchpriority="high"</code>) the first post's image (LCP).</li>
+<li><strong>Video</strong>: no autoplay with sound; autoplay muted only when ≥50% visible (IntersectionObserver), pause when out of view; adaptive streaming (HLS) with a poster image; load the player code lazily.</li>
+</ul>
+<h3 id="3-new-posts-in-real-time">3. New posts in real time</h3>
+<p>Inserting new posts at the top while the user reads would shift content (terrible UX and CLS). Instead: receive <code>feed.new_posts</code> events → store IDs in <code>pendingNewPostIds</code> → show a <strong>"5 new posts" pill</strong> → on click, prepend and scroll to top. Count updates (<code>post.counts</code>) patch cached posts in place, batched per animation frame.</p>
+<h3 id="4-likes-optimistic-updates">4. Likes: optimistic updates</h3>
+<p>Click → immediately toggle <code>likedByMe</code> and adjust <code>likeCount</code> in the cache → send request → on failure, roll back and show a toast. Rapid repeated clicks: keep the <strong>final intended state</strong> and send only that (debounce per post), avoiding request storms and flip-flopping.</p>
+<h3 id="5-creating-a-post">5. Creating a post</h3>
+<ul>
+<li><strong>Composer</strong> code is lazy-loaded on focus (rich text, mention autocomplete, emoji picker are heavy).</li>
+<li><strong>Drafts</strong> persisted to localStorage/IndexedDB so a crash or accidental navigation does not lose text.</li>
+<li><strong>Image upload</strong>: client-side validation (type, size) → optional client-side resize/compress (canvas/WebAssembly) → request pre-signed URL → upload directly to object storage with progress → create post with <code>mediaIds</code>.</li>
+<li><strong>Idempotency key</strong> so a retried submit never creates duplicate posts. Show the new post optimistically at the top with a "Posting…" state.</li>
+</ul>
+<h3 id="6-performance-budget-for-first-load">6. Performance budget for first load</h3>
+<ul>
+<li>Server-rendered first page; critical CSS inline; JS for the feed route split from composer, comments, video player.</li>
+<li>Preconnect to the media CDN; preload the LCP image.</li>
+<li>Defer analytics and non-critical widgets until idle.</li>
+</ul>
+<h3 id="7-error-handling-and-offline">7. Error handling and offline</h3>
+<ul>
+<li>Feed page fetch fails → keep shown posts, show "Couldn't load more. Retry" at the bottom.</li>
+<li>Offline → banner; cached feed still scrollable (service worker + persisted cache of the last N posts); likes queued in an outbox and replayed when online.</li>
+<li>Error boundary per PostCard: one malformed post never breaks the feed.</li>
+</ul>
+<h3 id="8-security-and-safety">8. Security and safety</h3>
+<ul>
+<li>Post text rendered as text (escaped); links auto-detected by parsing into React nodes, with <code>rel="noopener noreferrer nofollow ugc"</code>.</li>
+<li>Rich content (if any HTML) sanitized on the server <strong>and</strong> client.</li>
+<li>Media URLs from trusted CDN domains only (CSP <code>img-src</code>).</li>
+</ul>
+<h3 id="9-observability">9. Observability</h3>
+<p>Track feed-specific metrics: time to first post, scroll depth, posts viewed, frames dropped during scroll, like failure rate, real-time connection drops — segmented by device class.</p>
+<h2 id="trade-offs-summary">Trade-offs summary</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Choice</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First page</td>
+<td>Server-rendered and streamed</td>
+<td>Server cost vs much faster first view on slow devices</td>
+</tr>
+<tr>
+<td>Pagination</td>
+<td>Cursor</td>
+<td>No jumping to page N (not needed for feeds)</td>
+</tr>
+<tr>
+<td>New posts</td>
+<td>"New posts" pill</td>
+<td>Slight delay to see new content vs stable reading</td>
+</tr>
+<tr>
+<td>Real-time</td>
+<td>SSE (server → client)</td>
+<td>Likes/comments sent via HTTP; WebSocket only if two-way needed</td>
+</tr>
+<tr>
+<td>List rendering</td>
+<td>Virtualization with measured heights</td>
+<td>Complexity; find-in-page limits</td>
+</tr>
+<tr>
+<td>Likes</td>
+<td>Optimistic with rollback</td>
+<td>Rare visible rollbacks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_6">What comes next</h2>
+<p>The news feed is mostly read-heavy with occasional writes. The next case studies are dominated by real-time, two-way interaction: a chat application and a collaborative document editor. Chapter 8 designs both.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>New posts arrive while the user is reading. Why show a "5 new posts" pill instead of inserting them at the top immediately?</li>
+<li>Feed items have variable heights (text, images, videos). What problem does that cause for virtualisation, and how is it solved?</li>
+<li>A user posts with a photo on a flaky network and the request times out. Explain how an idempotency key prevents a duplicate post when the client retries.</li>
+<li>Images in the feed cause layout shift. Give two fixes.</li>
+<li>How would you decide which posts to prefetch or pre-render, and what is the risk of prefetching too much?</li>
+</ol>
+</div>
+<h1 id="case-studies-chat-application-and-collaborative-document-editor">Case Studies: Chat Application and Collaborative Document Editor</h1>
+<h2 id="where-we-are_7">Where we are</h2>
+<p>Chapter 7 designed a mostly read-only feed. Chat and collaborative editing are harder: many users write at the same time, messages must arrive in order without gaps or duplicates, and simultaneous edits must merge without losing anyone's work. This chapter applies WebSockets (Book 01, Chapter 8), the outbox pattern and offline handling (Chapter 3), and introduces conflict-free editing with OT and CRDTs.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Sequence number</strong>: a counter the server assigns to each message in a conversation, so clients can detect gaps and order messages.</li>
+<li><strong>Outbox</strong>: a local queue of messages waiting to be sent, kept until the server acknowledges them (Chapter 3).</li>
+<li><strong>Convergence</strong>: all copies of shared data reaching the same final state after they have seen the same edits, regardless of arrival order.</li>
+</ul>
+<p>Two real-time designs with very different consistency needs.</p>
+<h2 id="part-1-design-a-chat-app-web-client">Part 1: Design a Chat App (web client)</h2>
+<h3 id="requirements_2">Requirements</h3>
+<p><strong>Functional:</strong> one-to-one and group conversations; send/receive text and images; message status (sent, delivered, read); typing indicators; unread counts; message history with scroll-back; online presence.</p>
+<p><strong>Non-functional:</strong> messages appear for the recipient in &lt; 1 s; no lost or duplicated messages; works on flaky mobile networks; history of years; many conversations; accessible; end-to-end encryption may be required (clarify — it affects search and server features heavily).</p>
+<h3 id="architecture_2">Architecture</h3>
+<div class="highlight"><pre><span></span><code>┌───────────────────────── Client ─────────────────────────────────────┐
+│ ConversationList │ ConversationView                                  │
+│  (unread counts, │  ├─ MessageList (virtualized, reverse, anchored)  │
+│   last message)  │  ├─ TypingIndicator                               │
+│                  │  └─ Composer (outbox, attachments)                │
+├──────────────────┴───────────────────────────────────────────────────┤
+│ Sync engine: WebSocket connection, outbox, sequence tracking,        │
+│              local DB (IndexedDB) of conversations + recent messages │
+└──────────────────────────────────────────────────────────────────────┘
+           │ WebSocket (messages, receipts, typing, presence)
+           │ HTTPS (history pages, uploads)
+           ▼
+   Gateway ──► chat service ──► message store; push notifications
+</code></pre></div>
+
+<p><strong>Why WebSocket:</strong> two-way, frequent, low-latency messages (send, receive, typing, receipts). History pages and uploads still use HTTP (cacheable, simpler).</p>
+<h3 id="data-model_1">Data model</h3>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">Message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">               </span><span class="c1">// server ID (after ack)</span>
+<span class="w">  </span><span class="nx">clientId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">         </span><span class="c1">// UUID generated by the client — idempotency + matching acks</span>
+<span class="w">  </span><span class="nx">conversationId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">senderId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">attachments</span><span class="o">:</span><span class="w"> </span><span class="kt">Attachment</span><span class="p">[];</span>
+<span class="w">  </span><span class="nx">createdAt</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">        </span><span class="c1">// server timestamp (authoritative ordering)</span>
+<span class="w">  </span><span class="nx">seq</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w">              </span><span class="c1">// per-conversation sequence number from server</span>
+<span class="w">  </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="s2">"sending"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"sent"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"delivered"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"read"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"failed"</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="kr">type</span><span class="w"> </span><span class="nx">Conversation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">memberIds</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
+<span class="w">                      </span><span class="nx">lastMessageId?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">lastReadSeq</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">latestSeq</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">};</span>
+<span class="c1">// unread = latestSeq - lastReadSeq</span>
+</code></pre></div>
+
+<h3 id="protocol">Protocol</h3>
+<div class="highlight"><pre><span></span><code>client → server  { type: "send", clientId, conversationId, body }
+server → client  { type: "ack", clientId, id, seq, createdAt }          // to sender
+server → client  { type: "message", message }                           // to all members
+client → server  { type: "read", conversationId, seq }
+server → client  { type: "receipt", conversationId, userId, readSeq }
+client ↔ server  { type: "typing", conversationId }                     // throttled, ephemeral
+client → server  { type: "sync", conversationId, afterSeq }             // after reconnect
+</code></pre></div>
+
+<h3 id="deep-dives_2">Deep dives</h3>
+<p><strong>Sending reliably (outbox pattern):</strong></p>
+<ol>
+<li>User presses Send → message gets a <code>clientId</code>, stored in IndexedDB outbox with status <code>sending</code>, shown immediately (optimistic).</li>
+<li>Sent over WebSocket. On <code>ack</code>, match by <code>clientId</code>, set server <code>id</code>/<code>seq</code>, status <code>sent</code>.</li>
+<li>No ack within a timeout or socket closed → keep in outbox; resend on reconnect. Server deduplicates by <code>clientId</code> → no duplicates.</li>
+<li>After N failures → status <code>failed</code> with "Tap to retry".</li>
+</ol>
+<p><strong>Ordering and gaps:</strong> server-assigned <code>seq</code> per conversation is the source of truth for order (client clocks are unreliable). If the client receives seq 41 then 43, it knows 42 is missing → request <code>sync afterSeq=41</code>. Duplicates (same <code>id</code>) are ignored.</p>
+<p><strong>Reconnection:</strong> exponential backoff with jitter; on reconnect, send <code>sync</code> with the last known seq for open/recent conversations; show "Connecting…" status. Heartbeats (ping/pong) detect dead connections quickly — mobile networks often drop silently.</p>
+<p><strong>Message list UX:</strong></p>
+<ul>
+<li>Reverse-chronological loading: open at the bottom; load older pages when scrolling up, <strong>anchoring</strong> scroll position so content does not jump when older messages are prepended.</li>
+<li>Virtualize for long histories.</li>
+<li>If the user is scrolled up reading history and a new message arrives, do not yank them down — show "New messages ↓".</li>
+<li>Group consecutive messages by sender and time; date separators.</li>
+<li>Accessibility: new incoming messages announced via a polite live region (rate-limited); message list as a <code>log</code> role; composer has a proper label; keyboard shortcuts.</li>
+</ul>
+<p><strong>Typing indicators and presence:</strong> ephemeral, never stored; throttle typing events (e.g., at most every 3 s) and expire indicators after ~5 s without updates.</p>
+<p><strong>Read receipts:</strong> send "read up to seq" (not per-message) when the conversation is visible and focused (<code>visibilitychange</code>, IntersectionObserver on the last message). Batch.</p>
+<p><strong>Multiple tabs/devices:</strong> each device keeps its own connection; read state syncs via receipts. Within one browser, a SharedWorker or BroadcastChannel can share one connection and keep unread counts consistent across tabs.</p>
+<p><strong>Attachments:</strong> pre-signed upload, thumbnails, progress, then send a message referencing the media ID.</p>
+<p><strong>Notifications:</strong> when the tab is hidden, show in-tab title badge ("(3) Chat"), and Web Push notifications via service worker (with permission requested in context).</p>
+<p><strong>Security:</strong> escape message content; linkify safely; sanitize file names; if end-to-end encrypted (Signal protocol), keys live on devices, the server cannot read content, and search must happen on the client.</p>
+<hr />
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: reliable sending</p>
+<p>Design (on paper) the life of one chat message: created offline, stored in the outbox, sent on reconnect, acknowledged, and displayed on another device, including what happens if the acknowledgement is lost. You are ready to continue if your design never shows the message twice and never loses it.</p>
+</div>
+<h2 id="part-2-design-a-collaborative-document-editor-like-google-docs">Part 2: Design a Collaborative Document Editor (like Google Docs)</h2>
+<h3 id="requirements_3">Requirements</h3>
+<p><strong>Functional:</strong> rich text editing; multiple users editing the same document <strong>simultaneously</strong>; see others' cursors and selections (presence); comments; version history; offline editing that syncs later.</p>
+<p><strong>Non-functional:</strong> local typing latency ≈ 0 (never wait for the network to show a keystroke); all users eventually see the <strong>same</strong> document (convergence); no lost edits; documents up to hundreds of pages.</p>
+<h3 id="the-core-problem-concurrent-edits">The core problem: concurrent edits</h3>
+<p>Alice and Bob both have "HELLO". Alice inserts "!" at position 5; Bob deletes position 0 at the same time. If each blindly applies the other's operation by position, they end up with different documents. We need an algorithm that makes concurrent operations <strong>converge</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Idea</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operational Transformation (OT)</strong></td>
+<td>A central server orders operations and <strong>transforms</strong> each incoming op against concurrent ones (shifting positions)</td>
+<td>Google Docs (classic), many editors</td>
+</tr>
+<tr>
+<td><strong>CRDT</strong> (Conflict-free Replicated Data Types)</td>
+<td>Each character has a unique, ordered ID; operations commute, so any order of application converges — no central transform needed</td>
+<td>Yjs, Automerge; Figma uses related ideas; local-first apps</td>
+</tr>
+</tbody>
+</table>
+<p>For a new product in 2026, a <strong>CRDT library (Yjs or Automerge)</strong> is the practical choice: mature, works offline and peer-to-peer, integrates with editors (ProseMirror/Tiptap, Lexical, CodeMirror, Monaco).</p>
+<h3 id="architecture_3">Architecture</h3>
+<div class="highlight"><pre><span></span><code>┌─────────────────────── Client ───────────────────────┐
+│ Editor UI (ProseMirror/Tiptap/Lexical)                │
+│   ⇅ binding                                           │
+│ CRDT document (Y.Doc) ── persisted in IndexedDB       │
+│   ⇅ sync provider (WebSocket)                         │
+│ Awareness (cursors, names, colors — ephemeral)        │
+└───────────────────────────────────────────────────────┘
+                   │ WebSocket: binary CRDT updates + awareness
+                   ▼
+   Collaboration server (room per document): relays updates,
+   persists snapshots + update log, enforces permissions
+                   │
+             Document storage (snapshots, history), comments DB
+</code></pre></div>
+
+<h3 id="deep-dives_3">Deep dives</h3>
+<ul>
+<li><strong>Local-first editing:</strong> every keystroke applies to the local CRDT immediately (zero latency), is saved to IndexedDB, and the encoded update is sent to the server, which broadcasts to other clients. Updates are small binary diffs.</li>
+<li><strong>Offline:</strong> edits accumulate locally; on reconnect, the client and server exchange <strong>state vectors</strong> (what each has seen) and send only missing updates. CRDTs merge without conflicts at the data level (two people editing the same sentence produce a merged — possibly odd — result, which users fix like normal text).</li>
+<li><strong>Presence (awareness):</strong> cursors and selections are ephemeral state broadcast frequently (throttled ~50–100 ms), never stored in the document. Each user has a color and name label.</li>
+<li><strong>Permissions:</strong> the server checks on connect and on each update whether the user may edit (viewers receive updates but their updates are rejected). Never trust the client.</li>
+<li><strong>Large documents:</strong> virtualize rendering of pages/blocks; load the snapshot first, then recent updates; periodically compact (snapshot) the update log on the server.</li>
+<li><strong>Version history:</strong> store periodic snapshots with authors; diffs between snapshots for "see changes"; restoring a version is a new edit (never rewrites history).</li>
+<li><strong>Comments:</strong> anchored to <strong>relative positions</strong> in the CRDT (they move as text changes), stored separately with their own threads.</li>
+<li><strong>Undo/redo:</strong> per-user undo (undo only my changes, not others') — CRDT libraries provide undo managers scoped by origin.</li>
+<li><strong>Performance:</strong> keep the editor's main-thread work minimal; batch remote updates per animation frame; avoid re-rendering the whole document per keystroke (editors update the DOM surgically).</li>
+<li><strong>Accessibility:</strong> editors must expose proper roles (<code>textbox</code> with <code>aria-multiline</code>), keyboard shortcuts with documentation, screen reader announcements of collaborators' changes kept unobtrusive.</li>
+</ul>
+<h3 id="trade-offs">Trade-offs</h3>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Choice</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Algorithm</td>
+<td>CRDT (Yjs)</td>
+<td>Larger metadata than OT; but offline/P2P friendly and no central transform</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>WebSocket with binary updates</td>
+<td>Needs sticky routing per document room on the server side</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>IndexedDB locally + server snapshots + update log</td>
+<td>Compaction needed over time</td>
+</tr>
+<tr>
+<td>Presence</td>
+<td>Separate ephemeral channel</td>
+<td>Not persisted (by design)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-comes-next_7">What comes next</h2>
+<p>The last case studies cover commerce, where correctness of prices, inventory and payments matters as much as speed. Chapter 9 designs a product listing, product page and checkout, and then gives practice problems to apply the whole framework yourself.</p>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>A client receives messages with sequence numbers 101, 102, 105. What should it do?</li>
+<li>Two users type at the same position in a document at the same time. Explain how OT and CRDTs each guarantee both edits survive, at a high level.</li>
+<li>Why is WebSocket preferred over SSE for a chat client?</li>
+<li>A user has the chat open in two tabs. Name two problems and one solution.</li>
+<li>How should comments stay attached to the right text when the text before them is edited by others?</li>
+</ol>
+</div>
+<h1 id="case-studies-e-commerce-product-page-and-checkout-plus-practice-problems">Case Studies: E-commerce Product Page and Checkout, Plus Practice Problems</h1>
+<h2 id="where-we-are_8">Where we are</h2>
+<p>Chapters 6–8 covered interaction-heavy designs. E-commerce adds strict correctness: prices, stock and payments must be right, while product pages must load fast and rank in search. This final case study combines rendering per route (Chapter 2), data and caching (Chapter 3), cross-cutting concerns (Chapter 4) and idempotent writes, then gives practice problems to apply the full framework.</p>
+<p>Ideas this chapter uses:</p>
+<ul>
+<li><strong>Integer minor units</strong>: storing money as whole paise or cents to avoid floating-point errors (Book 00, Chapter 3).</li>
+<li><strong>Webhook</strong>: an HTTP request a provider (such as a payment gateway) sends to your server when something happens, such as a payment succeeding.</li>
+<li><strong>Static vs dynamic data</strong>: product descriptions rarely change and can be cached; price and stock change often and must be fresh.</li>
+</ul>
+<h2 id="part-1-design-an-e-commerce-product-listing-product-page-and-checkout">Part 1: Design an E-commerce Product Listing, Product Page and Checkout</h2>
+<h3 id="requirements_4">Requirements</h3>
+<p><strong>Functional:</strong> browse categories with filters and sorting; search; product detail page (images, variants like size/color, price, stock, reviews, delivery estimate); cart; checkout with address, delivery option and payment.</p>
+<p><strong>Non-functional:</strong> SEO is critical for listing and product pages; very fast on mobile (conversion drops measurably with every extra second); traffic spikes (sales events — 10–50× normal); prices and stock must be correct at checkout; payments secure (PCI DSS scope minimized); accessible; multi-language and multi-currency.</p>
+<h3 id="rendering-strategy-per-route">Rendering strategy per route</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Strategy</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home, category landing</td>
+<td>SSG/ISR + CDN</td>
+<td>Same for most users; SEO; survives spikes</td>
+</tr>
+<tr>
+<td>Listing with filters <code>/c/shoes?color=red&amp;sort=price</code></td>
+<td>SSR with CDN caching of common filter combinations; client updates on filter change</td>
+<td>SEO for main combinations; infinite variants</td>
+</tr>
+<tr>
+<td>Product page <code>/p/red-runner-123</code></td>
+<td>ISR/cached static shell; <strong>dynamic price/stock/delivery streamed or fetched client-side</strong>; revalidate on product update via tags</td>
+<td>Content rarely changes; price and stock change often and must be fresh</td>
+</tr>
+<tr>
+<td>Cart, checkout</td>
+<td>SSR, no caching, <code>noindex</code></td>
+<td>Personal, must be correct and secure</td>
+</tr>
+</tbody>
+</table>
+<p>This split — <strong>static content, dynamic commerce data</strong> — is the key insight: a sale traffic spike hits mostly CDN-cached pages, while only small, cheap API calls hit origin for price and stock.</p>
+<h3 id="product-page-component-tree">Product page component tree</h3>
+<div class="highlight"><pre><span></span><code>ProductPage (Server)
+ ├─ Breadcrumbs (Server)
+ ├─ Gallery (Client: swipe/zoom; first image server-rendered as LCP, priority)
+ ├─ ProductInfo (Server: title, description, specs)
+ ├─ BuyBox (Client island)
+ │    ├─ VariantPicker (size/color — URL ?size=9&amp;color=red)
+ │    ├─ PriceAndStock (streamed/fetched fresh; short cache)
+ │    ├─ DeliveryEstimate (pincode/ZIP input)
+ │    └─ AddToCartButton (optimistic cart count)
+ ├─ Suspense → Reviews (Server, streamed, paginated)
+ └─ Suspense → Recommendations (lazy on viewport; failure hidden gracefully)
+</code></pre></div>
+
+<h3 id="data-and-api-notes">Data and API notes</h3>
+<ul>
+<li>Variant selection in the <strong>URL</strong> (shareable, SEO canonicalized to the base product).</li>
+<li>Price/stock endpoint tiny and fast: <code>GET /api/products/123/offer?variant=9-red&amp;pincode=411001</code>.</li>
+<li>Money as <strong>integer minor units</strong> (paise/cents) with currency code; format with <code>Intl.NumberFormat</code>.</li>
+<li>Structured data (JSON-LD Product with offers and ratings) for rich search results.</li>
+</ul>
+<h3 id="cart-design">Cart design</h3>
+<ul>
+<li>Guest carts in a cookie/localStorage ID linked to a server cart; merged into the user's cart on login.</li>
+<li>Cart count in header updates optimistically.</li>
+<li><strong>Server re-validates</strong> everything at checkout: prices, stock, coupons, delivery availability. The client's numbers are only a preview.</li>
+</ul>
+<h3 id="checkout-design">Checkout design</h3>
+<ul>
+<li>Minimal steps; guest checkout; address autocomplete; autofill-friendly fields (<code>autocomplete="shipping street-address"</code>, etc.).</li>
+<li><strong>Payments</strong>: use the payment provider's hosted fields/iframe or redirect (Stripe Elements, Razorpay Checkout, Adyen) so card data never touches your servers — reduces PCI scope. Support local methods (UPI in India, wallets).</li>
+<li><strong>Idempotency key per checkout attempt</strong>: double-clicking "Pay" or a retry after a timeout must never charge twice or create two orders.</li>
+<li>Payment result confirmed by the <strong>server via provider webhooks</strong>, not by the client redirect alone (the user may close the tab).</li>
+<li>State machine: <code>cart → address → delivery → payment_pending → (paid | failed | cancelled)</code>; the UI reflects the server's order state, polling or via SSE while pending.</li>
+<li>Security: CSP restricting scripts on checkout pages; no third-party marketing scripts on payment steps; SameSite cookies + CSRF protection.</li>
+</ul>
+<h3 id="performance-targets-and-tactics">Performance targets and tactics</h3>
+<ul>
+<li>LCP image (main product photo) preloaded with <code>fetchpriority="high"</code>, responsive sizes, AVIF.</li>
+<li>JS budget small on product pages: gallery, buy box and cart are the only islands.</li>
+<li>Fonts: one variable font, <code>font-display: swap</code>, preloaded.</li>
+<li>Third-party scripts (analytics, A/B testing, chat) deferred; A/B test variants decided at the edge to avoid flicker.</li>
+</ul>
+<h3 id="handling-flash-sales">Handling flash sales</h3>
+<ul>
+<li>Static pages on CDN absorb traffic; stock/price APIs cached for a few seconds with stale-while-revalidate.</li>
+<li>Virtual waiting room / queue for extreme events.</li>
+<li>Graceful degradation: hide recommendations and reviews under load; keep the buy path alive.</li>
+<li>"Only 3 left" stock indicators are hints; the authoritative check is at order placement (Book 06 covers inventory reservation).</li>
+</ul>
+<hr />
+<div class="admonition challenge">
+<p class="admonition-title">Checkpoint: a product page plan</p>
+<p>Write the RADIO outline for a product page: requirements with performance budgets, which parts are static and cached versus fetched fresh, the data model, the add-to-cart API including errors, and three optimisations. You are ready to continue if price and stock can never be shown from a cache older than your stated freshness limit.</p>
+</div>
+<h2 id="part-2-practice-problems-apply-the-framework-yourself">Part 2: Practice problems (apply the framework yourself)</h2>
+<p>For each, write requirements, architecture diagram, data model, API, and three deep dives. Hints indicate what interviewers usually want discussed.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Key deep dives (hints)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Image carousel / gallery component</strong></td>
+<td>Accessibility (buttons, announcements, pause autoplay), lazy loading neighbors, swipe gestures, responsive images, reduced motion</td>
+</tr>
+<tr>
+<td><strong>Data table / spreadsheet grid</strong></td>
+<td>Virtualization in two dimensions, sticky headers/columns, sorting/filtering on server vs client, keyboard grid navigation (<code>role="grid"</code>), cell editing, large dataset streaming</td>
+</tr>
+<tr>
+<td><strong>Video streaming player (like YouTube)</strong></td>
+<td>Adaptive bitrate (HLS/DASH, MSE), buffering strategy, captions, keyboard controls, picture-in-picture, analytics of watch time, preloading next video, DRM basics</td>
+</tr>
+<tr>
+<td><strong>Photo sharing app (like Instagram) web</strong></td>
+<td>Image upload pipeline (client resize, pre-signed URLs), grid virtualization, filters with canvas/WebGL, offline drafts</td>
+</tr>
+<tr>
+<td><strong>Email client (like Gmail)</strong></td>
+<td>Huge mailbox lists, threading, offline sync with IndexedDB, search, keyboard shortcuts, safe HTML email rendering (sandboxed iframe + sanitization)</td>
+</tr>
+<tr>
+<td><strong>Travel booking (flights/hotels search)</strong></td>
+<td>Long-running search with streaming results, filters in URL, price changes and holds, maps integration, time zones</td>
+</tr>
+<tr>
+<td><strong>Kanban board (like Trello/Jira)</strong></td>
+<td>Drag and drop (accessible alternative with keyboard), optimistic reordering with fractional indexing, real-time multi-user updates, conflict handling</td>
+</tr>
+<tr>
+<td><strong>Food delivery live order tracking</strong></td>
+<td>Real-time location updates (SSE/WebSocket), map rendering performance, battery and data use on mobile, order state machine</td>
+</tr>
+<tr>
+<td><strong>Analytics dashboard</strong></td>
+<td>Many charts, data aggregation on server, lazy-rendering off-screen charts, Web Workers for transforms, export, permissions, time ranges in URL</td>
+</tr>
+<tr>
+<td><strong>Notification system / toasts</strong></td>
+<td>Queueing, priority, deduplication, accessibility (live regions, focus not stolen), persistence, cross-tab sync</td>
+</tr>
+<tr>
+<td><strong>Poll / voting widget embedded on other sites</strong></td>
+<td>Embeddable script or iframe, isolation (Shadow DOM), CSP compatibility, rate-limiting and abuse, tiny bundle size</td>
+</tr>
+<tr>
+<td><strong>AI chat assistant UI</strong></td>
+<td>Token streaming (SSE), cancel generation, markdown rendering safely, code blocks, conversation history, retry/edit message branches, tool-call progress UI (Book 10)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">How to practice</p>
+<p>Time yourself for 45 minutes per problem. Speak out loud or write as if explaining to an interviewer. Afterwards, compare with real products: open their DevTools Network tab and see what they actually do (pagination style, WebSocket vs SSE, image formats, caching headers). This is one of the best ways to learn real-world frontend architecture.</p>
+</div>
+<h2 id="what-comes-next_8">What comes next</h2>
+<p>Book 03 is complete. You can design frontend systems end to end. The next book goes deep into one quality that every design here depended on: performance. Book 04 covers how browsers render, Core Web Vitals, loading, JavaScript cost, caching and a performance culture, with measurements in a real browser.</p>
+<div class="admonition summary">
+<p class="admonition-title">Book 03 summary</p>
+<p>You have a repeatable framework (RADIO) for frontend system design, know how to choose rendering strategies and application architecture, design data flow, APIs, caching, real-time and offline behavior, and address performance, accessibility, internationalization, security and observability. You have seen full designs of an autocomplete, a news feed, a chat app, a collaborative editor and an e-commerce site. Next: <strong>Book 04 — Web Performance Engineering.</strong></p>
+</div>
+<div class="admonition quiz">
+<p class="admonition-title">Quiz</p>
+<ol>
+<li>The product page is statically generated, but stock changes every minute. How do you show correct stock without giving up static HTML?</li>
+<li>Why must the server recompute the order total even though the client showed it?</li>
+<li>The payment provider redirects the user back to your site with <code>?status=success</code>. Why must you not mark the order as paid based on that, and what should you use?</li>
+<li>A user double-clicks "Place order" and the network is slow. How is a duplicate order prevented end to end?</li>
+<li>In the practice problem "video streaming player", name two deep-dive topics you would choose and why.</li>
+</ol>
+</div>
+<h1 id="answers-to-checkpoints-and-quizzes">Answers to Checkpoints and Quizzes</h1>
+<p>Try every checkpoint and quiz before reading these. Each answer explains the reasoning, because the reasoning is what the quiz tests.</p>
+<h2 id="what-frontend-system-design-is-and-a-framework-for-it_1">What Frontend System Design Is, and a Framework for It</h2>
+<p><strong>Checkpoint.</strong> "Fast" is not a requirement; "LCP under 2.5 s at p75 on 4G" is.</p>
+<ol>
+<li>Requirements and scope. You may design for the wrong features (for example, no posting or stories), ignore constraints (SEO, offline, devices) and run out of time on details that do not matter.</li>
+<li>"Public product pages must rank in search" pushes towards SSR/SSG. "Messages must appear within 1 second for both participants" pushes towards WebSocket rather than polling.</li>
+<li>When a user changes their name or avatar, one entity updates and every post displaying it updates consistently; it also avoids duplicate data in memory.</li>
+<li>A server layer owned by the frontend team that shapes APIs for specific screens. It combines several backend calls into one (fewer round trips), and keeps secrets and tokens on the server.</li>
+<li>Requirement clarification, breadth of concerns covered, depth in the important areas, trade-off reasoning, and communication (also user focus).</li>
+</ol>
+<h2 id="rendering-strategy-and-application-architecture_1">Rendering Strategy and Application Architecture</h2>
+<p><strong>Checkpoint.</strong> Static and cached strategies are cheapest; personalised pages need per-request rendering or client fetching.</p>
+<ol>
+<li>Every data request now travels from the edge to the distant database, often several times per page, instead of within one data centre. Edge rendering helps only when the data is also near the edge (or cached there).</li>
+<li>Building 2 million pages takes too long and pages go stale between builds. Use ISR or cached SSR with revalidation by time or by tag when prices change.</li>
+<li>Server Components or islands (no JavaScript for static parts), selective or lazy hydration (hydrate only what is visible or interacted with), and streaming (hydrate parts as they arrive).</li>
+<li>One deployable unit with enforced internal boundaries gives most of the modularity benefit without the runtime cost, version skew and duplicated dependencies of independent frontends.</li>
+<li>Code can be deployed dark and released gradually, then turned off instantly if it misbehaves. Risk: accumulated old flags create untested combinations and dead code unless they are removed.</li>
+</ol>
+<h2 id="data-apis-and-client-server-communication_1">Data, APIs and Client-Server Communication</h2>
+<p><strong>Checkpoint.</strong> With offsets, inserted rows shift every later page; a cursor (for example "items older than ID 57") is stable.</p>
+<ol>
+<li>Newly inserted posts shift the offsets, so items repeat (or are skipped if posts are deleted). Use cursor (keyset) pagination.</li>
+<li>Like: optimistic (low risk, easy to roll back, users expect instant feedback). Money transfer: pessimistic (wait for confirmation; showing success that may be wrong is unacceptable), with an idempotency key.</li>
+<li>Resync from the last received message ID or sequence number, deduplicate by message ID, keep ordering by sequence (sort or buffer gaps), and show connection status while reconnecting.</li>
+<li>Each write sends the version it was based on; the server rejects writes based on an old version (conflict). The user sees a conflict message with both values and chooses (or the app merges automatically for mergeable fields).</li>
+<li>When screens need data from many related entities with different shapes per screen (avoiding over- and under-fetching). It costs query complexity limits, caching difficulty and the risk of expensive queries (N+1 resolvers).</li>
+</ol>
+<h2 id="cross-cutting-concerns-performance-accessibility-i18n-security-observability_1">Cross-Cutting Concerns: Performance, Accessibility, i18n, Security, Observability</h2>
+<p><strong>Checkpoint.</strong> Items like "fast" or "accessible" fail this test; "INP under 200 ms" or "every control reachable with Tab" pass.</p>
+<ol>
+<li>Word order and plural rules differ by language (some have several plural forms). Use ICU message format with placeholders and plural rules (<code>{count, plural, one {# item} other {# items}}</code>) and let translators control the sentence.</li>
+<li>The browser blocks the script. Review it, then allow the specific domain (or use nonces/hashes); keep third-party scripts minimal because they can do anything your own code can.</li>
+<li>The source map for that build, uploaded privately to your error-tracking service. Public source maps reveal your original source code.</li>
+<li>INP (Interaction to Next Paint). RUM tools report INP with the slow interaction's target element and, with long-animation-frame data, the responsible script.</li>
+<li>Version skew. Keep old assets available for a while after deploy, catch chunk-load errors and reload the page (or prompt the user), and use content-hashed file names.</li>
+</ol>
+<h2 id="micro-frontends-and-large-scale-frontend-organization_1">Micro-Frontends and Large-Scale Frontend Organization</h2>
+<p><strong>Checkpoint.</strong> Route-level splits by business domain minimise coordination; shared state should be tiny (user, cart count).</p>
+<ol>
+<li>A modular monolith or monorepo with clear boundaries. Micro-frontends solve organisational scale (many teams needing independent deploys); for one team they add runtime overhead, duplication and complexity with no benefit.</li>
+<li>Larger downloads (two copies of React) and broken behaviour where components or hooks from one React instance are used by another (context and hooks fail across instances).</li>
+<li>Iframes give strong isolation (styles, scripts, failures) but poor performance, layout and accessibility integration. Module Federation shares dependencies and renders natively in one page but gives weak isolation (a crash or CSS leak can affect others).</li>
+<li>A shared store couples teams' release cycles and internal data shapes; URL and events form a small, versioned contract.</li>
+<li>The shell and routing, shared design system, build and deployment pipelines, observability, performance budgets and governance of shared dependencies.</li>
+</ol>
+<h2 id="case-study-design-an-autocomplete-typeahead-component_1">Case Study: Design an Autocomplete / Typeahead Component</h2>
+<p><strong>Checkpoint.</strong> Either abort the previous request or ignore responses whose query no longer equals the input.</p>
+<ol>
+<li>Debounce: send only after the user pauses, which avoids requests for every intermediate prefix. Throttle would send requests during fast typing that are immediately obsolete.</li>
+<li>Typically one request for "laptop" if the user typed continuously. Deleting back to "lap" uses the cached result if "lap" was requested earlier; otherwise one new request.</li>
+<li><code>role="combobox"</code>, <code>aria-expanded</code> (list open), <code>aria-controls</code> (which listbox), <code>aria-activedescendant</code> (which option is highlighted) and <code>aria-autocomplete="list"</code>; the list has <code>role="listbox"</code> and options <code>role="option"</code> with <code>aria-selected</code>.</li>
+<li>Different products need different looks; the hook provides tested behaviour (state, keyboard, ARIA, fetching) and teams supply markup, while the default UI covers the common case.</li>
+<li>Never build HTML strings from the name. Split the text into parts and render them as text nodes (for example wrapping the match in <code>&lt;mark&gt;</code> via elements), so names cannot inject markup (XSS).</li>
+</ol>
+<h2 id="case-study-design-a-social-news-feed_1">Case Study: Design a Social News Feed</h2>
+<p><strong>Checkpoint.</strong> DOM size should not grow with the number of posts loaded; that is the point of virtualisation.</p>
+<ol>
+<li>Inserting content above the user's reading position moves the content they are reading (layout shift) and loses their place. A pill lets them choose when to load the new posts.</li>
+<li>The virtualiser cannot know row positions without heights. Estimate heights, measure rows as they render (for example with <code>ResizeObserver</code>), and correct positions; reserve image space with known aspect ratios.</li>
+<li>The client generates a key once per post attempt and sends it with every retry. The server stores the result for that key and returns it for repeats instead of creating another post.</li>
+<li>Send image dimensions (or aspect ratio) with the API data and set width/height or <code>aspect-ratio</code>; use placeholders of the final size.</li>
+<li>Prefetch the next page when the user nears the end, and media for posts just below the viewport. Too much prefetching wastes data on mobile networks and competes with content the user is waiting for.</li>
+</ol>
+<h2 id="case-studies-chat-application-and-collaborative-document-editor_1">Case Studies: Chat Application and Collaborative Document Editor</h2>
+<p><strong>Checkpoint.</strong> The client-generated message ID makes duplicates detectable; the outbox keeps the message until acknowledged.</p>
+<ol>
+<li>Detect the gap (103–104 missing), request the missing range from the server, and display messages in sequence order (buffering 105 or showing it with a gap indicator until filled).</li>
+<li>OT transforms each incoming operation against concurrent operations (usually with a central server ordering them) so positions are adjusted. CRDTs give every character a unique, ordered identity so concurrent inserts merge deterministically without transformation; all replicas converge.</li>
+<li>Chat sends and receives frequently in both directions (messages, typing indicators, read receipts); WebSocket gives one bidirectional low-latency channel. SSE is one-way.</li>
+<li>Duplicate notifications and duplicate connections (double load), and inconsistent unread state. Use one shared connection through a SharedWorker or a leader tab with BroadcastChannel.</li>
+<li>Anchor comments to relative positions (CRDT item IDs or positions that are transformed with edits) instead of absolute character offsets.</li>
+</ol>
+<h2 id="case-studies-e-commerce-product-page-and-checkout-plus-practice-problems_1">Case Studies: E-commerce Product Page and Checkout, Plus Practice Problems</h2>
+<p><strong>Checkpoint.</strong> The plan should separate cacheable content from per-request data and name the freshness limit explicitly.</p>
+<ol>
+<li>Serve the static page (description, images) and fetch price and stock on the client or stream them from the server with a short cache (or no cache), showing a skeleton for that region.</li>
+<li>The client can be modified; prices, discounts, taxes and stock must be computed from server data to prevent tampering and stale prices.</li>
+<li>Redirect parameters can be forged or the redirect can be lost. Confirm payment from the provider's signed webhook (and/or by querying the provider's API) on the server.</li>
+<li>Disable the button while submitting, and send one idempotency key per checkout attempt; the server stores the result for that key and returns it for repeats.</li>
+<li>Adaptive bitrate streaming (choosing quality from bandwidth to avoid stalls) and buffering/preloading strategy; also accessibility of controls and captions, or memory use for long sessions.</li>
+</ol></main></body></html>

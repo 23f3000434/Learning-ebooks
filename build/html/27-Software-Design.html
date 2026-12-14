@@ -1,0 +1,1930 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Software Design and Architecture</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 27</div>
+      <h1 class="cover-title">Software Design and Architecture</h1>
+      <div class="cover-subtitle">Coupling, cohesion and information hiding; SOLID and design patterns with real code; domain modelling and domain-driven design; layered, hexagonal, modular-monolith, microservice and event-driven architectures; API and schema evolution; refactoring legacy code; and the practices that keep large codebases healthy.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#design-principles-complexity-coupling-cohesion-and-information-hiding">Design Principles: Complexity, Coupling, Cohesion and Information Hiding</a><ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-good-design-minimizes-the-amount-of-code-and-knowledge-involved-in-each-likely-change-by-grouping-what-changes-together-separating-what-changes-independently-and-hiding-decisions-behind-stable-interfaces">First principle: good design minimizes the amount of code and knowledge involved in each likely change — by grouping what changes together, separating what changes independently, and hiding decisions behind stable interfaces</a></li>
+<li><a href="#complexity">Complexity</a></li>
+<li><a href="#coupling-and-cohesion">Coupling and cohesion</a></li>
+<li><a href="#information-hiding-and-deep-modules">Information hiding and deep modules</a></li>
+<li><a href="#abstraction-and-its-costs">Abstraction and its costs</a></li>
+<li><a href="#solid-with-concrete-examples">SOLID, with concrete examples</a></li>
+<li><a href="#other-principles-worth-naming">Other principles worth naming</a></li>
+<li><a href="#design-is-about-trade-offs-documented">Design is about trade-offs, documented</a></li>
+</ul>
+</li>
+<li><a href="#design-patterns-in-modern-code">Design Patterns in Modern Code</a><ul>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-a-pattern-is-a-named-solution-to-a-recurring-design-problem-in-a-given-context-use-one-when-you-have-its-problem-and-prefer-the-simplest-form-your-language-allows-often-a-function-an-interface-or-a-sealed-type">First principle: a pattern is a named solution to a recurring design problem in a given context; use one when you have its problem, and prefer the simplest form your language allows — often a function, an interface or a sealed type</a></li>
+<li><a href="#creational-patterns">Creational patterns</a></li>
+<li><a href="#structural-patterns">Structural patterns</a></li>
+<li><a href="#behavioural-patterns">Behavioural patterns</a></li>
+<li><a href="#patterns-for-resilience-and-integration">Patterns for resilience and integration</a></li>
+<li><a href="#anti-patterns">Anti-patterns</a></li>
+</ul>
+</li>
+<li><a href="#domain-modelling-and-domain-driven-design">Domain Modelling and Domain-Driven Design</a><ul>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-model-the-business-in-code-using-the-language-of-its-experts-enforce-invariants-inside-small-consistency-boundaries-and-split-the-system-where-the-meaning-of-words-changes">First principle: model the business in code using the language of its experts, enforce invariants inside small consistency boundaries, and split the system where the meaning of words changes</a></li>
+<li><a href="#ubiquitous-language">Ubiquitous language</a></li>
+<li><a href="#building-blocks">Building blocks</a></li>
+<li><a href="#strategic-design-bounded-contexts">Strategic design: bounded contexts</a></li>
+<li><a href="#discovering-the-domain">Discovering the domain</a></li>
+<li><a href="#when-ddd-is-overkill">When DDD is overkill</a></li>
+</ul>
+</li>
+<li><a href="#architecture-styles-layers-hexagons-modular-monoliths-microservices-and-events">Architecture Styles: Layers, Hexagons, Modular Monoliths, Microservices and Events</a><ul>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-architecture-is-the-set-of-structural-decisions-that-are-costly-to-reverse-chosen-to-meet-the-systems-most-important-quality-attributes-and-every-style-trades-some-qualities-for-others">First principle: architecture is the set of structural decisions that are costly to reverse, chosen to meet the system's most important quality attributes — and every style trades some qualities for others</a></li>
+<li><a href="#quality-attributes-drive-architecture">Quality attributes drive architecture</a></li>
+<li><a href="#layered-architecture">Layered architecture</a></li>
+<li><a href="#hexagonal-architecture-ports-and-adapters-clean-and-onion-architecture">Hexagonal architecture (ports and adapters), clean and onion architecture</a></li>
+<li><a href="#modular-monolith">Modular monolith</a></li>
+<li><a href="#microservices">Microservices</a></li>
+<li><a href="#event-driven-architecture">Event-driven architecture</a></li>
+<li><a href="#serverless-and-other-styles">Serverless and other styles</a></li>
+<li><a href="#documenting-architecture">Documenting architecture</a></li>
+</ul>
+</li>
+<li><a href="#evolving-software-api-and-schema-evolution-refactoring-and-legacy-code">Evolving Software: API and Schema Evolution, Refactoring and Legacy Code</a><ul>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-change-systems-in-small-backward-compatible-steps-that-are-each-safe-to-deploy-and-to-roll-back-expand-first-migrate-then-contract-and-make-behaviour-verifiable-before-changing-structure">First principle: change systems in small, backward-compatible steps that are each safe to deploy and to roll back — expand first, migrate, then contract — and make behaviour verifiable before changing structure</a></li>
+<li><a href="#api-evolution">API evolution</a></li>
+<li><a href="#schema-evolution-for-events-and-messages">Schema evolution for events and messages</a></li>
+<li><a href="#database-schema-evolution-without-downtime">Database schema evolution without downtime</a></li>
+<li><a href="#feature-flags">Feature flags</a></li>
+<li><a href="#refactoring">Refactoring</a></li>
+<li><a href="#working-with-legacy-code">Working with legacy code</a></li>
+<li><a href="#technical-debt">Technical debt</a></li>
+</ul>
+</li>
+<li><a href="#engineering-at-scale-codebases-reviews-documentation-and-team-structure">Engineering at Scale: Codebases, Reviews, Documentation and Team Structure</a><ul>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-the-structure-of-the-organization-and-its-tooling-shapes-the-structure-of-the-software-so-design-teams-repositories-ownership-and-feedback-loops-as-deliberately-as-code">First principle: the structure of the organization and its tooling shapes the structure of the software, so design teams, repositories, ownership and feedback loops as deliberately as code</a></li>
+<li><a href="#conways-law-and-team-topologies">Conway's law and team topologies</a></li>
+<li><a href="#monorepo-or-polyrepo">Monorepo or polyrepo</a></li>
+<li><a href="#dependency-management">Dependency management</a></li>
+<li><a href="#code-review">Code review</a></li>
+<li><a href="#documentation-that-stays-useful">Documentation that stays useful</a></li>
+<li><a href="#coding-standards-and-consistency">Coding standards and consistency</a></li>
+<li><a href="#measuring-engineering-effectiveness">Measuring engineering effectiveness</a></li>
+<li><a href="#trunk-based-development">Trunk-based development</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="design-principles-complexity-coupling-cohesion-and-information-hiding">Design Principles: Complexity, Coupling, Cohesion and Information Hiding</h1>
+<h2 id="the-problem">The problem</h2>
+<p>In the first month of a project, any design works. By year three, adding a discount type touches 14 files, a change in billing breaks notifications, and nobody dares to modify the <code>OrderManager</code> class with 6,000 lines. The cost of software is mostly the cost of <strong>changing</strong> it, and design is the set of decisions that determines that cost. Senior engineers are distinguished less by knowing patterns than by recognizing which structures will make future changes cheap or expensive.</p>
+<h2 id="first-principle-good-design-minimizes-the-amount-of-code-and-knowledge-involved-in-each-likely-change-by-grouping-what-changes-together-separating-what-changes-independently-and-hiding-decisions-behind-stable-interfaces">First principle: good design minimizes the amount of code and knowledge involved in each likely change — by grouping what changes together, separating what changes independently, and hiding decisions behind stable interfaces</h2>
+<h2 id="complexity">Complexity</h2>
+<p>John Ousterhout (<em>A Philosophy of Software Design</em>) defines complexity as anything in the structure of a system that makes it hard to understand and modify. It shows up as:</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Change amplification</strong></td>
+<td>Changing the date format requires editing 40 templates</td>
+</tr>
+<tr>
+<td><strong>Cognitive load</strong></td>
+<td>To call <code>createOrder</code> correctly you must know to call <code>validateCart</code>, <code>lockInventory</code> and <code>initPaymentContext</code> first, in that order</td>
+</tr>
+<tr>
+<td><strong>Unknown unknowns</strong></td>
+<td>It is not obvious which code must change, or what a change might break</td>
+</tr>
+</tbody>
+</table>
+<p>Its two root causes are <strong>dependencies</strong> (code that cannot be understood or changed in isolation) and <strong>obscurity</strong> (important information that is not obvious). Every principle in this chapter reduces one of these.</p>
+<h2 id="coupling-and-cohesion">Coupling and cohesion</h2>
+<p><strong>Coupling</strong> measures how much one module depends on the internals of another. <strong>Cohesion</strong> measures how strongly the elements inside one module belong together. You want <strong>low coupling and high cohesion</strong>: a change should be local to one module.</p>
+<p>Forms of coupling, from worst to most acceptable:</p>
+<table>
+<thead>
+<tr>
+<th>Coupling</th>
+<th>Example</th>
+<th>Why it hurts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Content</td>
+<td>Module A modifies B's private fields via reflection or shared memory</td>
+<td>Any internal change in B breaks A</td>
+</tr>
+<tr>
+<td>Common (global)</td>
+<td>Many modules read and write a global mutable <code>config</code> or a shared database table</td>
+<td>Changes ripple unpredictably; hard to test</td>
+</tr>
+<tr>
+<td>Control</td>
+<td><code>render(data, mode = 3)</code>, where 3 means "print without header, compact"</td>
+<td>Caller knows the callee's internal branches</td>
+</tr>
+<tr>
+<td>Stamp</td>
+<td>Passing a whole <code>User</code> object when only the email is needed</td>
+<td>Depends on structure it does not use</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Passing only the values needed (<code>sendEmail(address, subject, body)</code>)</td>
+<td>Minimal</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>Communication through events or messages with an agreed schema</td>
+<td>Minimal at run time; needs schema discipline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Temporal coupling</strong> (things must happen in a specific order) and <strong>deployment coupling</strong> (services that must be released together) are the forms that hurt most in distributed systems.</p>
+<p>Cohesion example:</p>
+<div class="highlight"><pre><span></span><code>utils/
+  helpers.ts      formatDate(), calculateTax(), retryFetch(), slugify(), parseCsv()   ← low cohesion: unrelated reasons to change
+billing/
+  tax.ts          taxRateFor(region), applyTax(lines, region), TaxExemption     ← high cohesion: one concept
+</code></pre></div>
+
+<p>A <code>utils</code> or <code>common</code> module that everything imports is a warning sign. It changes for every reason and couples everything to everything.</p>
+<h2 id="information-hiding-and-deep-modules">Information hiding and deep modules</h2>
+<p>David Parnas (1972) proposed decomposing systems by <strong>design decisions likely to change</strong>, hiding each decision inside a module behind an interface that does not reveal it. The decision might be a data format, an algorithm, a storage engine or a third-party API.</p>
+<p>Ousterhout's corollary is to prefer <strong>deep modules</strong>: a simple interface over a large amount of functionality. Shallow modules have interfaces almost as complex as their implementations.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// shallow: the caller must understand and orchestrate everything</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">openSync</span><span class="p">(</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="s2">"r"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Buffer</span><span class="p">.</span><span class="nx">alloc</span><span class="p">(</span><span class="nx">stat</span><span class="p">.</span><span class="nx">size</span><span class="p">);</span>
+<span class="nx">fs</span><span class="p">.</span><span class="nx">readSync</span><span class="p">(</span><span class="nx">file</span><span class="p">,</span><span class="w"> </span><span class="nx">buffer</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">stat</span><span class="p">.</span><span class="nx">size</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="nx">fs</span><span class="p">.</span><span class="nx">closeSync</span><span class="p">(</span><span class="nx">file</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TextDecoder</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">).</span><span class="nx">decode</span><span class="p">(</span><span class="nx">buffer</span><span class="p">);</span>
+
+<span class="c1">// deep: one call hides buffering, encoding, errors and cleanup</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fs</span><span class="p">.</span><span class="nx">promises</span><span class="p">.</span><span class="nx">readFile</span><span class="p">(</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="s2">"utf8"</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Unix file I/O is the classic deep module. Five calls (<code>open</code>, <code>read</code>, <code>write</code>, <code>lseek</code>, <code>close</code>) hide disk layouts, caching, scheduling, permissions, devices and network file systems (Book 17).</p>
+<p>Applying it to application code:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// leaks the decision "we store money as floats in a JSON column"</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nx">OrderRepo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">getRaw</span><span class="p">(</span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// hides storage format and mapping; callers work with domain types</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nx">OrderRepository</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">findById</span><span class="p">(</span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderId</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Order</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">save</span><span class="p">(</span><span class="nx">order</span><span class="o">:</span><span class="w"> </span><span class="kt">Order</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>Information leakage</strong> happens when one decision is reflected in several modules. For example, the CSV column order might be known by both the exporter and the importer, or the retry policy hard-coded in every caller. Find each such decision and give it one home.</p>
+<h2 id="abstraction-and-its-costs">Abstraction and its costs</h2>
+<p>An <strong>abstraction</strong> is a simplified view that omits details. A good one omits details that callers do not need, and a bad one omits details they do need. Joel Spolsky's "Law of Leaky Abstractions" says that all non-trivial abstractions leak. ORMs hide SQL until you hit the N+1 problem (Book 26, Chapter 6), and RPC frameworks make remote calls look local until the network fails (Book 22).</p>
+<p>Rules of thumb:</p>
+<ul>
+<li>Do not abstract until you have <strong>three</strong> concrete cases ("rule of three"). A premature abstraction built from one example encodes the wrong axis of variation.</li>
+<li><strong>Duplication is cheaper than the wrong abstraction</strong> (Sandi Metz). If a shared function accumulates boolean flags for each caller (<code>format(x, isInvoice, skipTax, legacyMode)</code>), inline it back into its callers and re-extract along the real seams.</li>
+<li>Make abstractions honest about cost and failure. An interface whose method performs network I/O should be async and return typed errors, not look like a field access.</li>
+</ul>
+<h2 id="solid-with-concrete-examples">SOLID, with concrete examples</h2>
+<p>SOLID (Robert C. Martin) packages several of these ideas for object-oriented code. Each principle is useful when applied to an actual change, and harmful when applied as ritual.</p>
+<h3 id="single-responsibility-principle">Single Responsibility Principle</h3>
+<p>"A module should have one reason to change": one <strong>actor</strong> or source of change.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// two reasons to change: pricing rules (sales team) and PDF layout (finance team)</span>
+<span class="kd">class</span> <span class="nc">Invoice</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Money</span><span class="w"> </span><span class="nf">total</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="nf">renderPdf</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// split by reason for change</span>
+<span class="kd">class</span> <span class="nc">Invoice</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Money</span><span class="w"> </span><span class="nf">total</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span> <span class="nc">InvoicePdfRenderer</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="n">Invoice</span><span class="w"> </span><span class="n">invoice</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<h3 id="openclosed-principle">Open–Closed Principle</h3>
+<p>"Open for extension, closed for modification." New behaviour should be added by adding code, not by editing a central <code>switch</code> in many places.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// every new payment method edits this function (and the 5 others like it)</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">fee</span><span class="p">(</span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">method</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"card"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">amount</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.02</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">method</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"upi"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">method</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"wallet"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">amount</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.01</span><span class="p">;</span>
+<span class="w">  </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s2">"unknown method"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// each method is a separate implementation; adding one does not modify existing code</span>
+<span class="kd">interface</span><span class="w"> </span><span class="nx">PaymentMethod</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">fee</span><span class="p">(</span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">Money</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">Money</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">authorize</span><span class="p">(</span><span class="nx">req</span><span class="o">:</span><span class="w"> </span><span class="kt">AuthRequest</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">AuthResult</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">methods</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">PaymentMethod</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">card</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nx">Card</span><span class="p">(),</span><span class="w"> </span><span class="nx">upi</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nx">Upi</span><span class="p">(),</span><span class="w"> </span><span class="nx">wallet</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nx">Wallet</span><span class="p">()</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p>There is a counterpoint. With a <strong>closed</strong> set of variants and many operations over them, a sealed type with exhaustive <code>switch</code> (Book 26, Chapter 1) is better: the compiler tells you every place that needs updating. This is the <strong>expression problem</strong>. Polymorphism makes adding types easy and adding operations hard, and pattern matching does the opposite. Choose based on which axis changes more often.</p>
+<h3 id="liskov-substitution-principle">Liskov Substitution Principle</h3>
+<p>Subtypes must be usable wherever their base type is expected <strong>without surprising the caller</strong>: no stronger preconditions, no weaker postconditions, no new exceptions.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span> <span class="nc">Rectangle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setWidth</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">w</span><span class="p">);</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setHeight</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">h</span><span class="p">);</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">area</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span> <span class="nc">Square</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Rectangle</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// setWidth also changes height</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setWidth</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">w</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">super</span><span class="p">.</span><span class="na">setWidth</span><span class="p">(</span><span class="n">w</span><span class="p">);</span><span class="w"> </span><span class="kd">super</span><span class="p">.</span><span class="na">setHeight</span><span class="p">(</span><span class="n">w</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">stretch</span><span class="p">(</span><span class="n">Rectangle</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">setWidth</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">setHeight</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span><span class="w"> </span><span class="k">assert</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">area</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// fails for Square</span>
+</code></pre></div>
+
+<p>Real-world LSP violations include:</p>
+<ul>
+<li>a read-only <code>List</code> implementation that throws on <code>add</code> (Java's <code>List.of</code> does exactly this, a documented compromise);</li>
+<li>a cache that implements <code>Repository</code> but returns stale data where callers assume fresh data;</li>
+<li>a "null object" that silently drops writes that callers expect to persist.</li>
+</ul>
+<h3 id="interface-segregation-principle">Interface Segregation Principle</h3>
+<p>Clients should not depend on methods they do not use. A 40-method <code>UserService</code> interface forces every fake in tests to implement all 40, and couples unrelated clients. Split it by client need, for example into <code>UserLookup</code>, <code>UserRegistration</code> and <code>UserAdmin</code>. In TypeScript and Go, define small interfaces <strong>at the consumer</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// the consumer declares only what it needs; any type with this method satisfies it</span>
+<span class="kd">type</span><span class="w"> </span><span class="nx">OrderLoader</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">Load</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nx">Order</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="kd">func</span><span class="w"> </span><span class="nx">ShipOrder</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">loader</span><span class="w"> </span><span class="nx">OrderLoader</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<h3 id="dependency-inversion-principle">Dependency Inversion Principle</h3>
+<p>High-level policy should not depend on low-level details. Both should depend on abstractions owned by the high-level side.</p>
+<div class="highlight"><pre><span></span><code>without DIP:  CheckoutService ──► PostgresOrderTable, StripeHttpClient     (business logic imports infrastructure)
+with DIP:     CheckoutService ──► OrderRepository, PaymentGateway (interfaces in the domain)
+              PostgresOrderRepository, StripePaymentGateway ──► implement them (infrastructure depends on domain)
+</code></pre></div>
+
+<p>DIP is the foundation of hexagonal and clean architecture (Chapter 4). It makes business logic testable with in-memory fakes, and lets you replace infrastructure without touching it.</p>
+<h2 id="other-principles-worth-naming">Other principles worth naming</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Meaning</th>
+<th>Caveat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DRY</strong> (Don't Repeat Yourself)</td>
+<td>Every piece of <strong>knowledge</strong> has one authoritative representation</td>
+<td>About knowledge, not text: two identical-looking functions that change for different reasons are not duplication</td>
+</tr>
+<tr>
+<td><strong>KISS</strong></td>
+<td>Prefer the simplest design that works</td>
+<td>Simple ≠ easy: a simple design may take more thought</td>
+</tr>
+<tr>
+<td><strong>YAGNI</strong></td>
+<td>Do not build for hypothetical future requirements</td>
+<td>Does not apply to decisions that are expensive to reverse (data models, public APIs, security)</td>
+</tr>
+<tr>
+<td><strong>Law of Demeter</strong></td>
+<td>Talk to immediate collaborators, not strangers: avoid <code>order.getCustomer().getAddress().getCity().getTaxZone()</code></td>
+<td>Data structures (DTOs, records) are exempt; it applies to objects with behaviour</td>
+</tr>
+<tr>
+<td><strong>Tell, don't ask</strong></td>
+<td>Ask objects to do work instead of extracting their state and deciding outside</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Composition over inheritance</strong></td>
+<td>Build behaviour by combining objects, not deep class trees</td>
+<td>Inheritance is fine for genuine is-a relations with a stable base</td>
+</tr>
+<tr>
+<td><strong>Make illegal states unrepresentable</strong></td>
+<td>Use types so invalid combinations cannot be constructed</td>
+<td>Sealed types, value objects, non-empty lists</td>
+</tr>
+<tr>
+<td><strong>Functional core, imperative shell</strong></td>
+<td>Pure functions for decisions; a thin outer layer performs I/O</td>
+<td>Makes most logic trivially testable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="functional-core-imperative-shell-an-example">Functional core, imperative shell: an example</h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// pure core: no I/O, deterministic, easy to test exhaustively</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">decideRefund</span><span class="p">(</span><span class="nx">order</span><span class="o">:</span><span class="w"> </span><span class="kt">Order</span><span class="p">,</span><span class="w"> </span><span class="nx">request</span><span class="o">:</span><span class="w"> </span><span class="kt">RefundRequest</span><span class="p">,</span><span class="w"> </span><span class="nx">now</span><span class="o">:</span><span class="w"> </span><span class="kt">Date</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">RefundDecision</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"delivered"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"rejected"</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="o">:</span><span class="w"> </span><span class="s2">"not delivered"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">days</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">now</span><span class="p">.</span><span class="nx">getTime</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">deliveredAt</span><span class="p">.</span><span class="nx">getTime</span><span class="p">())</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">86</span><span class="nx">_400_000</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">days</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">30</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"rejected"</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="o">:</span><span class="w"> </span><span class="s2">"outside 30-day window"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">request</span><span class="p">.</span><span class="nx">amountCents</span><span class="p">,</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">paidCents</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">refundedCents</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span><span class="w"> </span><span class="nx">amountCents</span><span class="o">:</span><span class="w"> </span><span class="kt">amount</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"rejected"</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="o">:</span><span class="w"> </span><span class="s2">"nothing to refund"</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+
+<span class="c1">// imperative shell: loads data, calls the core, performs effects</span>
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">handleRefund</span><span class="p">(</span><span class="nx">req</span><span class="o">:</span><span class="w"> </span><span class="kt">RefundRequest</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">orders</span><span class="p">.</span><span class="nx">findById</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">orderId</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">decideRefund</span><span class="p">(</span><span class="nx">order</span><span class="p">,</span><span class="w"> </span><span class="nx">req</span><span class="p">,</span><span class="w"> </span><span class="nx">clock</span><span class="p">.</span><span class="nx">now</span><span class="p">());</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">decision</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">payments</span><span class="p">.</span><span class="nx">refund</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">paymentId</span><span class="p">,</span><span class="w"> </span><span class="nx">decision</span><span class="p">.</span><span class="nx">amountCents</span><span class="p">);</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">orders</span><span class="p">.</span><span class="nx">recordRefund</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">decision</span><span class="p">.</span><span class="nx">amountCents</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">decision</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The core function takes the current time as a parameter instead of reading the clock, so tests cover every rule without mocks.</p>
+<h2 id="design-is-about-trade-offs-documented">Design is about trade-offs, documented</h2>
+<p>No principle is absolute. SRP can fragment code into hundreds of tiny classes, and DRY can create coupling across services. Experienced engineers state the trade-off explicitly:</p>
+<blockquote>
+<p>"We accept duplicating the address validation in the mobile app and the API, because coupling their release cycles would cost more than the duplication."</p>
+</blockquote>
+<p>Record such decisions in <strong>Architecture Decision Records</strong> (Chapter 4).</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Complexity appears as change amplification, cognitive load and unknown unknowns, caused by dependencies and obscurity.</li>
+<li>Aim for low coupling (prefer data and message coupling; avoid content, global, control and temporal coupling) and high cohesion (group by reason to change; distrust <code>utils</code>).</li>
+<li>Hide design decisions likely to change behind deep modules with simple interfaces; avoid information leakage.</li>
+<li>Abstract after three cases; duplication is cheaper than the wrong abstraction; abstractions leak, so make costs visible.</li>
+<li>SOLID applied to real changes: one reason to change, extension without modification (or sealed types for closed sets — the expression problem), substitutable subtypes, client-specific interfaces, dependencies pointing toward policy.</li>
+<li>DRY is about knowledge; YAGNI except for hard-to-reverse decisions; Law of Demeter, composition, illegal states unrepresentable, functional core with imperative shell.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Pick a module in a codebase you know and list the design decisions it hides and the ones it leaks.</li>
+<li>Find a function with boolean flag parameters, inline it into its callers, and re-extract along the actual variations.</li>
+<li>Refactor a <code>switch</code> over payment types into polymorphic implementations, then rewrite it as a sealed type with exhaustive pattern matching; list which future changes each version makes easier.</li>
+<li>Rewrite an I/O-heavy business function as a pure core plus imperative shell and write table-driven tests for the core.</li>
+<li>Write an ADR for a past design decision in your project, including the alternatives considered and consequences.</li>
+</ol>
+</div>
+<h1 id="design-patterns-in-modern-code">Design Patterns in Modern Code</h1>
+<h2 id="the-problem_1">The problem</h2>
+<p>The 1994 "Gang of Four" book catalogued 23 patterns, and interviews still ask about them. Yet many codebases misuse them: an <code>AbstractSingletonProxyFactoryBean</code> hierarchy where a function would do, or a Visitor where a <code>switch</code> over a sealed type is clearer. Patterns are worth knowing because they name recurring solutions and their trade-offs, and because frameworks are built from them: Spring, React, Express middleware, Kafka clients. You should be able to recognize them in libraries, apply the few that matter often, and know when a language feature has replaced one.</p>
+<h2 id="first-principle-a-pattern-is-a-named-solution-to-a-recurring-design-problem-in-a-given-context-use-one-when-you-have-its-problem-and-prefer-the-simplest-form-your-language-allows-often-a-function-an-interface-or-a-sealed-type">First principle: a pattern is a named solution to a recurring design problem in a given context; use one when you have its problem, and prefer the simplest form your language allows — often a function, an interface or a sealed type</h2>
+<h2 id="creational-patterns">Creational patterns</h2>
+<h3 id="factory-functions-and-factory-methods">Factory functions and factory methods</h3>
+<p>Encapsulate <strong>which</strong> concrete type to create and how to build it.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">Storage</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">put</span><span class="p">(</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">Uint8Array</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">get</span><span class="p">(</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nb">Uint8Array</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">createStorage</span><span class="p">(</span><span class="nx">config</span><span class="o">:</span><span class="w"> </span><span class="kt">StorageConfig</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">Storage</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">kind</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"s3"</span><span class="o">:</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">S3Storage</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">S3Client</span><span class="p">({</span><span class="w"> </span><span class="nx">region</span><span class="o">:</span><span class="w"> </span><span class="kt">config.region</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">bucket</span><span class="p">);</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"gcs"</span><span class="o">:</span><span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GcsStorage</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">bucket</span><span class="p">);</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s2">"local"</span><span class="o">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">LocalDiskStorage</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">directory</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Callers depend on <code>Storage</code>, and the configuration decides the implementation. Static factory methods (<code>Duration.ofSeconds(5)</code>, <code>List.of(...)</code>, <code>Money.ofCents(1999, "INR")</code>) have names, can return cached instances or subtypes, and can validate their arguments.</p>
+<h3 id="builder">Builder</h3>
+<p>Builds objects with many optional parameters, or objects that must be valid once constructed.</p>
+<div class="highlight"><pre><span></span><code><span class="n">HttpRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HttpRequest</span><span class="p">.</span><span class="na">newBuilder</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">uri</span><span class="p">(</span><span class="n">URI</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="s">"https://api.example.com/orders"</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">timeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">.</span><span class="na">ofSeconds</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">header</span><span class="p">(</span><span class="s">"Content-Type"</span><span class="p">,</span><span class="w"> </span><span class="s">"application/json"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">POST</span><span class="p">(</span><span class="n">HttpRequest</span><span class="p">.</span><span class="na">BodyPublishers</span><span class="p">.</span><span class="na">ofString</span><span class="p">(</span><span class="n">json</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">();</span><span class="w">                                   </span><span class="c1">// immutable request; validation happens here</span>
+</code></pre></div>
+
+<p>In TypeScript and Python, an options object with defaults (<code>createClient({ timeoutMs: 2000 })</code>) or keyword arguments usually replaces builders. Test-data builders (<code>anOrder().withStatus(PAID).withLines(3).build()</code>) make tests readable.</p>
+<h3 id="singleton-and-why-to-avoid-it">Singleton, and why to avoid it</h3>
+<p>A singleton guarantees one instance with global access. The single instance is often fine: a connection pool or a configured HTTP client should be shared. The <strong>global access</strong> is the problem, because it creates hidden dependencies, shared mutable state and code that is hard to test. Create one instance at startup in the composition root and pass it explicitly, or let a DI container manage it (Spring beans are singletons by default without being global variables).</p>
+<h3 id="dependency-injection">Dependency injection</h3>
+<p>Dependency injection is not a GoF pattern, but it is the most important creational technique in modern code. Objects receive their dependencies instead of constructing them.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// composition root: the only place that knows concrete classes</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">PgPool</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">databaseUrl</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">orders</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">PgOrderRepository</span><span class="p">(</span><span class="nx">db</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">payments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">StripeGateway</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">stripeKey</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">timeoutMs</span><span class="o">:</span><span class="w"> </span><span class="kt">3000</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">checkout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">CheckoutService</span><span class="p">(</span><span class="nx">orders</span><span class="p">,</span><span class="w"> </span><span class="nx">payments</span><span class="p">,</span><span class="w"> </span><span class="nx">systemClock</span><span class="p">);</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">post</span><span class="p">(</span><span class="s2">"/checkout"</span><span class="p">,</span><span class="w"> </span><span class="nx">checkoutHandler</span><span class="p">(</span><span class="nx">checkout</span><span class="p">));</span>
+
+<span class="c1">// test: inject fakes</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">checkout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">CheckoutService</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">InMemoryOrders</span><span class="p">(),</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FakeGateway</span><span class="p">({</span><span class="w"> </span><span class="nx">decline</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="nx">fixedClock</span><span class="p">(</span><span class="s2">"2026-01-01"</span><span class="p">));</span>
+</code></pre></div>
+
+<h2 id="structural-patterns">Structural patterns</h2>
+<h3 id="adapter">Adapter</h3>
+<p>An adapter converts one interface into the one your code expects. Use one at every boundary with a third-party API, so that vendor types do not spread through your code.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">PaymentGateway</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">charge</span><span class="p">(</span><span class="nx">req</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">amountCents</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">idempotencyKey</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">})</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">ChargeResult</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nx">StripeGateway</span><span class="w"> </span><span class="k">implements</span><span class="w"> </span><span class="nx">PaymentGateway</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kr">constructor</span><span class="p">(</span><span class="k">private</span><span class="w"> </span><span class="nx">stripe</span><span class="o">:</span><span class="w"> </span><span class="kt">Stripe</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">charge</span><span class="p">(</span><span class="nx">req</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">intent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">stripe</span><span class="p">.</span><span class="nx">paymentIntents</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">req.amountCents</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="kt">req.currency.toLowerCase</span><span class="p">(),</span><span class="w"> </span><span class="nx">payment_method</span><span class="o">:</span><span class="w"> </span><span class="kt">req.token</span><span class="p">,</span><span class="w"> </span><span class="nx">confirm</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nx">idempotencyKey</span><span class="o">:</span><span class="w"> </span><span class="kt">req.idempotencyKey</span><span class="w"> </span><span class="p">});</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">,</span><span class="w"> </span><span class="nx">reference</span><span class="o">:</span><span class="w"> </span><span class="kt">intent.id</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">Stripe</span><span class="p">.</span><span class="nx">errors</span><span class="p">.</span><span class="nx">StripeCardError</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"declined"</span><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="o">:</span><span class="w"> </span><span class="kt">e.code</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s2">"card_error"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">      </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GatewayUnavailable</span><span class="p">(</span><span class="s2">"stripe"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">cause</span><span class="o">:</span><span class="w"> </span><span class="kt">e</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Switching providers or adding a second one means writing another adapter. The domain logic and tests stay unchanged. Domain-driven design calls this the <strong>anti-corruption layer</strong> (Chapter 3).</p>
+<h3 id="decorator">Decorator</h3>
+<p>A decorator wraps an object that has the same interface and adds behaviour such as caching, retries, metrics, logging or authorization.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nx">TimedGateway</span><span class="w"> </span><span class="k">implements</span><span class="w"> </span><span class="nx">PaymentGateway</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kr">constructor</span><span class="p">(</span><span class="k">private</span><span class="w"> </span><span class="nx">inner</span><span class="o">:</span><span class="w"> </span><span class="kt">PaymentGateway</span><span class="p">,</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="nx">metrics</span><span class="o">:</span><span class="w"> </span><span class="kt">Metrics</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">charge</span><span class="p">(</span><span class="nx">req</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">inner</span><span class="p">.</span><span class="nx">charge</span><span class="p">(</span><span class="nx">req</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">metrics</span><span class="p">.</span><span class="nx">histogram</span><span class="p">(</span><span class="s2">"payment_charge_ms"</span><span class="p">,</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">start</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">gateway</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TimedGateway</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">RetryingGateway</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">StripeGateway</span><span class="p">(</span><span class="nx">stripe</span><span class="p">),</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">attempts</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="w"> </span><span class="p">}),</span><span class="w"> </span><span class="nx">metrics</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Decorators compose without changing the wrapped class. Java I/O streams (<code>new BufferedReader(new InputStreamReader(socket.getInputStream()))</code>), HTTP middleware and Spring's proxies (Book 26, Chapter 6) are decorators.</p>
+<h3 id="facade">Facade</h3>
+<p>A facade gives one simple interface over a complicated subsystem. For example, <code>checkout.placeOrder(cart)</code> coordinates inventory, pricing, payment and notification modules. It is useful at module boundaries. Be careful that it does not become a god object that does everything.</p>
+<h3 id="proxy">Proxy</h3>
+<p>A proxy has the same interface as the real object and controls access to it: lazy loading (Hibernate entity proxies), remote calls (gRPC stubs), access control, or caching. It differs from a decorator in intent, controlling access rather than adding behaviour, and the structure is often identical.</p>
+<h3 id="composite">Composite</h3>
+<p>A composite treats individual objects and groups of objects uniformly through a tree. Examples are UI component trees, file systems, organization hierarchies and pricing rules made of sub-rules. React's component tree is a composite.</p>
+<h2 id="behavioural-patterns">Behavioural patterns</h2>
+<h3 id="strategy">Strategy</h3>
+<p>A strategy is a family of interchangeable algorithms selected at run time. In modern languages, it is often just a function:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">ShippingCost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">order</span><span class="o">:</span><span class="w"> </span><span class="kt">Order</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">Money</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">standard</span><span class="o">:</span><span class="w"> </span><span class="kt">ShippingCost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">o</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">weightKg</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">money</span><span class="p">(</span><span class="mf">49</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">money</span><span class="p">(</span><span class="mf">49</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="nx">o</span><span class="p">.</span><span class="nx">weightKg</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">5</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">10</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">express</span><span class="o">:</span><span class="w"> </span><span class="kt">ShippingCost</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="nx">o</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">money</span><span class="p">(</span><span class="mf">149</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">weightKg</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">20</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">freeOverThreshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">inner</span><span class="o">:</span><span class="w"> </span><span class="kt">ShippingCost</span><span class="p">,</span><span class="w"> </span><span class="nx">threshold</span><span class="o">:</span><span class="w"> </span><span class="kt">Money</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">ShippingCost</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">  </span><span class="nx">o</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">subtotal</span><span class="p">.</span><span class="nx">gte</span><span class="p">(</span><span class="nx">threshold</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">money</span><span class="p">(</span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">inner</span><span class="p">(</span><span class="nx">o</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">strategies</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="nx">ShippingTier</span><span class="p">,</span><span class="w"> </span><span class="nx">ShippingCost</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">standard</span><span class="o">:</span><span class="w"> </span><span class="kt">freeOverThreshold</span><span class="p">(</span><span class="nx">standard</span><span class="p">,</span><span class="w"> </span><span class="nx">money</span><span class="p">(</span><span class="mf">999</span><span class="p">)),</span>
+<span class="w">  </span><span class="nx">express</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<h3 id="observer-and-publishsubscribe">Observer and publish/subscribe</h3>
+<p>When a subject changes, its subscribers are notified. In process, this covers event emitters, React state subscriptions, RxJS observables and DOM events. Across services, it is publish/subscribe through message brokers (Book 22, Chapter 6).</p>
+<p>Pitfalls:</p>
+<ul>
+<li><strong>Memory leaks</strong> from subscriptions that are never removed (Book 25, Chapter 7).</li>
+<li><strong>Unclear control flow</strong>, where nobody knows what happens when an event fires.</li>
+<li><strong>Synchronous observers</strong> that throw, or run slowly, inside the publisher's transaction.</li>
+<li>Ordering assumptions between subscribers.</li>
+</ul>
+<h3 id="command">Command</h3>
+<p>A command represents a request as an object. That makes it possible to queue, log, retry, undo or send the request elsewhere. Examples are job queue messages (<code>{ type: "SendInvoiceEmail", invoiceId, attempt }</code>), undo stacks in editors, Redux actions, and CQRS commands (Chapter 4).</p>
+<h3 id="template-method-and-hooks">Template method, and hooks</h3>
+<p>A template method fixes the skeleton of an algorithm in a base class and lets subclasses fill in steps. This is inheritance-based and is often better expressed by passing functions (strategy) or by lifecycle hooks, as frameworks do: JUnit's <code>@BeforeEach</code>, React's <code>useEffect</code>, Spring's <code>ApplicationRunner</code>.</p>
+<h3 id="chain-of-responsibility-and-middleware">Chain of responsibility and middleware</h3>
+<p>A request passes through a chain of handlers, and each one can handle it, change it, or pass it on. HTTP middleware is the dominant modern form:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">app</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="nx">requestId</span><span class="p">());</span><span class="w">          </span><span class="c1">// add X-Request-Id</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="nx">logger</span><span class="p">());</span><span class="w">             </span><span class="c1">// log each request</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="nx">rateLimit</span><span class="p">({</span><span class="w"> </span><span class="nx">rpm</span><span class="o">:</span><span class="w"> </span><span class="kt">600</span><span class="w"> </span><span class="p">}));</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">use</span><span class="p">(</span><span class="nx">authenticate</span><span class="p">());</span><span class="w">       </span><span class="c1">// may short-circuit with 401</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">post</span><span class="p">(</span><span class="s2">"/orders"</span><span class="p">,</span><span class="w"> </span><span class="nx">validate</span><span class="p">(</span><span class="nx">orderSchema</span><span class="p">),</span><span class="w"> </span><span class="nx">createOrder</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Servlet filters, gRPC interceptors and Axios interceptors follow the same pattern.</p>
+<h3 id="state">State</h3>
+<p>Behaviour depends on an object's state, and transitions are explicit. Model workflows such as orders, payments and subscriptions as <strong>explicit state machines</strong> rather than scattered <code>if (status == ...)</code> checks:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nx">OrderState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"created"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"paid"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"shipped"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"delivered"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"cancelled"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s2">"refunded"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">transitions</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="nx">OrderState</span><span class="p">,</span><span class="w"> </span><span class="nx">Partial</span><span class="o">&lt;</span><span class="nx">Record</span><span class="o">&lt;</span><span class="nx">OrderEvent</span><span class="p">,</span><span class="w"> </span><span class="nx">OrderState</span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">created</span><span class="o">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nx">pay</span><span class="o">:</span><span class="w"> </span><span class="s2">"paid"</span><span class="p">,</span><span class="w"> </span><span class="nx">cancel</span><span class="o">:</span><span class="w"> </span><span class="s2">"cancelled"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">paid</span><span class="o">:</span><span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nx">ship</span><span class="o">:</span><span class="w"> </span><span class="s2">"shipped"</span><span class="p">,</span><span class="w"> </span><span class="nx">cancel</span><span class="o">:</span><span class="w"> </span><span class="s2">"cancelled"</span><span class="w"> </span><span class="p">},</span><span class="w">      </span><span class="c1">// cancelling a paid order triggers a refund</span>
+<span class="w">  </span><span class="nx">shipped</span><span class="o">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nx">deliver</span><span class="o">:</span><span class="w"> </span><span class="s2">"delivered"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">delivered</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">refund</span><span class="o">:</span><span class="w"> </span><span class="s2">"refunded"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">cancelled</span><span class="o">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nx">refunded</span><span class="o">:</span><span class="w">  </span><span class="p">{},</span>
+<span class="p">};</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">apply</span><span class="p">(</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderState</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderEvent</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">OrderState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">transitions</span><span class="p">[</span><span class="nx">state</span><span class="p">][</span><span class="nx">event</span><span class="p">];</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">next</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">InvalidTransition</span><span class="p">(</span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nx">event</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">next</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>A transition table documents the workflow, rejects illegal transitions in one place, and can be tested exhaustively. Libraries such as XState (frontend) and workflow engines such as Temporal, Step Functions and Camunda extend this to long-running processes.</p>
+<h3 id="iterator-and-visitor">Iterator and visitor</h3>
+<p>Iterators are built into every language now (<code>for...of</code>, generators, Java streams). Visitor, which adds operations to a class hierarchy without modifying it, is largely replaced by pattern matching over sealed types or discriminated unions. Compilers still use visitors over ASTs when their language lacks pattern matching.</p>
+<h3 id="specification-and-rules">Specification and rules</h3>
+<p>The specification pattern expresses business rules as composable predicates (<code>isPremium.and(hasNoOverdueInvoices)</code>). For rules that business users must change without deployments, use rule tables or an embedded expression language (CEL, Book 25, Chapter 4) instead of code.</p>
+<h2 id="patterns-for-resilience-and-integration">Patterns for resilience and integration</h2>
+<p>These are covered in depth in Books 06 and 22. A short catalogue of patterns every backend engineer should be able to name and implement:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retry with exponential backoff and jitter</td>
+<td>Transient failures</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td>Unbounded waits</td>
+</tr>
+<tr>
+<td>Circuit breaker</td>
+<td>Hammering a failing dependency</td>
+</tr>
+<tr>
+<td>Bulkhead</td>
+<td>One dependency exhausting shared resources</td>
+</tr>
+<tr>
+<td>Idempotency key</td>
+<td>Retries causing duplicate effects</td>
+</tr>
+<tr>
+<td>Transactional outbox</td>
+<td>Atomically updating a database and publishing an event</td>
+</tr>
+<tr>
+<td>Saga</td>
+<td>Multi-service business transactions without 2PC</td>
+</tr>
+<tr>
+<td>Cache-aside, write-through</td>
+<td>Read load and latency</td>
+</tr>
+<tr>
+<td>Rate limiter (token bucket)</td>
+<td>Protecting capacity and fairness</td>
+</tr>
+</tbody>
+</table>
+<h2 id="anti-patterns">Anti-patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Anti-pattern</th>
+<th>Symptom</th>
+<th>Remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>God object</strong></td>
+<td><code>OrderManager</code> with 6,000 lines and 80 dependencies</td>
+<td>Split by responsibility and by subdomain</td>
+</tr>
+<tr>
+<td><strong>Anemic domain model</strong></td>
+<td>Entities are bags of getters/setters; all logic lives in <code>*Service</code> classes that manipulate them</td>
+<td>Move behaviour and invariants into domain objects (Chapter 3)</td>
+</tr>
+<tr>
+<td><strong>Primitive obsession</strong></td>
+<td><code>string</code> for emails, IDs, currency; <code>number</code> for money</td>
+<td>Value types (<code>Email</code>, <code>OrderId</code>, <code>Money</code>) with validation</td>
+</tr>
+<tr>
+<td><strong>Shotgun surgery</strong></td>
+<td>One change edits many files across modules</td>
+<td>Co-locate what changes together</td>
+</tr>
+<tr>
+<td><strong>Feature envy</strong></td>
+<td>A method uses another object's data more than its own</td>
+<td>Move it to that object</td>
+</tr>
+<tr>
+<td><strong>Speculative generality</strong></td>
+<td>Interfaces with one implementation "for the future", plugin systems nobody uses</td>
+<td>Delete; add when needed</td>
+</tr>
+<tr>
+<td><strong>Boolean parameters / flag arguments</strong></td>
+<td><code>send(msg, true, false)</code></td>
+<td>Separate functions or an options object with names</td>
+</tr>
+<tr>
+<td><strong>Distributed monolith</strong></td>
+<td>Microservices that must be deployed together and call each other synchronously in chains</td>
+<td>Re-draw boundaries or merge (Chapter 4)</td>
+</tr>
+<tr>
+<td><strong>Golden hammer</strong></td>
+<td>Kafka/Kubernetes/microservices for every problem</td>
+<td>Choose by requirements</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Patterns name recurring solutions; use them when you have their problem, in the simplest form the language allows.</li>
+<li>Creational: factories and static factories, builders (or options objects), dependency injection with a composition root; avoid global singletons.</li>
+<li>Structural: adapters/anti-corruption layers at vendor boundaries, decorators for cross-cutting behaviour, facades at module boundaries, proxies for access control, composites for trees.</li>
+<li>Behavioural: strategies as functions, observers with lifecycle care, commands as messages, middleware chains, explicit state machines, pattern matching instead of visitors, rule tables or expression languages for business rules.</li>
+<li>Know the resilience and integration patterns by name and the anti-patterns by symptom.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Wrap a third-party SDK you use behind an adapter interface and write the same tests against a fake implementation.</li>
+<li>Add timing, retry and caching to a repository using three decorators, and show that ordering the decorators differently changes behaviour.</li>
+<li>Replace scattered status checks for a subscription lifecycle with an explicit state-transition table and exhaustive tests.</li>
+<li>Identify five patterns in a framework you use daily (for example Express, Spring or React) and explain what problem each solves there.</li>
+<li>Find an anemic domain model in a codebase and move one invariant from a service class into the entity or a value object.</li>
+</ol>
+</div>
+<h1 id="domain-modelling-and-domain-driven-design">Domain Modelling and Domain-Driven Design</h1>
+<h2 id="the-problem_2">The problem</h2>
+<p>The word "account" means a login in the identity team, a billing entity in finance, and a company in sales. One shared <code>Account</code> class with 60 fields serves all three, and every change risks breaking someone. An order can be "paid" in the database but missing its payment ID, because nothing enforces the rule. Business experts describe "holds", "settlements" and "chargebacks", while the code says <code>status = 7</code>. Domain-driven design (DDD) gives practical tools for drawing boundaries around meaning and for making business rules explicit and enforced in code.</p>
+<h2 id="first-principle-model-the-business-in-code-using-the-language-of-its-experts-enforce-invariants-inside-small-consistency-boundaries-and-split-the-system-where-the-meaning-of-words-changes">First principle: model the business in code using the language of its experts, enforce invariants inside small consistency boundaries, and split the system where the meaning of words changes</h2>
+<h2 id="ubiquitous-language">Ubiquitous language</h2>
+<p>Use the exact terms domain experts use, in conversation, documentation, code, database tables and APIs. If finance says "settlement", the class is <code>Settlement</code>, not <code>PaymentBatchRecord</code>. When a term is ambiguous, make the distinction explicit, for example <code>AuthorizationHold</code> versus <code>Capture</code>. Mismatched vocabulary is a constant source of bugs and slow conversations.</p>
+<h2 id="building-blocks">Building blocks</h2>
+<h3 id="value-objects">Value objects</h3>
+<p>A value object is defined entirely by its attributes, is immutable, and validates itself on creation. Two value objects with the same attributes are interchangeable.</p>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">Money</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="kr">constructor</span><span class="p">(</span><span class="k">readonly</span><span class="w"> </span><span class="nx">minor</span><span class="o">:</span><span class="w"> </span><span class="kt">bigint</span><span class="p">,</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="kt">Currency</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">of</span><span class="p">(</span><span class="nx">minor</span><span class="o">:</span><span class="w"> </span><span class="kt">bigint</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="kt">Currency</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">Money</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Money</span><span class="p">(</span><span class="nx">minor</span><span class="p">,</span><span class="w"> </span><span class="nx">currency</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">plus</span><span class="p">(</span><span class="nx">o</span><span class="o">:</span><span class="w"> </span><span class="kt">Money</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">Money</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">assertSame</span><span class="p">(</span><span class="nx">o</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Money</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">minor</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">minor</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">currency</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">minus</span><span class="p">(</span><span class="nx">o</span><span class="o">:</span><span class="w"> </span><span class="kt">Money</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">Money</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">assertSame</span><span class="p">(</span><span class="nx">o</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Money</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">minor</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">minor</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">currency</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">isNegative</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">minor</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0n</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">equals</span><span class="p">(</span><span class="nx">o</span><span class="o">:</span><span class="w"> </span><span class="kt">Money</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">minor</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">minor</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">currency</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">currency</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="nx">assertSame</span><span class="p">(</span><span class="nx">o</span><span class="o">:</span><span class="w"> </span><span class="kt">Money</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">o</span><span class="p">.</span><span class="nx">currency</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">currency</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">CurrencyMismatch</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">currency</span><span class="p">,</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">currency</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">EmailAddress</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="kr">constructor</span><span class="p">(</span><span class="k">readonly</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="nx">parse</span><span class="p">(</span><span class="nx">raw</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">EmailAddress</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">raw</span><span class="p">.</span><span class="nx">trim</span><span class="p">().</span><span class="nx">toLowerCase</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="sr">/^[^@\s]+@[^@\s]+\.[^@\s]+$/</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="nx">v</span><span class="p">))</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">InvalidEmail</span><span class="p">(</span><span class="nx">raw</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">EmailAddress</span><span class="p">(</span><span class="nx">v</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Once an <code>EmailAddress</code> exists, it is valid. Functions that take one never re-validate it, and currency errors become impossible to write by accident. Typed IDs (<code>OrderId</code>, <code>CustomerId</code> as branded types or records) prevent passing a customer ID where an order ID is expected.</p>
+<h3 id="entities">Entities</h3>
+<p>An entity has an <strong>identity</strong> that persists while its attributes change: an <code>Order</code> remains the same order as it moves from created to delivered. Its methods enforce its rules:</p>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">Order</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="w"> </span><span class="kr">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="k">readonly</span><span class="w"> </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderId</span><span class="p">,</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderStatus</span><span class="p">,</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="nx">lines</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderLine</span><span class="p">[],</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="nx">payment</span><span class="o">:</span><span class="w"> </span><span class="kt">PaymentRef</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="nx">events</span><span class="o">:</span><span class="w"> </span><span class="kt">DomainEvent</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="nx">place</span><span class="p">(</span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderId</span><span class="p">,</span><span class="w"> </span><span class="nx">lines</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderLine</span><span class="p">[])</span><span class="o">:</span><span class="w"> </span><span class="nx">Order</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">lines</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">DomainError</span><span class="p">(</span><span class="s2">"an order needs at least one line"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Order</span><span class="p">(</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="s2">"created"</span><span class="p">,</span><span class="w"> </span><span class="nx">lines</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">order</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"OrderPlaced"</span><span class="p">,</span><span class="w"> </span><span class="nx">orderId</span><span class="o">:</span><span class="w"> </span><span class="kt">id</span><span class="p">,</span><span class="w"> </span><span class="nx">total</span><span class="o">:</span><span class="w"> </span><span class="kt">order.total</span><span class="p">()</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">order</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nx">markPaid</span><span class="p">(</span><span class="nx">payment</span><span class="o">:</span><span class="w"> </span><span class="kt">PaymentRef</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"created"</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">DomainError</span><span class="p">(</span><span class="sb">`cannot pay an order that is </span><span class="si">${</span><span class="k">this</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"paid"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">payment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">payment</span><span class="p">;</span><span class="w">                     </span><span class="c1">// invariant: paid ⇔ has payment, enforced in one place</span>
+<span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">events</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"OrderPaid"</span><span class="p">,</span><span class="w"> </span><span class="nx">orderId</span><span class="o">:</span><span class="w"> </span><span class="kt">this.id</span><span class="p">,</span><span class="w"> </span><span class="nx">payment</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nx">total</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nx">Money</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">lines</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">sum</span><span class="p">,</span><span class="w"> </span><span class="nx">l</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">sum</span><span class="p">.</span><span class="nx">plus</span><span class="p">(</span><span class="nx">l</span><span class="p">.</span><span class="nx">subtotal</span><span class="p">()),</span><span class="w"> </span><span class="nx">Money</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="mi">0n</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">lines</span><span class="p">[</span><span class="mf">0</span><span class="p">].</span><span class="nx">currency</span><span class="p">));</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="nx">pullEvents</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nx">DomainEvent</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">events</span><span class="p">;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">e</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Compare this with an anemic model, where <code>order.setStatus("paid")</code> can be called from anywhere without a payment.</p>
+<h3 id="aggregates">Aggregates</h3>
+<p>An <strong>aggregate</strong> is a cluster of entities and value objects treated as one unit for data changes, with one <strong>root</strong> entity through which all modifications go. Its rules:</p>
+<ol>
+<li><strong>Invariants that must hold immediately are enforced inside one aggregate.</strong> Order lines and the order total belong in the same aggregate.</li>
+<li><strong>Modify one aggregate per transaction.</strong> Changes to other aggregates happen through domain events, with eventual consistency.</li>
+<li><strong>Reference other aggregates by ID</strong>, not by object reference (<code>customerId</code>, not <code>customer: Customer</code>).</li>
+<li><strong>Keep aggregates small.</strong> A <code>Customer</code> aggregate containing all orders ever placed would lock and load everything for every change.</li>
+</ol>
+<p>Aggregates are the natural unit for repositories, optimistic locking (a <code>version</code> column per aggregate, Book 21, Chapter 5), and the transactional outbox. Choosing their boundaries is the most consequential modelling decision. Ask which rules must <strong>never</strong> be violated, even for a moment, and which may be temporarily inconsistent and repaired.</p>
+<p>Example: "a customer's total unpaid orders must not exceed their credit limit."</p>
+<ul>
+<li><strong>Option A</strong>: put the credit check inside a <code>CustomerCredit</code> aggregate that reserves credit, which serializes order placement per customer.</li>
+<li><strong>Option B</strong>: check it asynchronously and cancel over-limit orders.</li>
+</ul>
+<p>The business decides which is acceptable. That is a business question, not a technical one.</p>
+<h3 id="domain-events">Domain events</h3>
+<p>A domain event records something that happened that domain experts care about: <code>OrderPaid</code>, <code>ShipmentDispatched</code>, <code>CreditLimitExceeded</code>. Events decouple reactions from the action. Sending an email, updating loyalty points or starting fulfilment subscribe to <code>OrderPaid</code> instead of being called by it. Persist them with the aggregate in the same transaction (outbox) and publish them reliably (Book 22, Chapter 4).</p>
+<h3 id="repositories-and-domain-services">Repositories and domain services</h3>
+<ul>
+<li>A <strong>repository</strong> gives collection-like access to aggregates (<code>findById</code>, <code>save</code>) and hides persistence. Define one per aggregate root, not per table.</li>
+<li>A <strong>domain service</strong> holds domain logic that does not belong to one entity, such as computing a transfer between two accounts or pricing with external tax rules. It is stateless and uses the ubiquitous language.</li>
+<li>An <strong>application service</strong> (use case) orchestrates a request: load aggregates, call domain methods, save, publish events. It contains no business rules itself.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nx">PayOrder</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// application service</span>
+<span class="w">  </span><span class="kr">constructor</span><span class="p">(</span><span class="k">private</span><span class="w"> </span><span class="nx">orders</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderRepository</span><span class="p">,</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="nx">gateway</span><span class="o">:</span><span class="w"> </span><span class="kt">PaymentGateway</span><span class="p">,</span><span class="w"> </span><span class="k">private</span><span class="w"> </span><span class="nx">outbox</span><span class="o">:</span><span class="w"> </span><span class="kt">Outbox</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">  </span><span class="k">async</span><span class="w"> </span><span class="nx">execute</span><span class="p">(</span><span class="nx">cmd</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">orderId</span><span class="o">:</span><span class="w"> </span><span class="kt">OrderId</span><span class="p">;</span><span class="w"> </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">idempotencyKey</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">orders</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">cmd</span><span class="p">.</span><span class="nx">orderId</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">gateway</span><span class="p">.</span><span class="nx">charge</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">amountCents</span><span class="o">:</span><span class="w"> </span><span class="kt">Number</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">total</span><span class="p">().</span><span class="nx">minor</span><span class="p">),</span><span class="w"> </span><span class="nx">currency</span><span class="o">:</span><span class="w"> </span><span class="kt">order.total</span><span class="p">().</span><span class="nx">currency</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">cmd.token</span><span class="p">,</span><span class="w"> </span><span class="nx">idempotencyKey</span><span class="o">:</span><span class="w"> </span><span class="kt">cmd.idempotencyKey</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">"approved"</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">result</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">order</span><span class="p">.</span><span class="nx">markPaid</span><span class="p">({</span><span class="w"> </span><span class="nx">reference</span><span class="o">:</span><span class="w"> </span><span class="kt">result.reference</span><span class="w"> </span><span class="p">});</span><span class="w">                  </span><span class="c1">// business rule inside the entity</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">orders</span><span class="p">.</span><span class="nx">saveWithEvents</span><span class="p">(</span><span class="nx">order</span><span class="p">,</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">pullEvents</span><span class="p">());</span><span class="w">       </span><span class="c1">// one transaction: state + outbox</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">result</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="strategic-design-bounded-contexts">Strategic design: bounded contexts</h2>
+<p>A <strong>bounded context</strong> is a boundary within which a model and its language are consistent. Different contexts can model the same real-world thing differently, and they should:</p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>"Product" means</th>
+<th>Key data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalog</td>
+<td>What customers browse</td>
+<td>Title, description, images, attributes, categories</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>Something with a price that varies</td>
+<td>Base price, price lists, promotions, currency</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Physical stock units</td>
+<td>SKU, warehouse, quantity on hand, reservations</td>
+</tr>
+<tr>
+<td>Shipping</td>
+<td>A parcel</td>
+<td>Weight, dimensions, hazardous flags</td>
+</tr>
+</tbody>
+</table>
+<p>A single shared <code>Product</code> model with every field couples all four teams. With bounded contexts, each has its own model, its own storage, and an explicit translation at the boundaries, usually through a shared identifier (SKU).</p>
+<p>Bounded contexts are the best candidates for <strong>module boundaries</strong> in a modular monolith and for <strong>service boundaries</strong> in microservices (Chapter 4). Teams often align with them (Conway's law).</p>
+<h3 id="context-mapping">Context mapping</h3>
+<p>How contexts relate determines integration patterns:</p>
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Customer–supplier</strong></td>
+<td>Downstream needs drive the upstream's roadmap</td>
+</tr>
+<tr>
+<td><strong>Conformist</strong></td>
+<td>Downstream adopts upstream's model as-is (common with big external platforms)</td>
+</tr>
+<tr>
+<td><strong>Anti-corruption layer</strong></td>
+<td>Downstream translates the upstream model into its own, protecting it (Chapter 2's adapter)</td>
+</tr>
+<tr>
+<td><strong>Open host service + published language</strong></td>
+<td>Upstream offers a stable, documented API/schema for many consumers</td>
+</tr>
+<tr>
+<td><strong>Shared kernel</strong></td>
+<td>Two contexts share a small model and coordinate changes (use sparingly)</td>
+</tr>
+<tr>
+<td><strong>Separate ways</strong></td>
+<td>No integration; duplicate instead</td>
+</tr>
+</tbody>
+</table>
+<h3 id="subdomains-where-to-invest">Subdomains: where to invest</h3>
+<table>
+<thead>
+<tr>
+<th>Subdomain</th>
+<th>Definition</th>
+<th>Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core</strong></td>
+<td>What differentiates the business (pricing engine for a marketplace, matching for a ride-hailing app)</td>
+<td>Best engineers, careful modelling, build in-house</td>
+</tr>
+<tr>
+<td><strong>Supporting</strong></td>
+<td>Necessary and specific, but not differentiating (internal admin tools)</td>
+<td>Simpler designs, sometimes outsourced</td>
+</tr>
+<tr>
+<td><strong>Generic</strong></td>
+<td>Solved problems (auth, payments processing, email, accounting)</td>
+<td>Buy or use SaaS and open source</td>
+</tr>
+</tbody>
+</table>
+<p>Spending months building your own authentication or billing system, when neither is your differentiator, is a common strategic mistake.</p>
+<h2 id="discovering-the-domain">Discovering the domain</h2>
+<p><strong>Event storming</strong> (Alberto Brandolini) is a workshop technique. Domain experts and engineers place orange sticky notes for domain events along a timeline ("Order Placed", "Payment Authorized", "Payment Captured", "Item Picked", "Shipment Dispatched"). Then they add:</p>
+<ul>
+<li>the commands that cause the events (blue);</li>
+<li>the actors (yellow);</li>
+<li>policies ("whenever payment is captured, then reserve stock");</li>
+<li>external systems;</li>
+<li>hotspots, meaning disagreements or unknowns.</li>
+</ul>
+<p>Clusters of events reveal aggregates and bounded contexts. Disagreements reveal where language differs. Event storming can be done in a few hours, and it surfaces more design information than weeks of document review.</p>
+<p>Other tools are <strong>example mapping</strong> (concrete examples for each rule, which become tests) and <strong>domain storytelling</strong>.</p>
+<h2 id="when-ddd-is-overkill">When DDD is overkill</h2>
+<p>The tactical patterns (aggregates, repositories, domain events) pay off where business rules are complex and change often. For CRUD-heavy supporting areas, such as admin screens or simple settings, a straightforward data-centric design (controllers → SQL) is fine. Strategic DDD (bounded contexts, ubiquitous language, subdomains) is useful almost everywhere, because it is about meaning and boundaries rather than about classes.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Use the domain experts' language everywhere; make ambiguous terms explicit.</li>
+<li>Value objects are immutable and self-validating (Money, EmailAddress, typed IDs); entities have identity and enforce their own rules.</li>
+<li>Aggregates are consistency boundaries: immediate invariants inside one aggregate, one aggregate per transaction, references by ID, small size; other changes flow through domain events.</li>
+<li>Repositories per aggregate root, stateless domain services for cross-entity logic, application services that orchestrate without business rules.</li>
+<li>Bounded contexts give each part of the business its own consistent model; context maps choose integration patterns; invest most in core subdomains and buy generic ones.</li>
+<li>Event storming and example mapping discover the domain quickly; tactical DDD is for complex rules, not CRUD.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Replace primitive strings and numbers in one module with value objects (Money, Email, typed IDs) and count the bugs or checks this removes.</li>
+<li>Identify an invariant in your system that is enforced in several services or handlers and move it into one entity method.</li>
+<li>Choose aggregate boundaries for an order system with inventory reservations and customer credit limits, and justify which invariants are immediate and which are eventual.</li>
+<li>Map the bounded contexts and their relationships for an e-commerce or ride-hailing business; mark core, supporting and generic subdomains.</li>
+<li>Run a one-hour event-storming session (even alone) for a checkout flow and turn the hotspots into questions for domain experts.</li>
+</ol>
+</div>
+<h1 id="architecture-styles-layers-hexagons-modular-monoliths-microservices-and-events">Architecture Styles: Layers, Hexagons, Modular Monoliths, Microservices and Events</h1>
+<h2 id="the-problem_3">The problem</h2>
+<p>Architecture decisions are the ones that are expensive to change: how code is divided into modules and services, how they communicate, and where data lives. Teams copy the architecture of companies 100 times their size and end up with 40 microservices for 6 engineers. Other teams grow a monolith until 200 engineers queue behind one deployment pipeline. Choosing well requires knowing what each style optimizes for and what it costs.</p>
+<h2 id="first-principle-architecture-is-the-set-of-structural-decisions-that-are-costly-to-reverse-chosen-to-meet-the-systems-most-important-quality-attributes-and-every-style-trades-some-qualities-for-others">First principle: architecture is the set of structural decisions that are costly to reverse, chosen to meet the system's most important quality attributes — and every style trades some qualities for others</h2>
+<h2 id="quality-attributes-drive-architecture">Quality attributes drive architecture</h2>
+<p>Functional requirements say what the system does. <strong>Quality attributes</strong> decide how it must be structured:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Example requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>p99 checkout latency &lt; 300 ms at 2,000 req/s</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>10× traffic during sales events</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>99.95% monthly; survive the loss of an availability zone</td>
+</tr>
+<tr>
+<td>Modifiability</td>
+<td>A pricing rule change ships in one day by one team</td>
+</tr>
+<tr>
+<td>Deployability</td>
+<td>Each team deploys independently, multiple times a day</td>
+</tr>
+<tr>
+<td>Security and compliance</td>
+<td>Card data isolated (PCI DSS scope); data residency in India</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Any request traceable end to end</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Infrastructure &lt; 8% of revenue</td>
+</tr>
+</tbody>
+</table>
+<p>Make these concrete and measurable early: an architecture can only be evaluated against them. Techniques like ATAM (Architecture Tradeoff Analysis Method) formalize this; in practice, a page listing the top five attributes with scenarios is enough.</p>
+<h2 id="layered-architecture">Layered architecture</h2>
+<div class="highlight"><pre><span></span><code>presentation (controllers, views)
+      ↓
+application (use cases, transactions)
+      ↓
+domain (entities, rules)
+      ↓
+infrastructure (database, external APIs)
+</code></pre></div>
+
+<p>Each layer depends only on the one below. It is simple and familiar, the default in many frameworks. Problems:</p>
+<ul>
+<li>Business logic tends to leak into controllers or SQL.</li>
+<li>The domain depends on infrastructure, so its tests need a database.</li>
+<li><strong>Horizontal slicing</strong>: one feature touches every layer, and code for unrelated features sits side by side in each layer (<code>controllers/</code>, <code>services/</code>, <code>repositories/</code>).</li>
+</ul>
+<h2 id="hexagonal-architecture-ports-and-adapters-clean-and-onion-architecture">Hexagonal architecture (ports and adapters), clean and onion architecture</h2>
+<p>Alistair Cockburn's <strong>hexagonal architecture</strong> puts the domain and application logic at the centre. The core defines <strong>ports</strong>, which are interfaces for what it needs (<code>OrderRepository</code>, <code>PaymentGateway</code>, <code>Clock</code>) and what it offers (use cases). <strong>Adapters</strong> implement the ports for specific technologies. <strong>Clean architecture</strong> (Robert Martin) and <strong>onion architecture</strong> are variants of the same rule: <strong>dependencies point inward, toward policy</strong>.</p>
+<div class="highlight"><pre><span></span><code>            HTTP controller   CLI   Kafka consumer          ← driving (primary) adapters
+                     \         |        /
+                   [ use cases / application services ]
+                   [        domain model               ]
+                     /         |        \
+         Postgres repo   Stripe gateway   SES email sender   ← driven (secondary) adapters
+</code></pre></div>
+
+<p>A project layout organized by feature, with ports and adapters inside it:</p>
+<div class="highlight"><pre><span></span><code>src/
+  ordering/
+    domain/           order.ts, money.ts, events.ts             (no imports from infrastructure)
+    application/      place-order.ts, pay-order.ts, ports.ts    (interfaces: OrderRepository, PaymentGateway)
+    adapters/
+      http/           order-routes.ts
+      persistence/    pg-order-repository.ts
+      payments/       stripe-gateway.ts
+  shipping/
+    ...
+  main.ts             composition root: wires adapters into use cases
+</code></pre></div>
+
+<p>Benefits:</p>
+<ul>
+<li>The core is tested with in-memory fakes in milliseconds.</li>
+<li>Infrastructure can be replaced (Postgres → DynamoDB, Stripe → Razorpay) by writing a new adapter.</li>
+<li>The same use case can be driven by HTTP, a queue or a CLI.</li>
+</ul>
+<p>Costs: more interfaces and mapping code. That is not worth it for simple CRUD.</p>
+<p><strong>Enforce dependency rules</strong> with tools rather than goodwill:</p>
+<ul>
+<li>ArchUnit (Java): "classes in <code>..domain..</code> must not depend on <code>..adapters..</code>";</li>
+<li>dependency-cruiser or ESLint <code>import/no-restricted-paths</code> (TypeScript);</li>
+<li>import-linter (Python);</li>
+<li>Go's <code>internal/</code> packages.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nd">@ArchTest</span>
+<span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">ArchRule</span><span class="w"> </span><span class="n">domainIsIndependent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">noClasses</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="na">that</span><span class="p">().</span><span class="na">resideInAPackage</span><span class="p">(</span><span class="s">"..domain.."</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="na">should</span><span class="p">().</span><span class="na">dependOnClassesThat</span><span class="p">().</span><span class="na">resideInAnyPackage</span><span class="p">(</span><span class="s">"..adapters.."</span><span class="p">,</span><span class="w"> </span><span class="s">"org.springframework.."</span><span class="p">,</span><span class="w"> </span><span class="s">"jakarta.persistence.."</span><span class="p">);</span>
+</code></pre></div>
+
+<h2 id="modular-monolith">Modular monolith</h2>
+<p>A <strong>modular monolith</strong> is one deployable application divided into modules with strong boundaries. The modules usually follow bounded contexts (Chapter 3). Each module:</p>
+<ul>
+<li>exposes a small public API (an interface or a facade) and hides everything else;</li>
+<li>owns its data, as separate schemas or tables accessed only through that module;</li>
+<li>communicates with other modules through API calls or in-process events.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>monolith/
+  modules/
+    catalog/    api/ (public)   internal/ (private)   db schema: catalog
+    ordering/   api/            internal/              db schema: ordering
+    payments/   api/            internal/              db schema: payments
+  platform/     auth, logging, config
+</code></pre></div>
+
+<p>It gives most of the modularity benefits of microservices without distributed-systems costs:</p>
+<ul>
+<li>in-process calls with no network failures;</li>
+<li>ACID transactions where needed;</li>
+<li>one deployment and one place to debug and refactor.</li>
+</ul>
+<p>Shopify (a very large Rails modular monolith, using its Packwerk tool to enforce boundaries), Basecamp and many fast-growing companies run this way. Spring Modulith supports the approach in Java.</p>
+<p>If a module later needs independent scaling or deployment, extracting it into a service is straightforward because its boundaries and data ownership already exist. Extracting a service from an unstructured "big ball of mud" is extremely hard.</p>
+<h2 id="microservices">Microservices</h2>
+<p><strong>Microservices</strong> are independently deployable services, each owning its data and organized around business capabilities, communicating over the network.</p>
+<table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent deployment and release cadence per team</td>
+<td>Network failures, latency, partial failures everywhere (Book 22)</td>
+</tr>
+<tr>
+<td>Independent scaling of hot components</td>
+<td>Distributed transactions → sagas, outbox, eventual consistency</td>
+</tr>
+<tr>
+<td>Technology choice per service</td>
+<td>Operational overhead: CI/CD, monitoring, on-call, security per service</td>
+</tr>
+<tr>
+<td>Fault isolation (if designed well)</td>
+<td>Debugging across services requires distributed tracing</td>
+</tr>
+<tr>
+<td>Team autonomy at scale (dozens of teams)</td>
+<td>Data spread across services: joins become API calls or replicated read models</td>
+</tr>
+<tr>
+<td></td>
+<td>Contract management and versioning between services</td>
+</tr>
+</tbody>
+</table>
+<p>When microservices make sense:</p>
+<ul>
+<li>Many teams (roughly 5–10 or more) are blocked by a shared deployment.</li>
+<li>Parts of the system have very different scaling, availability or security needs. A PCI-scoped payment service is a common first extraction.</li>
+<li>The organization can afford the platform: CI/CD, observability, service mesh or gateways, and on-call per service.</li>
+</ul>
+<h3 id="the-distributed-monolith">The distributed monolith</h3>
+<p>The worst outcome is services that are:</p>
+<ul>
+<li>deployed separately but must be <strong>released together</strong>;</li>
+<li>linked by <strong>chains of synchronous calls</strong> (A → B → C → D for every request, so availability multiplies: 0.999⁴ ≈ 0.996);</li>
+<li>reading from a <strong>shared database</strong>;</li>
+<li>sharing libraries that encode domain logic.</li>
+</ul>
+<p>You pay all the costs of distribution and get none of the benefits. Symptoms: "we need to coordinate deploys of 5 services for this feature"; a single slow service degrades everything.</p>
+<p>Prevention:</p>
+<ul>
+<li>Draw boundaries along bounded contexts.</li>
+<li>Make each service own its data, with no shared tables.</li>
+<li>Prefer asynchronous events for propagating changes.</li>
+<li>Keep synchronous call chains shallow, with timeouts and fallbacks.</li>
+<li>Version APIs and keep them backward compatible (Chapter 5).</li>
+</ul>
+<h3 id="migrating-from-a-monolith-the-strangler-fig">Migrating from a monolith: the strangler fig</h3>
+<p>Do not rewrite. Incrementally route functionality to new components:</p>
+<ol>
+<li>Put a routing layer (API gateway, reverse proxy, or a facade inside the monolith) in front of the monolith.</li>
+<li>Pick a well-bounded capability (notifications, search, payments) and build it as a new module or service.</li>
+<li>Route traffic for that capability to the new implementation, with feature flags and shadow traffic to compare outputs.</li>
+<li>Migrate its data, using change data capture (Debezium, Book 22, Chapter 6) to keep the two sides in sync during the transition.</li>
+<li>Remove the old code. Repeat with the next capability.</li>
+</ol>
+<h2 id="event-driven-architecture">Event-driven architecture</h2>
+<p>Components communicate by producing and consuming events through a broker (Kafka, Pulsar, RabbitMQ, cloud pub/sub).</p>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Event content</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Event notification</strong></td>
+<td>"OrderPaid {orderId}" — consumers call back for details</td>
+<td>Loose coupling; extra calls; possible read-after-event races</td>
+</tr>
+<tr>
+<td><strong>Event-carried state transfer</strong></td>
+<td>"OrderPaid {orderId, customerId, lines, total, address}"</td>
+<td>Consumers build local read models; no callbacks; larger events, schema coupling</td>
+</tr>
+<tr>
+<td><strong>Event sourcing</strong></td>
+<td>Events are the source of truth; current state is derived by replaying them</td>
+<td>Full audit history, temporal queries, rebuilding projections; complex (versioning events, snapshots, GDPR deletion)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CQRS</strong> (Command Query Responsibility Segregation) separates the write model, which enforces invariants and is often aggregates, from read models optimized for queries. Read models are often built from events and denormalized into search indexes or materialized views. It is useful when reads and writes have very different shapes or scales, such as product search versus inventory updates. It adds eventual consistency between the write side and the read side, and the UI must handle it, for example by showing "your order is being processed".</p>
+<p>Event-driven pitfalls:</p>
+<ul>
+<li><strong>Invisible flows.</strong> Nobody can see the end-to-end business process. Document the flows, trace across asynchronous hops with context propagation, and consider orchestration (Temporal, Step Functions) for complex processes instead of long choreographies.</li>
+<li><strong>Duplicates and ordering.</strong> Consumers must be idempotent, and ordering is only guaranteed per partition key (Book 22, Chapter 6).</li>
+<li><strong>Schema evolution.</strong> Use a schema registry and compatibility rules (Chapter 5).</li>
+</ul>
+<h2 id="serverless-and-other-styles">Serverless and other styles</h2>
+<ul>
+<li><strong>Serverless functions</strong> (AWS Lambda, Cloud Run functions, Cloudflare Workers): event-triggered code with no server management and scale-to-zero. They suit spiky or low-volume workloads, glue code and edge logic. Watch for cold starts, execution time limits, per-invocation cost at high volume, and vendor coupling.</li>
+<li><strong>Space-based and cell-based architectures</strong>: split the whole stack into independent <strong>cells</strong>, each serving a subset of customers, to limit the blast radius of failures and deployments. AWS, Slack and DoorDash use cells.</li>
+<li><strong>Micro-frontends</strong>: independently deployed frontend slices owned by separate teams (Book 03). They carry the same trade-offs as microservices, applied to the UI.</li>
+</ul>
+<h2 id="documenting-architecture">Documenting architecture</h2>
+<h3 id="c4-model">C4 model</h3>
+<p>Simon Brown's <strong>C4 model</strong> describes software at four zoom levels:</p>
+<ol>
+<li><strong>Context</strong>: the system, its users and the external systems it talks to.</li>
+<li><strong>Containers</strong>: deployable units such as web app, API, database, queue and workers, and how they communicate.</li>
+<li><strong>Components</strong>: major modules inside a container.</li>
+<li><strong>Code</strong>: classes. This level is rarely drawn by hand.</li>
+</ol>
+<p>Diagrams as code (Structurizr DSL, Mermaid, PlantUML) live in the repository and are reviewed like code.</p>
+<div class="highlight"><pre><span></span><code>workspace {
+  model {
+    customer = person "Customer"
+    shop = softwareSystem "Shop" {
+      web = container "Web App" "Next.js"
+      api = container "Orders API" "Java 25, Spring Boot"
+      db  = container "Orders DB" "PostgreSQL 17"
+      bus = container "Event Bus" "Kafka"
+    }
+    stripe = softwareSystem "Stripe" "Payments" "External"
+    customer -&gt; web "Browses and buys"
+    web -&gt; api "JSON/HTTPS"
+    api -&gt; db "SQL"
+    api -&gt; bus "Publishes OrderPaid"
+    api -&gt; stripe "Charges cards"
+  }
+}
+</code></pre></div>
+
+<h3 id="architecture-decision-records">Architecture Decision Records</h3>
+<p>An <strong>ADR</strong> is a short document, about one page, that captures one significant decision. ADRs are numbered and stored in the repository (<code>docs/adr/0007-use-modular-monolith.md</code>).</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># 7. Use a modular monolith for the order platform</span>
+
+Status: Accepted (2026-02-10)
+
+<span class="gu">## Context</span>
+6 engineers, one product, expected growth to ~20 engineers in 18 months. Checkout needs ACID
+across ordering and payments state. No platform team for service mesh, per-service CI, on-call.
+
+<span class="gu">## Decision</span>
+One Spring Boot deployable with modules per bounded context (catalog, ordering, payments,
+shipping), separate schemas, boundaries enforced by Spring Modulith and ArchUnit tests.
+Modules communicate via public APIs and in-process events published through an outbox.
+
+<span class="gu">## Consequences</span>
++ Simple operations, in-process transactions, fast refactoring.
+<span class="k">-</span><span class="w"> </span>One deployment pipeline; a bad deploy affects everything (mitigated by canaries).
+<span class="k">-</span><span class="w"> </span>Revisit when a module needs independent scaling or &gt; 3 teams contend on releases.
+</code></pre></div>
+
+<p>ADRs prevent re-litigating decisions, onboard new engineers quickly, and record <strong>why</strong>. The why is the information that is lost first.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Architecture is the costly-to-reverse structure, chosen against measurable quality attributes.</li>
+<li>Layered architecture is simple but couples domain to infrastructure; hexagonal/clean architecture inverts dependencies toward the core with ports and adapters, organized by feature, enforced by tools.</li>
+<li>A modular monolith gives strong module boundaries and data ownership with in-process simplicity and is the best default for most teams; extraction later is easy.</li>
+<li>Microservices buy independent deployment, scaling and team autonomy at the cost of distributed-systems complexity; avoid the distributed monolith; migrate with the strangler fig and CDC.</li>
+<li>Event-driven styles: notification, state transfer, event sourcing, CQRS; handle duplicates, ordering, schema evolution and invisible flows.</li>
+<li>Serverless, cells and micro-frontends fit specific needs; document with C4 diagrams as code and ADRs.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write the top five quality-attribute scenarios for a system you work on, with measurable targets.</li>
+<li>Restructure one feature of a layered application into a hexagonal layout and add an architecture test that enforces the dependency rule.</li>
+<li>Design module boundaries for a modular monolith of an online-learning platform, including data ownership and inter-module events.</li>
+<li>Draw C4 context and container diagrams for your current system in Structurizr DSL or Mermaid.</li>
+<li>Write ADRs for three past decisions in your project (for example database choice, monolith vs services, sync vs async integration).</li>
+</ol>
+</div>
+<h1 id="evolving-software-api-and-schema-evolution-refactoring-and-legacy-code">Evolving Software: API and Schema Evolution, Refactoring and Legacy Code</h1>
+<h2 id="the-problem_4">The problem</h2>
+<p>Designs are never finished. Requirements change, clients depend on old API fields, databases hold billions of rows in the old shape, and the most valuable code is often the oldest and least tested. Most professional work is changing existing systems safely: renaming a field used by three mobile app versions, splitting a table without downtime, refactoring a 3,000-line class that has no tests. This chapter covers the techniques.</p>
+<h2 id="first-principle-change-systems-in-small-backward-compatible-steps-that-are-each-safe-to-deploy-and-to-roll-back-expand-first-migrate-then-contract-and-make-behaviour-verifiable-before-changing-structure">First principle: change systems in small, backward-compatible steps that are each safe to deploy and to roll back — expand first, migrate, then contract — and make behaviour verifiable before changing structure</h2>
+<h2 id="api-evolution">API evolution</h2>
+<p>Once an API has external consumers, especially mobile apps that users do not update, you cannot change it at will. Changes fall into two groups.</p>
+<table>
+<thead>
+<tr>
+<th>Backward-compatible (safe)</th>
+<th>Breaking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adding an optional request field</td>
+<td>Removing or renaming a field</td>
+</tr>
+<tr>
+<td>Adding a response field (clients must ignore unknown fields)</td>
+<td>Changing a field's type or meaning (<code>price</code> from rupees to paise)</td>
+</tr>
+<tr>
+<td>Adding an endpoint</td>
+<td>Making an optional request field required</td>
+</tr>
+<tr>
+<td>Adding an enum value (<strong>only</strong> if clients handle unknown values)</td>
+<td>Changing error codes or status codes clients rely on</td>
+</tr>
+<tr>
+<td>Relaxing validation</td>
+<td>Tightening validation</td>
+</tr>
+<tr>
+<td></td>
+<td>Changing default behaviour, pagination or ordering</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Robustness rules</strong> for both sides:</p>
+<ul>
+<li>Servers never break existing clients.</li>
+<li>Clients ignore unknown fields and treat unknown enum values gracefully, for example with a fallback "unknown" case. Code generated from schemas must be configured to do this.</li>
+</ul>
+<p>Versioning strategies:</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL version</td>
+<td><code>/v1/orders</code>, <code>/v2/orders</code></td>
+<td>Visible and simple; whole-API granularity</td>
+</tr>
+<tr>
+<td>Header or media type</td>
+<td><code>Accept: application/vnd.acme.v2+json</code></td>
+<td>Cleaner URLs; harder to test in browsers</td>
+</tr>
+<tr>
+<td>Date-based versions</td>
+<td><code>Stripe-Version: 2024-06-20</code></td>
+<td>Stripe pins each account to a version and transforms responses through a chain of version-change modules, supporting years of versions</td>
+</tr>
+<tr>
+<td>No versions, only additive evolution</td>
+<td>GraphQL with <code>@deprecated</code> fields</td>
+<td>Requires discipline and usage tracking</td>
+</tr>
+</tbody>
+</table>
+<p>Deprecation process:</p>
+<ol>
+<li>Announce the deprecation, with a <code>Deprecation</code> and <code>Sunset</code> header (RFC 9745 / RFC 8594) and documentation.</li>
+<li>Measure usage per client. Log the API version and client ID on every request.</li>
+<li>Contact the remaining users.</li>
+<li>Remove the old version after the sunset date, once usage reaches zero or an agreed threshold.</li>
+</ol>
+<p>For mobile apps, keep a server-driven <strong>minimum supported version</strong> with a forced-update screen as a last resort.</p>
+<p><strong>Contract testing</strong> catches breaking changes before they deploy. In consumer-driven contracts (Pact), each consumer publishes the requests it makes and the fields it reads, and the provider's CI verifies them. Alternatively, compare OpenAPI specifications in CI (oasdiff, openapi-diff) and fail on breaking changes.</p>
+<h2 id="schema-evolution-for-events-and-messages">Schema evolution for events and messages</h2>
+<p>Events live a long time in Kafka topics, data lakes and event stores, so their schemas must evolve compatibly. A <strong>schema registry</strong> (Confluent, Apicurio, AWS Glue) stores each version and enforces a compatibility mode:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Guarantee</th>
+<th>Allowed changes (Avro/Protobuf)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backward</td>
+<td>New consumers can read old data</td>
+<td>Add fields with defaults, delete fields</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td>Old consumers can read new data</td>
+<td>Add fields, delete fields that have defaults</td>
+</tr>
+<tr>
+<td>Full</td>
+<td>Both</td>
+<td>Add or delete fields with defaults only</td>
+</tr>
+</tbody>
+</table>
+<p>Protobuf rules: never reuse or renumber field tags; mark removed fields <code>reserved</code>; adding fields is safe because unknown fields are preserved; changing a type is generally unsafe.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">OrderPaid</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int64</span><span class="w"> </span><span class="na">amount_minor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">currency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">  </span><span class="k">reserved</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">                    </span><span class="c1">// was `string coupon` — never reuse tag 4</span>
+<span class="w">  </span><span class="k">reserved</span><span class="w"> </span><span class="s">"coupon"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">optional</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="na">payment_method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">   </span><span class="c1">// added later; old consumers ignore it</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>For JSON events without a registry, use explicit versions (<code>"schemaVersion": 3</code>), only add optional fields, and test old consumers against new events with <strong>upcasters</strong>: functions that convert old event versions to the current shape when reading.</p>
+<h2 id="database-schema-evolution-without-downtime">Database schema evolution without downtime</h2>
+<p>Application instances are deployed gradually (rolling updates, Book 08), so <strong>old and new code run against the same database at the same time</strong>. Every migration must work with both versions. The <strong>expand–contract</strong> (parallel change) pattern handles this.</p>
+<p>Renaming <code>customers.phone</code> to <code>customers.phone_e164</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Deploy</th>
+<th>Database</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Expand</td>
+<td>Migration</td>
+<td>Add nullable <code>phone_e164</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>2 Dual write</td>
+<td>App v2</td>
+<td>—</td>
+<td>Write both columns; read old</td>
+</tr>
+<tr>
+<td>3 Backfill</td>
+<td>Batch job</td>
+<td>Fill <code>phone_e164</code> from <code>phone</code> in batches of ~10,000 rows, throttled</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4 Switch reads</td>
+<td>App v3</td>
+<td>—</td>
+<td>Read new column (fallback to old if null); still write both</td>
+</tr>
+<tr>
+<td>5 Stop old writes</td>
+<td>App v4</td>
+<td>—</td>
+<td>Write only new column</td>
+</tr>
+<tr>
+<td>6 Contract</td>
+<td>Migration (days later, after rollback window)</td>
+<td>Drop <code>phone</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Each step can be deployed and rolled back on its own. Operational details for large tables, especially in PostgreSQL (Book 21, Chapter 7):</p>
+<ul>
+<li>Adding a nullable column, or a column with a constant default (PostgreSQL 11+), is instant. Adding <code>NOT NULL</code> validation scans the table: add a <code>CHECK (col IS NOT NULL) NOT VALID</code> constraint, then <code>VALIDATE CONSTRAINT</code>, which does not block writes.</li>
+<li>Create indexes with <code>CREATE INDEX CONCURRENTLY</code>.</li>
+<li>Set <code>lock_timeout</code> (for example <code>SET lock_timeout = '3s'</code>) in migrations. Otherwise an <code>ALTER TABLE</code> waiting behind a long query blocks every query that comes after it.</li>
+<li>Backfill in batches with sleeps between them, and watch replication lag.</li>
+<li>Use tools for online schema changes on huge MySQL tables (gh-ost, pt-online-schema-change) and for PostgreSQL (pg-osc, pgroll).</li>
+</ul>
+<p>Migration tools are Flyway, Liquibase, Alembic, Prisma Migrate, Atlas, golang-migrate and Rails migrations. Run migrations as a separate step before deploying application code, never concurrently from every pod at startup without a lock.</p>
+<h2 id="feature-flags">Feature flags</h2>
+<p>Feature flags <strong>decouple deployment from release</strong>. Code ships dark and is enabled gradually, by percentage, tenant or region, without redeploying (Book 08). Types of flags:</p>
+<ul>
+<li><strong>Release flags</strong>: short-lived. Remove them within weeks.</li>
+<li><strong>Operational kill switches</strong>: long-lived, such as "disable recommendations if the ML service is down".</li>
+<li><strong>Experiment flags</strong>: A/B tests.</li>
+<li><strong>Permission flags</strong>: entitlements per plan.</li>
+</ul>
+<p>Flags carry debt. Every flag doubles the number of code paths. Track an owner and an expiry date for each one, and fail CI or alert on stale flags. Knight Capital lost $440 million in 45 minutes in 2012, partly because a repurposed old flag activated dead code on one server that had not been updated.</p>
+<h2 id="refactoring">Refactoring</h2>
+<p><strong>Refactoring</strong> is changing code's structure without changing its behaviour, in small verified steps (Martin Fowler). It is a daily activity, not a separate project.</p>
+<p>Core refactorings, which IDEs automate safely:</p>
+<table>
+<thead>
+<tr>
+<th>Refactoring</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rename (variable, function, class, module)</td>
+<td>A name no longer matches meaning</td>
+</tr>
+<tr>
+<td>Extract function / method</td>
+<td>A block has a nameable purpose; long function</td>
+</tr>
+<tr>
+<td>Inline function / variable</td>
+<td>Indirection that does not help</td>
+</tr>
+<tr>
+<td>Extract class / module</td>
+<td>A class has several responsibilities</td>
+</tr>
+<tr>
+<td>Move function</td>
+<td>Feature envy: it uses another module's data</td>
+</tr>
+<tr>
+<td>Introduce parameter object</td>
+<td>Several parameters travel together</td>
+</tr>
+<tr>
+<td>Replace conditional with polymorphism (or with pattern matching)</td>
+<td>Repeated type switches</td>
+</tr>
+<tr>
+<td>Replace primitive with value object</td>
+<td>Validation and formatting of a primitive scattered</td>
+</tr>
+<tr>
+<td>Split phase</td>
+<td>One function parses and computes and formats: separate into stages</td>
+</tr>
+<tr>
+<td>Replace loop with pipeline</td>
+<td>Clearer collection transformations</td>
+</tr>
+</tbody>
+</table>
+<p>Rules:</p>
+<ul>
+<li>Refactor with tests passing at every step, and commit often.</li>
+<li>Do not mix refactoring and behaviour changes in the same commit or PR: "make the change easy, then make the easy change" (Kent Beck).</li>
+<li>Refactor code you are about to change (the "boy-scout rule"). Do not refactor code nobody touches.</li>
+<li><strong>Large-scale refactoring</strong> across a codebase uses automated codemods (OpenRewrite, jscodeshift, ast-grep, Book 25, Chapter 7) and incremental migration with both old and new APIs supported temporarily, as in expand–contract.</li>
+</ul>
+<h2 id="working-with-legacy-code">Working with legacy code</h2>
+<p>Michael Feathers defines legacy code as <strong>code without tests</strong>. To change it safely:</p>
+<ol>
+<li><strong>Identify the change point</strong>: the code that must change.</li>
+<li><strong>Find test points</strong>: places where you can observe behaviour, such as return values, database state, emitted messages or logs.</li>
+<li><strong>Break dependencies</strong> just enough to get the code under test, using seams.</li>
+<li><strong>Write characterization tests</strong> that record what the code currently does, including bugs. They are not about what it should do.</li>
+<li><strong>Make the change</strong>, then refactor under the protection of the tests.</li>
+</ol>
+<h3 id="seams">Seams</h3>
+<p>A <strong>seam</strong> is a place where you can change behaviour without editing the code at that point:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// untestable: constructs its dependencies and reads the clock directly</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InvoiceJob</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PostgresConnection</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">getenv</span><span class="p">(</span><span class="s">"DB_URL"</span><span class="p">));</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">today</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">now</span><span class="p">();</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">db</span><span class="p">.</span><span class="na">query</span><span class="p">(</span><span class="s">"select * from customers where billing_day = ?"</span><span class="p">,</span><span class="w"> </span><span class="n">today</span><span class="p">.</span><span class="na">getDayOfMonth</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">SmtpMailer</span><span class="p">().</span><span class="na">send</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">email</span><span class="p">(),</span><span class="w"> </span><span class="n">render</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">today</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// introduce seams with minimal edits: parameterize constructor, keep the old no-arg constructor for callers</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InvoiceJob</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">CustomerSource</span><span class="w"> </span><span class="n">customers</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Mailer</span><span class="w"> </span><span class="n">mailer</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">Clock</span><span class="w"> </span><span class="n">clock</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">InvoiceJob</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">                                     </span><span class="c1">// existing callers unchanged</span>
+<span class="w">        </span><span class="k">this</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">PgCustomerSource</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">getenv</span><span class="p">(</span><span class="s">"DB_URL"</span><span class="p">)),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SmtpMailer</span><span class="p">(),</span><span class="w"> </span><span class="n">Clock</span><span class="p">.</span><span class="na">systemDefaultZone</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">InvoiceJob</span><span class="p">(</span><span class="n">CustomerSource</span><span class="w"> </span><span class="n">customers</span><span class="p">,</span><span class="w"> </span><span class="n">Mailer</span><span class="w"> </span><span class="n">mailer</span><span class="p">,</span><span class="w"> </span><span class="n">Clock</span><span class="w"> </span><span class="n">clock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// tests use this</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="n">today</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">now</span><span class="p">(</span><span class="n">clock</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">customers</span><span class="p">.</span><span class="na">billingOn</span><span class="p">(</span><span class="n">today</span><span class="p">.</span><span class="na">getDayOfMonth</span><span class="p">()))</span><span class="w"> </span><span class="n">mailer</span><span class="p">.</span><span class="na">send</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="na">email</span><span class="p">(),</span><span class="w"> </span><span class="n">render</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">today</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="characterization-and-approval-tests">Characterization and approval tests</h3>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">test_invoice_render_characterization</span><span class="p">(</span><span class="n">snapshot</span><span class="p">):</span>
+    <span class="n">customer</span> <span class="o">=</span> <span class="n">Customer</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Asha Rao"</span><span class="p">,</span> <span class="n">plan</span><span class="o">=</span><span class="s2">"pro"</span><span class="p">,</span> <span class="n">seats</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">"IN"</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">render_invoice</span><span class="p">(</span><span class="n">customer</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">output</span> <span class="o">==</span> <span class="n">snapshot</span>          <span class="c1"># first run records the current output; later runs detect any change</span>
+</code></pre></div>
+
+<p><strong>Approval or snapshot testing</strong> (ApprovalTests, Jest snapshots, syrupy) records complex outputs such as rendered documents, JSON or SQL, and flags any difference. Combine it with many generated inputs to cover behaviour broadly before refactoring.</p>
+<p><strong>Golden master testing at system level</strong>: record production inputs and outputs, such as request/response pairs, and replay them against the refactored version. <strong>Shadow traffic</strong> sends a copy of real traffic to the new implementation and compares its responses without returning them to users. GitHub's <strong>Scientist</strong> library does this inside code: run the old and new code paths, return the old result, and log any mismatch.</p>
+<h3 id="rewrites">Rewrites</h3>
+<p>Big-bang rewrites are risky. The old system encodes years of undocumented behaviour, the rewrite chases a moving target, and value arrives only at the end. Netscape's rewrite of its browser (1998–2000) is the famous cautionary example. Prefer the strangler fig (Chapter 4). Rewrite only bounded parts with clear behaviour specifications, verified by shadow comparisons.</p>
+<h2 id="technical-debt">Technical debt</h2>
+<p><strong>Technical debt</strong> is the future cost of design shortcuts. Ward Cunningham, who coined the term, meant deliberate shortcuts taken to learn quickly, which must then be repaid. Make debt visible and managed:</p>
+<ul>
+<li>Record significant debt as tickets with <strong>impact</strong> ("adds ~2 days to every pricing change"; "caused 3 incidents this quarter") rather than complaints.</li>
+<li>Use data to find <strong>hotspots</strong>: files with both high change frequency and high complexity. <code>git log</code> change counts combined with complexity metrics (Adam Tornhill's CodeScene approach) show that a small fraction of files usually causes most of the maintenance cost. Fix those first.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># change frequency per file over the last year</span>
+git<span class="w"> </span>log<span class="w"> </span>--since<span class="o">=</span><span class="s2">"1 year ago"</span><span class="w"> </span>--name-only<span class="w"> </span>--pretty<span class="o">=</span>format:<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s1">'^$'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+</code></pre></div>
+
+<ul>
+<li>Budget for it continuously, for example 15–20% of each sprint, or attach refactoring to feature work in the same area, rather than waiting for a "cleanup quarter" that never comes.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>APIs evolve additively; clients ignore unknown fields and enum values; version via URL, header or dates; deprecate with headers, usage tracking and sunset dates; catch breaks with contract tests and spec diffs.</li>
+<li>Event schemas evolve under registry-enforced compatibility; never reuse Protobuf tags; use upcasters for JSON events.</li>
+<li>Database changes use expand → dual-write → backfill → switch reads → contract, with lock timeouts, concurrent indexes, NOT VALID constraints and throttled backfills.</li>
+<li>Feature flags separate deploy from release but need owners and expiry dates.</li>
+<li>Refactor in small, tested steps separate from behaviour changes; use automated codemods for large changes.</li>
+<li>For legacy code: find change and test points, create seams, write characterization/approval tests, compare with shadow traffic or Scientist; prefer strangler-fig over rewrites; manage technical debt by hotspot data and continuous budgets.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Add a breaking change to an OpenAPI spec and configure oasdiff in CI to fail the build; then make the change backward compatible.</li>
+<li>Perform an expand–contract rename of a column on a table with 5 million rows in PostgreSQL, keeping a load generator running and measuring errors.</li>
+<li>Write characterization tests for an untested legacy function using generated inputs and snapshots, then refactor it.</li>
+<li>Use Scientist (or write a small equivalent) to compare an old and a new implementation of a calculation in production-like traffic.</li>
+<li>Compute change-frequency hotspots for a repository with <code>git log</code> and cross-reference them with file length or complexity; pick one to improve.</li>
+</ol>
+</div>
+<h1 id="engineering-at-scale-codebases-reviews-documentation-and-team-structure">Engineering at Scale: Codebases, Reviews, Documentation and Team Structure</h1>
+<h2 id="the-problem_5">The problem</h2>
+<p>At 5 engineers, everyone knows the whole codebase. At 50, nobody does. At 500, a change in a shared library can break 300 services. Builds take 40 minutes, code review queues for days, and the same problem is solved six different ways. Design at scale is not only about classes and services. It is also about repository structure, build systems, review practices, documentation and team boundaries, which together decide how fast an organization can change its software.</p>
+<h2 id="first-principle-the-structure-of-the-organization-and-its-tooling-shapes-the-structure-of-the-software-so-design-teams-repositories-ownership-and-feedback-loops-as-deliberately-as-code">First principle: the structure of the organization and its tooling shapes the structure of the software, so design teams, repositories, ownership and feedback loops as deliberately as code</h2>
+<h2 id="conways-law-and-team-topologies">Conway's law and team topologies</h2>
+<p>Melvin Conway (1968): "Organizations which design systems are constrained to produce designs which are copies of the communication structures of these organizations." Three teams building a compiler produce a three-pass compiler.</p>
+<p>Use it deliberately (the <strong>inverse Conway manoeuvre</strong>): shape teams to match the architecture you want. <em>Team Topologies</em> (Skelton and Pais) names four team types:</p>
+<table>
+<thead>
+<tr>
+<th>Team type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stream-aligned</strong></td>
+<td>Owns a slice of business value end to end (checkout, search, onboarding)</td>
+</tr>
+<tr>
+<td><strong>Platform</strong></td>
+<td>Provides internal services that reduce stream-aligned teams' cognitive load (deployment, observability, data platform) as self-service products</td>
+</tr>
+<tr>
+<td><strong>Enabling</strong></td>
+<td>Helps other teams adopt new capabilities (performance, security, testing), then moves on</td>
+</tr>
+<tr>
+<td><strong>Complicated-subsystem</strong></td>
+<td>Owns parts requiring deep specialist knowledge (video codec, pricing optimization, ML ranking)</td>
+</tr>
+</tbody>
+</table>
+<p>Interaction modes are collaboration (temporary, close work), X-as-a-service (a clear API and docs) and facilitating. Size teams to their <strong>cognitive load</strong>: a team that owns 14 services in 5 languages cannot operate any of them well.</p>
+<p><strong>Ownership</strong> must be explicit. Every service, module, data set and alert has an owning team, recorded in the code: <code>CODEOWNERS</code> files, service catalogs such as Backstage (<code>catalog-info.yaml</code>), and alert routing. Orphaned code decays.</p>
+<h2 id="monorepo-or-polyrepo">Monorepo or polyrepo</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Monorepo (one repository for many projects)</th>
+<th>Polyrepo (one repository per service/library)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomic cross-project changes</td>
+<td>Yes: change a library and all its users in one commit</td>
+<td>No: publish a version, then update each consumer</td>
+</tr>
+<tr>
+<td>Dependency versions</td>
+<td>One version of each dependency ("one version rule")</td>
+<td>Each repo chooses; drift and diamond conflicts</td>
+</tr>
+<tr>
+<td>Code discovery and reuse</td>
+<td>Easy: search everything</td>
+<td>Harder</td>
+</tr>
+<tr>
+<td>Tooling needs</td>
+<td>Build system that builds/tests only what changed; scalable VCS</td>
+<td>Standard tools per repo</td>
+</tr>
+<tr>
+<td>Access control</td>
+<td>Coarser (path-based)</td>
+<td>Per-repo</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Google, Meta, Uber, Stripe (large parts), many JS orgs with Nx/Turborepo</td>
+<td>Many organizations with microservices</td>
+</tr>
+</tbody>
+</table>
+<p>Monorepos need <strong>build systems that understand the dependency graph</strong>: Bazel, Buck2, Pants, Nx, Turborepo, Gradle with configuration and build caches. They compute affected targets and fetch results of identical builds from <strong>remote caches</strong>. A change to one service then builds and tests only that service and its dependents, not the whole repository.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Nx: run tests only for projects affected by changes relative to main</span>
+npx<span class="w"> </span>nx<span class="w"> </span>affected<span class="w"> </span>-t<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--base<span class="o">=</span>origin/main
+
+<span class="c1"># Bazel: build and test everything depending on a changed library, with remote cache</span>
+bazel<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--remote_cache<span class="o">=</span>grpcs://cache.internal:443<span class="w"> </span><span class="k">$(</span>bazel<span class="w"> </span>query<span class="w"> </span><span class="s1">'rdeps(//..., //libs/money:money)'</span><span class="k">)</span>
+</code></pre></div>
+
+<p>Either approach works with good tooling. Problems come from mixing them badly, for example 200 repos with copy-pasted CI configuration and no dependency updates, or a monorepo with a naive build that runs everything on every change.</p>
+<h2 id="dependency-management">Dependency management</h2>
+<ul>
+<li><strong>Lockfiles</strong> for reproducible builds: <code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>poetry.lock</code>/<code>uv.lock</code>, <code>Cargo.lock</code>, Gradle lockfiles.</li>
+<li><strong>Automated updates</strong>: Renovate or Dependabot, with grouped minor updates and auto-merge when tests pass. Small, frequent updates are much cheaper than a yearly big-bang upgrade.</li>
+<li><strong>Semantic versioning</strong> for libraries: MAJOR for breaking changes, MINOR for additive changes, PATCH for fixes. Breaking changes in internal libraries need migration codemods or deprecation periods.</li>
+<li><strong>Supply-chain security</strong> (Book 09): pin versions, check vulnerabilities (OSV, <code>npm audit</code>, Trivy), produce SBOMs, verify provenance (Sigstore, SLSA), and review new dependencies for maintenance health and size.</li>
+<li><strong>Shared libraries vs duplication across services</strong>: share stable technical code such as logging, auth clients and the RPC framework. Avoid sharing domain models between services, because that couples their release cycles.</li>
+</ul>
+<h2 id="code-review">Code review</h2>
+<p>Code review catches defects, spreads knowledge and keeps the codebase consistent. Research at Microsoft and Google found that its main benefits are knowledge transfer and maintainability, more than bug finding.</p>
+<p>Practices that make review effective:</p>
+<ul>
+<li><strong>Small changes.</strong> Review quality drops sharply on large diffs. Aim for under ~400 changed lines. Stack dependent PRs (Graphite, <code>git town</code>, Sapling, or GitHub stacked PRs) instead of making one huge PR.</li>
+<li><strong>A clear description</strong>: what changed, why, how it was tested, risks and rollout plan, plus screenshots for UI changes.</li>
+<li><strong>Automate the trivial</strong>: formatting (Prettier, gofmt, Black/Ruff), linting, type checks, tests and security scans run in CI before human review. Humans should not comment on whitespace.</li>
+<li><strong>Review for</strong>: correctness and edge cases, design fit (does it belong here, is it consistent), tests (do they test behaviour, would they catch a regression), readability and naming, security (input validation, authorization, secrets), performance in hot paths, and observability (logs, metrics for new failure modes).</li>
+<li><strong>Tone</strong>: comment on code, not people. Distinguish blocking issues from suggestions ("nit:", "optional:"). Explain why. Approve with minor comments rather than forcing another round.</li>
+<li><strong>Turnaround</strong>: review within hours, not days. Slow reviews push authors toward large PRs, which makes reviews slower still. Google's guideline is to respond within one business day at most.</li>
+</ul>
+<p>AI-assisted review catches common issues, and AI-written code needs the same review as human code, with extra attention to plausible-looking but wrong logic, hallucinated APIs and missing edge cases (Book 11).</p>
+<h2 id="documentation-that-stays-useful">Documentation that stays useful</h2>
+<p>Documentation decays unless it is close to the code and has an owner. The <strong>Diátaxis</strong> framework separates four kinds, which should not be mixed:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tutorials</td>
+<td>Learning by doing</td>
+<td>"Build your first service on our platform"</td>
+</tr>
+<tr>
+<td>How-to guides</td>
+<td>Accomplish a specific task</td>
+<td>"Rotate the database credentials"</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Precise technical description</td>
+<td>API reference generated from OpenAPI, configuration options</td>
+</tr>
+<tr>
+<td>Explanation</td>
+<td>Understanding and background</td>
+<td>"Why we use event sourcing for the ledger"</td>
+</tr>
+</tbody>
+</table>
+<p>Practical setup:</p>
+<ul>
+<li><strong>README per service or module</strong>: purpose, owner, how to run locally, how to test, how to deploy, dashboards and runbooks.</li>
+<li><strong>Docs as code</strong>: Markdown in the repository, reviewed in PRs, published automatically (MkDocs, Docusaurus, Backstage TechDocs).</li>
+<li><strong>ADRs</strong> for decisions and <strong>C4 diagrams</strong> for structure (Chapter 4).</li>
+<li><strong>Runbooks</strong> for every alert: what it means, how to diagnose, how to mitigate (Book 08).</li>
+<li><strong>Design documents (RFCs)</strong> for significant changes: context, goals and non-goals, proposed design, alternatives, risks, rollout and testing plan, open questions. Circulate the document before implementing. A one-hour review of a design document saves weeks of building the wrong thing.</li>
+</ul>
+<h2 id="coding-standards-and-consistency">Coding standards and consistency</h2>
+<p>Consistency reduces cognitive load more than any individual style choice. Encode standards in tools rather than in wiki pages:</p>
+<ul>
+<li>formatters and linters with shared configuration (enforced in CI and pre-commit hooks);</li>
+<li>architecture tests (Chapter 4);</li>
+<li><strong>golden paths</strong>, also called paved roads: service templates with logging, metrics, tracing, health checks, CI/CD and security defaults built in. A new service starts correct (Backstage software templates, cookiecutter, <code>create-*</code> tools).</li>
+<li>error-handling, logging and API conventions (for example Google's API Improvement Proposals, Zalando's REST guidelines) adopted once and referenced.</li>
+</ul>
+<h2 id="measuring-engineering-effectiveness">Measuring engineering effectiveness</h2>
+<p>The <strong>DORA metrics</strong> (from the <em>Accelerate</em> research) correlate with organizational performance:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Elite performers (approximate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deployment frequency</td>
+<td>On demand, multiple times per day</td>
+</tr>
+<tr>
+<td>Lead time for changes (commit → production)</td>
+<td>Less than a day</td>
+</tr>
+<tr>
+<td>Change failure rate</td>
+<td>~5–15%</td>
+</tr>
+<tr>
+<td>Time to restore service</td>
+<td>Less than an hour</td>
+</tr>
+</tbody>
+</table>
+<p>These measure the delivery system, not individuals. Using them to rank engineers destroys their value, because people optimize the number instead of the outcome. The SPACE framework adds satisfaction, collaboration and flow. Improvement levers include small batches, trunk-based development, fast CI (under ~10 minutes), automated testing and deployment, feature flags, and loosely coupled architecture.</p>
+<h2 id="trunk-based-development">Trunk-based development</h2>
+<p>Engineers integrate small changes into the main branch at least daily. Unfinished work is hidden behind feature flags or built through branch-by-abstraction. There are no long-lived feature branches. This avoids painful merges, keeps CI meaningful and enables continuous delivery. It requires fast, reliable tests and review turnaround measured in hours.</p>
+<p><strong>Branch by abstraction</strong> replaces a component gradually on trunk:</p>
+<ol>
+<li>Introduce an interface in front of the old implementation.</li>
+<li>Build the new implementation behind it.</li>
+<li>Switch callers to it with a flag.</li>
+<li>Delete the old implementation.</li>
+</ol>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Conway's law ties software structure to team structure; design teams (stream-aligned, platform, enabling, complicated-subsystem) and explicit ownership deliberately, sized to cognitive load.</li>
+<li>Monorepos give atomic changes and one version of dependencies but need graph-aware builds with remote caching (Bazel, Nx, Turborepo); polyrepos need strong automation.</li>
+<li>Manage dependencies with lockfiles, automated small updates, semantic versioning, supply-chain checks, and no shared domain models between services.</li>
+<li>Effective code review: small stacked PRs, clear descriptions, automated trivia, focus on correctness, design, tests, security and observability, kind tone, fast turnaround.</li>
+<li>Documentation by Diátaxis type, docs as code, ADRs, C4, runbooks and design documents reviewed before building.</li>
+<li>Encode standards in tools and golden paths; measure delivery with DORA (not individuals); practise trunk-based development with feature flags and branch by abstraction.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 27 summary</p>
+<p>You can now reason about design in terms of complexity, coupling, cohesion and information hiding; apply SOLID and design patterns where they solve real problems and recognize anti-patterns; model domains with value objects, entities, aggregates, events and bounded contexts; choose among layered, hexagonal, modular-monolith, microservice, event-driven and serverless architectures against quality attributes and document them with C4 and ADRs; evolve APIs, event schemas and databases without downtime and refactor legacy code safely; and organize repositories, reviews, documentation and teams so large codebases stay healthy. Next: <strong>Book 28 — Big Data and Data Engineering</strong>.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Draw your organization's teams and the services they own; identify mismatches with Conway's law and propose a change.</li>
+<li>Set up a small monorepo with Nx or Turborepo (or Bazel) containing two apps and a shared library; make CI test only affected projects with a remote cache.</li>
+<li>Configure Renovate for a repository with grouped updates and auto-merge for patch versions.</li>
+<li>Write a design document (RFC) for a real feature with goals, non-goals, alternatives, rollout and risks; get it reviewed before coding.</li>
+<li>Measure the four DORA metrics for your team from CI/CD and incident data over the last quarter and choose one improvement.</li>
+</ol>
+</div></main></body></html>

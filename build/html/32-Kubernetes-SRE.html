@@ -1,0 +1,1694 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kubernetes, Cloud Architecture and Site Reliability Engineering</title>
+<style>@page { size: A4; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Charter", "Georgia", "Iowan Old Style", serif;
+  font-size: 11pt; line-height: 1.55; color: #1d1d1f; margin: 0;
+}
+h1, h2, h3, h4, .cover, .toc-page, th, .admonition-title {
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Cover ---------- */
+.cover {
+  height: 255mm; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 10mm; break-after: page;
+  border-left: 10px solid #2f5bea;
+}
+.cover-series { text-transform: uppercase; letter-spacing: .18em; font-size: 10pt; color: #2f5bea; font-weight: 600; }
+.cover-number { font-size: 14pt; color: #888; margin-top: 18mm; font-weight: 600; }
+.cover-title { font-size: 36pt; line-height: 1.1; margin: 4mm 0 6mm; border: none; padding: 0; break-before: avoid; }
+.cover-subtitle { font-size: 15pt; color: #444; max-width: 150mm; }
+.cover-foot { margin-top: 40mm; font-size: 10pt; color: #777; }
+
+/* ---------- TOC ---------- */
+.toc-page { break-after: page; }
+.toc-heading { font-size: 22pt; border: none; margin-top: 0; }
+.toc ul { list-style: none; padding-left: 0; margin: 0; }
+.toc > ul > li { margin: 7px 0 2px; font-weight: 600; font-size: 11pt; }
+.toc > ul > li > ul > li { font-weight: 400; font-size: 9.5pt; padding-left: 14px; margin: 1px 0; color: #444; }
+.toc a { color: inherit; text-decoration: none; }
+
+/* ---------- Headings ---------- */
+main h1 {
+  break-before: page; font-size: 24pt; line-height: 1.15; color: #111;
+  border-bottom: 3px solid #2f5bea; padding-bottom: 6px; margin: 0 0 14px;
+}
+main { counter-reset: ch; }
+main h1::before {
+  counter-increment: ch; content: "Chapter " counter(ch);
+  display: block; font-size: 10.5pt; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #2f5bea; margin-bottom: 4px;
+}
+main h2 { font-size: 15.5pt; color: #2f5bea; margin: 22px 0 8px; break-after: avoid; }
+main h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+main h4 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; color: #333; }
+p { margin: 6px 0 9px; orphans: 3; widows: 3; }
+a { color: #2f5bea; text-decoration: none; }
+strong { color: #000; }
+ul, ol { margin: 4px 0 10px; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #ddd; margin: 18px 0; }
+blockquote { margin: 10px 0; padding: 6px 14px; border-left: 4px solid #ccc; color: #444; background: #fafafa; }
+
+/* ---------- Code ---------- */
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 9pt; background: #f2f3f5; padding: 1px 4px; border-radius: 3px; }
+.highlight, pre {
+  background: #f7f8fa !important; border: 1px solid #e3e5e8; border-radius: 6px;
+  padding: 8px 12px; margin: 8px 0 12px; overflow: hidden;
+}
+.highlight pre { margin: 0; padding: 0; border: none; background: transparent !important; }
+pre, pre code { font-size: 8.6pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; background: transparent; padding: 0; }
+pre { break-inside: auto; }
+
+/* ---------- Tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; break-inside: auto; }
+th { background: #eef2fd; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #d9dce1; padding: 5px 8px; vertical-align: top; }
+tr { break-inside: avoid; }
+
+/* ---------- Callout boxes ---------- */
+.admonition { border-radius: 6px; padding: 8px 14px; margin: 12px 0; border-left: 5px solid; break-inside: avoid; }
+.admonition-title { font-weight: 700; margin: 0 0 4px; font-size: 10pt; text-transform: uppercase; letter-spacing: .04em; }
+.admonition p:last-child { margin-bottom: 2px; }
+.admonition.note, .admonition.simple { background: #eef4ff; border-color: #2f5bea; }
+.admonition.tip { background: #ecfbf1; border-color: #1f9d55; }
+.admonition.warning, .admonition.mistake { background: #fff6e8; border-color: #e08a00; }
+.admonition.danger { background: #fdecec; border-color: #d23; }
+.admonition.example { background: #f6f0ff; border-color: #7b4ee0; }
+.admonition.summary { background: #f1f3f5; border-color: #555; }
+.admonition.exercise { background: #fffbe6; border-color: #c9a400; }
+.admonition.interview { background: #e9f8fb; border-color: #138da3; }
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */</style></head>
+<body>
+    <section class="cover">
+      <div class="cover-series">The Engineering Library &middot; 2026 Edition</div>
+      <div class="cover-number">Book 32</div>
+      <h1 class="cover-title">Kubernetes, Cloud Architecture and Site Reliability Engineering</h1>
+      <div class="cover-subtitle">How Kubernetes works inside — API server, etcd, controllers, scheduler and kubelet; cluster networking and storage; autoscaling, security and operations; resilient multi-zone and multi-region cloud architectures; SLOs, error budgets and burn-rate alerting; incident management and postmortems; chaos engineering; and platform engineering.</div>
+      <div class="cover-foot">Taught from first principles, in plain English, with real examples.</div>
+    </section>
+    <section class="toc-page">
+      <h2 class="toc-heading">Contents</h2>
+      <div class="toc">
+<ul>
+<li><a href="#kubernetes-internals-api-server-etcd-controllers-scheduler-and-kubelet">Kubernetes Internals: API Server, etcd, Controllers, Scheduler and Kubelet</a><ul>
+<li><a href="#the-problem">The problem</a></li>
+<li><a href="#first-principle-kubernetes-is-a-database-of-desired-state-etcd-behind-the-api-server-plus-many-independent-control-loops-that-watch-that-state-and-act-to-make-reality-match-it-nothing-talks-to-anything-else-directly-everything-goes-through-the-api">First principle: Kubernetes is a database of desired state (etcd behind the API server) plus many independent control loops that watch that state and act to make reality match it — nothing talks to anything else directly; everything goes through the API</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#the-scheduler">The scheduler</a></li>
+<li><a href="#the-kubelet-and-the-container-runtime">The kubelet and the container runtime</a></li>
+</ul>
+</li>
+<li><a href="#kubernetes-networking-and-storage">Kubernetes Networking and Storage</a><ul>
+<li><a href="#the-problem_1">The problem</a></li>
+<li><a href="#first-principle-every-pod-gets-its-own-ip-on-a-flat-network-services-are-stable-virtual-addresses-implemented-by-per-node-packet-rewriting-and-storage-is-attached-to-pods-through-a-standard-interface-whose-physical-constraints-zones-access-modes-still-apply">First principle: every pod gets its own IP on a flat network, Services are stable virtual addresses implemented by per-node packet rewriting, and storage is attached to pods through a standard interface whose physical constraints (zones, access modes) still apply</a></li>
+<li><a href="#the-network-model">The network model</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#dns-in-the-cluster">DNS in the cluster</a></li>
+<li><a href="#ingress-and-the-gateway-api">Ingress and the Gateway API</a></li>
+<li><a href="#network-policies">Network policies</a></li>
+<li><a href="#service-meshes">Service meshes</a></li>
+<li><a href="#debugging-network-problems">Debugging network problems</a></li>
+<li><a href="#storage">Storage</a></li>
+</ul>
+</li>
+<li><a href="#operating-kubernetes-autoscaling-security-upgrades-and-multi-tenancy">Operating Kubernetes: Autoscaling, Security, Upgrades and Multi-Tenancy</a><ul>
+<li><a href="#the-problem_2">The problem</a></li>
+<li><a href="#first-principle-run-kubernetes-as-a-product-with-guardrails-automate-scaling-on-the-right-signals-grant-least-privilege-to-every-identity-enforce-policies-at-admission-upgrade-continuously-in-small-steps-and-make-cost-and-ownership-visible-per-team">First principle: run Kubernetes as a product with guardrails — automate scaling on the right signals, grant least privilege to every identity, enforce policies at admission, upgrade continuously in small steps, and make cost and ownership visible per team</a></li>
+<li><a href="#autoscaling">Autoscaling</a></li>
+<li><a href="#security">Security</a></li>
+<li><a href="#multi-tenancy">Multi-tenancy</a></li>
+<li><a href="#gitops-and-delivery">GitOps and delivery</a></li>
+<li><a href="#upgrades">Upgrades</a></li>
+<li><a href="#cost-management">Cost management</a></li>
+</ul>
+</li>
+<li><a href="#resilient-cloud-architecture-zones-regions-disaster-recovery-and-cost">Resilient Cloud Architecture: Zones, Regions, Disaster Recovery and Cost</a><ul>
+<li><a href="#the-problem_3">The problem</a></li>
+<li><a href="#first-principle-resilience-comes-from-independent-failure-domains-replicate-across-them-remove-shared-dependencies-between-them-and-match-the-investment-recovery-time-and-data-loss-targets-to-the-business-cost-of-downtime">First principle: resilience comes from independent failure domains — replicate across them, remove shared dependencies between them, and match the investment (recovery time and data loss targets) to the business cost of downtime</a></li>
+<li><a href="#failure-domains">Failure domains</a></li>
+<li><a href="#recovery-objectives">Recovery objectives</a></li>
+<li><a href="#multi-az-the-baseline-for-production">Multi-AZ: the baseline for production</a></li>
+<li><a href="#multi-region-architectures">Multi-region architectures</a></li>
+<li><a href="#avoiding-hidden-shared-dependencies">Avoiding hidden shared dependencies</a></li>
+<li><a href="#serverless-and-managed-services">Serverless and managed services</a></li>
+<li><a href="#cloud-networking-at-scale">Cloud networking at scale</a></li>
+<li><a href="#cost-aware-architecture">Cost-aware architecture</a></li>
+</ul>
+</li>
+<li><a href="#site-reliability-engineering-slos-error-budgets-and-alerting">Site Reliability Engineering: SLOs, Error Budgets and Alerting</a><ul>
+<li><a href="#the-problem_4">The problem</a></li>
+<li><a href="#first-principle-define-reliability-from-the-users-point-of-view-as-service-level-objectives-accept-a-small-budget-of-unreliability-spend-it-deliberately-on-change-and-page-humans-only-when-the-budget-is-being-consumed-fast-enough-to-matter">First principle: define reliability from the user's point of view as service level objectives, accept a small budget of unreliability, spend it deliberately on change, and page humans only when the budget is being consumed fast enough to matter</a></li>
+<li><a href="#slis-slos-and-slas">SLIs, SLOs and SLAs</a></li>
+<li><a href="#choosing-slo-targets">Choosing SLO targets</a></li>
+<li><a href="#error-budgets">Error budgets</a></li>
+<li><a href="#alerting-on-slos-burn-rates">Alerting on SLOs: burn rates</a></li>
+<li><a href="#observability-for-sre">Observability for SRE</a></li>
+<li><a href="#toil-and-engineering-time">Toil and engineering time</a></li>
+<li><a href="#release-engineering-and-change-management">Release engineering and change management</a></li>
+</ul>
+</li>
+<li><a href="#incidents-postmortems-chaos-engineering-and-platform-engineering">Incidents, Postmortems, Chaos Engineering and Platform Engineering</a><ul>
+<li><a href="#the-problem_5">The problem</a></li>
+<li><a href="#first-principle-respond-to-incidents-with-clear-roles-and-a-bias-toward-mitigation-over-diagnosis-learn-from-every-significant-incident-through-blameless-analysis-that-produces-tracked-changes-test-resilience-deliberately-before-real-failures-do-and-encode-reliability-into-a-shared-platform">First principle: respond to incidents with clear roles and a bias toward mitigation over diagnosis, learn from every significant incident through blameless analysis that produces tracked changes, test resilience deliberately before real failures do, and encode reliability into a shared platform</a></li>
+<li><a href="#incident-response">Incident response</a></li>
+<li><a href="#postmortems">Postmortems</a></li>
+<li><a href="#chaos-engineering">Chaos engineering</a></li>
+<li><a href="#platform-engineering">Platform engineering</a></li>
+<li><a href="#where-sre-fits-in-a-career">Where SRE fits in a career</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+    </section>
+    <main><h1 id="kubernetes-internals-api-server-etcd-controllers-scheduler-and-kubelet">Kubernetes Internals: API Server, etcd, Controllers, Scheduler and Kubelet</h1>
+<h2 id="the-problem">The problem</h2>
+<p>Book 08 showed how to deploy an application to Kubernetes. Production clusters fail in ways that the YAML does not explain:</p>
+<ul>
+<li>Pods stay <code>Pending</code> for minutes.</li>
+<li>A Deployment rollout hangs at 3 of 10 replicas.</li>
+<li>The API server slows down because a controller lists every object every second.</li>
+<li>etcd runs out of space and the cluster becomes read-only.</li>
+<li>A node becomes <code>NotReady</code> and its pods take five minutes to move.</li>
+</ul>
+<p>Diagnosing these requires knowing the components inside Kubernetes and how they cooperate.</p>
+<h2 id="first-principle-kubernetes-is-a-database-of-desired-state-etcd-behind-the-api-server-plus-many-independent-control-loops-that-watch-that-state-and-act-to-make-reality-match-it-nothing-talks-to-anything-else-directly-everything-goes-through-the-api">First principle: Kubernetes is a database of desired state (etcd behind the API server) plus many independent control loops that watch that state and act to make reality match it — nothing talks to anything else directly; everything goes through the API</h2>
+<h2 id="architecture">Architecture</h2>
+<div class="highlight"><pre><span></span><code>                     ┌──────────────────── control plane ────────────────────┐
+kubectl / CI / ───►  │  kube-apiserver  ◄──►  etcd (Raft cluster of 3 or 5)   │
+controllers          │      ▲    ▲    ▲                                        │
+                     │      │    │    └── kube-scheduler                      │
+                     │      │    └─────── kube-controller-manager             │
+                     │      └──────────── cloud-controller-manager            │
+                     └──────┼──────────────────────────────────────────────────┘
+                            │ watch / update (HTTPS)
+          ┌─────────────────┼──────────────────────┐
+          ▼                 ▼                      ▼
+     node: kubelet ── container runtime (containerd/CRI-O) ── pods
+           kube-proxy or eBPF dataplane (Cilium) · CNI plugin · CSI node plugin
+</code></pre></div>
+
+<h3 id="the-api-server">The API server</h3>
+<p><code>kube-apiserver</code> is the only component that talks to etcd. Every request goes through a fixed pipeline:</p>
+<ol>
+<li><strong>Authentication</strong>: client certificates, bearer tokens, OIDC (cloud IAM integrations), service-account tokens.</li>
+<li><strong>Authorization</strong>: RBAC rules (Chapter 3).</li>
+<li><strong>Admission control</strong>:
+   - <strong>mutating admission</strong> changes objects, for example injecting sidecars, setting defaults, or adding labels;
+   - <strong>validating admission</strong> accepts or rejects them, for example Pod Security Admission, policy engines such as Kyverno and OPA Gatekeeper, or <code>ValidatingAdmissionPolicy</code> written in CEL (Book 25, Chapter 4).</li>
+<li><strong>Validation and persistence</strong> to etcd.</li>
+</ol>
+<p>Every object has a <code>resourceVersion</code>, derived from etcd's revision. Updates use <strong>optimistic concurrency</strong>: an update carrying a stale <code>resourceVersion</code> fails with <code>409 Conflict</code>, and the client must re-read and retry (Book 21, Chapter 5). Server-side apply (<code>kubectl apply --server-side</code>) tracks which manager owns each field, so that different tools can manage different fields of the same object.</p>
+<p><strong>Watches</strong> are the key mechanism. Clients do not poll. They open a long-lived watch, starting from a resource version, and receive a stream of ADDED, MODIFIED and DELETED events. The API server serves watches from an in-memory <strong>watch cache</strong>, so thousands of watchers do not load etcd.</p>
+<h3 id="etcd">etcd</h3>
+<p><strong>etcd</strong> is a consistent key-value store replicated with <strong>Raft</strong> (Book 22, Chapter 3). Objects are stored under keys such as <code>/registry/pods/default/api-7d9f...</code>, serialized as Protobuf. Operational facts:</p>
+<ul>
+<li>Run 3 or 5 members. A majority is needed for writes, so 3 members tolerate 1 failure and 5 tolerate 2. Never run an even number.</li>
+<li>etcd is <strong>latency-sensitive</strong>. It <code>fsync</code>s every write, so it needs fast disks (local SSDs) and low network latency between members. A slow disk shows up as <code>wal_fsync_duration_seconds</code> p99 above ~10 ms, followed by leader elections and API timeouts.</li>
+<li><strong>Size limits</strong>: the default backend quota is 2 GB, and up to 8 GB is recommended. Exceeding it raises a <code>NOSPACE</code> alarm, and the cluster rejects writes. etcd keeps old revisions until <strong>compaction</strong>. The API server compacts every 5 minutes, and periodic <strong>defragmentation</strong> reclaims the space.</li>
+<li>Objects are limited to about 1.5 MB. Do not store large data in ConfigMaps or Secrets.</li>
+<li><strong>Back up</strong> with <code>etcdctl snapshot save</code> regularly. Restoring a snapshot is the disaster-recovery path for self-managed clusters. Managed services (EKS, GKE, AKS) operate etcd for you.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nv">ETCDCTL_API</span><span class="o">=</span><span class="m">3</span><span class="w"> </span>etcdctl<span class="w"> </span>--endpoints<span class="o">=</span>https://10.0.1.10:2379<span class="w"> </span>--cacert<span class="o">=</span>ca.crt<span class="w"> </span>--cert<span class="o">=</span>etcd.crt<span class="w"> </span>--key<span class="o">=</span>etcd.key<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>endpoint<span class="w"> </span>status<span class="w"> </span>--cluster<span class="w"> </span>-w<span class="w"> </span>table<span class="w">        </span><span class="c1"># leader, DB size, raft term/index per member</span>
+etcdctl<span class="w"> </span>snapshot<span class="w"> </span>save<span class="w"> </span>/backup/etcd-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>.db
+</code></pre></div>
+
+<h3 id="controllers-and-the-reconciliation-loop">Controllers and the reconciliation loop</h3>
+<p>A <strong>controller</strong> watches some object types and repeatedly drives the actual state toward the desired state:</p>
+<div class="highlight"><pre><span></span><code>loop:
+    desired = read spec from the API (via informer cache)
+    actual  = observe the world (other objects, cloud APIs, node state)
+    if actual != desired: take one step toward desired (create/update/delete)
+    update status
+</code></pre></div>
+
+<p>Properties of this design:</p>
+<ul>
+<li><strong>Level-triggered, not edge-triggered.</strong> Controllers act on the current state, not on individual events. If a controller misses an event or restarts, the next reconcile still converges. This is why Kubernetes heals itself.</li>
+<li><strong>Informers</strong> maintain a local cache of watched objects and trigger handlers that enqueue object keys into a <strong>work queue</strong>. The queue has rate limiting and exponential backoff for retries. Reads come from the cache, not from the API server.</li>
+<li><strong>Ownership and garbage collection</strong>: objects carry <code>ownerReferences</code>. When a Deployment is deleted, the garbage collector deletes its ReplicaSets, which in turn delete their Pods. <strong>Finalizers</strong> delay deletion until a controller finishes cleanup, for example releasing a cloud load balancer. An object stuck in <code>Terminating</code> usually has a finalizer whose controller is not running.</li>
+</ul>
+<p>The chain behind <code>kubectl apply -f deployment.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code>1. API server stores Deployment (replicas: 3, image v2)
+2. Deployment controller sees it → creates ReplicaSet "api-v2" (replicas 0→ scaled per strategy), scales "api-v1" down gradually
+3. ReplicaSet controller sees desired 3 &gt; actual 0 → creates 3 Pod objects (no node assigned)
+4. Scheduler sees unscheduled Pods → chooses nodes → writes spec.nodeName (a "binding")
+5. Kubelet on each chosen node sees a Pod bound to it → pulls image, creates containers via CRI
+6. Kubelet reports status (Running, Ready when readiness probe passes)
+7. EndpointSlice controller adds Ready Pod IPs to the Service's EndpointSlices
+8. kube-proxy / Cilium on every node programs routing so Service traffic reaches the new Pods
+9. Deployment controller sees new Pods Ready → continues the rolling update (maxSurge/maxUnavailable)
+</code></pre></div>
+
+<p>No component calls another. Each one watches the API and writes its own piece. Debugging a stuck rollout means finding <strong>which step</strong> has not happened:</p>
+<ul>
+<li><code>kubectl describe</code> shows events;</li>
+<li><code>kubectl get rs</code>, <code>pods -o wide</code> and <code>endpointslices</code> show the state at each step;</li>
+<li>the <code>status.conditions</code> of the Deployment show progress or a <code>ProgressDeadlineExceeded</code> failure.</li>
+</ul>
+<h3 id="custom-resources-and-operators">Custom resources and operators</h3>
+<p><strong>CustomResourceDefinitions</strong> (CRDs) add new object types to the API. An <strong>operator</strong> is a controller for a custom resource that encodes operational knowledge, such as how to provision, back up, fail over and upgrade a PostgreSQL cluster. Examples are CloudNativePG, the Strimzi Kafka operator, cert-manager and Prometheus Operator. They are built with Kubebuilder or Operator SDK (Go, controller-runtime), or kopf in Python.</p>
+<p>The rules for writing operators follow from the reconciliation model:</p>
+<ul>
+<li>reconcile idempotently;</li>
+<li>never assume an event will arrive;</li>
+<li>record progress in <code>status</code>;</li>
+<li>use finalizers for external resources;</li>
+<li>requeue with backoff on errors.</li>
+</ul>
+<h2 id="the-scheduler">The scheduler</h2>
+<p><code>kube-scheduler</code> assigns each unscheduled pod to a node in two phases:</p>
+<ol>
+<li><strong>Filtering</strong> (predicates) removes nodes that cannot run the pod:
+   - insufficient CPU or memory <strong>requests</strong> (the scheduler uses requests, never actual usage, Book 08);
+   - node selectors and required affinity;
+   - <strong>taints</strong> the pod does not tolerate;
+   - port conflicts, volume topology (a zonal disk in zone A needs a node in zone A), and pod count limits.</li>
+<li><strong>Scoring</strong> ranks the remaining nodes:
+   - spreading or packing resources (<code>LeastAllocated</code> vs <code>MostAllocated</code>);
+   - preferred affinity;
+   - <strong>topology spread constraints</strong>;
+   - image locality.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">topologySpreadConstraints</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">maxSkew</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">      </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">topology.kubernetes.io/zone</span><span class="w">        </span><span class="c1"># spread replicas evenly across zones</span>
+<span class="w">      </span><span class="nt">whenUnsatisfiable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DoNotSchedule</span>
+<span class="w">      </span><span class="nt">labelSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> app</span><span class="p">:</span><span class="w"> </span><span class="nv">api</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">affinity</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">podAntiAffinity</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">preferredDuringSchedulingIgnoredDuringExecution</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">          </span><span class="nt">podAffinityTerm</span><span class="p">:</span>
+<span class="w">            </span><span class="nt">topologyKey</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kubernetes.io/hostname</span><span class="w">        </span><span class="c1"># prefer different nodes</span>
+<span class="w">            </span><span class="nt">labelSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> app</span><span class="p">:</span><span class="w"> </span><span class="nv">api</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">tolerations</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="s">"dedicated"</span><span class="p p-Indicator">,</span><span class="nt"> operator</span><span class="p">:</span><span class="w"> </span><span class="s">"Equal"</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="s">"gpu"</span><span class="p p-Indicator">,</span><span class="nt"> effect</span><span class="p">:</span><span class="w"> </span><span class="s">"NoSchedule"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">priorityClassName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">business-critical</span><span class="w">               </span><span class="c1"># may preempt lower-priority pods when full</span>
+</code></pre></div>
+
+<p>Diagnosing <code>Pending</code> pods: <code>kubectl describe pod</code> shows the scheduler's reason, for example:</p>
+<div class="highlight"><pre><span></span><code>Events:
+  Warning  FailedScheduling  0/12 nodes are available: 4 Insufficient memory,
+           6 node(s) had untolerated taint {dedicated: gpu}, 2 node(s) didn't match pod topology spread constraints.
+</code></pre></div>
+
+<p>Common fixes:</p>
+<ul>
+<li>reduce inflated requests;</li>
+<li>add capacity, or let the cluster autoscaler add nodes (Chapter 3);</li>
+<li>fix selectors and tolerations;</li>
+<li>relax spread constraints;</li>
+<li>check PersistentVolume zone topology.</li>
+</ul>
+<p><strong>Priority and preemption</strong> let critical pods evict lower-priority ones when the cluster is full. <strong>PodDisruptionBudgets</strong> limit voluntary evictions, such as drains and autoscaler scale-downs, so that a minimum number of replicas stays available.</p>
+<h2 id="the-kubelet-and-the-container-runtime">The kubelet and the container runtime</h2>
+<p>The <strong>kubelet</strong> on each node:</p>
+<ul>
+<li>watches pods bound to its node;</li>
+<li>talks to the container runtime through the <strong>CRI</strong> (Container Runtime Interface). The runtime is containerd or CRI-O, which run containers with runc using namespaces and cgroups (Book 17, Chapter 8). Docker Engine has not been used directly since Kubernetes 1.24.</li>
+<li>sets up storage through CSI and networking through CNI;</li>
+<li>runs <strong>probes</strong>: liveness, readiness and startup;</li>
+<li>enforces resource limits through cgroups;</li>
+<li>reports node and pod status, and sends <strong>heartbeats</strong> (Lease objects every 10 s);</li>
+<li>performs <strong>eviction</strong> under node pressure (memory, disk, PIDs).</li>
+</ul>
+<h3 id="node-failure-timeline">Node failure timeline</h3>
+<p>When a node dies:</p>
+<ol>
+<li>Its kubelet stops renewing its Lease.</li>
+<li>After <code>node-monitor-grace-period</code> (40 s by default), the node controller marks the node <code>NotReady</code> (or <code>Unknown</code>) and adds <code>node.kubernetes.io/unreachable</code> taints.</li>
+<li>Pods tolerate that taint for <code>tolerationSeconds</code> (300 s by default, added automatically). After that they are evicted, and their controllers create replacements on healthy nodes.</li>
+</ol>
+<p>So with defaults, replacement pods for a dead node start about <strong>5–6 minutes</strong> later, which is a long time for some services. Mitigations:</p>
+<ul>
+<li>enough replicas across nodes and zones, so the remaining replicas carry the load during that window;</li>
+<li>shorter <code>tolerationSeconds</code> for critical stateless workloads (for example 30–60 s);</li>
+<li>for StatefulSets, care: Kubernetes does not automatically create a replacement pod with the same identity while the old node might still be running it, to avoid split-brain (Book 22). Operators or manual action resolve this.</li>
+</ul>
+<h3 id="resource-management-on-nodes">Resource management on nodes</h3>
+<ul>
+<li><strong>QoS classes</strong>: <strong>Guaranteed</strong> (requests = limits for every container), <strong>Burstable</strong>, and <strong>BestEffort</strong>. Under memory pressure, the kubelet evicts BestEffort pods first, then Burstable pods using more than their requests.</li>
+<li><strong>Memory limits are hard.</strong> Exceeding one triggers the kernel OOM killer inside the container's cgroup, and the container is restarted with exit code 137 and reason <code>OOMKilled</code>.</li>
+<li><strong>CPU limits throttle</strong> through the CFS quota. Throttling raises tail latency even when the node has idle CPU. Many teams set CPU requests and no CPU limits for latency-sensitive services, and watch <code>container_cpu_cfs_throttled_periods_total</code>.</li>
+<li>Reserve resources for system daemons (<code>kube-reserved</code>, <code>system-reserved</code>) and configure eviction thresholds. Otherwise the node itself becomes unstable under load.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>The API server is the hub: authentication, RBAC, mutating/validating admission, optimistic concurrency via resourceVersion, server-side apply, and watches served from a cache.</li>
+<li>etcd stores all state with Raft (3 or 5 members), needs fast fsync, has size quotas with compaction and defragmentation, and must be backed up.</li>
+<li>Controllers are level-triggered reconciliation loops using informers and work queues; ownership, garbage collection and finalizers manage lifecycles; a Deployment rollout is a chain of independent controllers; operators extend the pattern with CRDs.</li>
+<li>The scheduler filters by requests, selectors, taints and topology, then scores by spreading, affinity and topology spread; describe events explain Pending pods; priorities, preemption and PDBs control disruption.</li>
+<li>The kubelet runs pods via CRI, probes and cgroups, sends Lease heartbeats, and evicts under pressure; node failure replacement takes ~5–6 minutes by default; QoS classes, hard memory limits and CPU throttling shape runtime behaviour.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Create a kind or minikube cluster, run <code>kubectl get --raw /metrics</code> on the API server and <code>etcdctl endpoint status</code>; identify the etcd leader and database size.</li>
+<li>Trace a Deployment rollout step by step with <code>kubectl get rs,pods,endpointslices -w</code> in separate terminals and match each change to the controller responsible.</li>
+<li>Write a small controller with Kubebuilder or kopf that reconciles a custom <code>Website</code> resource into a Deployment and Service, using a finalizer.</li>
+<li>Make pods Pending in three different ways (insufficient requests, taints, topology spread) and fix each from the scheduler's event message.</li>
+<li>Stop the kubelet on a worker node and time how long until its pods run elsewhere; then shorten <code>tolerationSeconds</code> and repeat.</li>
+</ol>
+</div>
+<h1 id="kubernetes-networking-and-storage">Kubernetes Networking and Storage</h1>
+<h2 id="the-problem_1">The problem</h2>
+<p>Requests between two services time out intermittently. DNS lookups inside pods take 5 seconds. A Service works from one namespace but not another. A database pod cannot start because its volume is attached to a node in a different zone. Kubernetes networking and storage are built from layers of Linux networking and cloud integrations. Debugging them requires knowing exactly which layer does what.</p>
+<h2 id="first-principle-every-pod-gets-its-own-ip-on-a-flat-network-services-are-stable-virtual-addresses-implemented-by-per-node-packet-rewriting-and-storage-is-attached-to-pods-through-a-standard-interface-whose-physical-constraints-zones-access-modes-still-apply">First principle: every pod gets its own IP on a flat network, Services are stable virtual addresses implemented by per-node packet rewriting, and storage is attached to pods through a standard interface whose physical constraints (zones, access modes) still apply</h2>
+<h2 id="the-network-model">The network model</h2>
+<p>Kubernetes requires that:</p>
+<ol>
+<li>every pod has a unique IP address;</li>
+<li>pods can reach all other pods without NAT, across nodes;</li>
+<li>agents on a node can reach all pods on that node.</li>
+</ol>
+<p>How this is implemented is left to <strong>CNI plugins</strong> (Container Network Interface):</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AWS VPC CNI</td>
+<td>Pods get real VPC IP addresses from ENIs attached to nodes; native VPC routing; IP address exhaustion is a planning concern (prefix delegation helps)</td>
+</tr>
+<tr>
+<td>Azure CNI, GKE VPC-native</td>
+<td>Similar cloud-native addressing (alias IP ranges)</td>
+</tr>
+<tr>
+<td><strong>Cilium</strong></td>
+<td>eBPF dataplane: routing, Services, network policies and observability in the kernel without iptables; widely adopted (default in GKE Dataplane V2)</td>
+</tr>
+<tr>
+<td>Calico</td>
+<td>BGP routing or overlay; mature network policy; eBPF mode available</td>
+</tr>
+<tr>
+<td>Flannel</td>
+<td>Simple VXLAN overlay</td>
+</tr>
+</tbody>
+</table>
+<p>Inside a node, each pod has its own network namespace connected by a <strong>veth pair</strong> to the host (Book 17, Chapter 8, and Book 19, Chapter 7). Traffic between nodes is either routed natively, as with VPC routes or BGP, or encapsulated in an <strong>overlay</strong> such as VXLAN or Geneve. Encapsulation adds headers, so the pod MTU must be smaller than the node MTU. A mismatch shows up as connections that hang on large responses while small requests work. That symptom points to MTU or fragmentation problems.</p>
+<h2 id="services">Services</h2>
+<p>A <strong>Service</strong> gives a stable virtual IP (ClusterIP) and a DNS name to a changing set of pods selected by labels. The EndpointSlice controller tracks the IPs of Ready pods. Every node then implements the virtual IP:</p>
+<ul>
+<li><strong>kube-proxy in iptables mode</strong>: NAT rules (<code>KUBE-SERVICES</code> → <code>KUBE-SVC-…</code> → <code>KUBE-SEP-…</code>) choose a random backend for each <strong>new connection</strong>, using statistical probabilities, and DNAT to the pod IP. Rule evaluation is linear, which becomes slow with tens of thousands of Services.</li>
+<li><strong>kube-proxy in IPVS mode</strong>: kernel load balancing with hash tables, which scales better and offers more balancing algorithms. In nftables mode (GA in 1.33), a modern replacement for iptables.</li>
+<li><strong>Cilium eBPF</strong>: translates Service addresses at socket connect time or in the packet path, with no iptables or conntrack overhead for many paths.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># see how a Service is implemented on a node (iptables mode)</span>
+sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-L<span class="w"> </span>KUBE-SERVICES<span class="w"> </span>-n<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>my-api
+sudo<span class="w"> </span>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-L<span class="w"> </span>KUBE-SVC-XXXXXXXXXXXXXXXX<span class="w"> </span>-n<span class="w">     </span><span class="c1"># one rule per endpoint with probability</span>
+</code></pre></div>
+
+<p>Service types:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClusterIP</td>
+<td>Inside the cluster only (default)</td>
+</tr>
+<tr>
+<td>NodePort</td>
+<td>A port (30000–32767) on every node forwards to the Service</td>
+</tr>
+<tr>
+<td>LoadBalancer</td>
+<td>Cloud controller provisions an external L4 load balancer (NLB, Azure LB, GCP LB)</td>
+</tr>
+<tr>
+<td>Headless (<code>clusterIP: None</code>)</td>
+<td>DNS returns pod IPs directly; used by StatefulSets and client-side load balancing</td>
+</tr>
+<tr>
+<td>ExternalName</td>
+<td>DNS CNAME to an external name</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Load-balancing caveat for long-lived connections</strong>: kube-proxy balances <strong>connections</strong>, not requests. HTTP/2 and gRPC clients keep one connection open and send every request over it, so all of a client's traffic goes to one pod, even after new pods are added. Fixes:</p>
+<ul>
+<li>client-side load balancing over headless Service DNS (gRPC's <code>round_robin</code> policy, with periodic re-resolution);</li>
+<li>an L7 proxy or service mesh that balances requests;</li>
+<li>server-side maximum connection age (<code>MaxConnectionAge</code> in gRPC) to force periodic reconnection.</li>
+</ul>
+<p><code>externalTrafficPolicy: Local</code> on LoadBalancer and NodePort Services preserves the client source IP and avoids an extra hop. The load balancer must then send traffic only to nodes that run ready pods, and traffic can become uneven.</p>
+<h2 id="dns-in-the-cluster">DNS in the cluster</h2>
+<p><strong>CoreDNS</strong> serves records such as <code>my-api.payments.svc.cluster.local</code>. A pod's <code>/etc/resolv.conf</code> contains search domains and <code>ndots:5</code>:</p>
+<div class="highlight"><pre><span></span><code>search payments.svc.cluster.local svc.cluster.local cluster.local ec2.internal
+options ndots:5
+</code></pre></div>
+
+<p>With <code>ndots:5</code>, a name with fewer than 5 dots, such as <code>api.stripe.com</code>, is first tried with each search domain appended: <code>api.stripe.com.payments.svc.cluster.local</code>, and so on. Each lookup has A and AAAA variants, so one external hostname can cause <strong>8 or more DNS queries</strong>, most returning NXDOMAIN. Under load this overwhelms CoreDNS, and the known race in conntrack when A and AAAA queries share a UDP socket has caused the infamous 5-second DNS timeouts. Mitigations:</p>
+<ul>
+<li>use fully qualified names with a trailing dot (<code>api.stripe.com.</code>) in configuration;</li>
+<li>set <code>dnsConfig: { options: [{ name: ndots, value: "2" }] }</code> on pods that call external services;</li>
+<li>run <strong>NodeLocal DNSCache</strong>, a caching DNS agent on every node;</li>
+<li>scale CoreDNS with the cluster, and monitor its latency and errors.</li>
+</ul>
+<h2 id="ingress-and-the-gateway-api">Ingress and the Gateway API</h2>
+<p>North–south HTTP traffic enters through:</p>
+<ul>
+<li><strong>Ingress</strong>: an older, limited API, with controllers such as ingress-nginx (in maintenance mode; its retirement was announced for 2026), the AWS Load Balancer Controller, Traefik and HAProxy;</li>
+<li><strong>Gateway API</strong>: the successor, GA since 2023, with role-oriented resources. Infrastructure teams own <code>GatewayClass</code> and <code>Gateway</code>, and application teams own <code>HTTPRoute</code> and <code>GRPCRoute</code>. It supports header matching, traffic splitting, cross-namespace routing and TLS configuration in a portable way. Implementations include Envoy Gateway, Istio, Cilium, NGINX Gateway Fabric, Kong, and the cloud providers' gateways.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gateway.networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HTTPRoute</span>
+<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">checkout</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">shop</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">parentRefs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">public-gateway</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">infra</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">  </span><span class="nt">hostnames</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"shop.example.com"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">rules</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">matches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">PathPrefix</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">/api/checkout</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">      </span><span class="nt">backendRefs</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">checkout-v1</span><span class="p p-Indicator">,</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="nv">8080</span><span class="p p-Indicator">,</span><span class="nt"> weight</span><span class="p">:</span><span class="w"> </span><span class="nv">90</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">checkout-v2</span><span class="p p-Indicator">,</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="nv">8080</span><span class="p p-Indicator">,</span><span class="nt"> weight</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">     </span><span class="c1"># canary 10%</span>
+</code></pre></div>
+
+<h2 id="network-policies">Network policies</h2>
+<p>By default, every pod can talk to every other pod. <strong>NetworkPolicies</strong>, which the CNI enforces (Calico, Cilium and cloud CNIs with policy support), restrict traffic by labels, namespaces and ports. Start with default-deny for each namespace and then allow what is needed. This limits lateral movement after a compromise (Book 09).</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkPolicy</span>
+<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">default-deny</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">payments</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">spec</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> podSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{},</span><span class="nt"> policyTypes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Ingress</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Egress</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nn">---</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networking.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkPolicy</span>
+<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">api-allow</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">payments</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">podSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> app</span><span class="p">:</span><span class="w"> </span><span class="nv">payments-api</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">policyTypes</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Ingress</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Egress</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">ingress</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">from</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> namespaceSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> kubernetes.io/metadata.name</span><span class="p">:</span><span class="w"> </span><span class="nv">shop</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="nt"> podSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> app</span><span class="p">:</span><span class="w"> </span><span class="nv">checkout</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">      </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="nv">8080</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">  </span><span class="nt">egress</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> podSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> app</span><span class="p">:</span><span class="w"> </span><span class="nv">payments-db</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">      </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="nv">5432</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> namespaceSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{},</span><span class="nt"> podSelector</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> matchLabels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> k8s-app</span><span class="p">:</span><span class="w"> </span><span class="nv">kube-dns</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="w">      </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="nv">53</span><span class="p p-Indicator">,</span><span class="nt"> protocol</span><span class="p">:</span><span class="w"> </span><span class="nv">UDP</span><span class="w"> </span><span class="p p-Indicator">},</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="nv">53</span><span class="p p-Indicator">,</span><span class="nt"> protocol</span><span class="p">:</span><span class="w"> </span><span class="nv">TCP</span><span class="w"> </span><span class="p p-Indicator">}]</span><span class="w">      </span><span class="c1"># don't forget DNS</span>
+</code></pre></div>
+
+<p>Cilium and Calico add L7 policies (allowing specific HTTP paths), DNS-based egress rules (<code>toFQDNs: api.stripe.com</code>) and cluster-wide policies.</p>
+<h2 id="service-meshes">Service meshes</h2>
+<p>A <strong>service mesh</strong> adds a proxy layer that handles service-to-service traffic. It is implemented as Envoy sidecars (classic Istio, Linkerd's Rust proxy), as per-node proxies with an optional L7 layer (Istio's <strong>ambient mode</strong>), or in eBPF (Cilium). It provides:</p>
+<ul>
+<li><strong>mutual TLS</strong> with automatic certificate rotation and workload identity (SPIFFE), which supports zero-trust networking;</li>
+<li>L7 load balancing per request (fixing the gRPC problem), retries, timeouts and circuit breaking;</li>
+<li>traffic shifting for canaries;</li>
+<li>uniform metrics and traces for every service.</li>
+</ul>
+<p>The costs are added latency (typically sub-millisecond to a few milliseconds per hop), resource overhead for sidecars, operational complexity, and confusing failures when misconfigured. Adopt a mesh when mTLS everywhere, consistent traffic policy or observability across many services justify it. Many organizations get most of the value from libraries and the Gateway API alone.</p>
+<h2 id="debugging-network-problems">Debugging network problems</h2>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc,endpointslices<span class="w"> </span>-n<span class="w"> </span>shop<span class="w"> </span>-l<span class="w"> </span><span class="nv">app</span><span class="o">=</span>checkout<span class="w">          </span><span class="c1"># are there Ready endpoints?</span>
+kubectl<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>netshoot<span class="w"> </span>--image<span class="o">=</span>nicolaka/netshoot<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span><span class="c1"># debugging toolbox pod</span>
+<span class="w">  </span>dig<span class="w"> </span>checkout.shop.svc.cluster.local<span class="w">                           </span><span class="c1"># DNS resolution</span>
+<span class="w">  </span>curl<span class="w"> </span>-v<span class="w"> </span>http://checkout.shop:8080/healthz<span class="w">                     </span><span class="c1"># Service path</span>
+<span class="w">  </span>curl<span class="w"> </span>-v<span class="w"> </span>http://10.42.3.17:8080/healthz<span class="w">                        </span><span class="c1"># direct pod IP (bypasses Service)</span>
+<span class="w">  </span>mtr<span class="w"> </span>/<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">8080</span><span class="w">                                </span><span class="c1"># path and packets</span>
+kubectl<span class="w"> </span>debug<span class="w"> </span>-it<span class="w"> </span>pod/checkout-7d9f<span class="w"> </span>--image<span class="o">=</span>nicolaka/netshoot<span class="w"> </span>--target<span class="o">=</span>app<span class="w">   </span><span class="c1"># ephemeral container in the pod's namespaces</span>
+cilium<span class="w"> </span>hubble<span class="w"> </span>observe<span class="w"> </span>--namespace<span class="w"> </span>shop<span class="w"> </span>--verdict<span class="w"> </span>DROPPED<span class="w">        </span><span class="c1"># policy drops (Cilium)</span>
+</code></pre></div>
+
+<p>Work layer by layer, from the outside in:</p>
+<ol>
+<li>DNS.</li>
+<li>Service to endpoints: are the pods Ready, and do the selectors match?</li>
+<li>Network policy.</li>
+<li>Pod to pod across nodes: CNI routes, security groups, MTU.</li>
+<li>The application itself: is it listening on <code>0.0.0.0</code>, not on <code>127.0.0.1</code>?</li>
+</ol>
+<h2 id="storage">Storage</h2>
+<h3 id="volumes-persistentvolumes-and-claims">Volumes, PersistentVolumes and claims</h3>
+<ul>
+<li><strong>Ephemeral volumes</strong>: <code>emptyDir</code> (scratch space that lives with the pod, optionally in memory), ConfigMap and Secret projections, and projected service-account tokens.</li>
+<li><strong>PersistentVolumeClaim</strong> (PVC): a request for storage of a size, <strong>access mode</strong> and <strong>StorageClass</strong>. A provisioner (a CSI driver) dynamically creates a <strong>PersistentVolume</strong> (PV), for example an EBS volume, a GCE Persistent Disk, Azure Disk, or a Ceph RBD image.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Access mode</th>
+<th>Meaning</th>
+<th>Typical backing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReadWriteOnce (RWO)</td>
+<td>Mounted read-write by one node</td>
+<td>Block volumes (EBS, PD)</td>
+</tr>
+<tr>
+<td>ReadWriteOncePod</td>
+<td>One pod only</td>
+<td>Block volumes, strict single-writer</td>
+</tr>
+<tr>
+<td>ReadOnlyMany (ROX)</td>
+<td>Many nodes read-only</td>
+<td>Shared file systems, snapshots</td>
+</tr>
+<tr>
+<td>ReadWriteMany (RWX)</td>
+<td>Many nodes read-write</td>
+<td>NFS, EFS, Azure Files, CephFS</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">storage.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">StorageClass</span>
+<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">gp3-encrypted</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">provisioner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ebs.csi.aws.com</span>
+<span class="nt">parameters</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">gp3</span><span class="p p-Indicator">,</span><span class="nt"> iops</span><span class="p">:</span><span class="w"> </span><span class="s">"6000"</span><span class="p p-Indicator">,</span><span class="nt"> throughput</span><span class="p">:</span><span class="w"> </span><span class="s">"250"</span><span class="p p-Indicator">,</span><span class="nt"> encrypted</span><span class="p">:</span><span class="w"> </span><span class="s">"true"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">volumeBindingMode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WaitForFirstConsumer</span><span class="w">     </span><span class="c1"># create the volume in the zone where the pod is scheduled</span>
+<span class="nt">allowVolumeExpansion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">reclaimPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Retain</span><span class="w">                       </span><span class="c1"># keep the disk if the PVC is deleted (safer for databases)</span>
+</code></pre></div>
+
+<h3 id="zones-and-storage-topology">Zones and storage topology</h3>
+<p>Block volumes are <strong>zonal</strong>. An EBS volume in <code>ap-south-1a</code> can attach only to nodes in <code>ap-south-1a</code>. Consequences:</p>
+<ul>
+<li><code>volumeBindingMode: WaitForFirstConsumer</code> delays volume creation until the pod is scheduled, so the volume is created in the pod's zone. With <code>Immediate</code>, a volume can be created in a zone with no capacity, and the pod stays Pending forever.</li>
+<li>A StatefulSet pod whose volume is in zone A <strong>cannot move</strong> to zone B when zone A fails. Zone resilience for stateful systems must come from <strong>application-level replication</strong> across zones, with a replica per zone and its own volume, as in database replication (Book 21) or Kafka rack awareness. It cannot come from moving disks.</li>
+<li>Attach and detach operations take time, typically tens of seconds to minutes, which slows failover of stateful pods.</li>
+</ul>
+<h3 id="statefulsets">StatefulSets</h3>
+<p>StatefulSets give pods stable names (<code>db-0</code>, <code>db-1</code>), stable network identities through a headless Service (<code>db-0.db.shop.svc</code>), and per-pod PVCs from <code>volumeClaimTemplates</code> that persist across rescheduling. Pods are created, updated and deleted in order (configurable). They are the basis for running databases, Kafka, ZooKeeper and Elasticsearch on Kubernetes, usually through <strong>operators</strong> that handle bootstrapping, failover, backup and upgrades (Chapter 1). Whether to run databases on Kubernetes at all is covered in Book 08. The answer depends on team expertise and operator maturity, and managed databases remain the simpler choice for most teams.</p>
+<h3 id="snapshots-and-backups">Snapshots and backups</h3>
+<p>CSI <strong>VolumeSnapshots</strong> take point-in-time copies of volumes, but crash-consistent snapshots of a running database may need application coordination. <strong>Velero</strong> backs up Kubernetes objects and volumes for cluster migration and disaster recovery. For databases, prefer the database's own backups with point-in-time recovery (Book 21, Chapter 6) over volume snapshots, and test restores.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Pods get unique, routable IPs via CNI plugins (VPC-native, Cilium eBPF, Calico, overlays); overlays require MTU care.</li>
+<li>Services are virtual IPs implemented per node by kube-proxy (iptables, IPVS, nftables) or eBPF; they balance connections, so HTTP/2 and gRPC need client-side or L7 balancing.</li>
+<li>Cluster DNS with <code>ndots:5</code> multiplies queries for external names; use FQDNs, lower ndots and NodeLocal DNSCache.</li>
+<li>Gateway API supersedes Ingress with role-oriented, portable routing; NetworkPolicies (default deny, allow DNS) restrict lateral movement; meshes add mTLS, L7 policy and telemetry at a cost.</li>
+<li>Debug network issues layer by layer with netshoot, ephemeral containers, endpoints and policy-drop observation.</li>
+<li>Storage uses PVCs, StorageClasses and CSI drivers with access modes; block volumes are zonal (WaitForFirstConsumer; zone resilience via application replication); StatefulSets give stable identity and storage, usually via operators; back up with database tools and Velero, and test restores.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>In a kind cluster with Cilium (or kube-proxy iptables), trace how a ClusterIP Service is implemented on a node.</li>
+<li>Measure the number of DNS queries a pod makes for an external hostname with <code>ndots:5</code> versus <code>ndots:2</code> using CoreDNS query logs.</li>
+<li>Demonstrate gRPC load imbalance across three pods behind a ClusterIP Service, then fix it with headless DNS and round-robin.</li>
+<li>Apply default-deny NetworkPolicies to a namespace and add the minimum allow rules for an app with a database and external API.</li>
+<li>Create a StatefulSet with <code>volumeClaimTemplates</code> in a multi-zone cluster and observe what happens to a pod and its volume when its zone's nodes are cordoned.</li>
+</ol>
+</div>
+<h1 id="operating-kubernetes-autoscaling-security-upgrades-and-multi-tenancy">Operating Kubernetes: Autoscaling, Security, Upgrades and Multi-Tenancy</h1>
+<h2 id="the-problem_2">The problem</h2>
+<p>A cluster that works in a demo needs much more to run production for many teams:</p>
+<ul>
+<li>capacity that follows traffic without manual work;</li>
+<li>isolation, so that one team's mistake cannot take down another;</li>
+<li>security against compromised containers and leaked credentials;</li>
+<li>upgrades every few months without outages;</li>
+<li>a cloud bill that does not double every quarter.</li>
+</ul>
+<p>These are the day-2 operations of Kubernetes, and they decide whether a platform is an asset or a liability.</p>
+<h2 id="first-principle-run-kubernetes-as-a-product-with-guardrails-automate-scaling-on-the-right-signals-grant-least-privilege-to-every-identity-enforce-policies-at-admission-upgrade-continuously-in-small-steps-and-make-cost-and-ownership-visible-per-team">First principle: run Kubernetes as a product with guardrails — automate scaling on the right signals, grant least privilege to every identity, enforce policies at admission, upgrade continuously in small steps, and make cost and ownership visible per team</h2>
+<h2 id="autoscaling">Autoscaling</h2>
+<p>Kubernetes has three layers of autoscaling, and they must work together:</p>
+<table>
+<thead>
+<tr>
+<th>Autoscaler</th>
+<th>Scales</th>
+<th>Based on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horizontal Pod Autoscaler (HPA)</strong></td>
+<td>Number of pod replicas</td>
+<td>CPU/memory utilization relative to <strong>requests</strong>, or custom/external metrics</td>
+</tr>
+<tr>
+<td><strong>Vertical Pod Autoscaler (VPA)</strong></td>
+<td>Pod requests/limits</td>
+<td>Observed usage history; recommends or applies right-sizing</td>
+</tr>
+<tr>
+<td><strong>Cluster Autoscaler / Karpenter</strong></td>
+<td>Number and type of nodes</td>
+<td>Pending pods that do not fit; underutilized nodes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hpa">HPA</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">autoscaling/v2</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HorizontalPodAutoscaler</span>
+<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">checkout</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scaleTargetRef</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> apiVersion</span><span class="p">:</span><span class="w"> </span><span class="nv">apps/v1</span><span class="p p-Indicator">,</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">Deployment</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">checkout</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">minReplicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span><span class="w">                       </span><span class="c1"># enough for zone failure tolerance at baseline</span>
+<span class="w">  </span><span class="nt">maxReplicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
+<span class="w">  </span><span class="nt">metrics</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Resource</span>
+<span class="w">      </span><span class="nt">resource</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">cpu</span><span class="p p-Indicator">,</span><span class="nt"> target</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Utilization</span><span class="p p-Indicator">,</span><span class="nt"> averageUtilization</span><span class="p">:</span><span class="w"> </span><span class="nv">60</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Pods</span>
+<span class="w">      </span><span class="nt">pods</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">metric</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">http_requests_in_flight</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">     </span><span class="c1"># from Prometheus Adapter</span>
+<span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">AverageValue</span><span class="p p-Indicator">,</span><span class="nt"> averageValue</span><span class="p">:</span><span class="w"> </span><span class="s">"40"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">behavior</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">scaleUp</span><span class="p">:</span><span class="w">   </span><span class="p p-Indicator">{</span><span class="nt"> stabilizationWindowSeconds</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="nt">   policies</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Percent</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">100</span><span class="p p-Indicator">,</span><span class="nt"> periodSeconds</span><span class="p">:</span><span class="w"> </span><span class="nv">30</span><span class="w"> </span><span class="p p-Indicator">}]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">    </span><span class="nt">scaleDown</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> stabilizationWindowSeconds</span><span class="p">:</span><span class="w"> </span><span class="nv">300</span><span class="p p-Indicator">,</span><span class="nt"> policies</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">Percent</span><span class="p p-Indicator">,</span><span class="nt"> value</span><span class="p">:</span><span class="w"> </span><span class="nv">10</span><span class="p p-Indicator">,</span><span class="nt">  periodSeconds</span><span class="p">:</span><span class="w"> </span><span class="nv">60</span><span class="w"> </span><span class="p p-Indicator">}]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+
+<p>The HPA computes desired = ceil(current × currentMetric / target). For example, 10 pods at 90% CPU with a 60% target gives 15 pods. Practical points:</p>
+<ul>
+<li><strong>Utilization is measured relative to requests.</strong> Requests that are too high make the HPA scale too late, and requests that are too low make it scale too eagerly. Right-size requests first, with VPA recommendations or Goldilocks.</li>
+<li><strong>CPU is a lagging proxy</strong> for many services. Concurrency (requests in flight), queue length or request rate often track load better. Use custom metrics through Prometheus Adapter, or <strong>KEDA</strong>, which scales on Kafka lag, SQS depth, cron schedules, Prometheus queries and more, including scaling to zero for event-driven workers.</li>
+<li><strong>Scale up fast and down slowly</strong>, to avoid flapping (Book 30, Chapter 5).</li>
+<li><strong>Readiness and startup time</strong> decide how quickly new capacity helps. A JVM service that needs 60 s to warm up (Book 26) needs earlier scaling, or scheduled pre-scaling before known peaks.</li>
+<li>Do not use HPA and VPA on the same metric for the same workload.</li>
+</ul>
+<h3 id="node-autoscaling">Node autoscaling</h3>
+<p>The <strong>Cluster Autoscaler</strong> adds nodes to predefined node groups when pods are Pending, and removes underutilized nodes after draining them while respecting PodDisruptionBudgets. <strong>Karpenter</strong>, which originated on AWS and is now also available for Azure, provisions nodes directly. It chooses instance types that fit the pending pods, uses Spot capacity with fallback to on-demand, and continuously <strong>consolidates</strong> workloads onto fewer or cheaper nodes.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">karpenter.sh/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NodePool</span>
+<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">general</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">template</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">spec</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">requirements</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="nv">karpenter.sh/capacity-type</span><span class="p p-Indicator">,</span><span class="nt"> operator</span><span class="p">:</span><span class="w"> </span><span class="nv">In</span><span class="p p-Indicator">,</span><span class="nt"> values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">spot</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">on-demand</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="nv">kubernetes.io/arch</span><span class="p p-Indicator">,</span><span class="nt"> operator</span><span class="p">:</span><span class="w"> </span><span class="nv">In</span><span class="p p-Indicator">,</span><span class="nt"> values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">amd64</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">arm64</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w">       </span><span class="c1"># Graviton often 20–40% cheaper per unit of work</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> key</span><span class="p">:</span><span class="w"> </span><span class="nv">karpenter.k8s.aws/instance-category</span><span class="p p-Indicator">,</span><span class="nt"> operator</span><span class="p">:</span><span class="w"> </span><span class="nv">In</span><span class="p p-Indicator">,</span><span class="nt"> values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">c</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">m</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">r</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="nt">nodeClassRef</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> group</span><span class="p">:</span><span class="w"> </span><span class="nv">karpenter.k8s.aws</span><span class="p p-Indicator">,</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">EC2NodeClass</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">default</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">disruption</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">consolidationPolicy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WhenEmptyOrUnderutilized</span>
+<span class="w">    </span><span class="nt">consolidateAfter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5m</span>
+<span class="w">  </span><span class="nt">limits</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"2000"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+
+<p>Node provisioning takes about 1–3 minutes, including the instance boot, the image pull and the pod start. For sudden spikes, keep headroom: low-priority <strong>placeholder pods</strong> reserve capacity and are preempted when real pods need it.</p>
+<p><strong>Spot and preemptible instances</strong> cost 60–90% less and can be reclaimed with about 2 minutes' notice. Use them for stateless, replicated workloads spread across many instance types. Handle the termination notices (the AWS Node Termination Handler, or Karpenter's built-in interruption handling) by draining nodes gracefully.</p>
+<h2 id="security">Security</h2>
+<h3 id="identity-and-rbac">Identity and RBAC</h3>
+<p>Every request to the API server has an identity: a user from OIDC or cloud IAM, or a <strong>ServiceAccount</strong> for workloads. <strong>RBAC</strong> grants verbs on resources through Roles (namespaced) and ClusterRoles, bound to identities with RoleBindings and ClusterRoleBindings.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rbac.authorization.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Role</span>
+<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">deployer</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">shop</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">rules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">apiGroups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"apps"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"deployments"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">verbs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"get"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"list"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"watch"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"update"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"patch"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">apiGroups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">resources</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"pods"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"pods/log"</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">verbs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"get"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"list"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"watch"</span><span class="p p-Indicator">]</span>
+<span class="nn">---</span>
+<span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rbac.authorization.k8s.io/v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RoleBinding</span>
+<span class="nt">metadata</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">ci-deployer</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">shop</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="nt">subjects</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">ServiceAccount</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">ci</span><span class="p p-Indicator">,</span><span class="nt"> namespace</span><span class="p">:</span><span class="w"> </span><span class="nv">shop</span><span class="w"> </span><span class="p p-Indicator">}]</span>
+<span class="nt">roleRef</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> kind</span><span class="p">:</span><span class="w"> </span><span class="nv">Role</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">deployer</span><span class="p p-Indicator">,</span><span class="nt"> apiGroup</span><span class="p">:</span><span class="w"> </span><span class="nv">rbac.authorization.k8s.io</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+
+<p>Rules:</p>
+<ul>
+<li>Avoid <code>cluster-admin</code> bindings except for break-glass accounts.</li>
+<li>Avoid wildcards.</li>
+<li>Treat <code>create pods</code>, <code>get secrets</code>, <code>impersonate</code>, <code>escalate</code>/<code>bind</code>, and <code>nodes/proxy</code> as highly privileged. Creating a pod in a namespace effectively grants access to every Secret and ServiceAccount in that namespace.</li>
+<li>Audit permissions with <code>kubectl auth can-i --list --as=system:serviceaccount:shop:ci</code>, and with tools such as rbac-lookup and KubiScan.</li>
+</ul>
+<p><strong>Workload identity</strong> gives pods cloud credentials without static keys:</p>
+<ul>
+<li>AWS uses IAM Roles for Service Accounts (IRSA) or EKS Pod Identity;</li>
+<li>GKE uses Workload Identity Federation;</li>
+<li>Azure uses Workload Identity.</li>
+</ul>
+<p>All of them exchange the pod's projected ServiceAccount token, an OIDC JWT, for short-lived cloud credentials scoped to one role. Never put long-lived cloud access keys in Secrets.</p>
+<h3 id="pod-security">Pod security</h3>
+<p><strong>Pod Security Admission</strong> enforces the Pod Security Standards per namespace:</p>
+<ul>
+<li><code>privileged</code>: unrestricted;</li>
+<li><code>baseline</code>: blocks known privilege escalations such as host namespaces, privileged containers and hostPath;</li>
+<li><code>restricted</code>: also requires non-root users, drops all capabilities, enforces a seccomp profile and disallows privilege escalation.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># namespace labels</span>
+<span class="nt">pod-security.kubernetes.io/enforce</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">restricted</span>
+<span class="nt">pod-security.kubernetes.io/audit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">restricted</span>
+<span class="nn">---</span>
+<span class="c1"># a compliant container</span>
+<span class="nt">securityContext</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">runAsNonRoot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">runAsUser</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10001</span>
+<span class="w">  </span><span class="nt">allowPrivilegeEscalation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">readOnlyRootFilesystem</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">capabilities</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> drop</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"ALL"</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">seccompProfile</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> type</span><span class="p">:</span><span class="w"> </span><span class="nv">RuntimeDefault</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</code></pre></div>
+
+<p>These settings close the container-escape paths behind most real Kubernetes compromises, together with patched nodes and kernels (Book 17, Chapter 8).</p>
+<h3 id="policy-as-code-and-supply-chain">Policy as code and supply chain</h3>
+<p>Policy engines enforce organization rules at admission:</p>
+<ul>
+<li><strong>Kyverno</strong> policies are written as YAML;</li>
+<li><strong>OPA Gatekeeper</strong> policies are written in Rego;</li>
+<li>built-in <strong>ValidatingAdmissionPolicy</strong> rules are written in CEL.</li>
+</ul>
+<p>Typical rules:</p>
+<ul>
+<li>images only from the approved registry, with <strong>signatures verified</strong> (Sigstore cosign, Book 09);</li>
+<li>no <code>:latest</code> tags;</li>
+<li>required resource requests and labels (team, cost centre);</li>
+<li>no public LoadBalancer Services without an annotation;</li>
+<li>required probes.</li>
+</ul>
+<p><strong>Runtime security</strong>: Falco and Tetragon (eBPF) detect suspicious behaviour in running containers, such as shells spawned in containers, unexpected outbound connections or writes to sensitive paths. Scan images in CI and in registries, and rebuild images regularly for base-image patches.</p>
+<h3 id="secrets">Secrets</h3>
+<p>Kubernetes Secrets are only base64-encoded, which is not encryption. Protect them as follows:</p>
+<ul>
+<li>enable <strong>encryption at rest</strong> in etcd with a KMS provider;</li>
+<li>restrict access with RBAC;</li>
+<li>prefer external secret managers (AWS Secrets Manager, GCP Secret Manager, Vault) synced through the <strong>External Secrets Operator</strong> or mounted with the <strong>Secrets Store CSI driver</strong>;</li>
+<li>in GitOps, store <strong>encrypted</strong> secrets (SOPS, Sealed Secrets) or references, never plaintext;</li>
+<li>rotate secrets, and use short-lived dynamic credentials where possible (Vault database secrets).</li>
+</ul>
+<h2 id="multi-tenancy">Multi-tenancy</h2>
+<p>Most organizations share clusters among teams. Isolation tools, from soft to hard:</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Isolates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Namespaces per team/app</td>
+<td>Names, RBAC scope, quotas, policies</td>
+</tr>
+<tr>
+<td><strong>ResourceQuota</strong> and <strong>LimitRange</strong></td>
+<td>Total CPU/memory/objects per namespace; default requests/limits</td>
+</tr>
+<tr>
+<td>NetworkPolicies</td>
+<td>Network access between tenants</td>
+</tr>
+<tr>
+<td>Pod Security Admission</td>
+<td>Privileged workloads</td>
+</tr>
+<tr>
+<td>Node pools with taints</td>
+<td>Workloads on separate machines (e.g. untrusted or GPU workloads)</td>
+</tr>
+<tr>
+<td>Sandboxed runtimes (gVisor, Kata Containers)</td>
+<td>Kernel attack surface for untrusted code</td>
+</tr>
+<tr>
+<td>Virtual clusters (vcluster)</td>
+<td>Separate control planes per tenant on shared nodes</td>
+</tr>
+<tr>
+<td>Separate clusters</td>
+<td>Strongest isolation; more overhead</td>
+</tr>
+</tbody>
+</table>
+<p>A common pattern is a few large shared clusters per environment and region for internal teams with namespaces and guardrails, plus separate clusters for regulated or untrusted workloads. Hierarchical namespace tools and platform portals (Chapter 6) automate onboarding.</p>
+<h2 id="gitops-and-delivery">GitOps and delivery</h2>
+<p><strong>GitOps</strong> (Book 08) makes Git the source of truth for cluster state. Argo CD or Flux continuously reconciles the cluster to match the repositories, and reports drift. At scale:</p>
+<ul>
+<li>Use <strong>ApplicationSets</strong> (Argo CD) or Kustomize overlays to template applications across clusters and environments.</li>
+<li>Use <strong>progressive delivery</strong> with Argo Rollouts or Flagger. These run canary steps with automated analysis of metrics (error rate, latency) and roll back automatically on failure:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nt">strategy</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">canary</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">setWeight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pause</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> duration</span><span class="p">:</span><span class="w"> </span><span class="nv">5m</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">analysis</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> templates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[{</span><span class="nt"> templateName</span><span class="p">:</span><span class="w"> </span><span class="nv">success-rate-above-99-5</span><span class="w"> </span><span class="p p-Indicator">}]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">setWeight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pause</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> duration</span><span class="p">:</span><span class="w"> </span><span class="nv">10m</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">setWeight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+</code></pre></div>
+
+<ul>
+<li>Keep application configuration and platform configuration in separate repositories with separate owners. Changes reach production through pull requests, with review and audit trails.</li>
+</ul>
+<h2 id="upgrades">Upgrades</h2>
+<p>Kubernetes releases a minor version about every 4 months and supports each one for about 14 months. Managed services offer extended support at extra cost. Falling behind makes upgrades harder and eventually forces them. A routine upgrade process:</p>
+<ol>
+<li><strong>Read the release notes and deprecation guide.</strong> Removed APIs are the main risk: a manifest using a removed <code>apiVersion</code> stops applying. Detect them with <code>kubectl-convert</code>, Pluto or kubent, and with API server metrics (<code>apiserver_requested_deprecated_apis</code>).</li>
+<li><strong>Upgrade add-ons for compatibility</strong>: CNI, CSI drivers, ingress and gateway controllers, cert-manager, operators and service mesh.</li>
+<li><strong>Upgrade the control plane</strong> one minor version at a time (managed services do this in place).</li>
+<li><strong>Upgrade nodes</strong> by surging new nodes or node pools. Cordon and drain old nodes while respecting PodDisruptionBudgets. Workloads must tolerate pod restarts, so a single-replica Deployment with a PDB of <code>minAvailable: 1</code> will block the drain forever.</li>
+<li><strong>Validate in staging clusters first.</strong> Automated conformance and smoke tests help.</li>
+</ol>
+<p>Treat nodes as cattle. Regular node replacement, for example with weekly Karpenter drift replacement or node image upgrades, keeps kernels patched and proves that workloads tolerate disruption.</p>
+<h2 id="cost-management">Cost management</h2>
+<p>Kubernetes makes waste easy to hide. Large requests reserve capacity that is never used. The main levers:</p>
+<ul>
+<li><strong>Measure efficiency</strong>: requested vs used CPU and memory per namespace (OpenCost, Kubecost, cloud cost tools). Clusters commonly run at 20–40% actual utilization of their requested capacity.</li>
+<li><strong>Right-size requests</strong> with VPA recommendations, then let bin-packing and consolidation (Karpenter) reduce node counts.</li>
+<li><strong>Choose cheaper compute</strong>: Spot for tolerant workloads, ARM instances (Graviton, Axion, Cobalt), savings plans and committed-use discounts for the steady baseline.</li>
+<li><strong>Scale to zero</strong> for development environments outside working hours, and for event-driven workers (KEDA).</li>
+<li><strong>Watch network costs</strong>: cross-zone traffic is billed (around $0.01/GB each way on AWS), and NAT gateway data processing adds up. Topology-aware routing (<code>trafficDistribution: PreferClose</code>) keeps traffic within a zone where replicas exist.</li>
+<li><strong>Show costs to teams</strong>: allocate cost to namespaces through labels, and publish it (Book 28, Chapter 6 — FinOps).</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>HPA scales replicas on utilization relative to requests or custom metrics (KEDA for events and scale-to-zero); scale up fast, down slowly; VPA right-sizes requests; Cluster Autoscaler or Karpenter add and consolidate nodes, using Spot and ARM with headroom for fast spikes.</li>
+<li>Secure with least-privilege RBAC (pod creation ≈ secret access), workload identity instead of static keys, Pod Security Admission (restricted), admission policies (Kyverno, Gatekeeper, CEL) with signature verification, runtime detection (Falco, Tetragon) and external, encrypted secrets.</li>
+<li>Multi-tenancy combines namespaces, quotas, network policies, pod security, dedicated node pools, sandboxes, virtual clusters and separate clusters.</li>
+<li>GitOps with ApplicationSets and progressive delivery (Argo Rollouts, Flagger) automates safe releases.</li>
+<li>Upgrade continuously: detect deprecated APIs, upgrade add-ons, control plane one minor at a time, surge-and-drain nodes respecting PDBs.</li>
+<li>Control cost with efficiency measurement, right-sizing, consolidation, Spot/ARM/commitments, scale-to-zero, zone-aware routing and cost allocation.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Configure HPA on a service using a requests-in-flight metric through Prometheus Adapter or KEDA and load-test scale-up and scale-down behaviour.</li>
+<li>Install Karpenter (or Cluster Autoscaler) in a test cluster, create Pending pods, and measure time to schedule; add placeholder pods and measure again.</li>
+<li>Audit RBAC in a cluster for identities that can create pods or read secrets cluster-wide, and reduce them.</li>
+<li>Enforce the <code>restricted</code> Pod Security Standard on a namespace and fix every workload that fails.</li>
+<li>Run an upgrade rehearsal: find deprecated APIs with Pluto, upgrade a kind cluster by one minor version, and drain nodes while a load test runs.</li>
+</ol>
+</div>
+<h1 id="resilient-cloud-architecture-zones-regions-disaster-recovery-and-cost">Resilient Cloud Architecture: Zones, Regions, Disaster Recovery and Cost</h1>
+<h2 id="the-problem_3">The problem</h2>
+<p>On 20 October 2025, a DNS automation failure for DynamoDB's regional endpoint in AWS us-east-1 cascaded across many AWS services for over half a day. Thousands of companies' applications went down, including some that believed they were "multi-AZ". Earlier outages followed the same pattern: AWS Kinesis in 2020, Google Cloud's global outage in June 2025, triggered by a bad policy change reaching its API-management service,, and the CrowdStrike update that crashed millions of Windows machines in July 2024. Each was caused by a shared dependency that the redundancy did not cover. Designing for failure in the cloud means knowing which failures each architecture survives, what that costs, and which hidden dependencies remain.</p>
+<h2 id="first-principle-resilience-comes-from-independent-failure-domains-replicate-across-them-remove-shared-dependencies-between-them-and-match-the-investment-recovery-time-and-data-loss-targets-to-the-business-cost-of-downtime">First principle: resilience comes from independent failure domains — replicate across them, remove shared dependencies between them, and match the investment (recovery time and data loss targets) to the business cost of downtime</h2>
+<h2 id="failure-domains">Failure domains</h2>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Typical failures</th>
+<th>Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process / container</td>
+<td>Crash, memory leak, bad request</td>
+<td>Restarts, multiple replicas, health checks</td>
+</tr>
+<tr>
+<td>Host / node</td>
+<td>Hardware failure, kernel panic, maintenance</td>
+<td>Replicas on different hosts (anti-affinity)</td>
+</tr>
+<tr>
+<td>Rack / cell</td>
+<td>Power, top-of-rack switch</td>
+<td>Spread across racks (cloud handles within AZ), cells</td>
+</tr>
+<tr>
+<td><strong>Availability zone</strong> (AZ)</td>
+<td>Data-centre power/cooling/network event</td>
+<td>Replicas in ≥ 2–3 AZs; zone-redundant data stores</td>
+</tr>
+<tr>
+<td><strong>Region</strong></td>
+<td>Control-plane or regional service failure, large network event, operator error</td>
+<td>Multi-region architecture</td>
+</tr>
+<tr>
+<td>Cloud provider / global service</td>
+<td>Global IAM, DNS, CDN, or control-plane failure</td>
+<td>Multi-provider for critical paths; static fallbacks</td>
+</tr>
+<tr>
+<td>Software / config change</td>
+<td>Bad deploy or config push everywhere at once</td>
+<td>Staged rollouts, cell isolation, fast rollback (most common cause of outages)</td>
+</tr>
+</tbody>
+</table>
+<p>The last row matters most. Most major outages are caused by <strong>changes</strong>: deployments, configuration pushes, certificate expiries and automation errors. Correlated change is the failure mode that replicas do not protect against. So you need staged rollouts (Chapter 3 and Book 08), <strong>cells</strong> (below), and separation of control-plane changes from data-plane availability.</p>
+<h2 id="recovery-objectives">Recovery objectives</h2>
+<ul>
+<li><strong>RTO</strong> (recovery time objective): the maximum acceptable time to restore service.</li>
+<li><strong>RPO</strong> (recovery point objective): the maximum acceptable data loss, measured in time.</li>
+</ul>
+<p>They come from the business. One hour of checkout downtime might cost ₹2 crore in lost sales. Then compare costs:</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>RTO</th>
+<th>RPO</th>
+<th>Relative cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Backup and restore</strong> to another region</td>
+<td>Hours to a day</td>
+<td>Hours (since last backup; minutes with continuous log shipping)</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>Pilot light</strong> (data replicated; minimal core infrastructure running; scale up on failover)</td>
+<td>Tens of minutes to hours</td>
+<td>Seconds to minutes</td>
+<td>Low–medium</td>
+</tr>
+<tr>
+<td><strong>Warm standby</strong> (scaled-down full copy running)</td>
+<td>Minutes</td>
+<td>Seconds</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Active–active multi-region</strong></td>
+<td>Near zero (traffic shifts)</td>
+<td>Zero to seconds (depends on replication mode)</td>
+<td>High (2× infrastructure + complexity)</td>
+</tr>
+</tbody>
+</table>
+<p>Most systems need different strategies for different components. Checkout and payments might be active–active, while analytics can use backup and restore.</p>
+<h2 id="multi-az-the-baseline-for-production">Multi-AZ: the baseline for production</h2>
+<p>Within a region, design every tier to survive the loss of one AZ:</p>
+<ul>
+<li><strong>Compute</strong>: replicas spread across 3 AZs (topology spread constraints, Chapter 1), with enough capacity that the remaining zones carry the full load. Provision at least N × 3/2 with three zones (Book 30, Chapter 3).</li>
+<li><strong>Load balancing</strong>: cross-zone load balancers with health checks.</li>
+<li><strong>Databases</strong>: synchronous standby in another AZ (RDS/Aurora Multi-AZ, Cloud SQL HA), or quorum-replicated stores such as Aurora, DynamoDB, Spanner and CockroachDB, which tolerate zone loss automatically. Failover typically takes about 30–120 s for primary–standby setups. Applications must reconnect and retry (connection pools with validation, DNS TTL awareness).</li>
+<li><strong>Caches and queues</strong>: Redis with replicas in other zones (ElastiCache Multi-AZ, Memorystore HA), Kafka with rack-aware replica placement and <code>min.insync.replicas = 2</code> across zones (Book 22).</li>
+<li><strong>Storage</strong>: S3 and GCS standard classes are multi-AZ. Block volumes are zonal (Chapter 2).</li>
+</ul>
+<p><strong>Zonal isolation</strong>: in the most resilient designs (AWS calls this "static stability"), each zone's traffic is served by resources in that zone. When a zone is impaired, you evacuate it by shifting traffic away (AWS ARC zonal shift) without depending on control-plane actions such as launching new instances, which may themselves be impaired during the event. Pre-provision the capacity for this, rather than relying on autoscaling during a failure.</p>
+<h2 id="multi-region-architectures">Multi-region architectures</h2>
+<h3 id="why-go-multi-region">Why go multi-region</h3>
+<p>There are four reasons:</p>
+<ol>
+<li>To survive regional failures, for very high availability targets.</li>
+<li><strong>Latency</strong>: serve users from nearby regions, for example Mumbai and Singapore for Asian users.</li>
+<li><strong>Data residency</strong>: keep data in required jurisdictions, such as Indian payment data under RBI rules or EU personal data.</li>
+<li>Isolation and blast-radius reduction.</li>
+</ol>
+<p>The costs are real: duplicated infrastructure, cross-region data transfer charges, consistency trade-offs, and much more operational complexity.</p>
+<h3 id="data-is-the-hard-part">Data is the hard part</h3>
+<p>Stateless compute is easy to run in several regions. Data is not:</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Behaviour</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single-writer, async replicas</strong></td>
+<td>One primary region; read replicas elsewhere; failover promotes a replica, losing unreplicated writes (RPO = replication lag)</td>
+<td>Aurora Global Database (typical lag &lt; 1 s, managed failover), Cloud SQL cross-region replicas, PostgreSQL streaming replication</td>
+</tr>
+<tr>
+<td><strong>Multi-writer, last-writer-wins / CRDT</strong></td>
+<td>Each region accepts writes; conflicts resolved automatically</td>
+<td>DynamoDB Global Tables, Cosmos DB multi-region writes, Cassandra multi-DC (Book 22, Chapter 7)</td>
+</tr>
+<tr>
+<td><strong>Globally consistent (consensus across regions)</strong></td>
+<td>Strongly consistent reads and writes; write latency includes cross-region round trips</td>
+<td>Spanner, CockroachDB, YugabyteDB, Aurora DSQL</td>
+</tr>
+<tr>
+<td><strong>Partitioned by home region</strong></td>
+<td>Each user/tenant lives in one region; global directory routes requests</td>
+<td>Data residency architectures; many SaaS products</td>
+</tr>
+</tbody>
+</table>
+<p>Choose per data type:</p>
+<ul>
+<li><strong>Strong consistency</strong> where correctness requires it: account balances, inventory reservations, unique usernames.</li>
+<li><strong>Eventual consistency with conflict handling</strong> where availability and latency matter more: carts, preferences, social interactions.</li>
+<li><strong>Home-region partitioning</strong> where residency or simplicity matters.</li>
+</ul>
+<h3 id="traffic-management">Traffic management</h3>
+<ul>
+<li><strong>DNS-based routing</strong> (Route 53, Cloud DNS, Azure Traffic Manager): latency, geolocation, weighted and failover policies with health checks. Failover is limited by DNS TTLs and by clients that cache records longer than their TTL.</li>
+<li><strong>Anycast global load balancers</strong> (Google Cloud global LB, AWS Global Accelerator, Cloudflare, Azure Front Door): one IP address announced worldwide, with traffic entering the provider network near the user and steered to healthy regions within seconds.</li>
+<li><strong>CDNs and edge compute</strong> serve static and cacheable content, and some dynamic logic, close to users (Book 19, Chapter 6).</li>
+</ul>
+<h3 id="cells-and-shuffle-sharding">Cells and shuffle sharding</h3>
+<p>A <strong>cell-based architecture</strong> divides the system into independent copies of the full stack (cells), each serving a subset of customers. A thin routing layer maps customers to cells. A bad deployment, a poison-pill request or overload affects only one cell, so deploy to one cell first. AWS uses cells widely, for example in Route 53 and Lambda, and so do Slack and DoorDash.</p>
+<p><strong>Shuffle sharding</strong> assigns each customer to a random combination of a few workers out of many. For example, with 8 workers and 2 per customer, there are C(8, 2) = 28 combinations. A customer whose traffic crashes its workers affects only the customers who share that exact pair. Each other customer has at most one worker affected and keeps working through the other.</p>
+<h2 id="avoiding-hidden-shared-dependencies">Avoiding hidden shared dependencies</h2>
+<p>A multi-region design can still fail together because of:</p>
+<ul>
+<li>a <strong>global control plane</strong>: identity provider, global DNS zone, CI/CD system, secrets manager or feature-flag service in one region;</li>
+<li><strong>the same deployment</strong> pushed to all regions at once;</li>
+<li><strong>shared certificates</strong> expiring simultaneously, or a single root of trust;</li>
+<li><strong>bootstrap dependencies</strong>: failover runbooks that need the console of the failed region, or credentials stored only there;</li>
+<li><strong>third-party services</strong>: payment gateways, SMS providers, or an observability vendor in one region.</li>
+</ul>
+<p>Mitigations:</p>
+<ul>
+<li>inventory dependencies per region, including SaaS;</li>
+<li>deploy regions sequentially, with bake times;</li>
+<li>keep failover tooling and credentials outside the primary region;</li>
+<li>give clients fallbacks, such as cached configuration and default feature-flag values when the flag service is down;</li>
+<li><strong>test failover regularly</strong>, with game days (Chapter 6). An untested failover plan usually fails when it is first used in a real event.</li>
+</ul>
+<h2 id="serverless-and-managed-services">Serverless and managed services</h2>
+<p>Using managed services shifts operational work to the provider:</p>
+<ul>
+<li>databases: RDS, Aurora, Cloud SQL, DynamoDB, Firestore;</li>
+<li>queues: SQS, Pub/Sub;</li>
+<li>functions: Lambda, Cloud Run, Azure Functions;</li>
+<li>object storage.</li>
+</ul>
+<p>Trade-offs:</p>
+<table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No servers to patch or scale; built-in multi-AZ</td>
+<td>Less control; provider limits and quotas</td>
+</tr>
+<tr>
+<td>Pay per use; scale to zero</td>
+<td>Can be expensive at steady high volume</td>
+</tr>
+<tr>
+<td>Faster delivery</td>
+<td>Vendor-specific APIs (lock-in); harder local testing</td>
+</tr>
+</tbody>
+</table>
+<p>A reasonable default for most teams is managed data stores and queues, with containers or functions for compute. Self-host only where you have scale, expertise or requirements that justify it.</p>
+<p><strong>Quotas and limits</strong> are a production concern: Lambda concurrency, API rate limits, IP addresses per subnet, load balancer counts. Monitor quota usage and request increases ahead of growth and failover. A disaster-recovery region with default quotas cannot absorb the production load.</p>
+<h2 id="cloud-networking-at-scale">Cloud networking at scale</h2>
+<ul>
+<li><strong>VPC design</strong>: non-overlapping CIDR ranges across all VPCs, regions and on-premises networks, planned years ahead, because peering and routing require it. Use subnets per AZ and tier (public, private, data), with large enough pod address space (Chapter 2).</li>
+<li><strong>Connectivity</strong>: VPC peering for a few VPCs; transit gateways or hubs (AWS Transit Gateway, Azure Virtual WAN, GCP Network Connectivity Center) for many; <strong>PrivateLink</strong> or Private Service Connect to expose services privately without full network connectivity; Direct Connect, Interconnect or ExpressRoute for dedicated links to data centres.</li>
+<li><strong>Egress control and cost</strong>: NAT gateways charge per GB processed. Route traffic to cloud services through <strong>VPC endpoints</strong> (S3 gateway endpoints are free), and inspect egress with firewalls where compliance requires it.</li>
+<li><strong>Zero trust</strong>: authenticate and authorize every request by identity (mTLS, OIDC), not by network location. Use identity-aware proxies for internal tools instead of VPNs (Book 09).</li>
+</ul>
+<h2 id="cost-aware-architecture">Cost-aware architecture</h2>
+<p>Cost is an architectural property, not something to fix afterwards:</p>
+<ul>
+<li><strong>Data transfer</strong>:</li>
+<li>inter-region transfer costs about $0.02/GB on AWS;</li>
+<li>internet egress costs about $0.09/GB at the first tier;</li>
+<li>cross-AZ transfer is charged in both directions.</li>
+</ul>
+<p>Chatty cross-region and cross-zone designs can cost more than their compute. Keep traffic local, compress it, and cache it at the edge.
+- <strong>Commitments</strong>: Savings Plans, Reserved Instances and committed-use discounts for the steady baseline (30–70% off), Spot for flexible work, on-demand for peaks.
+- <strong>Storage lifecycle</strong>: tier old objects to infrequent-access and archive classes, delete orphaned snapshots and volumes, and set retention.
+- <strong>Right-size managed services</strong>: database instance classes and provisioned IOPS are frequent sources of waste.
+- <strong>Unit economics</strong>: cost per order, per active user or per API call, tracked over time, connects engineering decisions to business value (FinOps Foundation practices).</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Failure domains range from process to provider; the most common outage cause is correlated change, so staged rollouts and cells matter as much as replicas.</li>
+<li>Set RTO and RPO from business impact and choose backup/restore, pilot light, warm standby or active–active per component.</li>
+<li>Multi-AZ is the production baseline: spread compute with N+zone capacity, zone-redundant databases, caches and queues, and static stability with zonal shift.</li>
+<li>Multi-region is for regional resilience, latency and residency; data strategy decides it (single writer, multi-writer with conflict resolution, global consensus, or home-region partitioning); route with DNS or anycast load balancers; isolate blast radius with cells and shuffle sharding.</li>
+<li>Remove hidden shared dependencies (global control planes, simultaneous deploys, certificates, failover tooling, third parties) and test failover regularly.</li>
+<li>Prefer managed services with attention to quotas; design networks with planned CIDRs, transit hubs, PrivateLink and zero trust; treat data transfer, commitments, storage lifecycle and unit economics as architectural concerns.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write RTO and RPO targets for five components of a system you know, justified by business impact, and choose a recovery strategy for each.</li>
+<li>Draw your system's dependency graph across zones and regions, and mark every shared dependency that could cause a correlated failure.</li>
+<li>Simulate an AZ failure in a test environment (cordon one zone's nodes, fail over the database) and measure the impact on error rate and latency.</li>
+<li>Design a multi-region architecture for a payments service with Indian data-residency requirements and explain the consistency choice for each data type.</li>
+<li>Estimate the monthly data-transfer cost of your architecture (cross-AZ, cross-region, NAT, egress) and propose two changes to reduce it.</li>
+</ol>
+</div>
+<h1 id="site-reliability-engineering-slos-error-budgets-and-alerting">Site Reliability Engineering: SLOs, Error Budgets and Alerting</h1>
+<h2 id="the-problem_4">The problem</h2>
+<p>The on-call engineer receives 140 alerts a week. Most are "CPU &gt; 80%" or "pod restarted", and nobody acts on them. Meanwhile a real outage, where checkout fails for 3% of users, goes unnoticed for 40 minutes, because no alert measures what users experience. Product wants features shipped faster, and operations wants fewer changes. Site Reliability Engineering, as developed at Google, replaces arguments about reliability with measurable objectives, budgets and alerts that fire when users are actually harmed.</p>
+<h2 id="first-principle-define-reliability-from-the-users-point-of-view-as-service-level-objectives-accept-a-small-budget-of-unreliability-spend-it-deliberately-on-change-and-page-humans-only-when-the-budget-is-being-consumed-fast-enough-to-matter">First principle: define reliability from the user's point of view as service level objectives, accept a small budget of unreliability, spend it deliberately on change, and page humans only when the budget is being consumed fast enough to matter</h2>
+<h2 id="slis-slos-and-slas">SLIs, SLOs and SLAs</h2>
+<ul>
+<li><strong>SLI</strong> (service level indicator): a measured ratio of good events to valid events, from the user's perspective.</li>
+<li><strong>SLO</strong> (service level objective): a target for an SLI over a window, for example 99.9% of checkout requests succeed over 30 days.</li>
+<li><strong>SLA</strong> (service level agreement): a contractual promise with consequences, such as credits. SLAs should be looser than internal SLOs, so that you have warning before you breach them.</li>
+</ul>
+<p>Common SLI types:</p>
+<table>
+<thead>
+<tr>
+<th>SLI</th>
+<th>Definition (good / valid)</th>
+<th>Measured at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Availability</td>
+<td>Requests not failing with 5xx (or timeouts) / all requests</td>
+<td>Load balancer or service mesh logs, server metrics</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Requests faster than threshold (e.g. 300 ms) / all requests</td>
+<td>Server histograms (Book 30, Chapter 3)</td>
+</tr>
+<tr>
+<td>Freshness</td>
+<td>Data updated within N minutes / all reads or time</td>
+<td>Pipelines (Book 28)</td>
+</tr>
+<tr>
+<td>Correctness</td>
+<td>Correct outputs / sampled outputs</td>
+<td>Probers, reconciliation jobs</td>
+</tr>
+<tr>
+<td>Throughput / completeness</td>
+<td>Records processed / records received</td>
+<td>Batch and streaming jobs</td>
+</tr>
+</tbody>
+</table>
+<p>Guidelines:</p>
+<ul>
+<li><strong>Measure as close to the user as practical.</strong> Load balancer metrics include requests that never reached your service. <strong>Synthetic probes</strong> (black-box checks of key journeys from multiple regions) catch DNS, CDN and certificate failures that server metrics miss. Real-user monitoring covers the client side (Book 04).</li>
+<li><strong>Focus on critical user journeys</strong>: log in, search, add to cart, check out, pay. A few well-chosen SLOs beat dozens.</li>
+<li><strong>Exclude invalid events</strong> explicitly, for example 4xx client errors and health checks. Do not exclude events just to make the numbers look good.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># availability SLI over 30 days for the checkout API (Prometheus)</span>
+<span class="k">sum</span><span class="o">(</span><span class="kr">rate</span><span class="o">(</span><span class="nv">http_requests_total</span><span class="p">{</span><span class="nl">service</span><span class="o">=</span><span class="p">"</span><span class="s">checkout</span><span class="p">",</span><span class="w"> </span><span class="nl">code</span><span class="o">!~</span><span class="p">"</span><span class="s">5..</span><span class="p">",</span><span class="w"> </span><span class="nl">route</span><span class="o">!=</span><span class="p">"</span><span class="s">/healthz</span><span class="p">"}[</span><span class="s">30d</span><span class="p">]</span><span class="o">))</span>
+<span class="o">/</span>
+<span class="k">sum</span><span class="o">(</span><span class="kr">rate</span><span class="o">(</span><span class="nv">http_requests_total</span><span class="p">{</span><span class="nl">service</span><span class="o">=</span><span class="p">"</span><span class="s">checkout</span><span class="p">",</span><span class="w"> </span><span class="nl">route</span><span class="o">!=</span><span class="p">"</span><span class="s">/healthz</span><span class="p">"}[</span><span class="s">30d</span><span class="p">]</span><span class="o">))</span>
+
+<span class="c1"># latency SLI: fraction of requests under 300 ms (histogram bucket le="0.3")</span>
+<span class="k">sum</span><span class="o">(</span><span class="kr">rate</span><span class="o">(</span><span class="nv">http_request_duration_seconds_bucket</span><span class="p">{</span><span class="nl">service</span><span class="o">=</span><span class="p">"</span><span class="s">checkout</span><span class="p">",</span><span class="w"> </span><span class="nl">le</span><span class="o">=</span><span class="p">"</span><span class="s">0.3</span><span class="p">"}[</span><span class="s">30d</span><span class="p">]</span><span class="o">))</span>
+<span class="o">/</span>
+<span class="k">sum</span><span class="o">(</span><span class="kr">rate</span><span class="o">(</span><span class="nv">http_request_duration_seconds_count</span><span class="p">{</span><span class="nl">service</span><span class="o">=</span><span class="p">"</span><span class="s">checkout</span><span class="p">"}[</span><span class="s">30d</span><span class="p">]</span><span class="o">))</span>
+</code></pre></div>
+
+<h2 id="choosing-slo-targets">Choosing SLO targets</h2>
+<p>Each additional "nine" costs far more. The allowed unreliability:</p>
+<table>
+<thead>
+<tr>
+<th>SLO</th>
+<th>Downtime / bad minutes per 30 days</th>
+<th>Per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99%</td>
+<td>7.2 hours</td>
+<td>3.65 days</td>
+</tr>
+<tr>
+<td>99.5%</td>
+<td>3.6 hours</td>
+<td>1.83 days</td>
+</tr>
+<tr>
+<td>99.9%</td>
+<td>43.2 minutes</td>
+<td>8.76 hours</td>
+</tr>
+<tr>
+<td>99.95%</td>
+<td>21.6 minutes</td>
+<td>4.38 hours</td>
+</tr>
+<tr>
+<td>99.99%</td>
+<td>4.32 minutes</td>
+<td>52.6 minutes</td>
+</tr>
+<tr>
+<td>99.999%</td>
+<td>26 seconds</td>
+<td>5.26 minutes</td>
+</tr>
+</tbody>
+</table>
+<p>How to choose:</p>
+<ul>
+<li><strong>Users cannot perceive reliability beyond that of their own connection and device.</strong> Mobile networks and home Wi-Fi fail more often than 99.99%. Above some level, extra reliability is invisible to users and costs feature velocity.</li>
+<li><strong>Dependencies cap you.</strong> A service can rarely exceed the availability of its critical dependencies in series (Book 30, Chapter 2).</li>
+<li><strong>Start from current performance</strong> and user expectations, and adjust. An SLO you always meet by a wide margin is too loose to guide decisions. One you never meet is ignored.</li>
+<li>99.99% requires automated failover within minutes, multi-zone or multi-region architecture, and careful change management (Chapter 4). Agree on that cost before committing to it.</li>
+</ul>
+<h2 id="error-budgets">Error budgets</h2>
+<p>The <strong>error budget</strong> is 1 − SLO: the amount of unreliability allowed. A 99.9% SLO over 30 days with 100 million requests allows 100,000 failed requests, or about 43 minutes of full downtime.</p>
+<p>An <strong>error budget policy</strong> agreed between product and engineering turns the budget into decisions:</p>
+<ul>
+<li><strong>Budget remaining</strong>: ship features at normal speed. Use the budget for risky changes, experiments and planned maintenance.</li>
+<li><strong>Budget exhausted</strong> in the window: freeze non-critical releases. Shift engineering effort to reliability work (fixing the causes of recent incidents, adding tests, improving rollouts) until the budget recovers.</li>
+<li><strong>A single incident</strong> consuming more than about 20% of the budget requires a postmortem with tracked action items.</li>
+</ul>
+<p>The budget aligns incentives. Developers own reliability because outages slow their own releases, and SREs accept change because the budget allows it. It also makes clear that 100% is the wrong target. A service that never fails is either over-engineered or not changing.</p>
+<h2 id="alerting-on-slos-burn-rates">Alerting on SLOs: burn rates</h2>
+<p>Alerting on causes (CPU, memory, restarts) produces noise. Alerting on raw error rates ("errors &gt; 1% for 5 minutes") misses slow burns and pages on brief blips. <strong>Burn-rate alerts</strong> measure how fast the error budget is being consumed relative to the rate that would exactly exhaust it by the end of the window:</p>
+<div class="highlight"><pre><span></span><code>burn rate = observed error rate / (1 − SLO)
+
+99.9% SLO → budget error rate 0.1%
+error rate 1.44% → burn rate 14.4 → the 30-day budget would be gone in 30/14.4 ≈ 2.1 days
+</code></pre></div>
+
+<p>Budget consumed by a sustained burn:</p>
+<div class="highlight"><pre><span></span><code>budget fraction consumed = burn rate × duration / window
+14.4 × 1 h / 720 h = 2%     6 × 6 h / 720 h = 5%     1 × 72 h / 720 h = 10%
+</code></pre></div>
+
+<p>The <strong>multi-window, multi-burn-rate</strong> scheme from Google's SRE Workbook:</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Burn rate</th>
+<th>Long window</th>
+<th>Short window</th>
+<th>Budget consumed when it fires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page</td>
+<td>14.4</td>
+<td>1 h</td>
+<td>5 min</td>
+<td>2%</td>
+</tr>
+<tr>
+<td>Page</td>
+<td>6</td>
+<td>6 h</td>
+<td>30 min</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Ticket</td>
+<td>1</td>
+<td>3 days</td>
+<td>6 h</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<p>The long window ensures that a significant amount of budget was actually consumed, which filters out blips. The short window ensures that the problem is <strong>still happening</strong>, so the alert resets quickly after recovery.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Prometheus rule (recording rules for error ratios over each window assumed)</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">alert</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CheckoutErrorBudgetBurnFast</span>
+<span class="w">  </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">    </span><span class="no">(job:checkout_error_ratio:rate1h &gt; (14.4 * 0.001))</span>
+<span class="w">    </span><span class="no">and</span>
+<span class="w">    </span><span class="no">(job:checkout_error_ratio:rate5m &gt; (14.4 * 0.001))</span>
+<span class="w">  </span><span class="nt">labels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> severity</span><span class="p">:</span><span class="w"> </span><span class="nv">page</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">annotations</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">summary</span><span class="p">:</span><span class="w"> </span><span class="s">"Checkout</span><span class="nv"> </span><span class="s">burning</span><span class="nv"> </span><span class="s">error</span><span class="nv"> </span><span class="s">budget</span><span class="nv"> </span><span class="s">14.4x</span><span class="nv"> </span><span class="s">(2%</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">30-day</span><span class="nv"> </span><span class="s">budget</span><span class="nv"> </span><span class="s">per</span><span class="nv"> </span><span class="s">hour)"</span>
+<span class="w">    </span><span class="nt">runbook</span><span class="p">:</span><span class="w"> </span><span class="s">"https://runbooks.internal/checkout/error-budget-burn"</span>
+<span class="w">    </span><span class="nt">dashboard</span><span class="p">:</span><span class="w"> </span><span class="s">"https://grafana.internal/d/checkout-slo"</span>
+</code></pre></div>
+
+<p>Tools such as Sloth, Pyrra, OpenSLO, Google Cloud SLO monitoring, Datadog SLOs, Nobl9 and Grafana SLO generate these rules from SLO definitions.</p>
+<h3 id="alerting-principles">Alerting principles</h3>
+<ul>
+<li><strong>Page only for urgent, user-affecting, actionable conditions.</strong> Everything else becomes a ticket, a dashboard or nothing.</li>
+<li>Every page links to a <strong>runbook</strong> with diagnosis steps and mitigations, and to a dashboard.</li>
+<li>Keep cause-based alerts only for imminent failures that SLOs cannot see in time: a disk filling within hours (<code>predict_linear</code>, Book 30, Chapter 5), certificates expiring within 14 days, replication lag growing, backups failing.</li>
+<li><strong>Measure alert quality</strong>: pages per on-call shift (Google targets at most about 2 incidents per 12-hour shift), the fraction of pages that were actionable, and time to acknowledge. Delete or fix alerts that are not acted on.</li>
+<li>Route alerts to the <strong>owning team</strong> with clear ownership metadata (Book 27, Chapter 6).</li>
+</ul>
+<h2 id="observability-for-sre">Observability for SRE</h2>
+<p>SLOs tell you <strong>that</strong> users are affected. Observability tells you <strong>why</strong> (Book 07):</p>
+<ul>
+<li><strong>Metrics</strong> for SLIs, saturation and trends. RED (rate, errors, duration) for services and USE (utilization, saturation, errors) for resources.</li>
+<li><strong>Traces</strong> (OpenTelemetry) to locate which hop in a request path is failing or slow.</li>
+<li><strong>Logs</strong> with trace IDs for detailed context.</li>
+<li><strong>Profiles</strong> (continuous profiling) for CPU and memory causes.</li>
+<li><strong>Events</strong>: deployments, configuration changes and feature-flag flips annotated on dashboards. "What changed?" is the first question in most incidents.</li>
+</ul>
+<p>At scale, control <strong>cardinality and cost</strong>:</p>
+<ul>
+<li>avoid unbounded labels (user IDs, request IDs) in metrics;</li>
+<li>sample traces intelligently, with tail-based sampling that keeps errors and slow traces;</li>
+<li>tier log retention;</li>
+<li>use the OpenTelemetry Collector to process, filter and route telemetry before it reaches expensive backends.</li>
+</ul>
+<h2 id="toil-and-engineering-time">Toil and engineering time</h2>
+<p><strong>Toil</strong> is manual, repetitive, automatable operational work that scales with the size of the service and has no lasting value. Examples are restarting stuck jobs, hand-provisioning accounts and manually rotating certificates. Google's SRE guideline caps toil at 50% of an SRE's time, and the rest goes to engineering work that reduces future toil:</p>
+<ul>
+<li>automation, including self-service portals and operators (Chapter 1);</li>
+<li>eliminating the root causes of repeated manual fixes;</li>
+<li>better defaults in platforms (Chapter 6).</li>
+</ul>
+<p>Track toil explicitly, for example by tagging tickets and estimating hours. Toil that grows faster than the team is a scaling failure.</p>
+<h2 id="release-engineering-and-change-management">Release engineering and change management</h2>
+<p>Because changes cause most incidents (Chapter 4), reliable change processes are SRE work:</p>
+<ul>
+<li>small, frequent changes (Book 27, Chapter 6 — DORA);</li>
+<li>automated canary analysis, and progressive rollouts across cells and regions with bake times;</li>
+<li>feature flags to decouple deploy from release, with instant kill switches;</li>
+<li>fast, tested rollback (Book 08), with configuration changes treated exactly like code changes: reviewed, versioned, canaried;</li>
+<li><strong>change freezes</strong> around peak business events (festival sales, Black Friday), backed by error budget policy;</li>
+<li>production readiness reviews for new services: SLOs, dashboards, alerts, runbooks, capacity plan, rollback plan, dependency analysis, load test results and on-call ownership.</li>
+</ul>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>SLIs measure good/valid events from the user's perspective; SLOs set targets over windows; SLAs are looser contracts; measure near users with probes and RUM, focusing on critical journeys.</li>
+<li>Each extra nine is costly (99.9% = 43.2 min/30 days; 99.99% = 4.32 min); targets are bounded by users' networks and dependencies, and should be tight enough to guide decisions.</li>
+<li>Error budgets (1 − SLO) with an agreed policy balance velocity and reliability: spend when available, freeze and fix when exhausted.</li>
+<li>Burn-rate alerting (burn = error rate / budget rate) with multi-window thresholds — 14.4× over 1 h/5 min and 6× over 6 h/30 min for pages, 1× over 3 days for tickets — pages only on meaningful budget consumption.</li>
+<li>Page only for urgent, actionable, user-affecting issues with runbooks; keep a few predictive cause alerts; measure alert quality; use metrics, traces, logs, profiles and change events with controlled cardinality.</li>
+<li>Cap and reduce toil through automation; make change safe with small releases, canaries, flags, tested rollback, freezes and production readiness reviews.</li>
+</ul>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Define availability and latency SLIs and SLOs for two critical user journeys of a system you work on, with PromQL (or your monitoring tool's) queries.</li>
+<li>Write an error budget policy for your team and get product and engineering agreement on it.</li>
+<li>Implement multi-window burn-rate alerts with Sloth or Pyrra and test them by injecting errors at rates that should and should not page.</li>
+<li>Audit last month's alerts: classify each as actionable or not, and delete or downgrade the noisy ones.</li>
+<li>Measure your team's toil for two weeks and automate the largest item.</li>
+</ol>
+</div>
+<h1 id="incidents-postmortems-chaos-engineering-and-platform-engineering">Incidents, Postmortems, Chaos Engineering and Platform Engineering</h1>
+<h2 id="the-problem_5">The problem</h2>
+<p>At 21:40 on the first day of a festival sale, payment success drops from 97% to 61%. Fourteen engineers join a call. Three of them restart services, two roll back different deployments, nobody updates customers, and the payment provider is never contacted. The outage lasts 2 hours 10 minutes. A week later the same failure happens again, because the "lessons learned" were never turned into changes. Incidents are inevitable. Chaotic incident response and the failure to learn from incidents are not. And reliability at scale depends on giving every team a paved platform, so that each team does not have to rediscover it.</p>
+<h2 id="first-principle-respond-to-incidents-with-clear-roles-and-a-bias-toward-mitigation-over-diagnosis-learn-from-every-significant-incident-through-blameless-analysis-that-produces-tracked-changes-test-resilience-deliberately-before-real-failures-do-and-encode-reliability-into-a-shared-platform">First principle: respond to incidents with clear roles and a bias toward mitigation over diagnosis, learn from every significant incident through blameless analysis that produces tracked changes, test resilience deliberately before real failures do, and encode reliability into a shared platform</h2>
+<h2 id="incident-response">Incident response</h2>
+<h3 id="severity-levels">Severity levels</h3>
+<p>Define severity levels before you need them, for example:</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Definition</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEV1</td>
+<td>Critical journey unavailable or major data loss/security breach affecting many users</td>
+<td>Immediate page, incident commander, exec and customer comms, all hands as needed</td>
+</tr>
+<tr>
+<td>SEV2</td>
+<td>Significant degradation or partial outage (e.g. one region, one payment method)</td>
+<td>Page owning team, incident commander, status page</td>
+</tr>
+<tr>
+<td>SEV3</td>
+<td>Minor impact, workaround available</td>
+<td>Handle in business hours, ticket</td>
+</tr>
+</tbody>
+</table>
+<p>When unsure, declare the higher severity. Downgrading later is cheap, and under-reacting is expensive.</p>
+<h3 id="roles">Roles</h3>
+<p>Based on the Incident Command System used by emergency services and adopted by Google, PagerDuty and others:</p>
+<ul>
+<li><strong>Incident commander (IC)</strong>: coordinates and makes decisions. The IC does <strong>not</strong> debug, and keeps the big picture: what we know, what we are trying, who is doing what, when we next update.</li>
+<li><strong>Operations / subject-matter leads</strong>: investigate and carry out mitigations, and report back to the IC.</li>
+<li><strong>Communications lead</strong>: updates the status page, support teams, executives and affected customers on a regular schedule, for example every 30 minutes for a SEV1.</li>
+<li><strong>Scribe</strong>: records a timestamped timeline of observations, decisions and actions in the incident channel. This is invaluable for the postmortem.</li>
+</ul>
+<p>Small incidents combine roles. Large ones must separate them. The most common failure is everyone debugging and nobody coordinating.</p>
+<h3 id="mitigate-first">Mitigate first</h3>
+<p><strong>Restore service first, and find the root cause later.</strong> Ordered roughly by speed and safety:</p>
+<ol>
+<li><strong>Roll back</strong> the most recent change: deploy, configuration change or feature flag. Check the change log first, because most incidents follow a change.</li>
+<li><strong>Fail over or drain</strong>: shift traffic away from a bad zone, region, cell or dependency (Chapter 4).</li>
+<li><strong>Turn off the feature</strong> with a kill switch.</li>
+<li><strong>Shed load or degrade gracefully</strong>: disable non-essential features, serve cached data, rate-limit expensive operations.</li>
+<li><strong>Scale up</strong> if the cause is capacity, remembering that scaling takes minutes.</li>
+<li><strong>Restart</strong>, as a last resort. It loses evidence, and it often masks rather than fixes the problem.</li>
+</ol>
+<p>Preserve evidence where cheap: take a heap dump or thread dump from one bad instance before restarting it (Book 26), and keep logs and profiles from the incident window.</p>
+<h3 id="communication">Communication</h3>
+<p>Customers and internal stakeholders need <strong>acknowledgement, impact and next update time</strong>, not technical detail:</p>
+<blockquote>
+<p>"Since 21:40 IST, some UPI and card payments are failing. Orders are not charged when payment fails. We have identified a problem with a payment routing change and are rolling it back. Next update by 22:15 IST."</p>
+</blockquote>
+<p>Use a status page (Atlassian Statuspage, incident.io, Instatus) and internal channels. Regulated industries have reporting obligations. In India, CERT-In's 2022 directions require reporting specified cyber incidents within <strong>6 hours</strong>, and the RBI imposes reporting requirements on payment system operators. Know these obligations before an incident.</p>
+<h3 id="on-call-health">On-call health</h3>
+<ul>
+<li>On-call rotations with at least 6–8 people per rotation, so that each person is on call no more than about one week in six to eight. Use follow-the-sun rotations for global teams where possible.</li>
+<li>Compensation or time off for on-call work. Track pages outside working hours.</li>
+<li>Shadowing and reverse-shadowing for new on-callers, with runbooks and regular training, such as "wheel of misfortune" sessions that replay past incidents.</li>
+<li>Escalation paths and a clear right to escalate without blame.</li>
+</ul>
+<h2 id="postmortems">Postmortems</h2>
+<p>A <strong>postmortem</strong> (or incident review) is written for every SEV1 and SEV2, and for near misses worth learning from. A <strong>blameless</strong> postmortem assumes that people acted reasonably given what they knew at the time. It asks how the <strong>system</strong> (tools, processes, information, incentives) allowed the failure, not who made the mistake. Blame makes people hide information, and that prevents learning.</p>
+<p>A postmortem template:</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># Postmortem: Payment failures during festival sale (SEV1) — 2026-10-18</span>
+
+<span class="gu">## Summary</span>
+Between 21:40 and 23:50 IST, 39% of payment attempts failed. ~182,000 orders affected; no customers were
+charged for failed orders. Cause: a payment-routing configuration change sent 60% of UPI traffic to a
+secondary gateway whose rate limit (2,000 TPS) was below sale-time demand (5,200 TPS).
+
+<span class="gu">## Impact</span>
+<span class="k">-</span><span class="w"> </span>Payment success rate: 97% → 61% for 130 minutes. Estimated GMV loss ₹X crore. Error budget: 310% of monthly budget consumed.
+
+<span class="gu">## Timeline (IST)</span>
+<span class="k">-</span><span class="w"> </span>20:55 Routing config change merged and applied globally (no canary for config).
+<span class="k">-</span><span class="w"> </span>21:40 Gateway B starts returning HTTP 429; retries amplify load (3 retries × 2 layers).
+<span class="k">-</span><span class="w"> </span>21:52 Burn-rate page fires (14.4× over 1h/5m).
+<span class="k">-</span><span class="w"> </span>22:10 IC declared SEV1; status page updated.
+<span class="k">-</span><span class="w"> </span>23:20 Routing change identified; rollback started (config tooling required manual approval chain).
+<span class="k">-</span><span class="w"> </span>23:50 Success rate recovered.
+
+<span class="gu">## Contributing factors</span>
+<span class="k">-</span><span class="w"> </span>Configuration changes bypassed the canary process applied to code.
+<span class="k">-</span><span class="w"> </span>Gateway B's rate limit was not in our capacity model; no load test at sale volume for the new routing.
+<span class="k">-</span><span class="w"> </span>Retries at two layers multiplied load on a throttling dependency.
+<span class="k">-</span><span class="w"> </span>12 minutes from first errors to page; 30 more minutes before the IC was declared.
+<span class="k">-</span><span class="w"> </span>Change log did not include config changes, slowing diagnosis.
+
+<span class="gu">## What went well</span>
+<span class="k">-</span><span class="w"> </span>Idempotency keys prevented double charges during retries.
+<span class="k">-</span><span class="w"> </span>Burn-rate alert fired with correct severity.
+
+<span class="gu">## Action items</span>
+| Action | Owner | Priority | Due |
+|---|---|---|---|
+| Route config changes through progressive rollout with automated analysis | Payments platform | P0 | 2026-11-01 |
+| Add gateway rate limits to capacity model; load-test routing at 2× peak | Payments SRE | P0 | 2026-11-08 |
+| Retry budget (10%) and single-layer retries for gateway calls | Payments API | P1 | 2026-11-15 |
+| Include config and flag changes in the deploy annotation feed | Observability | P1 | 2026-11-15 |
+| One-click rollback for routing config | Payments platform | P1 | 2026-11-30 |
+</code></pre></div>
+
+<p>Practices:</p>
+<ul>
+<li><strong>Contributing factors, not a single root cause.</strong> Complex systems fail through combinations of factors (Richard Cook, <em>How Complex Systems Fail</em>).</li>
+<li><strong>Action items with owners and dates</strong>, tracked to completion. Review completion rates. Postmortems whose actions are never done are theatre.</li>
+<li><strong>Share widely.</strong> Organization-wide postmortem reviews and searchable archives spread lessons. Public postmortems, such as those from Cloudflare, GitHub and AWS, are excellent learning material, and a good way to practise reading them.</li>
+<li>Look for <strong>patterns across incidents</strong>: repeated contributing factors such as configuration changes, retries or missing load tests deserve systemic investment.</li>
+</ul>
+<h2 id="chaos-engineering">Chaos engineering</h2>
+<p><strong>Chaos engineering</strong> tests resilience by deliberately injecting failures under controlled conditions. It verifies that the system tolerates failures as designed, before a real incident finds out that it does not. Netflix pioneered it with Chaos Monkey, which randomly terminates instances, and later the Simian Army and the discipline described in <em>Chaos Engineering</em> (Rosenthal and Jones).</p>
+<p>The method:</p>
+<ol>
+<li><strong>Define steady state</strong>: measurable normal behaviour, such as SLIs.</li>
+<li><strong>Hypothesize</strong>: "If one AZ's nodes are lost, checkout success stays above 99.5% and recovers within 2 minutes."</li>
+<li><strong>Inject a realistic failure</strong>: terminate instances or pods, add latency or packet loss, make a dependency return errors, fill a disk, exhaust CPU, cut a zone off, expire a certificate.</li>
+<li><strong>Observe</strong> against steady state, with <strong>abort conditions</strong> that stop the experiment automatically if impact exceeds limits.</li>
+<li><strong>Learn and fix</strong>, then automate the experiment so that it runs continuously.</li>
+</ol>
+<p>Start in staging, with a small <strong>blast radius</strong>: one instance or one percent of traffic. Expand to production gradually, once observability and abort mechanisms are trusted.</p>
+<p>Tools:</p>
+<ul>
+<li>Chaos Mesh and LitmusChaos (Kubernetes);</li>
+<li>AWS Fault Injection Service, Azure Chaos Studio;</li>
+<li>Gremlin;</li>
+<li>Toxiproxy for dependency failures in tests;</li>
+<li>application-level fault injection through feature flags.</li>
+</ul>
+<p><strong>Game days</strong> are scheduled exercises where teams practise failure scenarios such as region failover, database restore or loss of a key dependency, with real tooling and runbooks. They regularly reveal stale runbooks, missing permissions, quotas in the failover region (Chapter 4) and untested assumptions. <strong>Disaster-recovery tests</strong> should restore from backups into a fresh environment on a schedule. A backup that has never been restored is not a backup (Book 08).</p>
+<h2 id="platform-engineering">Platform engineering</h2>
+<p>As organizations grow, each team running its own Kubernetes manifests, CI pipelines, observability setup and security controls does not scale. <strong>Platform engineering</strong> builds an <strong>internal developer platform</strong> (IDP): a product, offered by a platform team to stream-aligned teams (Book 27, Chapter 6), that provides <strong>golden paths</strong>. These are opinionated, supported ways to build, deploy and operate services, with reliability and security built in.</p>
+<p>Typical capabilities:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Example implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service catalog and ownership</td>
+<td>Backstage software catalog (<code>catalog-info.yaml</code>), scorecards</td>
+</tr>
+<tr>
+<td>Service templates</td>
+<td>Backstage scaffolder templates creating a repo with CI, Dockerfile, Helm/Kustomize, dashboards, SLOs, alerts</td>
+</tr>
+<tr>
+<td>Self-service infrastructure</td>
+<td>Crossplane compositions, Terraform modules behind a portal, operators for databases and queues</td>
+</tr>
+<tr>
+<td>CI/CD and progressive delivery</td>
+<td>Shared pipelines, Argo CD/Rollouts</td>
+</tr>
+<tr>
+<td>Observability by default</td>
+<td>OpenTelemetry auto-instrumentation, standard dashboards and SLO templates</td>
+</tr>
+<tr>
+<td>Security by default</td>
+<td>Admission policies, signed images, secret management, workload identity</td>
+</tr>
+<tr>
+<td>Cost visibility</td>
+<td>Per-team cost dashboards</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>TechDocs alongside code</td>
+</tr>
+</tbody>
+</table>
+<p>Principles:</p>
+<ul>
+<li><strong>Treat the platform as a product.</strong> Interview its users (developers), measure adoption and satisfaction, and remove friction. A platform that teams avoid has failed, however elegant it is.</li>
+<li><strong>Paved roads, not walls.</strong> Make the right way the easiest way, and allow justified deviations.</li>
+<li><strong>Thinnest viable platform</strong>: build only what reduces cognitive load for many teams, and buy or adopt open-source components.</li>
+<li><strong>Measure outcomes</strong>: time to first deployment for a new service, DORA metrics across teams, incident rates and SLO attainment, platform NPS.</li>
+</ul>
+<p>With a good platform, a new service gets CI/CD, canary deployments, SLO-based alerting, dashboards, security policies and cost tracking on day one. Most of the practices in this book then become defaults rather than per-team projects.</p>
+<h2 id="where-sre-fits-in-a-career">Where SRE fits in a career</h2>
+<p>Reliability expertise is a large part of what distinguishes senior engineers who can be trusted with critical systems:</p>
+<ul>
+<li>reading production signals fluently;</li>
+<li>designing systems that degrade gracefully;</li>
+<li>leading incidents calmly;</li>
+<li>writing postmortems that change organizations;</li>
+<li>building platforms that make many teams reliable.</li>
+</ul>
+<p>The path combines everything in this library: operating systems and networking (Books 17–19), databases and distributed systems (Books 21–22), performance (Books 04, 07, 16, 26), security (Book 09), and the deployment, Kubernetes and cloud practices of Books 08 and 32.</p>
+<div class="admonition summary">
+<p class="admonition-title">Chapter summary</p>
+<ul>
+<li>Define severity levels; respond with an incident commander, operations leads, a communications lead and a scribe; mitigate first (rollback, failover, kill switch, shed load, scale, restart last) while preserving evidence; communicate impact and next-update times; know regulatory reporting (CERT-In 6 hours).</li>
+<li>Keep on-call sustainable with large rotations, compensation, training and escalation paths.</li>
+<li>Write blameless postmortems with timelines, contributing factors, what went well and owned, dated action items tracked to completion; share and look for cross-incident patterns.</li>
+<li>Chaos engineering tests hypotheses about resilience with controlled failure injection, abort conditions and growing blast radius; game days and restore tests validate runbooks, permissions, quotas and backups.</li>
+<li>Platform engineering provides golden paths (catalog, templates, self-service infrastructure, delivery, observability, security, cost) as a product measured by adoption and outcomes.</li>
+</ul>
+</div>
+<div class="admonition summary">
+<p class="admonition-title">Book 32 summary</p>
+<p>You can now explain how Kubernetes works inside — API server pipeline, etcd, level-triggered controllers, scheduler and kubelet — and diagnose Pending pods, stuck rollouts and node failures; reason about pod networking, Services, cluster DNS, Gateway API, network policies, meshes and zonal storage; operate clusters with autoscaling, least privilege, pod security, admission policies, multi-tenancy, GitOps, continuous upgrades and cost control; design multi-AZ and multi-region cloud architectures from RTO/RPO with cells and without hidden shared dependencies; run SRE with SLOs, error budgets and burn-rate alerting; and lead incidents, write postmortems, run chaos experiments and build internal developer platforms. This completes the Part II computer-science and engineering core of the library.</p>
+</div>
+<div class="admonition exercise">
+<p class="admonition-title">Exercises</p>
+<ol>
+<li>Write a severity matrix and incident roles document for your team, then run a 60-minute tabletop exercise replaying a past incident.</li>
+<li>Write a blameless postmortem for a real or public incident (e.g. a Cloudflare or GitHub postmortem) using the template, with contributing factors and action items.</li>
+<li>Run a chaos experiment in staging with Chaos Mesh or LitmusChaos: kill pods and inject 300 ms latency into a dependency; verify SLO impact against your hypothesis.</li>
+<li>Perform a disaster-recovery game day: restore your main database from backup into a new environment and measure actual RTO and RPO.</li>
+<li>Create a Backstage software template that scaffolds a new service with CI, Kubernetes manifests, an SLO definition and a dashboard.</li>
+</ol>
+</div></main></body></html>
